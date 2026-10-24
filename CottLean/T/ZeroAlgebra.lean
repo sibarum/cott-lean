@@ -30,14 +30,18 @@ as its unit. Of traction's products that is `*` (`one_times`). There `0` is idem
 ## `Z`: its product is forced, and its `+` makes Laurent polynomials
 
 `Z(a, m)·Z(b, n) = Z(ab, m + n)` is the exponent law. `+` distributes, so it is defined on equal orders,
-`Z(a, n) + Z(b, n) = Z(a + b, n)`, and sums of different orders are new elements. The ring they make is
-the Laurent polynomials `ℤ[0, 0⁻¹]`, with `Z(p, q) = p·0^q` as its monomials (`toLaurent_mul`,
-`toLaurent_add_same`), faithfully (`toLaurent_injective`). There is no relation on `0`: that is what keeps
-every order.
+`Z(a, n) + Z(b, n) = Z(a + b, n)`, and sums of different orders are new elements. An order is an unquotiented
+pair (`T/ZeroScale.lean`), so "equal orders" is a quotient's call. Through the ratio quotient, the pair read
+as the ratio `a/b`, the ring they make is the Laurent polynomials with rational powers of `0`, with
+`Z(p, (a, b)) = p·0^(a/b)` as its monomials (`toLaurent_mul`, `toLaurent_add_same`). It keeps the coefficient
+and the order's value (`toLaurent_injective`) and no more: `0^(4, 4)` and `0^(1, 1)` meet there
+(`toLaurent_not_injective`). On whole orders it is `ℤ[0, 0⁻¹]`. There is no relation on `0`: that is what
+keeps every order.
 
 ## `Z` in traction's products
 
-A product in which `0` stands for an invertible `u` sends `Z(p, q) ↦ p·u^q`, multiplicatively (`toUnit_mul`).
+A product in which `0` stands for an invertible `u` sends `Z(p, q) ↦ p·u^q`, multiplicatively on whole orders
+(`toUnit_mul`). A fractional order has no image there, as a negative one has none under `+` and `*` below.
 In the `qtimes` rows, `ω` is invertible exactly where `ω² = ±1`:
 
 * `⊗`: `ω⁻¹ = −ω` (`omegaGauss`). `Z(1, 2) ↦ −1 = Z(−1, 0)`, and `Z(1, 4) ↦ 1` (`gauss_two`, `gauss_four`).
@@ -122,35 +126,49 @@ namespace T.ZeroScale
 
 open scoped QuadraticAlgebra
 
-/-! ## `Z`'s ring: Laurent polynomials -/
+/-! ## `Z`'s ring: Laurent polynomials with rational powers, through the ratio quotient -/
 
-/-- `Z(p, q) ↦ p·0^q` in `ℤ[0, 0⁻¹]`. -/
-noncomputable def toLaurent (x : Z) : LaurentPolynomial ℤ := LaurentPolynomial.C x.p * LaurentPolynomial.T x.q
+/-- `Z(p, (a, b)) ↦ p·0^(a/b)`, in the monoid algebra of `ℤ` over exponents `ℚ`: the order read by its value,
+the ratio quotient. Lean's `a/0 = 0` is no reading of `b = 0`, so the statements ask `b ≠ 0`. -/
+noncomputable def toLaurent (x : Z) : AddMonoidAlgebra ℤ ℚ := AddMonoidAlgebra.single x.q.value x.p
 
-theorem toLaurent_mul (x y : Z) : toLaurent (x * y) = toLaurent x * toLaurent y := by
-  simp only [toLaurent, Z.mul_def, map_mul, LaurentPolynomial.T_add]; ring
+theorem toLaurent_mul {x y : Z} (hx : x.q.b ≠ 0) (hy : y.q.b ≠ 0) :
+    toLaurent (x * y) = toLaurent x * toLaurent y := by
+  rw [toLaurent, toLaurent, toLaurent, AddMonoidAlgebra.single_mul_single, ← OrderPair.value_add hx hy]; rfl
 
-theorem toLaurent_add_same (a b n : ℤ) : toLaurent ⟨a + b, n⟩ = toLaurent ⟨a, n⟩ + toLaurent ⟨b, n⟩ := by
-  simp only [toLaurent, map_add]; ring
+theorem toLaurent_add_same (a b : ℤ) (n : OrderPair) :
+    toLaurent ⟨a + b, n⟩ = toLaurent ⟨a, n⟩ + toLaurent ⟨b, n⟩ := by
+  simp only [toLaurent, AddMonoidAlgebra.single_add]
 
 theorem toLaurent_omega : toLaurent Z.zero * toLaurent Z.omega = 1 := by
-  rw [← toLaurent_mul, Z.zero_mul_omega]; simp [toLaurent]
+  rw [← toLaurent_mul one_ne_zero one_ne_zero, Z.zero_mul_omega]
+  simp [toLaurent, AddMonoidAlgebra.one_def]
 
-/-- Off a zero coefficient, `Z` is faithful in `ℤ[0, 0⁻¹]`. -/
-theorem toLaurent_injective {x y : Z} (hx : x.p ≠ 0) (h : toLaurent x = toLaurent y) : x = y := by
-  simp only [toLaurent, ← LaurentPolynomial.single_eq_C_mul_T] at h
+/-- Off a zero coefficient, `Z` is faithful in the ring up to the ratio quotient: the coefficient and the
+order's value are kept. -/
+theorem toLaurent_injective {x y : Z} (hx : x.p ≠ 0) (h : toLaurent x = toLaurent y) :
+    x.p = y.p ∧ x.q.value = y.q.value := by
+  simp only [toLaurent] at h
   rcases AddMonoidAlgebra.single_inj.mp h with ⟨hn, hc⟩ | ⟨hc, _⟩
-  · exact Z.ext hc hn
+  · exact ⟨hc, hn⟩
   · exact absurd hc hx
+
+/-- But not further: `0^(4, 4)` and `0^(1, 1)` are two values with one image. -/
+theorem toLaurent_not_injective : toLaurent (zeroPow 4 4) = toLaurent (zeroPow 1 1) ∧
+    zeroPow 4 4 ≠ zeroPow 1 1 := by
+  refine ⟨?_, zeroPow_four_four_ne⟩
+  simp [toLaurent, zeroPow, OrderPair.value]
 
 /-! ## `Z` where `0` is a unit -/
 
-/-- `Z(p, q) ↦ p·u^q`, for a unit `u` standing for `0`. -/
-def toUnit {R : Type*} [CommRing R] (u : Rˣ) (x : Z) : R := x.p * ((u ^ x.q : Rˣ) : R)
+/-- `Z(p, (n, 1)) ↦ p·u^n`, for a unit `u` standing for `0`. It reads the numerator, which is the order for
+a whole order `n : 1`; a ring with no roots of `u` has no image for any other. -/
+def toUnit {R : Type*} [CommRing R] (u : Rˣ) (x : Z) : R := x.p * ((u ^ x.q.a : Rˣ) : R)
 
-theorem toUnit_mul {R : Type*} [CommRing R] (u : Rˣ) (x y : Z) :
+theorem toUnit_mul {R : Type*} [CommRing R] (u : Rˣ) {x y : Z} (hx : x.q.b = 1) (hy : y.q.b = 1) :
     toUnit u (x * y) = toUnit u x * toUnit u y := by
-  simp only [toUnit, Z.mul_def, zpow_add, Units.val_mul, Int.cast_mul]; ring
+  simp only [toUnit, Z.mul_def, OrderPair.add_def, hx, hy, mul_one, zpow_add, Units.val_mul,
+    Int.cast_mul]; ring
 
 theorem toUnit_zero {R : Type*} [CommRing R] (u : Rˣ) : toUnit u Z.zero = u := by
   simp [toUnit, Z.zero]
@@ -177,7 +195,7 @@ theorem gauss_zero : toUnit omegaGauss Z.zero = T.toQuad (-1) 0 T.«ω» := by
 
 /-- Under `⊗`, `0² = −1`: `Z(1, 2)` and `Z(−1, 0)` meet. -/
 theorem gauss_two : toUnit omegaGauss ⟨1, 2⟩ = toUnit omegaGauss ⟨-1, 0⟩ := by
-  simp only [toUnit, zpow_ofNat, Units.val_pow_eq_pow_val]
+  simp only [toUnit, OrderPair.ofNat_def, OrderPair.zero_def, zpow_ofNat, Units.val_pow_eq_pow_val]
   change (1 : ℤ) * (QuadraticAlgebra.omega * QuadraticAlgebra.omega ^ 1 : QuadraticAlgebra ℤ (-1) 0) = _
   rw [pow_one, QuadraticAlgebra.omega_mul_omega_eq_mk]; ext <;> simp
 
@@ -186,11 +204,12 @@ theorem gauss_four : toUnit omegaGauss ⟨1, 4⟩ = toUnit omegaGauss ⟨1, 0⟩
     have := gauss_two; simpa [toUnit] using this
   have : (omegaGauss ^ (4 : ℤ)) = omegaGauss ^ (2 : ℤ) * omegaGauss ^ (2 : ℤ) := by
     rw [← zpow_add]; norm_num
-  simp only [toUnit, this, Units.val_mul, h2, zpow_zero, Units.val_one]; ring
+  simp only [toUnit, OrderPair.ofNat_def, OrderPair.zero_def, this, Units.val_mul, h2, zpow_zero,
+    Units.val_one]; ring
 
 /-- Under `⊚`, `0² = 1`: `Z(1, 2)` and `Z(1, 0)` meet. -/
 theorem split_two : toUnit omegaSplit ⟨1, 2⟩ = toUnit omegaSplit ⟨1, 0⟩ := by
-  simp only [toUnit, zpow_ofNat, Units.val_pow_eq_pow_val]
+  simp only [toUnit, OrderPair.ofNat_def, OrderPair.zero_def, zpow_ofNat, Units.val_pow_eq_pow_val]
   change (1 : ℤ) * (QuadraticAlgebra.omega * QuadraticAlgebra.omega ^ 1 : QuadraticAlgebra ℤ 1 0) = _
   rw [pow_one, QuadraticAlgebra.omega_mul_omega_eq_mk]; ext <;> simp
 
@@ -276,11 +295,14 @@ theorem E_injective {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {m n : ℝ} (h : E a m
     simpa [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single, -single_eq_C_mul_T] using h1
   exact ⟨Real.log_injOn_pos ha hb h1', h0'⟩
 
-/-- `Z` read through `log₀`. -/
-noncomputable def Z.log (x : Z) : LaurentPolynomial ℝ := E x.p x.q
+/-- `Z` read through `log₀`, its order by its value: through the ratio quotient. -/
+noncomputable def Z.log (x : Z) : LaurentPolynomial ℝ := E x.p (x.q.value : ℝ)
 
-theorem Z.log_mul {x y : Z} (hx : x.p ≠ 0) (hy : y.p ≠ 0) : (x * y).log = x.log + y.log := by
-  simp only [Z.log, Z.mul_def, Int.cast_mul, Int.cast_add]
+theorem Z.log_mul {x y : Z} (hx : x.p ≠ 0) (hy : y.p ≠ 0) (hbx : x.q.b ≠ 0) (hby : y.q.b ≠ 0) :
+    (x * y).log = x.log + y.log := by
+  have hv : (x * y).q.value = x.q.value + y.q.value := OrderPair.value_add hbx hby
+  simp only [Z.log, hv, Rat.cast_add]
+  rw [show (x * y).p = x.p * y.p from rfl, Int.cast_mul]
   exact (E_add (by exact_mod_cast hx) (by exact_mod_cast hy) _ _).symm
 
 /-- `0 = Z(1, 1)` goes to `1`, `ω = Z(1, −1)` to `−1`, and `k = Z(k, 0)` to `log₀ k`. -/
@@ -289,18 +311,22 @@ theorem Z.log_omega : Z.omega.log = -1 := by simp [Z.log, Z.omega, E, logZero_of
 theorem Z.log_ofInt (k : ℤ) : (Z.ofInt k).log = logZero k := by simp [Z.log, Z.ofInt, E]
 
 /-- `Z(0, q)` is not `Z(1, q + 1)`: nothing moves the coefficient's `0` into the order. -/
-theorem Z.coeff_zero_ne (q : ℤ) : (⟨0, q⟩ : Z) ≠ ⟨1, q + 1⟩ := by
+theorem Z.coeff_zero_ne (q : OrderPair) : (⟨0, q⟩ : Z) ≠ ⟨1, q + 1⟩ := by
   intro h; have := congrArg Z.p h; simp at this
 
 /-- But `log₀` reads them the same, as `Q` reads `6/2` and `3/1` the same. -/
-theorem Z.log_coeff_zero (q : ℤ) : (⟨0, q⟩ : Z).log = (⟨1, q + 1⟩ : Z).log := by
-  simp only [Z.log, Int.cast_zero, Int.cast_one, Int.cast_add, E_zero]
+theorem Z.log_coeff_zero (q : OrderPair) (hq : q.b ≠ 0) : (⟨0, q⟩ : Z).log = (⟨1, q + 1⟩ : Z).log := by
+  have h1 : (1 : OrderPair).b ≠ 0 := by decide
+  simp only [Z.log, Int.cast_zero, Int.cast_one, E_zero]
+  rw [OrderPair.value_add hq h1, OrderPair.value_one, Rat.cast_add, Rat.cast_one]
 
 /-- Where `0/0` is lost: `Z`'s product evaluates the coefficients in `ℤ`, `0·b = 0`, and drops `b`, which
 `E`'s sum keeps. So `log₀` is not a homomorphism against a coefficient `0`. -/
 theorem Z.log_mul_coeff_zero_ne {b m n : ℤ} (hb : Real.log b ≠ 0) :
     ((⟨0, m⟩ : Z) * ⟨b, n⟩).log ≠ (⟨0, m⟩ : Z).log + (⟨b, n⟩ : Z).log := by
-  simpa [Z.log] using E_zero_add_ne (x := m) (y := n) hb
+  have hv : ((⟨0, m⟩ : Z) * ⟨b, n⟩).q.value = m + n :=
+    (OrderPair.value_add (x := m) (y := n) one_ne_zero one_ne_zero).trans (by simp)
+  simpa [Z.log, hv] using E_zero_add_ne (x := m) (y := n) hb
 
 /-! ## `B = E ÷ E` at order `0` -/
 

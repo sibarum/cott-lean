@@ -143,7 +143,9 @@ Raised to `x`, a base scales both units by `x`: the magnitude `e^(x·s/2)` and t
 and `1` as the identity gives `1` (`basePow_one`, `basePow_negOne`, `basePow_i`, `basePow_unit`). For every base
 `b^(x + y) = b^x · b^y` (`basePow_add`), and a point's base raised to `1` is the point (`basePow_ofPoint_one`).
 
-**`0^(p/q)`.** `zeroPow` states James's rules as written, as the pair `L` of the result:
+**`0^(p/q)`.** The value is `Z(1, (p, q))`, the exponent pair unquotiented (`T.ZeroScale.zeroPow`, below under
+`Z`). The rules here are a reading of it: on the axes they are its direction quotient's values, and off them a
+rotation. `zeroPow` in `T/Bases.lean` states James's rules as written, as the pair `L` of the result:
 
 - `p` and `q` both non-zero: a rotation of zero magnitude, scale `−1 : 0` and turn `p : q` turns;
 - `p = 0`: `1` when `q > 0` and `−1` when `q < 0`;
@@ -284,8 +286,12 @@ derived, then located among traction's products.
 
 | statement | Lean |
 |---|---|
-| `Z`'s product is the exponent law; `+` distributes on equal orders, and the sums make `ℤ[0, 0⁻¹]`, which holds `Z` faithfully with `0·ω = 1` | `toLaurent_mul`, `toLaurent_add_same`, `toLaurent_injective`, `toLaurent_omega` |
-| where `0` stands for a unit `u`, `Z(p, q) ↦ p·u^q` is multiplicative; under `⊗` it sends `0` to traction's `ω` | `toUnit_mul`, `gauss_zero` |
+| `Z`'s order is an unquotiented pair `(a, b)`, not a ratio, added with fraction `+`: a monoid, not a group, since `(a, b) + (−a, b) = (0, b²)`; whole orders stay whole | `OrderPair`, `OrderPair.nsmul_whole`, `Z.pow_def`, `Z.zero_pow` |
+| `0^(p, q) = Z(1, (p, q))` for every pair, `ω = (1, 0)` and `Ω = (0, 0)` included; the product law holds with no condition, so `0^ω·0^ω = 0^Ω`; nothing reduces, `0^(1, 2)·0^(1, 2) = 0^(4, 4) ≠ 0^(1, 1)`; the reciprocal law does not hold of the value, `0^(a, b)·0^(−a, b) = 0^(0, b²)`, and holds through the ratio quotient | `zeroPow`, `zeroPow_mul`, `zeroPow_whole`, `zeroPow_omega_add_omega`, `zeroPow_half_mul_half`, `zeroPow_four_four_ne`, `zeroPow_mul_neg`, `ratio_zeroPow_mul_neg` |
+| a power of a coefficient-`1` monomial multiplies its order pair coordinatewise, so `0^(−1, 2) = ω^(1, 2)` as values; on whole orders that is the product, off them not | `monoPow`, `zeroPow_neg_half`, `monoPow_whole`, `monoPow_ne_mul_self` |
+| two quotients of the pair: ratio (`k ≠ 0`, which makes it a ratio, read as `a/b`) and direction (`k > 0`, the half-plane in the coefficient's sign). They part at `0^(−1, −1)`, `0` against `−0`; the axis rules of `T/Bases.lean`'s `zeroPow` are the direction's values; through either the product law holds off `b = 0`, and at `b = 0` the direction breaks it | `Z.ratio`, `Z.direction`, `ratio_zeroPow_smul`, `direction_zeroPow_smul`, `ratio_ne_direction`, `direction_axes`, `direction_axis_iff`, `ratio_mul`, `direction_mul`, `direction_mul_fails` |
+| `Z`'s product is the exponent law; `+` distributes on equal orders, and through the ratio quotient the sums make the Laurent polynomials with rational powers, which keep the coefficient and the order's value and no more, with `0·ω = 1` | `toLaurent_mul`, `toLaurent_add_same`, `toLaurent_injective`, `toLaurent_not_injective`, `toLaurent_omega` |
+| where `0` stands for a unit `u`, `Z(p, (n, 1)) ↦ p·u^n` is multiplicative on whole orders; under `⊗` it sends `0` to traction's `ω` | `toUnit_mul`, `gauss_zero` |
 | under `⊗`, `0² = −1` and `0⁴ = 1`; under `⊚`, `0² = 1`. Under `+` and `*` the element is not invertible, so negative orders have no image | `gauss_two`, `gauss_four`, `split_two` |
 | with `ln 0 = −ω`, zero's scale unit, and `0ω = 1`, `log₀ p = −0·ln p`, so `E(p, q) = q − 0·ln p` | `logZero_mul_lnZero`, `E_eq` |
 | `Z`'s product is `E`'s `+`, `Z`'s power is `E`'s multiple, and `0ʳ·Z` adds `r` to `E`. `0 ↦ 1`, `ω ↦ −1`, `k ↦ log₀ k` | `E_add`, `Z.log_mul`, `E_nsmul`, `E_add_C`, `Z.log_zero`, `Z.log_omega`, `Z.log_ofInt` |
@@ -1024,7 +1030,10 @@ search and checks it against the proved `table` cell by cell.
 
 - `L` has `⊗` as its `+`, but its `×` is a power, a nested pair. That no flat pair operation multiplies
   it is not proved; `P`'s case is (`no_homogeneous_P_add`).
-- `0^(0/0)` has no rule (`zeroPow_zero_zero`). The exponent law would make it the full-turn `1`.
+- `0^(0/0)` is the value `Z(1, Ω)` (`T.ZeroScale.zeroPow`), and the direction quotient has no reading of it;
+  the rotation reading has no rule (`zeroPow_zero_zero`). What `Ω` reads as (`Z`'s `0·ω = 1`, Lean's
+  `arg 0 = 0`, zero's turn `0 : 0`) is not stated as a quotient yet.
+- A power of a `Z` whose coefficient is not `1` is not ruled on (`monoPow` takes coefficient `1`).
 - On real pairs `turn` is defined through Lean's `arg`, which is built from π. Only on integer pairs is it
   decided without π, by the winding count (`turnLt_iff_turn`), and that is for the upper half-plane.
 - The `respected` column of `scripts/LawAtlas.lean`, whether each operation keeps the equivalence a
@@ -1096,13 +1105,13 @@ search and checks it against the proved `table` cell by cell.
 | `CottLean/T/Unquotiented.lean` | the readings of a real pair that need no π (complex, difference, sum, ratio, product), how they relate, and each one's embedding of a number |
 | `CottLean/T/LogPair.lean` | the logarithm as a pair: a scale in any base and a turn; `⊗` adds both; the turn keeps the ray and is decided by the winding count |
 | `CottLean/T/Radians.lean` | the bridge to radians: `1^t`, the point from the scale and the turn, `log` in base `e`, the angle, and every relation stated with π |
-| `CottLean/T/Bases.lean` | a base held by its scale and turn units; `log_b` for every base, `1`, `−1`, `i`, `0` and `ω` included; the named values as bases; the rules for `0^(p/q)` and which exponent laws hold |
+| `CottLean/T/Bases.lean` | a base held by its scale and turn units; `log_b` for every base, `1`, `−1`, `i`, `0` and `ω` included; the named values as bases; James's rules for `0^(p/q)`, a reading of the value in `ZeroScale`, and which exponent laws hold in it |
 | `CottLean/T/BasePowers.lean` | `b^x` from a base's units, through `1^t`; `b^(x + y) = b^x · b^y` |
 | `CottLean/T/PairAlgebras.lean` | each reading as the homomorphism of an algebra on the pairs; no flat addition for `P`; converting between `C` and `(S, D)`, and carrying a product across |
 | `CottLean/T/Coherence.lean` | coherence and interference of the embeddings: each embedding's phase under the linear readings, the line each pair of readings fixes, cancellation on the light lines, and the diagonal where the additive and multiplicative pictures meet |
 | `CottLean/T/Interference.lean` | interference between the additive and multiplicative embeddings: each multiplicative embedding as an additive one displaced by a bias, translation and scaling, the crossed sums and the measure `m − log(1 + m)`, and the sign of an additive embedding as half a turn of `L` |
 | `CottLean/T/Channels.lean` | the hidden channels of `Q` (a coefficient) and `D` (an offset along the diagonal): the coefficient acts on `D` as a coefficient, the offset acts on `Q` only through `t/k` and not as a function of `Q`; they do not commute; through `L` the coefficient is pure scale and the offset carries the turn to `1/8` |
-| `CottLean/T/ZeroScale.lean` | `Z(p, q) = p·0^q`, a coefficient and an order of zero: why `L`'s scale coordinate, the dual numbers, cannot hold it; `0·ω = 1`, and `−0 ≠ 0` with the sign in the coefficient |
+| `CottLean/T/ZeroScale.lean` | `Z(p, q) = p·0^q`, a coefficient and an order of zero, the order an unquotiented pair: why `L`'s scale coordinate, the dual numbers, cannot hold it; `0·ω = 1`, and `−0 ≠ 0` with the sign in the coefficient; `0^(p, q) = Z(1, (p, q))`, its product law and the failure of the reciprocal law; the ratio and direction quotients |
 | `CottLean/T/ZeroAlgebra.lean` | `Z(p, q) = p·0^q`, `E(p, q) = q + log₀ p` and `B(p, q) = log_p q`: `Z`'s ring the Laurent polynomials and each traction product as `Z` with one relation on `0`; `E = log₀ Z`, turning `Z`'s product into `+`; `B` as `E ÷ E` at order `0`; the products of the pair `p + 0q` forced to `qtimes` |
 | `CottLean/T/Residual.lean` | the residual of an exact cancellation: `Z` with an unreduced ratio as coefficient, `x − x = 0·x` by distributing, its value independent of how `x` is written, `0/0` as the ratio of what cancelled, and `+` counting exact cancellations |
 | `CottLean/T/ResidualProjection.lean` | the residual's laws: the standard part carries `+` and `·`, the laws hold off an exact cancellation and fail at one only inside `st`'s fibers, distributivity on values, and no associative projection keeping what cancelled |

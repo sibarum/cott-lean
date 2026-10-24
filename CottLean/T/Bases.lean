@@ -30,7 +30,12 @@ divisor. So `log_b` is defined for every base, including those where the classic
 * **`ω` depends on the reading.** As a ratio, `1/0`, its scale unit is infinite; as a point it is `i`
   (`omega_ne_ofPoint_one_zero`).
 
-## The rules for `0^(p/q)`
+## The rules for `0^(p/q)`: a reading
+
+The value of `0^(p, q)` is `Z(1, (p, q))` in `T/ZeroScale.lean` (`T.ZeroScale.zeroPow`), the exponent kept as
+written. The rules below are readings of it. On the axes they are the values of its direction quotient
+(`T.ZeroScale.direction_axes`); off the axes they read it as a rotation, which `L` can hold where an order
+cannot (`ZeroScale`'s `ε²` argument).
 
 `zeroPow p q` states James's rules exactly, as the pair `L` of the result, a scale ratio and a turn ratio:
 
