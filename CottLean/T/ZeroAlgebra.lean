@@ -35,8 +35,9 @@ pair (`T/ZeroScale.lean`), so "equal orders" is a quotient's call. Through the r
 as the ratio `a/b`, the ring they make is the Laurent polynomials with rational powers of `0`, with
 `Z(p, (a, b)) = p·0^(a/b)` as its monomials (`toLaurent_mul`, `toLaurent_add_same`). It keeps the coefficient
 and the order's value (`toLaurent_injective`) and no more: `0^(4, 4)` and `0^(1, 1)` meet there
-(`toLaurent_not_injective`). On whole orders it is `ℤ[0, 0⁻¹]`. There is no relation on `0`: that is what
-keeps every order.
+(`toLaurent_not_injective`). An order with `b = 0` has no value, so its `Z` has no image (`none`), and the laws
+hold with no condition on the orders. On whole orders it is `ℤ[0, 0⁻¹]`. There is no relation on `0`: that is
+what keeps every order.
 
 ## `Z` in traction's products
 
@@ -129,29 +130,36 @@ open scoped QuadraticAlgebra
 /-! ## `Z`'s ring: Laurent polynomials with rational powers, through the ratio quotient -/
 
 /-- `Z(p, (a, b)) ↦ p·0^(a/b)`, in the monoid algebra of `ℤ` over exponents `ℚ`: the order read by its value,
-the ratio quotient. Lean's `a/0 = 0` is no reading of `b = 0`, so the statements ask `b ≠ 0`. -/
-noncomputable def toLaurent (x : Z) : AddMonoidAlgebra ℤ ℚ := AddMonoidAlgebra.single x.q.value x.p
+the ratio quotient. An order with `b = 0` has no value, so its `Z` has no image. -/
+noncomputable def toLaurent (x : Z) : Option (AddMonoidAlgebra ℤ ℚ) :=
+  x.q.value.map fun v => AddMonoidAlgebra.single v x.p
 
-theorem toLaurent_mul {x y : Z} (hx : x.q.b ≠ 0) (hy : y.q.b ≠ 0) :
-    toLaurent (x * y) = toLaurent x * toLaurent y := by
-  rw [toLaurent, toLaurent, toLaurent, AddMonoidAlgebra.single_mul_single, ← OrderPair.value_add hx hy]; rfl
+/-- The product law, with no condition: where either order has no value, neither does the product's. -/
+theorem toLaurent_mul (x y : Z) :
+    toLaurent (x * y) = Option.map₂ (· * ·) (toLaurent x) (toLaurent y) := by
+  simp only [toLaurent, Z.mul_def, OrderPair.value_add]
+  rcases x.q.value with _ | u <;> rcases y.q.value with _ | v <;>
+    simp [AddMonoidAlgebra.single_mul_single]
 
 theorem toLaurent_add_same (a b : ℤ) (n : OrderPair) :
-    toLaurent ⟨a + b, n⟩ = toLaurent ⟨a, n⟩ + toLaurent ⟨b, n⟩ := by
-  simp only [toLaurent, AddMonoidAlgebra.single_add]
+    toLaurent ⟨a + b, n⟩ = Option.map₂ (· + ·) (toLaurent ⟨a, n⟩) (toLaurent ⟨b, n⟩) := by
+  simp only [toLaurent]
+  rcases n.value with _ | v <;> simp [AddMonoidAlgebra.single_add]
 
-theorem toLaurent_omega : toLaurent Z.zero * toLaurent Z.omega = 1 := by
-  rw [← toLaurent_mul one_ne_zero one_ne_zero, Z.zero_mul_omega]
+theorem toLaurent_omega : Option.map₂ (· * ·) (toLaurent Z.zero) (toLaurent Z.omega) = some 1 := by
+  rw [← toLaurent_mul, Z.zero_mul_omega]
   simp [toLaurent, AddMonoidAlgebra.one_def]
 
 /-- Off a zero coefficient, `Z` is faithful in the ring up to the ratio quotient: the coefficient and the
 order's value are kept. -/
-theorem toLaurent_injective {x y : Z} (hx : x.p ≠ 0) (h : toLaurent x = toLaurent y) :
-    x.p = y.p ∧ x.q.value = y.q.value := by
-  simp only [toLaurent] at h
-  rcases AddMonoidAlgebra.single_inj.mp h with ⟨hn, hc⟩ | ⟨hc, _⟩
-  · exact ⟨hc, hn⟩
-  · exact absurd hc hx
+theorem toLaurent_injective {x y : Z} {f : AddMonoidAlgebra ℤ ℚ} (hx : x.p ≠ 0) (hfx : toLaurent x = some f)
+    (hfy : toLaurent y = some f) : x.p = y.p ∧ x.q.value = y.q.value := by
+  simp only [toLaurent, Option.map_eq_some_iff] at hfx hfy
+  obtain ⟨u, hu, rfl⟩ := hfx
+  obtain ⟨v, hv, h⟩ := hfy
+  rcases AddMonoidAlgebra.single_inj.mp h with ⟨hn, hc⟩ | ⟨h1, h2⟩
+  · exact ⟨hc.symm, by rw [hu, hv, hn]⟩
+  · exact (hx (by assumption)).elim
 
 /-- But not further: `0^(4, 4)` and `0^(1, 1)` are two values with one image. -/
 theorem toLaurent_not_injective : toLaurent (zeroPow 4 4) = toLaurent (zeroPow 1 1) ∧
@@ -295,38 +303,43 @@ theorem E_injective {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {m n : ℝ} (h : E a m
     simpa [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single, -single_eq_C_mul_T] using h1
   exact ⟨Real.log_injOn_pos ha hb h1', h0'⟩
 
-/-- `Z` read through `log₀`, its order by its value: through the ratio quotient. -/
-noncomputable def Z.log (x : Z) : LaurentPolynomial ℝ := E x.p (x.q.value : ℝ)
+/-- `Z` read through `log₀`, its order by its value: through the ratio quotient. An order with `b = 0` has
+no value, so its `Z` has no logarithm. -/
+noncomputable def Z.log (x : Z) : Option (LaurentPolynomial ℝ) := x.q.value.map fun v : ℚ => E x.p (v : ℝ)
 
-theorem Z.log_mul {x y : Z} (hx : x.p ≠ 0) (hy : y.p ≠ 0) (hbx : x.q.b ≠ 0) (hby : y.q.b ≠ 0) :
-    (x * y).log = x.log + y.log := by
-  have hv : (x * y).q.value = x.q.value + y.q.value := OrderPair.value_add hbx hby
-  simp only [Z.log, hv, Rat.cast_add]
-  rw [show (x * y).p = x.p * y.p from rfl, Int.cast_mul]
-  exact (E_add (by exact_mod_cast hx) (by exact_mod_cast hy) _ _).symm
+/-- Off a zero coefficient `log₀` turns the product into `+`, with no condition on the orders. -/
+theorem Z.log_mul {x y : Z} (hx : x.p ≠ 0) (hy : y.p ≠ 0) :
+    (x * y).log = Option.map₂ (· + ·) x.log y.log := by
+  have hx' : (x.p : ℝ) ≠ 0 := by exact_mod_cast hx
+  have hy' : (y.p : ℝ) ≠ 0 := by exact_mod_cast hy
+  simp only [Z.log, Z.mul_def, OrderPair.value_add]
+  rcases x.q.value with _ | u <;> rcases y.q.value with _ | v <;> simp only [Option.map₂_none_left,
+    Option.map₂_none_right, Option.map₂_some_some, Int.cast_mul, Option.map_none]
+  simp only [Option.map_some, Option.map₂_some_some, Option.some.injEq, Rat.cast_add]
+  exact (E_add hx' hy' _ _).symm
 
 /-- `0 = Z(1, 1)` goes to `1`, `ω = Z(1, −1)` to `−1`, and `k = Z(k, 0)` to `log₀ k`. -/
-theorem Z.log_zero : Z.zero.log = 1 := by simp [Z.log, Z.zero, E, logZero_of_ne one_ne_zero]
-theorem Z.log_omega : Z.omega.log = -1 := by simp [Z.log, Z.omega, E, logZero_of_ne one_ne_zero]
-theorem Z.log_ofInt (k : ℤ) : (Z.ofInt k).log = logZero k := by simp [Z.log, Z.ofInt, E]
+theorem Z.log_zero : Z.zero.log = some 1 := by
+  simp [Z.log, Z.zero, OrderPair.value, E, logZero_of_ne one_ne_zero]
+theorem Z.log_omega : Z.omega.log = some (-1) := by
+  simp [Z.log, Z.omega, OrderPair.value, E, logZero_of_ne one_ne_zero]
+theorem Z.log_ofInt (k : ℤ) : (Z.ofInt k).log = some (logZero k) := by
+  simp [Z.log, Z.ofInt, OrderPair.value, E]
 
 /-- `Z(0, q)` is not `Z(1, q + 1)`: nothing moves the coefficient's `0` into the order. -/
 theorem Z.coeff_zero_ne (q : OrderPair) : (⟨0, q⟩ : Z) ≠ ⟨1, q + 1⟩ := by
   intro h; have := congrArg Z.p h; simp at this
 
 /-- But `log₀` reads them the same, as `Q` reads `6/2` and `3/1` the same. -/
-theorem Z.log_coeff_zero (q : OrderPair) (hq : q.b ≠ 0) : (⟨0, q⟩ : Z).log = (⟨1, q + 1⟩ : Z).log := by
-  have h1 : (1 : OrderPair).b ≠ 0 := by decide
-  simp only [Z.log, Int.cast_zero, Int.cast_one, E_zero]
-  rw [OrderPair.value_add hq h1, OrderPair.value_one, Rat.cast_add, Rat.cast_one]
+theorem Z.log_coeff_zero (q : OrderPair) : (⟨0, q⟩ : Z).log = (⟨1, q + 1⟩ : Z).log := by
+  simp only [Z.log, OrderPair.value_add, OrderPair.value_one]
+  rcases q.value with _ | v <;> simp [E_zero]
 
 /-- Where `0/0` is lost: `Z`'s product evaluates the coefficients in `ℤ`, `0·b = 0`, and drops `b`, which
 `E`'s sum keeps. So `log₀` is not a homomorphism against a coefficient `0`. -/
 theorem Z.log_mul_coeff_zero_ne {b m n : ℤ} (hb : Real.log b ≠ 0) :
-    ((⟨0, m⟩ : Z) * ⟨b, n⟩).log ≠ (⟨0, m⟩ : Z).log + (⟨b, n⟩ : Z).log := by
-  have hv : ((⟨0, m⟩ : Z) * ⟨b, n⟩).q.value = m + n :=
-    (OrderPair.value_add (x := m) (y := n) one_ne_zero one_ne_zero).trans (by simp)
-  simpa [Z.log, hv] using E_zero_add_ne (x := m) (y := n) hb
+    ((⟨0, m⟩ : Z) * ⟨b, n⟩).log ≠ Option.map₂ (· + ·) (⟨0, m⟩ : Z).log (⟨b, n⟩ : Z).log := by
+  simpa [Z.log, OrderPair.value_add] using E_zero_add_ne (x := m) (y := n) hb
 
 /-! ## `B = E ÷ E` at order `0` -/
 

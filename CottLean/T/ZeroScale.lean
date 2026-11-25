@@ -33,8 +33,11 @@ What `0^(p, q)` "is" otherwise is a quotient of the pair, a reading that names w
 
 They disagree at `0^(−1, −1)`, `0` against `−0` (`ratio_ne_direction`). The rules of `zeroPow` in
 `T/Bases.lean` on the axes are the direction quotient's values (`direction_axes`, `direction_axis_iff`), and
-its rotation off the axes is a third reading. Through either quotient the product law holds where both
-`b ≠ 0` (`ratio_mul`, `direction_mul`); at `b = 0` the direction quotient breaks it, the value does not
+its rotation off the axes is a third reading. Each quotient lands in its own type, `Option (ℤ × ℚ)`, and an
+order with `b = 0` has no value (`OrderPair.value` is `none` there, so Lean's `a/0 = 0` is never reached).
+Through the ratio quotient the product law holds with no condition, since a product has `b = 0` exactly
+when a factor does (`ratio_mul`, `OrderPair.value_add`). Through the direction quotient it holds where both
+orders have a value (`direction_mul`); at `b = 0` the direction quotient breaks it, the value does not
 (`direction_mul_fails`).
 
 ## Why `L` cannot hold it
@@ -152,20 +155,32 @@ theorem nsmul_whole (k : ℕ) (n : ℤ) : k • (⟨n, 1⟩ : OrderPair) = ⟨k 
   | zero => ext <;> simp
   | succ k ih => rw [succ_nsmul, ih]; ext <;> simp; ring
 
-/-- The value `a/b`: the ratio quotient's reading. Lean's `a/0 = 0` is no reading of `b = 0`, so every
-statement about it asks `b ≠ 0`. -/
-def value (x : OrderPair) : ℚ := x.a / x.b
+/-- The value `a/b`: the ratio quotient's reading, a different kind of value, in `ℚ`. At `b = 0` there is
+none: Lean's `a/0 = 0` is no reading, and it is never reached. -/
+def value (x : OrderPair) : Option ℚ := if x.b = 0 then none else some ((x.a : ℚ) / x.b)
 
-theorem value_add {x y : OrderPair} (hx : x.b ≠ 0) (hy : y.b ≠ 0) :
-    (x + y).value = x.value + y.value := by
+theorem value_of_ne {x : OrderPair} (h : x.b ≠ 0) : x.value = some ((x.a : ℚ) / x.b) := if_neg h
+
+theorem value_eq_none_iff (x : OrderPair) : x.value = none ↔ x.b = 0 := by
+  unfold value; split_ifs with h <;> simp [h]
+
+/-- The values add, with no condition: where either `b` is `0`, so is the sum's, and neither side has a
+value. -/
+theorem value_add (x y : OrderPair) : (x + y).value = Option.map₂ (· + ·) x.value y.value := by
+  by_cases hx : x.b = 0
+  · simp [value, hx]
+  by_cases hy : y.b = 0
+  · simp [value, hy]
   have hx' : (x.b : ℚ) ≠ 0 := by exact_mod_cast hx
   have hy' : (y.b : ℚ) ≠ 0 := by exact_mod_cast hy
-  simp only [value, add_def]; push_cast; field_simp
+  rw [value_of_ne hx, value_of_ne hy, value_of_ne (show (x + y).b ≠ 0 from mul_ne_zero hx hy)]
+  simp only [Option.map₂_some_some, Option.some.injEq, add_def]; push_cast; field_simp
 
-@[simp] theorem value_mk (a b : ℤ) : (⟨a, b⟩ : OrderPair).value = a / b := rfl
-@[simp] theorem value_intCast (n : ℤ) : (n : OrderPair).value = n := by simp [value]
-@[simp] theorem value_zero : (0 : OrderPair).value = 0 := by simp [value]
-@[simp] theorem value_one : (1 : OrderPair).value = 1 := by simp [value]
+@[simp] theorem value_mk (a b : ℤ) :
+    (⟨a, b⟩ : OrderPair).value = if b = 0 then none else some ((a : ℚ) / b) := rfl
+@[simp] theorem value_intCast (n : ℤ) : (n : OrderPair).value = some n := by simp [value]
+@[simp] theorem value_zero : (0 : OrderPair).value = some 0 := by simp [value]
+@[simp] theorem value_one : (1 : OrderPair).value = some 1 := by simp [value]
 
 end OrderPair
 
@@ -295,15 +310,15 @@ Each reads a value through what it identifies. Neither is the value. -/
 
 /-- The ratio quotient: the coefficient, and the order by its value `a/b`. It identifies `(a, b)` with `(ka, kb)`
 for every `k ≠ 0`, which makes the pair a ratio, and has no reading where `b = 0`. -/
-def Z.ratio (x : Z) : Option (ℤ × ℚ) := if x.q.b = 0 then none else some (x.p, x.q.value)
+def Z.ratio (x : Z) : Option (ℤ × ℚ) := x.q.value.map fun v => (x.p, v)
 
 /-- The direction quotient, with `θ = arg(b + i·a)` and `a/b = tan θ`. It identifies `(a, b)` with `(ka, kb)` for
 `k > 0` only, and keeps the half-plane in the coefficient's sign: `+` for `b > 0`, `−` for `b < 0`. At `b = 0`
 the order is dropped and the coefficient takes `−sign a`. `(0, 0)` has no direction. -/
 def Z.direction (x : Z) : Option (ℤ × ℚ) :=
-  if x.q.b ≠ 0 then some (x.p * x.q.b.sign, x.q.value)
-  else if x.q.a ≠ 0 then some (-(x.p * x.q.a.sign), 0)
-  else none
+  match x.q.value with
+  | some v => some (x.p * x.q.b.sign, v)
+  | none => if x.q.a ≠ 0 then some (-(x.p * x.q.a.sign), 0) else none
 
 /-- Through the ratio quotient, where `b ≠ 0`, the reciprocal law holds: the product reads as `1`. -/
 theorem ratio_zeroPow_mul_neg {a b : ℤ} (hb : b ≠ 0) :
@@ -357,20 +372,18 @@ theorem direction_axis_iff {p q : ℤ} (hax : p = 0 ∨ q = 0) (hne : ¬(p = 0 �
     · simp [Z.direction, zeroPow, hp, Int.sign_eq_neg_one_of_neg h, h]
     · simp [Z.direction, zeroPow, hp, Int.sign_eq_one_of_pos h, h.not_gt]
 
-/-- Through the ratio quotient the law is the classical one: coefficients multiply, values add. -/
-theorem ratio_mul {x y : Z} (hx : x.q.b ≠ 0) (hy : y.q.b ≠ 0) :
-    (x * y).ratio = some (x.p * y.p, x.q.value + y.q.value) := by
-  have hb0 : (x.q + y.q).b ≠ 0 := mul_ne_zero hx hy
-  change (if (x.q + y.q).b = 0 then none else some (x.p * y.p, (x.q + y.q).value)) = _
-  rw [if_neg hb0, OrderPair.value_add hx hy]
+/-- Through the ratio quotient the law is the classical one: coefficients multiply, values add. It holds with
+no condition: where either order has `b = 0`, so does the product's, and neither side has a reading. -/
+theorem ratio_mul (x y : Z) :
+    (x * y).ratio = Option.map₂ (fun r s => (r.1 * s.1, r.2 + s.2)) x.ratio y.ratio := by
+  simp only [Z.ratio, Z.mul_def, OrderPair.value_add]
+  rcases x.q.value with _ | u <;> rcases y.q.value with _ | v <;> rfl
 
-/-- Through the direction quotient too, where both pairs have `b ≠ 0`. -/
-theorem direction_mul {x y : Z} (hx : x.q.b ≠ 0) (hy : y.q.b ≠ 0) :
-    (x * y).direction = some (x.p * x.q.b.sign * (y.p * y.q.b.sign), x.q.value + y.q.value) := by
-  have hb0 : (x.q + y.q).b ≠ 0 := mul_ne_zero hx hy
-  change (if (x.q + y.q).b ≠ 0 then some (x.p * y.p * (x.q + y.q).b.sign, (x.q + y.q).value)
-    else if (x.q + y.q).a ≠ 0 then some (-(x.p * y.p * (x.q + y.q).a.sign), 0) else none) = _
-  rw [if_pos hb0, OrderPair.value_add hx hy, show (x.q + y.q).b = x.q.b * y.q.b from rfl, Int.sign_mul]
+/-- Through the direction quotient too, where both orders have a value. -/
+theorem direction_mul {x y : Z} {u v : ℚ} (hx : x.q.value = some u) (hy : y.q.value = some v) :
+    (x * y).direction = some (x.p * x.q.b.sign * (y.p * y.q.b.sign), u + v) := by
+  simp only [Z.direction, Z.mul_def, OrderPair.value_add, hx, hy, Option.map₂_some_some]
+  rw [show (x.q + y.q).b = x.q.b * y.q.b from rfl, Int.sign_mul]
   congr 2; ring
 
 /-- At `b = 0` the direction quotient breaks the law: `0^1·0^ω` is `0^(1, 0)`, read `−1`, while the
