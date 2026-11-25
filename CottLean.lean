@@ -38,6 +38,7 @@ import CottLean.T.Interference
 import CottLean.T.Channels
 import CottLean.T.ZeroScale
 import CottLean.T.ZeroAlgebra
+import CottLean.T.Remainder
 import CottLean.T.Residual
 import CottLean.T.ResidualProjection
 import CottLean.T.RootAlgebra
