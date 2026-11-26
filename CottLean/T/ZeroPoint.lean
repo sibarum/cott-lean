@@ -40,9 +40,9 @@ zeros are attached.
 ## Against traction's `*`
 
 `T(0, 2) * T(3, 0) = 0ω`: traction's `*` loses both integers (`T.times_zero_two_three_zero`). Here the zero and
-the `ω` carry their coefficients, and `(2·0)·(3·ω) = 6` (`two_zero_mul_three_omega`). The ratio reading of
-`T(0, 2)` is `0/2`, a zero with coefficient `1/2`; a point coefficient over ℤ cannot hold `1/2`, so that case
-needs a coefficient that is itself a fraction of points, and is not stated here.
+the `ω` carry their coefficients, and `(2·0)·(3·ω) = 6` (`two_zero_mul_three_omega`). Taking the coefficient
+from `T` read as a point is an encoding choice: it holds the Gaussian integers. `T/ZeroOver.lean` makes the
+coefficient generic, and with a ratio coefficient states `0/2 · 3/0 = 3/2` itself.
 -/
 
 namespace T
