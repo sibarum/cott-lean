@@ -1522,6 +1522,9 @@ T.ZeroScale.ZOver.zero
 T.ZeroScale.ZOver.zero_mul_injective
 T.ZeroScale.ZOver.zero_mul_omega
 T.ZeroScale.ZT
+T.ZeroScale.ZT.L_forgets_order
+T.ZeroScale.ZT.Lomega
+T.ZeroScale.ZT.Lzero
 T.ZeroScale.ZT.c
 T.ZeroScale.ZT.casesOn
 T.ZeroScale.ZT.ctorIdx
@@ -1541,6 +1544,7 @@ T.ZeroScale.ZT.mul_c
 T.ZeroScale.ZT.mul_levels
 T.ZeroScale.ZT.mul_n
 T.ZeroScale.ZT.n
+T.ZeroScale.ZT.negOne
 T.ZeroScale.ZT.noConfusion
 T.ZeroScale.ZT.noConfusionType
 T.ZeroScale.ZT.ofZ
@@ -1551,6 +1555,7 @@ T.ZeroScale.ZT.ofZ_zero
 T.ZeroScale.ZT.omega
 T.ZeroScale.ZT.one_c
 T.ZeroScale.ZT.one_n
+T.ZeroScale.ZT.pairPlus_infinite
 T.ZeroScale.ZT.polar
 T.ZeroScale.ZT.polar_forgets
 T.ZeroScale.ZT.polar_of_n_zero

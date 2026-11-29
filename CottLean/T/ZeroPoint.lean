@@ -37,6 +37,13 @@ zeros are attached.
   `0·2` have one polar reading and are different values (`polar_forgets`). That is `zeroScale_absorbs` of
   `T/ZeroScale.lean`, `(−1 : 0) + (a : 1) = (−1 : 0)`, seen from the value that keeps `a`.
 
+## Scale `0 : 0` is a quotient
+
+In `L` the scales add with `pairPlus`, and two infinite scales always give `0 : 0`, whatever they were
+(`pairPlus_infinite`). So `0·ω·(−1)` and `0²·ω³·(−1)` both read scale `0 : 0`, turn `1/2`, while as `ZT` they are
+the point `−1` with orders `(0, 1)` and `(−1, 1)` (`L_forgets_order`). A value read as scale `0 : 0` is held by a
+point and an order; the `L` pair is its reading.
+
 ## Against traction's `*`
 
 `T(0, 2) * T(3, 0) = 0ω`: traction's `*` loses both integers (`T.times_zero_two_three_zero`). Here the zero and
@@ -196,6 +203,33 @@ theorem polar_forgets :
   have h2 : angle (⟨0, 2⟩ : T) = 0 := by
     rw [angle, show (⟨0, 2⟩ : T) = complexInt 2 from rfl, theta_complexInt_pos two_pos]; rfl
   rw [h1, h2]
+
+/-! ## Scale `0 : 0`: where `L` loses the order -/
+
+/-- Two infinite scales always add to `0 : 0`, whatever they were: `(x : 0) + (y : 0) = (x·0 + y·0 : 0·0)`. -/
+theorem pairPlus_infinite (x y : ℝ) : pairPlus (x, 0) (y, 0) = (0, 0) := by
+  simp [pairPlus]
+
+/-- `L` of zero: zero's scale unit `−1 : 0`, and no turn. -/
+def Lzero : Ratio × Ratio := (Base.zero.scaleUnit, (0, 1))
+
+/-- `L` of `ω`: `ω`'s scale unit `1 : 0`, and no turn. -/
+def Lomega : Ratio × Ratio := (Base.omega.scaleUnit, (0, 1))
+
+/-- `−1` as a point with order `0`. -/
+def negOne : ZT := ⟨⟨0, -1⟩, 0⟩
+
+/-- `0·ω·(−1)` and `0²·ω³·(−1)` both read scale `0 : 0`, turn `1/2` in `L`, and are different values: their
+orders are `(0, 1)` and `(−1, 1)`. The scale `0 : 0` is a quotient, and `ZT` keeps what it forgets. -/
+theorem L_forgets_order :
+    Lmul (Lmul Lzero Lomega) (Lr 0 (-1)) = ((0, 0), (1 / 2, 1)) ∧
+      Lmul (Lmul (Lmul Lzero Lzero) (Lmul (Lmul Lomega Lomega) Lomega)) (Lr 0 (-1)) =
+        ((0, 0), (1 / 2, 1)) ∧
+      zero * omega * negOne = ⟨⟨0, -1⟩, ⟨0, 1⟩⟩ ∧
+      zero * zero * (omega * omega * omega) * negOne = ⟨⟨0, -1⟩, ⟨-1, 1⟩⟩ ∧
+      zero * omega * negOne ≠ zero * zero * (omega * omega * omega) * negOne := by
+  refine ⟨?_, ?_, by decide, by decide, by decide⟩ <;>
+    simp [Lmul, Lzero, Lomega, Lr_zero_negOne, Base.zero, Base.omega, pairPlus]
 
 end ZT
 
