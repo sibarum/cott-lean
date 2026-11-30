@@ -288,6 +288,7 @@ derived, then located among traction's products.
 |---|---|
 | `Z`'s order is an unquotiented pair `(a, b)`, not a ratio, added with fraction `+`: a monoid, not a group, since `(a, b) + (−a, b) = (0, b²)`; whole orders stay whole | `OrderPair`, `OrderPair.nsmul_whole`, `Z.pow_def`, `Z.zero_pow` |
 | `0^(p, q) = Z(1, (p, q))` for every pair, `ω = (1, 0)` and `Ω = (0, 0)` included; the product law holds with no condition, so `0^ω·0^ω = 0^Ω`; nothing reduces, `0^(1, 2)·0^(1, 2) = 0^(4, 4) ≠ 0^(1, 1)`; the reciprocal law does not hold of the value, `0^(a, b)·0^(−a, b) = 0^(0, b²)`, and holds through the ratio quotient | `zeroPow`, `zeroPow_mul`, `zeroPow_whole`, `zeroPow_omega_add_omega`, `zeroPow_half_mul_half`, `zeroPow_four_four_ne`, `zeroPow_mul_neg`, `ratio_zeroPow_mul_neg` |
+| two orders with `b = 0` add to `Ω` whatever they were, as `L`'s two infinite scales add to `0 : 0`, and `Ω` absorbs every order; so `0^Ω` is idempotent and not `1`, and `0^Ω·x = 0^Ω·y` exactly when `x` and `y` have one coefficient: multiplying by `0^Ω` is the coefficient quotient, which reads `0`, `ω` and `1` alike; neither the ratio nor the direction quotient reads `0^Ω` | `OrderPair.Omega`, `OrderPair.infinite_add`, `OrderPair.Omega_add`, `zeroPow_Omega_mul`, `zeroPow_Omega_idem`, `zeroPow_Omega_mul_eq_iff`, `zeroPow_Omega_forgets`, `zeroPow_Omega_readings` |
 | a power of a coefficient-`1` monomial multiplies its order pair coordinatewise, so `0^(−1, 2) = ω^(1, 2)` as values; on whole orders that is the product, off them not | `monoPow`, `zeroPow_neg_half`, `monoPow_whole`, `monoPow_ne_mul_self` |
 | two quotients of the pair: ratio (`k ≠ 0`, which makes it a ratio, read as `a/b`) and direction (`k > 0`, the half-plane in the coefficient's sign). They part at `0^(−1, −1)`, `0` against `−0`; the axis rules of `T/Bases.lean`'s `zeroPow` are the direction's values; each lands in its own type and an order with `b = 0` has no value; through the ratio the product law holds with no condition, through the direction where both orders have a value, and at `b = 0` the direction breaks it | `Z.ratio`, `Z.direction`, `ratio_zeroPow_smul`, `direction_zeroPow_smul`, `ratio_ne_direction`, `direction_axes`, `direction_axis_iff`, `ratio_mul`, `direction_mul`, `direction_mul_fails` |
 | `Z`'s product is the exponent law; `+` distributes on equal orders, and through the ratio quotient the sums make the Laurent polynomials with rational powers, which keep the coefficient and the order's value and no more, with `0·ω = 1` | `toLaurent_mul`, `toLaurent_add_same`, `toLaurent_injective`, `toLaurent_not_injective`, `toLaurent_omega` |
@@ -382,6 +383,7 @@ and `1` itself is `X(−1, 1)`. Nothing normalizes: `X(2, 1) ≠ X(1, 4)`, thoug
 | at a radicand `0` grouping loses the sign of `i·i`: `(X(1, 0)·i)·i = X(1, 0)`, `X(1, 0)·(i·i) = X(−1, 0)`, both `0` | `mul_assoc_fails` |
 | no sign `σ(m, n) = ±1` gives a product that both reads exactly and associates | `no_exact_assoc` |
 | `X(−1, 0)` is idempotent: the radicand evaluates `0·0 = 0`, as traction's `0` under `*` | `zero_mul_zero`, `val_radicand_zero` |
+| `Z`'s `0^½ = 0^(1, 2)` is not: it squares to `0^(4, 4)`, read `0¹` by the ratio quotient, and that is neither `0` nor `0^½` as a value | `sqrtZero_as_zeroPow` |
 | `+` distributes on equal radicands | `val_add_same` |
 | `ℤ[√n]` reads into `ℂ` multiplicatively by `ω ↦ √n = X(1, n)` | `ofQuad_add`, `ofQuad_mul`, `ofQuad_omega` |
 | a pair through its row's root: `⊗` gives `C = q + i·p`, `⊚` gives `D = q − p`, `+` gives `q` alone | `row`, `row_otimes`, `row_split`, `row_plus` |
@@ -390,8 +392,8 @@ and `1` itself is `X(−1, 1)`. Nothing normalizes: `X(2, 1) ≠ X(1, 4)`, thoug
 The sign is a branch: the turn is defined modulo `1`, so its half only modulo `½`, and two halves summed can
 leave `(0, ½]`. Where the radicand is `0` there is no turn to halve, and the sign has nowhere to live, which
 is why no choice mends associativity there. That is `X`'s loss, at its radicand, as `Z`'s is at its
-coefficient: read as `0^½`, `√0` would square to `0¹` by `Z`'s exponent law, but `X`'s product evaluates
-`0·0 = 0`.
+coefficient: `X`'s product evaluates `0·0 = 0`, while `Z`'s `0^½ = 0^(1, 2)` squares to `0^(4, 4)`, which is
+`0¹` only through the ratio quotient (`sqrtZero_as_zeroPow`).
 
 `ω` of the `qtimes` row `ω² = n` is `X(1, n)`: traction's `⊗`, `+` and `⊚` are the rows `√−1`, `√0` and `√1`,
 and read through their root they give `C`, the denominator and `D`. `√1 = −1` is what makes `⊚`'s reading
@@ -1030,10 +1032,13 @@ search and checks it against the proved `table` cell by cell.
 
 - `L` has `⊗` as its `+`, but its `×` is a power, a nested pair. That no flat pair operation multiplies
   it is not proved; `P`'s case is (`no_homogeneous_P_add`).
-- `0^(0/0)` is the value `Z(1, Ω)` (`T.ZeroScale.zeroPow`), and the direction quotient has no reading of it;
-  the rotation reading has no rule (`zeroPow_zero_zero`). What `Ω` reads as (`Z`'s `0·ω = 1`, Lean's
-  `arg 0 = 0`, zero's turn `0 : 0`) is not stated as a quotient yet.
-- A power of a `Z` whose coefficient is not `1` is not ruled on (`monoPow` takes coefficient `1`).
+- `0^(0/0)` is the value `Z(1, Ω)` (`T.ZeroScale.zeroPow`). `Z`'s product reads it: multiplying by `0^Ω` is
+  the coefficient quotient (`zeroPow_Omega_mul_eq_iff`), and two orders with `b = 0` land there as two infinite
+  scales land on `0 : 0`. The ratio and direction quotients have no reading of it, and `T/Bases.lean`'s
+  rotation reading has no rule (`zeroPow_zero_zero`). That `Ω` is zero's turn `0 : 0`, or Lean's `arg 0 = 0`,
+  is prose only.
+- A whole power of any `Z` is `Z`'s product (`Z.pow_def`). A power by an exponent pair is ruled on only at
+  coefficient `1` (`monoPow`), since the coefficient would need the root.
 - On real pairs `turn` is defined through Lean's `arg`, which is built from π. Only on integer pairs is it
   decided without π, by the winding count (`turnLt_iff_turn`), and that is for the upper half-plane.
 - The `respected` column of `scripts/LawAtlas.lean`, whether each operation keeps the equivalence a
@@ -1062,7 +1067,8 @@ search and checks it against the proved `table` cell by cell.
 - `E` in `T/ZeroAlgebra.lean` is not yet stated on `Residual`'s coefficients, and still takes `log₀ 0 = 1`,
   an `ω/ω`. Its log is the real one, so a negative coefficient carries no half turn: `E(−1, 0) = E(1, 0)`.
 - `T/RootAlgebra.lean`'s `X` has integer radicands, so `√` of a ratio is not stated, and `X` is not given
-  `Residual`'s unreduced coefficient. `√0` as `Z`'s `0^½` is prose only, since `Z`'s orders are integers.
+  `Residual`'s unreduced coefficient. `√0` as `Z`'s `0^½` is stated against `X`'s `√0`
+  (`sqrtZero_as_zeroPow`), but no map from `X` to `Z` is given.
   The `√n` reading of a row is shown faithful for no `n`: that it is for every non-square `n` is not stated.
 
 ## Files
@@ -1111,7 +1117,7 @@ search and checks it against the proved `table` cell by cell.
 | `CottLean/T/Coherence.lean` | coherence and interference of the embeddings: each embedding's phase under the linear readings, the line each pair of readings fixes, cancellation on the light lines, and the diagonal where the additive and multiplicative pictures meet |
 | `CottLean/T/Interference.lean` | interference between the additive and multiplicative embeddings: each multiplicative embedding as an additive one displaced by a bias, translation and scaling, the crossed sums and the measure `m − log(1 + m)`, and the sign of an additive embedding as half a turn of `L` |
 | `CottLean/T/Channels.lean` | the hidden channels of `Q` (a coefficient) and `D` (an offset along the diagonal): the coefficient acts on `D` as a coefficient, the offset acts on `Q` only through `t/k` and not as a function of `Q`; they do not commute; through `L` the coefficient is pure scale and the offset carries the turn to `1/8` |
-| `CottLean/T/ZeroScale.lean` | `Z(p, q) = p·0^q`, a coefficient and an order of zero, the order an unquotiented pair: why `L`'s scale coordinate, the dual numbers, cannot hold it; `0·ω = 1`, and `−0 ≠ 0` with the sign in the coefficient; `0^(p, q) = Z(1, (p, q))`, its product law and the failure of the reciprocal law; the ratio and direction quotients |
+| `CottLean/T/ZeroScale.lean` | `Z(p, q) = p·0^q`, a coefficient and an order of zero, the order an unquotiented pair: why `L`'s scale coordinate, the dual numbers, cannot hold it; `0·ω = 1`, and `−0 ≠ 0` with the sign in the coefficient; `0^(p, q) = Z(1, (p, q))`, its product law and the failure of the reciprocal law; the ratio and direction quotients; `0^Ω`, where orders with `b = 0` land, and multiplying by it is the coefficient quotient |
 | `CottLean/T/ZeroAlgebra.lean` | `Z(p, q) = p·0^q`, `E(p, q) = q + log₀ p` and `B(p, q) = log_p q`: `Z`'s ring the Laurent polynomials and each traction product as `Z` with one relation on `0`; `E = log₀ Z`, turning `Z`'s product into `+`; `B` as `E ÷ E` at order `0`; the products of the pair `p + 0q` forced to `qtimes` |
 | `CottLean/T/ZeroPoint.lean` | `Z((p, q), (a, b))`, the value `(q + i*p) * 0^(a/b)`: a point and an order of zero, a pair of pairs whose product never mixes the levels; scaling by zero keeps the point and loses nothing; the log reading turns the product into `+` at both levels, the order kept whole as the radial count beside the winding; the polar reading of the standard part keeps the direction and drops the magnitude, a quotient of the value; `L`'s scale `0 : 0` is where any two infinite scales land, so `0·ω·(−1)` and `0²·ω³·(−1)` read alike and keep different orders |
 | `CottLean/T/ZeroOver.lean` | `Z(c, (a, b))` with the coefficient from any commutative monoid, the levels never mixing; `ZT` is `ZOver ℤ[i]`, and a ratio coefficient `z/w` (`Nested`'s `TC`) holds `½`; reading a literal `0` as `Z`'s zero `1·0¹`, `p/0 · 0/q = p/q` and `0/0 = 1`, so `0/2 · 3/0 = 3/2` where traction's `*` gives `0ω` |

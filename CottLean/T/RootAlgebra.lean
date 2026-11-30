@@ -30,8 +30,8 @@ associativity (`no_exact_assoc`). `0` has no turn to halve, so the sign at `√0
 ## Radicand `0` evaluates `0·0 = 0`
 
 `X(p, 0)` reads `0` for every `p`, and `X(−1, 0)`, the unit's coefficient on `√0`, is idempotent
-(`zero_mul_zero`): traction's `0` under `*` (`T.zero_times_zero`). Read as `0^½`, `√0` would square to `0¹`
-under `Z`'s exponent law. So `X` loses at its radicand what `Z` loses at its coefficient: the product
+(`zero_mul_zero`): traction's `0` under `*` (`T.zero_times_zero`). As `Z`'s `0^½ = 0^(1, 2)`, `√0` squares to
+`0^(4, 4)`, which is `0¹` only through the ratio quotient, and is no idempotent (`sqrtZero_as_zeroPow`). So `X` loses at its radicand what `Z` loses at its coefficient: the product
 evaluates `0·0 = 0` in `ℤ`.
 
 ## Sums, and the rows of `qtimes`
@@ -194,6 +194,17 @@ theorem no_exact_assoc (σ : ℤ → ℤ → ℤ) (hσ : ∀ m n, σ m n = 1 ∨
 theorem zero_mul_zero : (⟨-1, 0⟩ * ⟨-1, 0⟩ : X) = ⟨-1, 0⟩ := by decide
 
 theorem val_radicand_zero (p : ℤ) : (⟨p, 0⟩ : X).val = 0 := by simp [val]
+
+/-- `√0` as `Z`'s `0^½ = 0^(1, 2)` is no idempotent: it squares to `0^(4, 4)`, which the ratio quotient reads
+as `0¹` and which is neither `0` nor `0^½` as a value. `X`'s `√0` squares to itself (`zero_mul_zero`). -/
+theorem sqrtZero_as_zeroPow :
+    ZeroScale.zeroPow 1 2 * ZeroScale.zeroPow 1 2 = ZeroScale.zeroPow 4 4 ∧
+      (ZeroScale.zeroPow 4 4).ratio = ZeroScale.Z.zero.ratio ∧
+      ZeroScale.zeroPow 4 4 ≠ ZeroScale.Z.zero ∧
+      ZeroScale.zeroPow 1 2 * ZeroScale.zeroPow 1 2 ≠ ZeroScale.zeroPow 1 2 ∧
+      (ZeroScale.zeroPow 1 2).ratio = some (1, 1 / 2) := by
+  refine ⟨by decide, ?_, by decide, by decide, ?_⟩ <;>
+    simp [ZeroScale.Z.ratio, ZeroScale.Z.zero, ZeroScale.zeroPow, ZeroScale.OrderPair.value]
 
 /-- `+` on equal radicands. -/
 theorem val_add_same (a b n : ℤ) : (⟨a + b, n⟩ : X).val = (⟨a, n⟩ : X).val + (⟨b, n⟩ : X).val := by

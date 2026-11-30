@@ -934,6 +934,7 @@ T.Root.X.p
 T.Root.X.q
 T.Root.X.rec
 T.Root.X.recOn
+T.Root.X.sqrtZero_as_zeroPow
 T.Root.X.two_one_ne
 T.Root.X.val
 T.Root.X.val_add_same
@@ -1309,6 +1310,9 @@ T.ZeroScale.E_nsmul
 T.ZeroScale.E_zero
 T.ZeroScale.E_zero_add_ne
 T.ZeroScale.OrderPair
+T.ZeroScale.OrderPair.Omega
+T.ZeroScale.OrderPair.Omega_add
+T.ZeroScale.OrderPair.Omega_value
 T.ZeroScale.OrderPair.a
 T.ZeroScale.OrderPair.add_def
 T.ZeroScale.OrderPair.b
@@ -1328,6 +1332,7 @@ T.ZeroScale.OrderPair.euclid_two_four
 T.ZeroScale.OrderPair.ext
 T.ZeroScale.OrderPair.ext_iff
 T.ZeroScale.OrderPair.gcd_step
+T.ZeroScale.OrderPair.infinite_add
 T.ZeroScale.OrderPair.instAdd
 T.ZeroScale.OrderPair.instAddCommMonoid
 T.ZeroScale.OrderPair.instIntCast
@@ -1609,6 +1614,11 @@ T.ZeroScale.toUnit
 T.ZeroScale.toUnit_mul
 T.ZeroScale.toUnit_zero
 T.ZeroScale.zeroPow
+T.ZeroScale.zeroPow_Omega_forgets
+T.ZeroScale.zeroPow_Omega_idem
+T.ZeroScale.zeroPow_Omega_mul
+T.ZeroScale.zeroPow_Omega_mul_eq_iff
+T.ZeroScale.zeroPow_Omega_readings
 T.ZeroScale.zeroPow_four_four_ne
 T.ZeroScale.zeroPow_half_mul_half
 T.ZeroScale.zeroPow_mul

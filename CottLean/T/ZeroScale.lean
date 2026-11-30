@@ -24,6 +24,11 @@ value: `0^(a, b)·0^(−a, b) = 0^(0, b²)`, which is `1` only through the ratio
 (`monoPow`), so `0^(−1, 2) = ω^(1, 2)` as values (`zeroPow_neg_half`). On a whole order that is the
 product (`monoPow_whole`); off one it is not (`monoPow_ne_mul_self`).
 
+Two orders with `b = 0` add to `Ω` whatever they were (`OrderPair.infinite_add`), as `L`'s two infinite scales
+add to `0 : 0`, and `Ω` absorbs every order. So `0^Ω` is an idempotent other than `1`, and multiplying by it is
+the coefficient quotient: `0^Ω·x = 0^Ω·y` exactly when `x` and `y` have one coefficient
+(`zeroPow_Omega_mul_eq_iff`), so `0`, `ω` and `1` read alike (`zeroPow_Omega_forgets`).
+
 What `0^(p, q)` "is" otherwise is a quotient of the pair, a reading that names what it identifies:
 
 * **ratio** (`Z.ratio`): `(a, b) ~ (ka, kb)` for `k ≠ 0`, which makes the pair a ratio, read as `a/b`; no
@@ -395,5 +400,58 @@ theorem direction_mul_fails :
     zeroPow 1 1 * zeroPow 1 0 = zeroPow 1 0 ∧ (zeroPow 1 0).direction = some (-1, 0) ∧
       (zeroPow 1 1).direction = some (1, 1) := by
   refine ⟨by decide, ?_, ?_⟩ <;> simp [Z.direction, zeroPow, OrderPair.value]
+
+/-! ## `0^Ω`: the coefficient quotient
+
+Orders add with `pairPlus`, so `L`'s `0 : 0` comes back one level down: two orders with `b = 0` add to
+`Ω = (0, 0)` whatever they were, and `Ω` absorbs every order. So `0^Ω` is an idempotent other than `1`, and
+multiplying by it keeps the coefficient and drops the order: `0^Ω·x = 0^Ω·y` exactly when `x` and `y` have one
+coefficient. That is a quotient, the one that reads a value by its coefficient alone, and `0^Ω` is how `Z`'s
+own product applies it. Neither the ratio nor the direction quotient reads `0^Ω`. -/
+
+namespace OrderPair
+
+/-- `Ω = (0, 0)`. -/
+def Omega : OrderPair := ⟨0, 0⟩
+
+/-- Two orders with `b = 0` add to `Ω`, whatever they were: `pairPlus_infinite` on orders. -/
+theorem infinite_add (a c : ℤ) : (⟨a, 0⟩ : OrderPair) + ⟨c, 0⟩ = Omega := by
+  ext <;> simp [Omega]
+
+/-- `Ω` absorbs every order. -/
+theorem Omega_add (x : OrderPair) : Omega + x = Omega := by
+  ext <;> simp [Omega]
+
+theorem Omega_value : Omega.value = none := by simp [Omega]
+
+end OrderPair
+
+/-- `0^Ω·x` keeps `x`'s coefficient and drops its order. -/
+theorem zeroPow_Omega_mul (x : Z) : zeroPow 0 0 * x = ⟨x.p, OrderPair.Omega⟩ := by
+  ext1
+  · simp [zeroPow]
+  · exact OrderPair.Omega_add x.q
+
+/-- `0^Ω` is idempotent, and it is not `1`. -/
+theorem zeroPow_Omega_idem : zeroPow 0 0 * zeroPow 0 0 = zeroPow 0 0 ∧ zeroPow 0 0 ≠ 1 := by
+  decide
+
+/-- Multiplying by `0^Ω` is the coefficient quotient: it identifies exactly the values with one coefficient.
+Scaling by `0` loses nothing (`ZT.zero_mul_injective`); scaling by `0^Ω` loses the whole order. -/
+theorem zeroPow_Omega_mul_eq_iff (x y : Z) : zeroPow 0 0 * x = zeroPow 0 0 * y ↔ x.p = y.p := by
+  rw [zeroPow_Omega_mul, zeroPow_Omega_mul]
+  constructor
+  · intro h; exact (Z.mk.inj h).1
+  · intro h; rw [h]
+
+/-- So `0`, `ω` and `1` are three values that `0^Ω` reads alike. -/
+theorem zeroPow_Omega_forgets :
+    zeroPow 0 0 * Z.zero = zeroPow 0 0 * Z.omega ∧ zeroPow 0 0 * Z.omega = zeroPow 0 0 * 1 ∧
+      Z.zero ≠ Z.omega ∧ Z.omega ≠ 1 ∧ Z.zero ≠ 1 := by
+  decide
+
+/-- Neither quotient of the order reads `0^Ω`. -/
+theorem zeroPow_Omega_readings : (zeroPow 0 0).ratio = none ∧ (zeroPow 0 0).direction = none := by
+  constructor <;> simp [Z.ratio, Z.direction, zeroPow, OrderPair.value]
 
 end T.ZeroScale
