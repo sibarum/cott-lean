@@ -50,6 +50,9 @@ scale unit `−1 : 0` is `−ε` (`ratioDual_zeroScale`). So both of the exponen
 * `zeroScale_absorbs`: `(−1 : 0) + (a : 1) = (−1 : 0)`. It is `−ε·(1 + a·ε) = −ε − a·ε²`, and the
   coefficient's scale `a` sits in the `ε²` term the dual numbers drop.
 * `zeroScale_sq`: `(−1 : 0) + (−1 : 0) = (0 : 0)`. It is `(−ε)² = ε² = 0`, so two zeros make `0ω`.
+  Any two infinite scales do the same (`T.ZeroScale.ZT.pairPlus_infinite` in `T/ZeroPoint.lean`), so scale
+  `0 : 0` is a quotient: `0·ω·(−1)` and `0²·ω³·(−1)` read alike and are different `ZT` values
+  (`ZT.L_forgets_order`).
 
 So `L`'s scale coordinate cannot hold a coefficient and an order of zero. `T/ZeroAlgebra.lean` derives `Z`'s
 operations, its logarithm `E` and where traction's products hold it, and `T/Residual.lean` keeps a
