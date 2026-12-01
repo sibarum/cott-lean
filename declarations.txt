@@ -1815,10 +1815,6 @@ T.instNeg
 T.instReprPaired
 T.instReprPaired.repr
 T.instZero
-T.invMobiusPair
-T.invMobius_mobius
-T.invMobius_mobius_of_q_eq_zero
-T.invMobius_residue
 T.isCoprime_coeffs
 T.isCoprime_of_det_eq_one
 T.isPowerSum_four
@@ -1843,7 +1839,6 @@ T.mk.inj
 T.mk.injEq
 T.mk.noConfusion
 T.mk.sizeOf_spec
-T.mobius_eq
 T.mod_split
 T.mul_def
 T.ne_zeroOmega_of_det

@@ -1003,7 +1003,7 @@ These are the model's laws, with the exact coordinate result wherever it differs
 | `(T^m)^n = T^(m·n)` | exact, both signs | `Powers` |
 | `T^(m+n) = T^m ⊗ T^n` | exact for same-sign exponents; otherwise off by `(p²+q²)^min(\|m\|,\|n\|)`, one norm per cancelled turn (`otimesPower_add`) | `Powers` |
 | each operation against its inverse | `⊕` lands on `0ω` exactly; `⊗`, `+` and `*` land on `T(0, p²+q²)`, `T(0, q²)` and `T(pq, pq)`; `⊚` on `T(0, q²−p²)` | `Gaussian`, `Fraction`, `Velocity` |
-| `z(T) = T(2ab, b²−a²)`, "a unit vector" | `z(T) = T²`, with norm `(a²+b²)²`, so `z(T)/(a²+b²)` is the unit vector, and that is `E(T)` (`mobius_eq`, `doubleAngle_norm`) | `Mobius` |
+| `z(T) = T(2ab, b²−a²)`, "a unit vector" | `z(T) = T²`, with norm `(a²+b²)²`, so `z(T)/(a²+b²)` is the unit vector (`doubleAngle_norm`) | `Powers` |
 
 ### The law atlas
 
@@ -1079,8 +1079,7 @@ search and checks it against the proved `table` cell by cell.
 | `CottLean/T/Gaussian.lean` | `⊕` and `⊗` are ℤ\[i] |
 | `CottLean/T/Fraction.lean` | `+` and `*`; distributivity exactly; the same-ratio relation |
 | `CottLean/T/Recovery.lean` | when an operand can be read back |
-| `CottLean/T/Powers.lean` | the integer exponent laws |
-| `CottLean/T/Mobius.lean` | `z`, `E` and `E⁻¹` |
+| `CottLean/T/Powers.lean` | the integer exponent laws; the norm `p² + q²`, and `z(T) = T ⊗ T` with norm `N²` |
 | `CottLean/T/MediantTree.lean` | the mediant from the four seeds |
 | `CottLean/T/Wheel.lean` | fraction arithmetic is a wheel; `0ω` across both |
 | `CottLean/T/TangentAddition.lean` | `⊗` against the wheel's tangent addition |

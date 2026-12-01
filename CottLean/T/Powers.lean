@@ -93,6 +93,16 @@ theorem norm_eq_mul_star (x : T) :
     ((x.p ^ 2 + x.q ^ 2 : ℤ) : GaussianInt) = toGaussian x * star (toGaussian x) := by
   ext <;> simp [sq] <;> ring
 
+/-! ## The norm -/
+
+/-- The norm `p² + q²`. -/
+def norm (x : T) : ℤ := x.p ^ 2 + x.q ^ 2
+
+/-- `z(T) = T ⊗ T` has norm `N²`, so `z(T) ÷ N` is a unit vector. -/
+theorem doubleAngle_norm (x : T) : norm (doubleAngle x) = norm x ^ 2 := by
+  simp only [norm, doubleAngle_eq]
+  ring
+
 theorem otimesPower_add (x : T) (m n : ℤ) :
     otimesPower x m ⊗ otimesPower x n
       = scale ((x.p ^ 2 + x.q ^ 2) ^ turns m n) (otimesPower x (m + n)) := by

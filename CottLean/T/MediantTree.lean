@@ -1,4 +1,4 @@
-import CottLean.T.Mobius
+import CottLean.T.Powers
 
 /-!
 # The iterated mediant from the four seeds

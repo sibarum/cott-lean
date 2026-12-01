@@ -1,5 +1,5 @@
 import CottLean.T.Quotient
-import CottLean.T.Mobius
+import CottLean.T.Powers
 import CottLean.T.Fracpair
 
 /-!
@@ -18,7 +18,6 @@ residue (`*_residue` below):
 | the wheel's tangent addition against `x ⊗ y` | `x.q · y.q` |
 | the fracpair inverse against T's reciprocal | `x.q` |
 | `T^m ⊗ T^n` against `T^(m+n)` | `(p² + q²)^turns` |
-| `E⁻¹(E(x))`, read as a pair, against `x` | `2 · x.q` |
 | `x + -x` against `0` | `x.q²` |
 | `x ⊗ -x` against `0` | `p² + q²` |
 | `x · (1/x)` against `1` | `x.p · x.q` |
@@ -86,10 +85,6 @@ theorem otimesPower_add_residue (x : T) (m n : ℤ) :
     otimesPower x m ⊗ otimesPower x n
       = otimesPower x (m + n) + residue ((x.p ^ 2 + x.q ^ 2) ^ turns m n) := by
   rw [plus_residue, otimesPower_add]
-
-theorem invMobius_residue (x : T) :
-    invMobiusPair (doubleAngle x) (norm x) = x + residue (2 * x.q) := by
-  rw [plus_residue, invMobius_mobius]
 
 theorem plus_neg_residue (x : T) : x + -x = 0 + residue (x.q ^ 2) := by
   rw [plus_residue, plus_neg_self]; ext <;> simp [scale]

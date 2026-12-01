@@ -1,5 +1,5 @@
 import CottLean.T.ZeroScale
-import CottLean.T.Mobius
+import CottLean.T.Powers
 import CottLean.T.Readings
 import CottLean.T.TangentAddition
 import CottLean.T.Transform
