@@ -63,6 +63,13 @@ The residuals stack. The ray forgets the size; the ratio forgets the sign as wel
 * **The carry is `log`'s own residual.** The turn is kept in `(−1/2, 1/2]`, so `⊗` adds turns only up to a
   whole turn. `turnCarry x y` is that whole number, and with it written down the turn adds exactly
   (`turn_pairOtimes_carry`) and `L` takes `⊗` to `+` with nothing dropped (`L_pairOtimes_carry`).
+* **The carry is decided in integers.** A turn is in `(0, 1/2]` exactly when the pair is in the upper
+  half-plane or on the negative real axis (`upper`, `turn_pos_iff`), and below `0` exactly when `p < 0`
+  (`turn_neg_iff`). Two turns in `(0, 1/2]` add past a half turn exactly when `x ⊗ y` is not `upper`, and
+  two below `0` add to a half turn or past it exactly when `x ⊗ y` is `upper`. So `T.carry` reads three
+  half-planes and nothing else, with no π (`turn_otimes_carry`), and it is `turnCarry` on the integers
+  (`turnCarry_eq_carry`). `−1 ⊗ −1` carries `1`, `−i ⊗ −i` carries `−1`, `i ⊗ i` carries `0`
+  (`carry_examples`).
 -/
 
 namespace T
@@ -283,3 +290,100 @@ theorem L_pairOtimes_carry (b : ℝ) {x y : ℝ × ℝ} (hx : C x.1 x.2 ≠ 0) (
   · simp [L, turn_pairOtimes_carry hx hy]
 
 end T.Unquotiented
+
+/-! ## The carry in integers -/
+
+namespace T
+
+open Complex
+
+/-- The turn is in `(0, 1/2]`: the open upper half-plane, with the negative real axis. -/
+def upper (x : T) : Bool := decide (0 < x.p ∨ (x.p = 0 ∧ x.q < 0))
+
+/-- The carry, read off three half-planes: `1` when two turns in `(0, 1/2]` add past a half turn, `−1`
+when two turns below `0` add to a half turn or past it, `0` otherwise. -/
+def carry (x y : T) : ℤ :=
+  if upper x && upper y && !upper (x ⊗ y) then 1
+  else if decide (x.p < 0) && decide (y.p < 0) && upper (x ⊗ y) then -1 else 0
+
+theorem turn_pos_iff (x : T) : 0 < turn x ↔ upper x = true := by
+  have hπ : (0 : ℝ) < 2 * Real.pi := by positivity
+  rw [turn, lt_div_iff₀ hπ, zero_mul, theta, lt_iff_le_and_ne, ne_comm, Ne, arg_nonneg_iff,
+    arg_eq_zero_iff, toC_re, toC_im]
+  simp only [upper, decide_eq_true_eq]
+  norm_cast
+  omega
+
+theorem turn_neg_iff (x : T) : turn x < 0 ↔ x.p < 0 := by
+  have hπ : (0 : ℝ) < 2 * Real.pi := by positivity
+  rw [turn, div_lt_iff₀ hπ, zero_mul, theta, arg_neg_iff, toC_im, Int.cast_lt_zero]
+
+theorem neg_half_lt_turn (x : T) : -(1 / 2) < turn x := by
+  have hπ := Real.pi_pos
+  rw [turn, lt_div_iff₀ (by positivity), theta]; linarith [neg_pi_lt_arg (toC x)]
+
+theorem turn_le_half (x : T) : turn x ≤ 1 / 2 := by
+  have hπ := Real.pi_pos
+  rw [turn, div_le_iff₀ (by positivity), theta]; linarith [arg_le_pi (toC x)]
+
+private theorem C_ne {x : T} (hx : x ≠ «0ω») : Unquotiented.C x.p x.q ≠ 0 := by
+  intro h
+  apply hx
+  have hr := congrArg Complex.re h
+  have hi := congrArg Complex.im h
+  simp only [Unquotiented.C, Complex.zero_re, Complex.zero_im, Int.cast_eq_zero] at hr hi
+  exact T.ext hi hr
+
+private theorem cast_otimes (x y : T) :
+    Unquotiented.pairOtimes ((x.p : ℝ), (x.q : ℝ)) ((y.p : ℝ), (y.q : ℝ)) =
+      (((x ⊗ y).p : ℝ), ((x ⊗ y).q : ℝ)) := by
+  ext <;> simp [Unquotiented.pairOtimes, otimes]
+
+/-- **The carry, exactly, in integers**: with it written down, `⊗` adds turns with nothing dropped. -/
+theorem turn_otimes_carry {x y : T} (hx : x ≠ «0ω») (hy : y ≠ «0ω») :
+    turn (x ⊗ y) = turn x + turn y - carry x y := by
+  obtain ⟨k, hk⟩ := Unquotiented.turn_pairOtimes (x := ((x.p : ℝ), (x.q : ℝ))) (y := ((y.p : ℝ), (y.q : ℝ))) (C_ne hx) (C_ne hy)
+  rw [cast_otimes] at hk
+  change turn (x ⊗ y) = turn x + turn y + k at hk
+  have ax := neg_half_lt_turn x
+  have bx := turn_le_half x
+  have ay := neg_half_lt_turn y
+  have b_y := turn_le_half y
+  have az := neg_half_lt_turn (x ⊗ y)
+  have bz := turn_le_half (x ⊗ y)
+  have pa := turn_pos_iff x
+  have pb := turn_pos_iff y
+  have pc := turn_pos_iff (x ⊗ y)
+  have na := turn_neg_iff x
+  have nb := turn_neg_iff y
+  suffices hc : carry x y = -k by rw [hk, hc]; push_cast; ring
+  cases hux : upper x <;> cases huy : upper y <;> cases huz : upper (x ⊗ y) <;>
+    by_cases hpx : x.p < 0 <;> by_cases hpy : y.p < 0 <;>
+    simp only [hux, huy, huz, hpx, hpy, Bool.false_eq_true, iff_false, iff_true, not_lt] at pa pb pc na nb <;>
+    simp only [carry, hux, huy, huz, hpx, hpy, decide_true, decide_false, Bool.and_true, Bool.and_false,
+      Bool.not_true, Bool.not_false, Bool.false_eq_true,
+      if_true, if_false] <;>
+    rcases (show k ≤ -2 ∨ k = -1 ∨ k = 0 ∨ k = 1 ∨ 2 ≤ k by omega) with h | h | h | h | h <;>
+    first
+    | omega
+    | (subst h; push_cast at hk; exfalso; linarith)
+    | (have hr : (k : ℝ) ≤ -2 := by exact_mod_cast h
+       exfalso; linarith)
+    | (have hr : (2 : ℝ) ≤ k := by exact_mod_cast h
+       exfalso; linarith)
+
+/-- On the integers, the real `turnCarry` is `carry`. -/
+theorem turnCarry_eq_carry {x y : T} (hx : x ≠ «0ω») (hy : y ≠ «0ω») :
+    Unquotiented.turnCarry ((x.p : ℝ), (x.q : ℝ)) ((y.p : ℝ), (y.q : ℝ)) = carry x y := by
+  have h1 := Unquotiented.turn_pairOtimes_carry (x := ((x.p : ℝ), (x.q : ℝ))) (y := ((y.p : ℝ), (y.q : ℝ))) (C_ne hx) (C_ne hy)
+  rw [cast_otimes] at h1
+  change turn (x ⊗ y) = turn x + turn y - _ at h1
+  have h2 := turn_otimes_carry hx hy
+  have h : ((Unquotiented.turnCarry ((x.p : ℝ), (x.q : ℝ)) ((y.p : ℝ), (y.q : ℝ)) : ℤ) : ℝ) = carry x y := by
+    linarith
+  exact_mod_cast h
+
+/-- `−1 ⊗ −1` carries `1`, `−i ⊗ −i` carries `−1`, `i ⊗ i` carries `0`. -/
+theorem carry_examples : carry «_0» «_0» = 1 ∧ carry «-ω» «-ω» = -1 ∧ carry «ω» «ω» = 0 := by decide
+
+end T

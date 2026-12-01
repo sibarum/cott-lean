@@ -1678,6 +1678,8 @@ T.cH
 T.cL
 T.cQ
 T.cU
+T.carry
+T.carry_examples
 T.casesOn
 T.center_too_weak
 T.complexInt
@@ -1846,6 +1848,7 @@ T.mod_split
 T.mul_def
 T.ne_zeroOmega_of_det
 T.neg_def
+T.neg_half_lt_turn
 T.neg_neg
 T.neg_one_pow_toNat_emod_two
 T.neg_oplus
@@ -2310,12 +2313,17 @@ T.tri_otimes_fails
 T.tri_qtimes_iff
 T.tri_zero
 T.turn
+T.turnCarry_eq_carry
 T.turnLt
 T.turnLt_iff
 T.turnLt_scale
+T.turn_le_half
 T.turn_mem
+T.turn_neg_iff
 T.turn_omega
 T.turn_one
+T.turn_otimes_carry
+T.turn_pos_iff
 T.turn_target
 T.turn_width_dial
 T.turn_zero
@@ -2323,6 +2331,7 @@ T.turns
 T.two_mul_eq_sq_sub_sq
 T.units6
 T.units6_inverse
+T.upper
 T.velAdd
 T.velAdd_classical
 T.velAdd_eq
