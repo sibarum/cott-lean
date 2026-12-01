@@ -39,6 +39,7 @@ import CottLean.T.Channels
 import CottLean.T.ZeroScale
 import CottLean.T.ZeroAlgebra
 import CottLean.T.Remainder
+import CottLean.T.Split
 import CottLean.T.ZeroPoint
 import CottLean.T.ZeroOver
 import CottLean.T.Residual

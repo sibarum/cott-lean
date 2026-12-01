@@ -1049,6 +1049,7 @@ T.Unquotiented.L_embC_otimes_embL_neg
 T.Unquotiented.L_embC_otimes_embL_pos
 T.Unquotiented.L_embL
 T.Unquotiented.L_pairOtimes
+T.Unquotiented.L_pairOtimes_carry
 T.Unquotiented.Lmul
 T.Unquotiented.Lr
 T.Unquotiented.Lr_negOne_sq
@@ -1195,6 +1196,7 @@ T.Unquotiented.logScale
 T.Unquotiented.logScale_change_base
 T.Unquotiented.logScale_pairOtimes
 T.Unquotiented.logScale_scaleBy
+T.Unquotiented.logScale_split
 T.Unquotiented.log_P_embC_add_embQ
 T.Unquotiented.log_one_add_I
 T.Unquotiented.log_sum_diff_iff
@@ -1258,13 +1260,16 @@ T.Unquotiented.toSD_apply
 T.Unquotiented.toSD_not_split
 T.Unquotiented.toSD_pairOtimes
 T.Unquotiented.turn
+T.Unquotiented.turnCarry
 T.Unquotiented.turnLt_iff_turn
 T.Unquotiented.turn_eq_turn_iff
 T.Unquotiented.turn_le_half
 T.Unquotiented.turn_one_zero
 T.Unquotiented.turn_pairOtimes
+T.Unquotiented.turn_pairOtimes_carry
 T.Unquotiented.turn_scaleBy
 T.Unquotiented.turn_smul
+T.Unquotiented.turn_split
 T.Unquotiented.turn_toT
 T.Unquotiented.turn_zero_negOne
 T.Unquotiented.turn_zero_one
@@ -1331,6 +1336,7 @@ T.ZeroScale.OrderPair.euclid_some
 T.ZeroScale.OrderPair.euclid_two_four
 T.ZeroScale.OrderPair.ext
 T.ZeroScale.OrderPair.ext_iff
+T.ZeroScale.OrderPair.floorQuot
 T.ZeroScale.OrderPair.gcd_step
 T.ZeroScale.OrderPair.infinite_add
 T.ZeroScale.OrderPair.instAdd
@@ -1630,6 +1636,7 @@ T.ZeroScale.zeroPow_whole
 T.ZeroScale.zeroRatio_arg
 T._0
 T._1
+T.a_eq_floorQuot_mod
 T.act
 T.act_mul
 T.act_negOne
@@ -1742,7 +1749,9 @@ T.eisPow
 T.eisenstein_idempotent_iff
 T.eq_act_of_oplus
 T.eq_qtimes
+T.eq_ray_plus_residue
 T.err_sq
+T.euclid_size
 T.exists_inverse_iff_norm
 T.exists_otimes_eq_zero_iff
 T.exists_par_eq_omega_iff
@@ -1767,6 +1776,7 @@ T.finv_quarterTurn
 T.finv_residue
 T.fixed_by_all_inverses_iff
 T.fixed_iff_norm_eq_zero
+T.floorQuot_split
 T.floor_add_small
 T.floor_two_mul
 T.foldr_toT
@@ -1832,6 +1842,7 @@ T.mk.injEq
 T.mk.noConfusion
 T.mk.sizeOf_spec
 T.mobius_eq
+T.mod_split
 T.mul_def
 T.ne_zeroOmega_of_det
 T.neg_def
@@ -1904,6 +1915,7 @@ T.oplus_plus
 T.oplus_recoverable
 T.oplus_respects_iff
 T.oplus_self_ne_of_odd
+T.oplus_split
 T.oplus_times
 T.oplus_zeroOmega
 T.otimes
@@ -1931,6 +1943,7 @@ T.otimes_oplus
 T.otimes_otimes_neg
 T.otimes_recoverable_iff
 T.otimes_recoverable_iff_norm
+T.otimes_split
 T.otimes_zero
 T.otimes_zeroOmega
 T.p
@@ -2008,6 +2021,15 @@ T.ratioInt_zero
 T.ratioRel_iff
 T.ratio_plus_residue
 T.ratio_tanAdd
+T.ray
+T.ray_coprime
+T.ray_mem_range_reach
+T.ray_ne_zeroOmega
+T.ray_of_coprime
+T.ray_oplusInverse
+T.ray_oplus_not_function
+T.ray_otimes
+T.ray_scale
 T.re_mul_conj
 T.reach
 T.reach_injective
@@ -2079,9 +2101,11 @@ T.scale_neg
 T.scale_one
 T.scale_oplusInverse
 T.scale_otimes
+T.scale_otimes_scale
 T.scale_plus
 T.scale_reciprocal
 T.scale_scale
+T.scale_size_ray
 T.scale_times
 T.seed
 T.seed_has_zero
@@ -2096,6 +2120,13 @@ T.sinTurn_err
 T.sinTurn_scale
 T.sin_sq_dial
 T.sin_theta_sub
+T.size
+T.size_eq_zero_iff
+T.size_oplusInverse
+T.size_otimes
+T.size_otimes_example
+T.size_pos
+T.size_scale
 T.sm
 T.sm_consistent
 T.spinTurn
@@ -2113,6 +2144,7 @@ T.splitTimes_recoverable_iff_norm
 T.splitTimes_splitTimes_neg
 T.split_idempotent
 T.split_not_prod
+T.split_unique
 T.tanAdd
 T.tanAdd_eq
 T.tanAdd_eq_zeroOmega_iff
@@ -2210,6 +2242,8 @@ T.toGaussian_underZero
 T.toGaussian_zero
 T.toGaussian_zeroOmega
 T.toInt_wrap
+T.toOrder
+T.toOrder_eq_smul
 T.toParDual
 T.toParDual_fst
 T.toParDual_omega
