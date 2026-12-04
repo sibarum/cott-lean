@@ -1093,6 +1093,7 @@ search and checks it against the proved `table` cell by cell.
 | `CottLean/T/Velocity.lean` | `⊚` against the wheel's velocity addition; the light cone |
 | `CottLean/T/Parallel.lean` | the parallel sum `∥`; ℤ[ε] through the reciprocal |
 | `CottLean/T/Norm.lean` | one norm decides recovery and inverses for every product; the two projections |
+| `CottLean/T/CottType.lean` | draft: a COTT type, two commutative operations, each with a unit and an undo that returns the unit up to an integer residue, reversible exactly where that residue is non-zero; `C`, `SD`, `Q` and `Par` as instances, and the reciprocal as a map from `Q` to `Par` |
 | `CottLean/T/Projection.lean` | the idempotents of every product; `*` alone has projections |
 | `CottLean/T/Loss.lean` | what each product loses at a zero divisor, and the one integer that restores it |
 | `CottLean/T/Angle.lean` | θ, `tan θ = p/q`, the table's angles, what each operation does to the angle; the angle is the ray; the mediant lies between |
