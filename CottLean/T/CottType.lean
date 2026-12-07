@@ -24,7 +24,7 @@ residue is where the loss is, and it is kept, not divided away. Under plain inje
 ## The instances
 
 Each type is its own carrier, with its own coordinates, its own `add` and `mul`, and its own named
-elements: `Cott.C`, `Cott.SD`, `Cott.Q` and `Cott.Par`. No element of one is an element of another, so
+elements: `Cott.C`, `Cott.SD` and `Cott.Q`. No element of one is an element of another, so
 one type's operation cannot be applied to another's values: `C.i` and `Q.ω` cannot be multiplied.
 
 | type | element | add | unit | inverse | residue | mul | unit | undo | residue |
@@ -32,15 +32,15 @@ one type's operation cannot be applied to another's values: `C.i` and `Q.ω` can
 | `C` | `re + im·i` | coordinatewise | `0` | `−x` | `1` | `i² = −1` | `1` | conjugate | `re² + im²` |
 | `SD` | `re + hy·j` | coordinatewise | `0` | `−x` | `1` | `j² = 1` | `1` | conjugate | `re² − hy²` |
 | `Q` | `num ÷ den` | cross-multiply | `0 ÷ 1` | `−num ÷ den` | `den²` | coordinatewise | `1 ÷ 1` | `den ÷ num` | `num·den` |
-| `Par` | `num ÷ den` | parallel sum | `1 ÷ 0` | `num ÷ −den` | `num²` | coordinatewise | `1 ÷ 1` | `den ÷ num` | `num·den` |
 
 The residue is the determinant of the linear map `x ↦ op x k`, so the rows of `C` and `SD` show the
 elliptic and hyperbolic rings, and `Q`'s `add` the parabolic one (`den²`, a square: the dual numbers).
 
 ## Algebraic form
 
-How a type relates to another is a `Hom`: a map carrying both operations. The reciprocal is one from `Q`
-onto `Par` (`Q_to_Par`).
+How a type relates to another is a `Hom`: a map carrying both operations. None is written yet. The
+parallel sum is not a type: it is `Q`'s `add` read through the reciprocal (`Q.parSum`), and a type built
+on it would be `Q` again, read upside down.
 
 Each type also has `toT`, its encoding in the shared pair `T` that the older files are written on. It
 carries the type's operations to `T`'s (`C.toT_mul`: `C`'s `mul` is `⊗`), which is how the reversibility
@@ -328,87 +328,35 @@ def type : CottType Q where
 
 end Q
 
-/-! ## `Par`: fractions under the parallel sum -/
+/-! ## The parallel sum is `Q`'s `add`, flipped
 
-/-- An element of `Par`: the fraction `num ÷ den`, added as resistances in parallel. -/
-@[ext]
-structure Par where
-  /-- The numerator. -/
-  num : ℤ
-  /-- The denominator. -/
-  den : ℤ
-  deriving DecidableEq, Repr
+The parallel sum `x·y ÷ (x + y)` is not a type of its own. The reciprocal undoes itself, and conjugating
+`Q`'s `add` by it gives the parallel sum, so a type built on it would be `Q` again, read upside down. -/
 
-namespace Par
+namespace Q
 
-/-- `Par`'s addition, the parallel sum: `x·y / (x + y)`. -/
-def add (x y : Par) : Par := ⟨x.num * y.num, x.num * y.den + y.num * x.den⟩
-/-- `Par`'s multiplication, numerator by numerator and denominator by denominator. -/
-def mul (x y : Par) : Par := ⟨x.num * y.num, x.den * y.den⟩
-/-- The unit of `add`, `1 ÷ 0`: an open circuit. -/
-def zero : Par := ⟨1, 0⟩
-/-- The unit of `mul`, `1 ÷ 1`. -/
-def one : Par := ⟨1, 1⟩
-/-- The inverse of `add`. -/
-def neg (x : Par) : Par := ⟨x.num, -x.den⟩
-/-- The undo of `mul`: the reciprocal. -/
-def recip (x : Par) : Par := ⟨x.den, x.num⟩
-/-- Integer scaling. -/
-def scale (k : ℤ) (x : Par) : Par := ⟨k * x.num, k * x.den⟩
+theorem recip_recip (x : Q) : recip (recip x) = x := rfl
 
-/-- The encoding in the shared pair `T`: `num ÷ den` is `T(num, den)`. -/
-def toT : Par ≃ T where
-  toFun x := ⟨x.num, x.den⟩
-  invFun t := ⟨t.p, t.q⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
+/-- The parallel sum: `Q`'s `add` read through the reciprocal. -/
+def parSum (x y : Q) : Q := recip (add (recip x) (recip y))
 
-theorem toT_add (x y : Par) : toT (add x y) = T.par (toT x) (toT y) := rfl
+theorem parSum_eq (x y : Q) : parSum x y = ⟨x.num * y.num, x.num * y.den + y.num * x.den⟩ := by
+  ext
+  · rfl
+  · simp only [parSum, recip, add]; ring
 
-theorem toT_mul (x y : Par) : toT (mul x y) = toT x * toT y := rfl
-
-/-- `Par` as a COTT type. -/
-def type : CottType Par where
-  add := add
-  mul := mul
-  zero := zero
-  one := one
-  inv := neg
-  recip := recip
-  scale := scale
-  addResidue := fun a => a.num ^ 2
-  mulResidue := fun a => a.num * a.den
-  add_comm := fun a b => by ext <;> simp only [add] <;> ring
-  mul_comm := fun a b => by ext <;> simp only [mul] <;> ring
-  add_zero := fun a => by ext <;> simp [add, zero]
-  mul_one := fun a => by ext <;> simp [mul, one]
-  add_inv := fun a => by ext <;> simp only [add, neg, scale, zero] <;> ring
-  mul_recip := fun a => by ext <;> simp only [mul, recip, scale, one] <;> ring
-  add_reversible := fun k => (recoverable_equiv toT toT_add k).trans (T.par_recoverable_iff_norm _)
-  mul_reversible := fun k => (recoverable_equiv toT toT_mul k).trans (T.times_recoverable_iff_norm _)
-
-end Par
-
-/-! ## Between the types -/
-
-/-- The reciprocal relates `Q`'s algebraic form to `Par`'s: it carries `Q`'s `add` to `Par`'s parallel
-sum and `Q`'s `mul` to `Par`'s. -/
-def Q_to_Par : CottType.Hom Q.type Par.type where
-  toFun x := ⟨x.den, x.num⟩
-  map_add := fun a b => by
-    simp only [Q.type, Par.type]
-    ext <;> simp only [Q.add, Par.add]
-    ring
-  map_mul := fun a b => by
-    simp only [Q.type, Par.type]
-    ext <;> simp only [Q.mul, Par.mul]
+/-- In the shared pair it is `T`'s `∥`. -/
+theorem toT_parSum (x y : Q) : toT (parSum x y) = T.par (toT x) (toT y) := by
+  rw [parSum_eq]; rfl
 
 /-- `C`'s `i` squares to `C`'s `neg one` (`C.i_mul_i`). In `Q` nothing squares to `Q`'s `neg one`:
 `num² = −1` has no integer solution. -/
-theorem Q.no_i (x : Q) : Q.mul x x ≠ Q.neg Q.one := by
+theorem no_i (x : Q) : mul x x ≠ neg one := by
   intro h
   have := congrArg Q.num h
-  simp [Q.mul, Q.neg, Q.one] at this
+  simp [mul, neg, one] at this
   nlinarith [sq_nonneg x.num]
+
+end Q
 
 end Cott
