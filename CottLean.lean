@@ -17,6 +17,10 @@ import CottLean.T.Velocity
 import CottLean.T.Parallel
 import CottLean.T.Norm
 import CottLean.T.CottType
+import CottLean.IR.Syntax
+import CottLean.IR.Dialect
+import CottLean.IR.Reduce
+import CottLean.IR.Field
 import CottLean.T.Projection
 import CottLean.T.Loss
 import CottLean.T.Angle
