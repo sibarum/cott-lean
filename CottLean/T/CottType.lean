@@ -18,28 +18,34 @@ mul a (recip a) = mulResidue a · one
 
 and the operation forgets nothing against `k` exactly when `k`'s residue is not zero (`add_reversible`,
 `mul_reversible`). Every residue below is the norm of the operation's quadratic ring, and each
-reversibility field is `T.Norm`'s `*_recoverable_iff_norm`. So the residue is where the loss is, and it is
-kept, not divided away. Under plain injectivity `⊗`, `+` and `*` would not be reversible at all (`T.Recovery`).
+reversibility field is `T.Norm`'s `*_recoverable_iff_norm`, read through the type's encoding. So the
+residue is where the loss is, and it is kept, not divided away. Under plain injectivity `⊗`, `+` and `*` would not be reversible at all (`T.Recovery`).
 
 ## The instances
 
-All four live on the one carrier `T`, as four types, each with its own pair of operations: `T.Types.C`,
-`T.Types.SD`, `T.Types.Q` and `T.Types.Par`.
+Each type is its own carrier, with its own coordinates, its own `add` and `mul`, and its own named
+elements: `Cott.C`, `Cott.SD`, `Cott.Q` and `Cott.Par`. No element of one is an element of another, so
+one type's operation cannot be applied to another's values: `C.i` and `Q.ω` cannot be multiplied.
 
-| type | add-like | unit | inverse | residue | mul-like | unit | reciprocal | residue |
-|---|---|---|---|---|---|---|---|---|
-| `C` | `⊕` | `0ω` | `T(−p,−q)` | `1` | `⊗` | `T(0,1)` | `T(−p,q)` | `p² + q²` |
-| `SD` | `⊕` | `0ω` | `T(−p,−q)` | `1` | `⊚` | `T(0,1)` | `T(−p,q)` | `q² − p²` |
-| `Q` | `+` | `T(0,1)` | `T(−p,q)` | `q²` | `*` | `T(1,1)` | `T(q,p)` | `p·q` |
-| `Par` | `∥` | `ω` | `T(p,−q)` | `p²` | `*` | `T(1,1)` | `T(q,p)` | `p·q` |
+| type | element | add | unit | inverse | residue | mul | unit | undo | residue |
+|---|---|---|---|---|---|---|---|---|---|
+| `C` | `re + im·i` | coordinatewise | `0` | `−x` | `1` | `i² = −1` | `1` | conjugate | `re² + im²` |
+| `SD` | `re + hy·j` | coordinatewise | `0` | `−x` | `1` | `j² = 1` | `1` | conjugate | `re² − hy²` |
+| `Q` | `num ÷ den` | cross-multiply | `0 ÷ 1` | `−num ÷ den` | `den²` | coordinatewise | `1 ÷ 1` | `den ÷ num` | `num·den` |
+| `Par` | `num ÷ den` | parallel sum | `1 ÷ 0` | `num ÷ −den` | `num²` | coordinatewise | `1 ÷ 1` | `den ÷ num` | `num·den` |
 
 The residue is the determinant of the linear map `x ↦ op x k`, so the rows of `C` and `SD` show the
-elliptic and hyperbolic rings, and `Q`'s `+` the parabolic one (`q²`, a square: the dual numbers).
+elliptic and hyperbolic rings, and `Q`'s `add` the parabolic one (`den²`, a square: the dual numbers).
 
 ## Algebraic form
 
-How a type relates to another is a `Hom`: a map carrying both operations. `reciprocal` is one from `Q`
+How a type relates to another is a `Hom`: a map carrying both operations. The reciprocal is one from `Q`
 onto `Par` (`Q_to_Par`).
+
+Each type also has `toT`, its encoding in the shared pair `T` that the older files are written on. It
+carries the type's operations to `T`'s (`C.toT_mul`: `C`'s `mul` is `⊗`), which is how the reversibility
+fields reuse `T.Norm`. It is an encoding, not a `Hom` between types: two types encoded at the same `T`
+are not thereby related.
 
 ## Not here
 
@@ -95,102 +101,314 @@ structure Hom {V W : Type*} (A : CottType V) (B : CottType W) where
 
 end CottType
 
-namespace T.Types
+namespace Cott
 
-/-- `⊕` forgets nothing, against any `k`. -/
-private theorem oplus_reversible (k : T) : Cott.Recoverable oplus k ↔ (1 : ℤ) ≠ 0 :=
-  ⟨fun _ => one_ne_zero, fun _ => oplus_recoverable k⟩
+/-- Reversibility read through a bijection that carries the operation: `k` forgets nothing under `op`
+exactly when its image forgets nothing under `op'`. -/
+theorem recoverable_equiv {V W : Type*} (e : V ≃ W) {op : V → V → V} {op' : W → W → W}
+    (h : ∀ a b, e (op a b) = op' (e a) (e b)) (k : V) :
+    Recoverable op k ↔ Recoverable op' (e k) := by
+  constructor
+  · intro hk a' b' hab
+    obtain ⟨a, rfl⟩ := e.surjective a'
+    obtain ⟨b, rfl⟩ := e.surjective b'
+    rw [← h, ← h] at hab
+    exact congrArg e (hk a b (e.injective hab))
+  · intro hk a b hab
+    apply e.injective
+    apply hk
+    rw [← h, ← h, hab]
 
-/-! ## The instances -/
+/-! ## `C`: the Gaussian integers -/
 
-/-- `C`: `⊕` and `⊗`, the Gaussian integers. -/
-def C : CottType T where
-  add := oplus
-  mul := otimes
-  zero := «0ω»
-  one := ⟨0, 1⟩
-  inv := oplusInverse
-  recip := fun a => ⟨-a.p, a.q⟩
+/-- An element of `C`: the Gaussian integer `re + im·i`. -/
+@[ext]
+structure C where
+  /-- The real part. -/
+  re : ℤ
+  /-- The imaginary part. -/
+  im : ℤ
+  deriving DecidableEq, Repr
+
+namespace C
+
+/-- `C`'s addition, coordinate by coordinate. -/
+def add (x y : C) : C := ⟨x.re + y.re, x.im + y.im⟩
+/-- `C`'s multiplication, with `i² = −1`. -/
+def mul (x y : C) : C := ⟨x.re * y.re - x.im * y.im, x.re * y.im + x.im * y.re⟩
+/-- The unit of `add`. -/
+def zero : C := ⟨0, 0⟩
+/-- The unit of `mul`. -/
+def one : C := ⟨1, 0⟩
+/-- `i`. -/
+def i : C := ⟨0, 1⟩
+/-- The inverse of `add`. -/
+def neg (x : C) : C := ⟨-x.re, -x.im⟩
+/-- The undo of `mul`: the conjugate. -/
+def conj (x : C) : C := ⟨x.re, -x.im⟩
+/-- Integer scaling. -/
+def scale (k : ℤ) (x : C) : C := ⟨k * x.re, k * x.im⟩
+/-- The norm `re² + im²`: what `mul x (conj x)` keeps of `x`. -/
+def norm (x : C) : ℤ := x.re ^ 2 + x.im ^ 2
+
+/-- `i² = −1`, in `C`, with norm `1` throughout. -/
+theorem i_mul_i : mul i i = neg one := by decide
+
+/-- The encoding in the shared pair `T` that the older files use: `re + im·i` is `T(im, re)`. An
+encoding, not a `Hom`: it says where `C`'s elements sit in `T`, not that `T` means them. -/
+def toT : C ≃ T where
+  toFun x := ⟨x.im, x.re⟩
+  invFun t := ⟨t.q, t.p⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem toT_add (x y : C) : toT (add x y) = T.oplus (toT x) (toT y) :=
+  rfl
+
+theorem toT_mul (x y : C) : toT (mul x y) = T.otimes (toT x) (toT y) := by
+  ext <;> simp only [toT, mul, T.otimes, Equiv.coe_fn_mk]
+  ring
+
+/-- `C` as a COTT type. -/
+def type : CottType C where
+  add := add
+  mul := mul
+  zero := zero
+  one := one
+  inv := neg
+  recip := conj
   scale := scale
   addResidue := fun _ => 1
-  mulResidue := fun a => a.p ^ 2 + a.q ^ 2
-  add_comm := fun a b => by ext <;> simp [oplus] <;> ring
-  mul_comm := fun a b => by ext <;> simp [otimes] <;> ring
-  add_zero := fun a => by ext <;> simp [oplus, «0ω»]
-  mul_one := fun a => by ext <;> simp [otimes]
-  add_inv := fun a => by ext <;> simp [oplus, oplusInverse, scale, «0ω»]
-  mul_recip := fun a => by ext <;> simp [otimes, scale]; ring
-  add_reversible := oplus_reversible
-  mul_reversible := otimes_recoverable_iff_norm
+  mulResidue := norm
+  add_comm := fun a b => by ext <;> simp only [add] <;> ring
+  mul_comm := fun a b => by ext <;> simp only [mul] <;> ring
+  add_zero := fun a => by ext <;> simp [add, zero]
+  mul_one := fun a => by ext <;> simp [mul, one]
+  add_inv := fun a => by ext <;> simp [add, neg, scale, zero]
+  mul_recip := fun a => by ext <;> simp only [mul, conj, scale, one, norm] <;> ring
+  add_reversible := fun k =>
+    ⟨fun _ => one_ne_zero, fun _ => (recoverable_equiv toT toT_add k).2 (T.oplus_recoverable _)⟩
+  mul_reversible := fun k => (recoverable_equiv toT toT_mul k).trans <|
+    (T.otimes_recoverable_iff_norm _).trans <| by simp [toT, norm, add_comm]
 
-/-- `SD`: `⊕` and `⊚`, the split-complex integers, `ℤ × ℤ` in the coordinates `(S, D)`. -/
-def SD : CottType T where
-  add := oplus
-  mul := splitTimes
-  zero := «0ω»
-  one := ⟨0, 1⟩
-  inv := oplusInverse
-  recip := fun a => ⟨-a.p, a.q⟩
+end C
+
+/-! ## `SD`: the split-complex integers -/
+
+/-- An element of `SD`: the split-complex integer `re + hy·j`, with `j² = 1`. -/
+@[ext]
+structure SD where
+  /-- The real part. -/
+  re : ℤ
+  /-- The hyperbolic part, the coefficient of `j`. -/
+  hy : ℤ
+  deriving DecidableEq, Repr
+
+namespace SD
+
+/-- `SD`'s addition, coordinate by coordinate. -/
+def add (x y : SD) : SD := ⟨x.re + y.re, x.hy + y.hy⟩
+/-- `SD`'s multiplication, with `j² = 1`. -/
+def mul (x y : SD) : SD := ⟨x.re * y.re + x.hy * y.hy, x.re * y.hy + x.hy * y.re⟩
+/-- The unit of `add`. -/
+def zero : SD := ⟨0, 0⟩
+/-- The unit of `mul`. -/
+def one : SD := ⟨1, 0⟩
+/-- `j`. -/
+def j : SD := ⟨0, 1⟩
+/-- The inverse of `add`. -/
+def neg (x : SD) : SD := ⟨-x.re, -x.hy⟩
+/-- The undo of `mul`: the conjugate. -/
+def conj (x : SD) : SD := ⟨x.re, -x.hy⟩
+/-- Integer scaling. -/
+def scale (k : ℤ) (x : SD) : SD := ⟨k * x.re, k * x.hy⟩
+/-- The norm `re² − hy²`: what `mul x (conj x)` keeps of `x`. -/
+def norm (x : SD) : ℤ := x.re ^ 2 - x.hy ^ 2
+
+/-- `j² = 1`, in `SD`. -/
+theorem j_mul_j : mul j j = one := by decide
+
+/-- The encoding in the shared pair `T`: `re + hy·j` is `T(hy, re)`. -/
+def toT : SD ≃ T where
+  toFun x := ⟨x.hy, x.re⟩
+  invFun t := ⟨t.q, t.p⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem toT_add (x y : SD) : toT (add x y) = T.oplus (toT x) (toT y) :=
+  rfl
+
+theorem toT_mul (x y : SD) : toT (mul x y) = T.splitTimes (toT x) (toT y) := by
+  ext <;> simp only [toT, mul, T.splitTimes, T.qtimes, Equiv.coe_fn_mk] <;> ring
+
+/-- `SD` as a COTT type. -/
+def type : CottType SD where
+  add := add
+  mul := mul
+  zero := zero
+  one := one
+  inv := neg
+  recip := conj
   scale := scale
   addResidue := fun _ => 1
-  mulResidue := fun a => a.q ^ 2 - a.p ^ 2
-  add_comm := C.add_comm
-  mul_comm := fun a b => by ext <;> simp [splitTimes, qtimes] <;> ring
-  add_zero := C.add_zero
-  mul_one := fun a => by ext <;> simp [splitTimes, qtimes]
-  add_inv := C.add_inv
-  mul_recip := fun a => by ext <;> simp [splitTimes, qtimes, scale]; ring
-  add_reversible := oplus_reversible
-  mul_reversible := splitTimes_recoverable_iff_norm
+  mulResidue := norm
+  add_comm := fun a b => by ext <;> simp only [add] <;> ring
+  mul_comm := fun a b => by ext <;> simp only [mul] <;> ring
+  add_zero := fun a => by ext <;> simp [add, zero]
+  mul_one := fun a => by ext <;> simp [mul, one]
+  add_inv := fun a => by ext <;> simp [add, neg, scale, zero]
+  mul_recip := fun a => by ext <;> simp only [mul, conj, scale, one, norm] <;> ring
+  add_reversible := fun k =>
+    ⟨fun _ => one_ne_zero, fun _ => (recoverable_equiv toT toT_add k).2 (T.oplus_recoverable _)⟩
+  mul_reversible := fun k => (recoverable_equiv toT toT_mul k).trans <|
+    (T.splitTimes_recoverable_iff_norm _).trans <| by simp [toT, norm]
 
-/-- `Q`: fraction `+` and `*`, the wheel. Its `+` is the dual-number product. -/
-def Q : CottType T where
-  add := (· + ·)
-  mul := (· * ·)
-  zero := ⟨0, 1⟩
-  one := ⟨1, 1⟩
-  inv := fun a => -a
-  recip := reciprocal
+end SD
+
+/-! ## `Q`: fractions -/
+
+/-- An element of `Q`: the fraction `num ÷ den`, unevaluated. `den` may be zero. -/
+@[ext]
+structure Q where
+  /-- The numerator. -/
+  num : ℤ
+  /-- The denominator. -/
+  den : ℤ
+  deriving DecidableEq, Repr
+
+namespace Q
+
+/-- `Q`'s addition: cross-multiply, always. -/
+def add (x y : Q) : Q := ⟨x.num * y.den + y.num * x.den, x.den * y.den⟩
+/-- `Q`'s multiplication, numerator by numerator and denominator by denominator. -/
+def mul (x y : Q) : Q := ⟨x.num * y.num, x.den * y.den⟩
+/-- The unit of `add`, `0 ÷ 1`. -/
+def zero : Q := ⟨0, 1⟩
+/-- The unit of `mul`, `1 ÷ 1`. -/
+def one : Q := ⟨1, 1⟩
+/-- `1 ÷ 0`. -/
+def ω : Q := ⟨1, 0⟩
+/-- The inverse of `add`. -/
+def neg (x : Q) : Q := ⟨-x.num, x.den⟩
+/-- The undo of `mul`: the reciprocal. Total: `zero` and `ω` are each other's. -/
+def recip (x : Q) : Q := ⟨x.den, x.num⟩
+/-- Integer scaling: the same fraction, written `k` times larger. -/
+def scale (k : ℤ) (x : Q) : Q := ⟨k * x.num, k * x.den⟩
+
+/-- The encoding in the shared pair `T`: `num ÷ den` is `T(num, den)`. -/
+def toT : Q ≃ T where
+  toFun x := ⟨x.num, x.den⟩
+  invFun t := ⟨t.p, t.q⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem toT_add (x y : Q) : toT (add x y) = toT x + toT y := rfl
+
+theorem toT_mul (x y : Q) : toT (mul x y) = toT x * toT y := rfl
+
+/-- `Q` as a COTT type. Its `add` is the dual-number product, so its residue is a square. -/
+def type : CottType Q where
+  add := add
+  mul := mul
+  zero := zero
+  one := one
+  inv := neg
+  recip := recip
   scale := scale
-  addResidue := fun a => a.q ^ 2
-  mulResidue := fun a => a.p * a.q
-  add_comm := fun a b => by ext <;> simp <;> ring
-  mul_comm := fun a b => by ext <;> simp <;> ring
-  add_zero := fun a => by ext <;> simp
-  mul_one := fun a => by ext <;> simp
-  add_inv := fun a => by ext <;> simp [scale]; ring
-  mul_recip := fun a => by ext <;> simp [reciprocal, scale]; ring
-  add_reversible := plus_recoverable_iff_norm
-  mul_reversible := times_recoverable_iff_norm
+  addResidue := fun a => a.den ^ 2
+  mulResidue := fun a => a.num * a.den
+  add_comm := fun a b => by ext <;> simp only [add] <;> ring
+  mul_comm := fun a b => by ext <;> simp only [mul] <;> ring
+  add_zero := fun a => by ext <;> simp [add, zero]
+  mul_one := fun a => by ext <;> simp [mul, one]
+  add_inv := fun a => by ext <;> simp only [add, neg, scale, zero] <;> ring
+  mul_recip := fun a => by ext <;> simp only [mul, recip, scale, one] <;> ring
+  add_reversible := fun k => (recoverable_equiv toT toT_add k).trans (T.plus_recoverable_iff_norm _)
+  mul_reversible := fun k => (recoverable_equiv toT toT_mul k).trans (T.times_recoverable_iff_norm _)
 
-/-- `Par`: the parallel sum `∥` and `*`. `Q` read through the reciprocal. -/
-def Par : CottType T where
-  add := par
-  mul := (· * ·)
-  zero := «ω»
-  one := ⟨1, 1⟩
-  inv := fun a => ⟨a.p, -a.q⟩
-  recip := reciprocal
+end Q
+
+/-! ## `Par`: fractions under the parallel sum -/
+
+/-- An element of `Par`: the fraction `num ÷ den`, added as resistances in parallel. -/
+@[ext]
+structure Par where
+  /-- The numerator. -/
+  num : ℤ
+  /-- The denominator. -/
+  den : ℤ
+  deriving DecidableEq, Repr
+
+namespace Par
+
+/-- `Par`'s addition, the parallel sum: `x·y / (x + y)`. -/
+def add (x y : Par) : Par := ⟨x.num * y.num, x.num * y.den + y.num * x.den⟩
+/-- `Par`'s multiplication, numerator by numerator and denominator by denominator. -/
+def mul (x y : Par) : Par := ⟨x.num * y.num, x.den * y.den⟩
+/-- The unit of `add`, `1 ÷ 0`: an open circuit. -/
+def zero : Par := ⟨1, 0⟩
+/-- The unit of `mul`, `1 ÷ 1`. -/
+def one : Par := ⟨1, 1⟩
+/-- The inverse of `add`. -/
+def neg (x : Par) : Par := ⟨x.num, -x.den⟩
+/-- The undo of `mul`: the reciprocal. -/
+def recip (x : Par) : Par := ⟨x.den, x.num⟩
+/-- Integer scaling. -/
+def scale (k : ℤ) (x : Par) : Par := ⟨k * x.num, k * x.den⟩
+
+/-- The encoding in the shared pair `T`: `num ÷ den` is `T(num, den)`. -/
+def toT : Par ≃ T where
+  toFun x := ⟨x.num, x.den⟩
+  invFun t := ⟨t.p, t.q⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem toT_add (x y : Par) : toT (add x y) = T.par (toT x) (toT y) := rfl
+
+theorem toT_mul (x y : Par) : toT (mul x y) = toT x * toT y := rfl
+
+/-- `Par` as a COTT type. -/
+def type : CottType Par where
+  add := add
+  mul := mul
+  zero := zero
+  one := one
+  inv := neg
+  recip := recip
   scale := scale
-  addResidue := fun a => a.p ^ 2
-  mulResidue := fun a => a.p * a.q
-  add_comm := par_comm
-  mul_comm := Q.mul_comm
-  add_zero := par_omega
-  mul_one := Q.mul_one
-  add_inv := fun a => by ext <;> simp [par, scale, «ω»]; ring
-  mul_recip := Q.mul_recip
-  add_reversible := par_recoverable_iff_norm
-  mul_reversible := times_recoverable_iff_norm
+  addResidue := fun a => a.num ^ 2
+  mulResidue := fun a => a.num * a.den
+  add_comm := fun a b => by ext <;> simp only [add] <;> ring
+  mul_comm := fun a b => by ext <;> simp only [mul] <;> ring
+  add_zero := fun a => by ext <;> simp [add, zero]
+  mul_one := fun a => by ext <;> simp [mul, one]
+  add_inv := fun a => by ext <;> simp only [add, neg, scale, zero] <;> ring
+  mul_recip := fun a => by ext <;> simp only [mul, recip, scale, one] <;> ring
+  add_reversible := fun k => (recoverable_equiv toT toT_add k).trans (T.par_recoverable_iff_norm _)
+  mul_reversible := fun k => (recoverable_equiv toT toT_mul k).trans (T.times_recoverable_iff_norm _)
 
-/-- The reciprocal relates `Q`'s algebraic form to `Par`'s: it carries `+` to `∥` and `*` to `*`. -/
-def Q_to_Par : CottType.Hom Q Par where
-  toFun := reciprocal
+end Par
+
+/-! ## Between the types -/
+
+/-- The reciprocal relates `Q`'s algebraic form to `Par`'s: it carries `Q`'s `add` to `Par`'s parallel
+sum and `Q`'s `mul` to `Par`'s. -/
+def Q_to_Par : CottType.Hom Q.type Par.type where
+  toFun x := ⟨x.den, x.num⟩
   map_add := fun a b => by
-    change reciprocal (a + b) = reciprocal a ∥ reciprocal b
-    ext <;> simp [par, reciprocal]; ring
+    simp only [Q.type, Par.type]
+    ext <;> simp only [Q.add, Par.add]
+    ring
   map_mul := fun a b => by
-    change reciprocal (a * b) = reciprocal a * reciprocal b
-    ext <;> simp [reciprocal]
+    simp only [Q.type, Par.type]
+    ext <;> simp only [Q.mul, Par.mul]
 
-end T.Types
+/-- `C`'s `i` squares to `C`'s `neg one` (`C.i_mul_i`). In `Q` nothing squares to `Q`'s `neg one`:
+`num² = −1` has no integer solution. -/
+theorem Q.no_i (x : Q) : Q.mul x x ≠ Q.neg Q.one := by
+  intro h
+  have := congrArg Q.num h
+  simp [Q.mul, Q.neg, Q.one] at this
+  nlinarith [sq_nonneg x.num]
+
+end Cott
