@@ -21,6 +21,9 @@ import CottLean.IR.Syntax
 import CottLean.IR.Dialect
 import CottLean.IR.Reduce
 import CottLean.IR.Field
+import CottLean.IR.Term
+import CottLean.IR.Rewrite
+import CottLean.IR.Consolidate
 import CottLean.T.Projection
 import CottLean.T.Loss
 import CottLean.T.Angle
