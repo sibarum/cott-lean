@@ -24,6 +24,9 @@ import CottLean.IR.Field
 import CottLean.IR.Term
 import CottLean.IR.Rewrite
 import CottLean.IR.Consolidate
+import CottLean.IR.Powers
+import CottLean.IR.Model
+import CottLean.IR.Explore
 import CottLean.T.Projection
 import CottLean.T.Loss
 import CottLean.T.Angle

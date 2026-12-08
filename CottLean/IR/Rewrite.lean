@@ -42,6 +42,8 @@ inductive Dir where
   | right
   deriving DecidableEq, Repr
 
+instance : ToString Dir := ⟨fun | .arg => "arg" | .left => "left" | .right => "right"⟩
+
 /-- One rule applied once, at one position. -/
 structure Step where
   /-- The rule's name. -/
@@ -73,6 +75,10 @@ def steps (rs : List Rule) : Term → List Step
       (steps rs b).map (Step.under .right (.mul a)) ++ rootSteps rs t
   | t@(.div a b) => (steps rs a).map (Step.under .left (.div · b)) ++
       (steps rs b).map (Step.under .right (.div a)) ++ rootSteps rs t
+  | t@(.pow a b) => (steps rs a).map (Step.under .left (.pow · b)) ++
+      (steps rs b).map (Step.under .right (.pow a)) ++ rootSteps rs t
+  | t@(.log a b) => (steps rs a).map (Step.under .left (.log · b)) ++
+      (steps rs b).map (Step.under .right (.log a)) ++ rootSteps rs t
   | t => rootSteps rs t
 
 theorem mem_rootSteps {rs : List Rule} {t : Term} {s : Step} (h : s ∈ rootSteps rs t) :
@@ -87,9 +93,12 @@ section Eval
 
 variable {R : Type*} [Add R] [Mul R] [IntCast R] (I : Interp R)
 
+/-- Every rule of `rs` keeps the value at the root, in `I`. -/
+def Sound (rs : List Rule) : Prop :=
+  ∀ r ∈ rs, ∀ t t', r.apply t = some t' → eval I t = eval I t'
+
 /-- A step keeps the value, wherever it is taken, if every rule keeps it at the root. -/
-theorem eval_step {rs : List Rule}
-    (hrs : ∀ r ∈ rs, ∀ t t', r.apply t = some t' → eval I t = eval I t') :
+theorem eval_step {rs : List Rule} (hrs : Sound I rs) :
     ∀ (t : Term) (s : Step), s ∈ steps rs t → eval I s.result = eval I t := by
   intro t
   induction t with
@@ -99,38 +108,14 @@ theorem eval_step {rs : List Rule}
     rcases hs with ⟨s', hs', rfl⟩ | hs
     · simp [Step.under, eval, iha s' hs']
     · obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | add a b iha ihb =>
+  | add a b iha ihb | mul a b iha ihb | div a b iha ihb | pow a b iha ihb | log a b iha ihb =>
     intro s hs
     simp only [steps, List.mem_append, List.mem_map] at hs
     rcases hs with (⟨s', hs', rfl⟩ | ⟨s', hs', rfl⟩) | hs
     · simp [Step.under, eval, iha s' hs']
     · simp [Step.under, eval, ihb s' hs']
     · obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | mul a b iha ihb =>
-    intro s hs
-    simp only [steps, List.mem_append, List.mem_map] at hs
-    rcases hs with (⟨s', hs', rfl⟩ | ⟨s', hs', rfl⟩) | hs
-    · simp [Step.under, eval, iha s' hs']
-    · simp [Step.under, eval, ihb s' hs']
-    · obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | div a b iha ihb =>
-    intro s hs
-    simp only [steps, List.mem_append, List.mem_map] at hs
-    rcases hs with (⟨s', hs', rfl⟩ | ⟨s', hs', rfl⟩) | hs
-    · simp [Step.under, eval]
-    · simp [Step.under, eval]
-    · obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | int n =>
-    intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | basis b =>
-    intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | omega =>
-    intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | var x =>
-    intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | c re im =>
-    intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
-  | sd re hy =>
+  | int _ | omega | var _ =>
     intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact (hrs r hr _ _ h).symm
 
 end Eval
@@ -140,6 +125,16 @@ end Eval
 /-- Every rule of `rs` shrinks the weight at the root. -/
 def Shrinks (rs : List Rule) : Prop :=
   ∀ r ∈ rs, ∀ t t', r.apply t = some t' → t'.weight < t.weight
+
+theorem Shrinks.append {rs rs' : List Rule} (h : Shrinks rs) (h' : Shrinks rs') :
+    Shrinks (rs ++ rs') := by
+  intro r hr; rcases List.mem_append.1 hr with hr | hr
+  exacts [h r hr, h' r hr]
+
+theorem Sound.append {R : Type*} [Add R] [Mul R] [IntCast R] {I : Interp R} {rs rs' : List Rule}
+    (h : Sound I rs) (h' : Sound I rs') : Sound I (rs ++ rs') := by
+  intro r hr; rcases List.mem_append.1 hr with hr | hr
+  exacts [h r hr, h' r hr]
 
 /-- A step shrinks the weight, wherever it is taken. -/
 theorem weight_step {rs : List Rule} (hrs : Shrinks rs) :
@@ -152,33 +147,14 @@ theorem weight_step {rs : List Rule} (hrs : Shrinks rs) :
     rcases hs with ⟨s', hs', rfl⟩ | hs
     · have := iha s' hs'; simp [Step.under, Term.weight]; omega
     · obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | add a b iha ihb =>
+  | add a b iha ihb | mul a b iha ihb | div a b iha ihb | pow a b iha ihb | log a b iha ihb =>
     intro s hs
     simp only [steps, List.mem_append, List.mem_map] at hs
     rcases hs with (⟨s', hs', rfl⟩ | ⟨s', hs', rfl⟩) | hs
     · have := iha s' hs'; simp [Step.under, Term.weight]; omega
     · have := ihb s' hs'; simp [Step.under, Term.weight]; omega
     · obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | mul a b iha ihb =>
-    intro s hs
-    simp only [steps, List.mem_append, List.mem_map] at hs
-    rcases hs with (⟨s', hs', rfl⟩ | ⟨s', hs', rfl⟩) | hs
-    · have := iha s' hs'; simp [Step.under, Term.weight]; omega
-    · have := ihb s' hs'; simp [Step.under, Term.weight]; omega
-    · obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | div a b iha ihb =>
-    intro s hs
-    simp only [steps, List.mem_append, List.mem_map] at hs
-    rcases hs with (⟨s', hs', rfl⟩ | ⟨s', hs', rfl⟩) | hs
-    · have := iha s' hs'; simp [Step.under, Term.weight]; omega
-    · have := ihb s' hs'; simp [Step.under, Term.weight]; omega
-    · obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | int n => intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | basis b => intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | omega => intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | var x => intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | c re im => intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
-  | sd re hy => intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
+  | int _ | omega | var _ => intro s hs; obtain ⟨r, hr, h⟩ := mem_rootSteps hs; exact hrs r hr _ _ h
 
 /-! ## The loop -/
 
@@ -235,7 +211,7 @@ variable {R : Type*} [Add R] [Mul R] [IntCast R] (I : Interp R)
 
 /-- Any log the auditor accepts keeps the value. -/
 theorem eval_replay {rs : List Rule}
-    (hrs : ∀ r ∈ rs, ∀ t t', r.apply t = some t' → eval I t = eval I t') :
+    (hrs : Sound I rs) :
     ∀ (log : List Step) (t t' : Term), replay rs t log = some t' → eval I t' = eval I t := by
   intro log
   induction log with
@@ -248,7 +224,7 @@ theorem eval_replay {rs : List Rule}
 
 /-- The loop keeps the value. -/
 theorem eval_run {rs : List Rule} (hrs : Shrinks rs)
-    (hsound : ∀ r ∈ rs, ∀ t t', r.apply t = some t' → eval I t = eval I t') (t : Term) :
+    (hsound : Sound I rs) (t : Term) :
     eval I (run rs hrs t).1 = eval I t :=
   eval_replay I hsound _ t _ (replay_run rs hrs t)
 
