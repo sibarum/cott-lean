@@ -32,6 +32,9 @@ The first pass. Its laws are `Consolidation`'s, and nothing about quotients or p
 
 In `like-terms`, an operand `g` counts as `1·g`, and `g·m` as `m·g`; a coefficient that comes to `1` is
 dropped. Two numerals are left to integer and fraction arithmetic.
+
+One rule is not a combine: `one-mul`, `1·x ↦ x` and `x·1 ↦ x`, by `1·g = g` and integers commuting.
+Without it `(−1)·((−1)·x)` stops at `1·x`.
 -/
 
 set_option linter.hashCommand false
@@ -342,15 +345,31 @@ def likeTerms : Combine where
 /-- The consolidation combines. -/
 def consolidationCombines : List Combine := [intAdd, intMul, likeTerms]
 
+/-- `1·x ↦ x` and `x·1 ↦ x`: `1` is the unit of `·`. Not a combine: it removes an operand rather than
+joining two, and it applies wherever a `1` meets a product, so it needs no associativity rules. -/
+def oneMul : Rule where
+  name := "one-mul"
+  apply
+    | mul (int 1) x => some x
+    | mul x (int 1) => some x
+    | _ => none
+
 /-- The consolidation pass. -/
-def consolidation : List Rule := Combine.allRules consolidationCombines
+def consolidation : List Rule := Combine.allRules consolidationCombines ++ [oneMul]
 
 /-! ## Every combine shrinks -/
 
 theorem weight_coeff (t : Term) : (coeff t).2.weight ≤ t.weight := by
   unfold coeff; split <;> simp [weight] <;> omega
 
+theorem oneMul_shrinks : Shrinks [oneMul] := by
+  intro r hr t t' h
+  simp only [List.mem_singleton] at hr; subst hr
+  simp only [oneMul] at h
+  split at h <;> simp only [Option.some.injEq, reduceCtorEq] at h <;> subst h <;> simp [weight]
+
 theorem consolidation_shrinks : Shrinks consolidation := by
+  refine Shrinks.append ?_ oneMul_shrinks
   apply Combine.allRules_shrink
   intro k hk
   simp only [consolidationCombines, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -379,7 +398,21 @@ theorem eval_coeff (t : Term) :
   · simp only [eval]; cases eval I _ <;> simp [Consolidation.cast_comm]
   · cases eval I _ <;> simp [Consolidation.one_mul]
 
+theorem oneMul_sound : Sound I [oneMul] := by
+  intro r hr t t' h
+  simp only [List.mem_singleton] at hr; subst hr
+  simp only [oneMul] at h
+  split at h
+  · next x =>
+    simp only [Option.some.injEq] at h; subst h
+    simp only [eval]; cases eval I x <;> simp [Consolidation.one_mul]
+  · next x _ =>
+    simp only [Option.some.injEq] at h; subst h
+    simp only [eval]; cases eval I x <;> simp [← Consolidation.cast_comm, Consolidation.one_mul]
+  · cases h
+
 theorem consolidation_sound : Sound I consolidation := by
+  refine Sound.append ?_ (oneMul_sound I)
   apply Combine.allRules_sound
   intro k hk
   simp only [consolidationCombines, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -426,6 +459,11 @@ theorem eval_consolidate {R : Type*} [Add R] [Mul R] [IntCast R] [Consolidation 
 #guard replay consolidation (add (add (mul (var "x") (int 3)) (int 2)) (var "x"))
   (consolidate (add (add (mul (var "x") (int 3)) (int 2)) (var "x"))).2 ==
   some (add (int 2) (mul (int 4) (var "x")))
+
+-- `(−1)·((−1)·x)` comes to `x`: the integers meet, then the `1` goes.
+#guard (consolidate (mul (int (-1)) (mul (int (-1)) (var "x")))).1 == var "x"
+#guard (consolidate (mul (int (-1)) (mul (int (-1)) (var "x")))).2.map (·.rule) ==
+  ["int-mul-assoc-right", "one-mul"]
 
 -- `x·y + y·x` stays apart: no rule assumes `·` commutes.
 #guard (consolidate (add (mul (var "x") (var "y")) (mul (var "y") (var "x")))).1 ==

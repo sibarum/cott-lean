@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Algebras from unevaluated powers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4E9C}a:hover{color:#15171C}
+sup{font-size:0.68em;line-height:0;vertical-align:0.62em}
+</style>
+<style>html{background:#F6F5F1}body>div{margin:0 auto}</style>
+</head>
+<body>
+<div style="width: 1600px; box-sizing: border-box; padding: 64px; background: #F6F5F1; color: #15171C; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 22px; display: flex; flex-direction: column; gap: 36px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #555A63">COTT · THE TOTALIZED ALGEBRA, ON THE ATOM IR</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 64px; line-height: 68px; letter-spacing: -0.02em">A unit is a power nobody has evaluated</h1>
+<p style="margin: 0; max-width: 940px; font-size: 19px; line-height: 28px; color: #3A3E46">Classically a new unit is an opaque symbol plus a decree about its square. Here a unit is written as a base raised to an exponent, and its square is derived from the power laws. Any base and any exponent can be a generator. Whatever no law evaluates stays as written.</p>
+</div>
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 12px; font-size: 14px; line-height: 20px; color: #3A3E46">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">SOURCE · CottLean/IR</span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #15171C">Term · Consolidate · Powers</span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #15171C">Model · Explore · Playground</span>
+<span>develop, after commit 25452e7</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: #FFFFFF; border: 1px dashed #A9A59A; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">CLASSICALLY · A DECREE</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; line-height: 28px">i<sup>2</sup> = −1</span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46">i is opaque. The algebra is whatever the decree about its square makes it, and nothing says where i came from.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: #15171C; color: #F6F5F1; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9BDC6">HERE · A NAME FOR A TERM</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; line-height: 28px">i = (−1)<sup>1/2</sup> · j = 1<sup>1/2</sup> · k = 0<sup>1/2</sup></span>
+<span style="font-size: 15px; line-height: 23px; color: #D9DCE2">The term language has no units at all. i · i = −1 comes out of x<sup>p</sup> · x<sup>q</sup> = x<sup>p+q</sup>, one logged step at a time.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">A UNIVERSAL COVER</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; line-height: 28px">0<sup>1/2</sup> · log<sub style="font-size: 0.68em">1</sub>(−1) · 0<sup>1/3</sup> · i</span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46">Anything that can't be evaluated is a value as written. A quotient, applied late and by name, is what collapses it.</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">A DESIGN · THREE GENERATORS · EVERY RESULT BELOW IS A CHECKED #guard</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; line-height: 42px">a = (−1)<sup>1/2</sup>, b = log<sub style="font-size: 0.6em">1</sub>(−1), c = 0<sup>1/3</sup></h2>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+
+<div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px; overflow: hidden">
+<div style="display: flex; align-items: baseline; gap: 14px; padding: 18px 22px; background: #1F4E9C; color: #FFFFFF">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 44px">a</span>
+<span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 17px">(−1)<sup>1/2</sup></span><span style="font-size: 13px; line-height: 18px; color: #DCE6F7">a square root of −1, by its base</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 22px">
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 23px">
+<span>a · a</span><span>↦ −1</span>
+<span>a · a · a</span><span>↦ (−1) · a</span>
+<span>a<sup>4</sup></span><span>↦ 1</span>
+</div>
+<span style="font-size: 14px; line-height: 21px; color: #3A3E46">a alone spans <b>a, −1, −a, 1</b>: the units of the Gaussian integers, derived rather than declared.</span>
+<div style="padding: 12px 14px; background: #EEF3FB; border-radius: 10px; font-size: 14px; line-height: 21px">In the turn model, <b style="font-family: 'JetBrains Mono', monospace; font-weight: 500">a = i</b>. <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #555A63">turn_i</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px; overflow: hidden">
+<div style="display: flex; align-items: baseline; gap: 14px; padding: 18px 22px; background: #0E6B60; color: #FFFFFF">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 44px">b</span>
+<span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 17px">log<sub style="font-size: 0.68em">1</sub>(−1)</span><span style="font-size: 13px; line-height: 18px; color: #D5EEEA">an exponent: the turn that takes 1 to −1</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 22px">
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 23px">
+<span>1<sup>b</sup></span><span>↦ −1</span>
+<span>1<sup>b/2</sup> · 1<sup>b/2</sup></span><span>↦ −1</span>
+<span>1<sup>b/2</sup> · a</span><span style="color: #8A4208">stays as written</span>
+</div>
+<span style="font-size: 14px; line-height: 21px; color: #3A3E46">1<sup>b/2</sup> squares to −1 but is not a. The two roots meet only under power of a power, which is not applied.</span>
+<div style="padding: 12px 14px; background: #E8F4F1; border-radius: 10px; font-size: 14px; line-height: 21px">b exists only if 1 carries a turn. In the turn model <b style="font-family: 'JetBrains Mono', monospace; font-weight: 500">b = 1/2</b>. <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #555A63">turn_b</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px; overflow: hidden">
+<div style="display: flex; align-items: baseline; gap: 14px; padding: 18px 22px; background: #8A4208; color: #FFFFFF">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 44px">c</span>
+<span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 17px">0<sup>1/3</sup></span><span style="font-size: 13px; line-height: 18px; color: #F6E3D3">a zero of order one third</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 22px">
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 23px">
+<span>c · c</span><span>↦ c<sup>2</sup> <span style="font-family: Inter, sans-serif; font-size: 13px; color: #555A63">= 0<sup>2/3</sup></span></span>
+<span>c · c · c</span><span>↦ c<sup>3</sup> <span style="font-family: Inter, sans-serif; font-size: 13px; color: #555A63">= 0<sup>1</sup></span></span>
+<span>2 · k · k</span><span>↦ 2·k<sup>2</sup> <span style="font-family: Inter, sans-serif; font-size: 13px; color: #555A63">k = 0<sup>1/2</sup></span></span>
+</div>
+<span style="font-size: 14px; line-height: 21px; color: #3A3E46">c, c<sup>2</sup>, c<sup>3</sup> are one basis element, the base 0, at exponents 1/3, 2/3 and 1, so results are written back in c. With k and c both, 0<sup>1</sup> reads k<sup>2</sup> and 0<sup>5/6</sup> reads k · c: the fewest factors.</span>
+<div style="padding: 12px 14px; background: #FBF0E6; border-radius: 10px; font-size: 14px; line-height: 21px">0<sup>1</sup> = 0 would be the <b>absorbing zero</b> quotient, a pass of its own.</div>
+</div>
+</div>
+
+</div>
+
+<div style="display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">ELEMENTS ARE NOT A BASIS · growth [a, 1^(b/2), c] 5</span>
+<div style="display: grid; grid-template-columns: 1.2fr repeat(5, minmax(0, 1fr)); gap: 6px 12px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 23px">
+<span style="color: #555A63; font-family: Inter, sans-serif; font-size: 14px">products up to length</span><span style="color: #555A63">1</span><span style="color: #555A63">2</span><span style="color: #555A63">3</span><span style="color: #555A63">4</span><span style="color: #555A63">5</span>
+<span style="font-family: Inter, sans-serif; font-size: 14px">distinct elements</span><span>4</span><span>12</span><span>35</span><span>99</span><span>277</span>
+<span style="font-family: Inter, sans-serif; font-size: 14px">bases, in order</span><span>4</span><span>10</span><span>22</span><span>46</span><span>94</span>
+<span style="font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">bases, if · commuted</span><span style="font-weight: 600">4</span><span style="font-weight: 600">7</span><span style="font-weight: 600; color: #0E6B60">8</span><span style="font-weight: 600; color: #0E6B60">8</span><span style="font-weight: 600; color: #0E6B60">8</span>
+</div>
+<span style="font-size: 14px; line-height: 21px; color: #3A3E46">Every power of every base is already a term, so distinct products always grow; that count says nothing about the design. Count bases instead: x<sup>e</sup> is the base x with e as a coordinate, and integers are coefficients. Without commuting, a · c · a · c never puts a base next to itself, so bases grow too. If products commuted, three bases give 2<sup>3</sup> = 8:</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<span style="padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #ECEAE4">1</span>
+<span style="padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #EEF3FB">(−1)<sup>q</sup></span>
+<span style="padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #E8F4F1">1<sup>q</sup></span>
+<span style="padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #FBF0E6">0<sup>q</sup></span>
+<span style="padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #F6F5F1">(−1)<sup>q</sup> · 1<sup>q</sup></span>
+<span style="padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #F6F5F1">(−1)<sup>q</sup> · 0<sup>q</sup></span>
+<span style="padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #F6F5F1">1<sup>q</sup> · 0<sup>q</sup></span>
+<span style="padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #F6F5F1">(−1)<sup>q</sup> · 1<sup>q</sup> · 0<sup>q</sup></span>
+</div>
+<span style="font-size: 14px; line-height: 21px; color: #3A3E46">b itself is not a power, so as a generator it has no exponent to add: b, b · b, b · b · b stay apart even if products commute.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">AND j = 1<sup>1/2</sup></span>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 23px">
+<span>j · j</span><span>↦ 1</span>
+<span>j</span><span>stays 1<sup>1/2</sup></span>
+</div>
+<span style="font-size: 14px; line-height: 21px; color: #3A3E46">The syntax never says whether j is 1 or −1. The principal logarithm reads it as 1; the turn model, where 1 is a full turn, reads it as −1. <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #555A63">turn_j</span></span>
+<span style="font-size: 14px; line-height: 21px; color: #15171C"><b>Choosing a model is itself a quotient.</b></span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 32px; background: #15171C; color: #F6F5F1; border-radius: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9BDC6">THE PASSES · simplify = consolidation ++ fractions ++ powers</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; line-height: 42px">Each pass is one law set, stated on the reading, not on the syntax</h2>
+</div>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B9BDC6">Term · Consolidate · Powers</span>
+</div>
+
+<div style="display: flex; align-items: stretch; gap: 10px">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #23262E; border: 1px solid #3A3E48; border-radius: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9BDC6">0 · TERMS</span>
+<span style="font-weight: 600; font-size: 18px; line-height: 24px">As written</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 21px">int · ω · var · fn(a)<br>+ · · · ÷ · x<sup>e</sup> · log<sub style="font-size: 0.68em">x</sub> y</span>
+<span style="font-size: 14px; line-height: 21px; color: #D9DCE2"><b style="color: #FFFFFF">No units.</b> Nothing fails. A term is read in any algebra; ω and ÷ have no value where there is no division.</span>
+</div>
+<span aria-hidden="true" style="flex: 0 0 auto; align-self: center; font-size: 26px; color: #7D828C">→</span>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #23262E; border: 1px solid #3A3E48; border-radius: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9BDC6">1 · CONSOLIDATION</span>
+<span style="font-weight: 600; font-size: 18px; line-height: 24px">Integers and like terms</span>
+<span style="font-size: 14px; line-height: 21px; color: #D9DCE2"><b style="color: #FFFFFF">Law:</b> class <span style="font-family: 'JetBrains Mono', monospace">Consolidation</span>. + associative and commutative, · associative, integers commute and act as scalars.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 20px; color: #9EC1F5">int-add · int-mul · like-terms · one-mul</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 21px">3·a + 2 + a·4 ↦ 2 + 7·a</span>
+</div>
+<span aria-hidden="true" style="flex: 0 0 auto; align-self: center; font-size: 26px; color: #7D828C">→</span>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #23262E; border: 1px solid #3A3E48; border-radius: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9BDC6">2 · FRACTIONS</span>
+<span style="font-weight: 600; font-size: 18px; line-height: 24px">n ÷ d where d ≠ 0</span>
+<span style="font-size: 14px; line-height: 21px; color: #D9DCE2"><b style="color: #FFFFFF">Law:</b> <span style="font-family: 'JetBrains Mono', monospace">Interp.Fractions</span>. ÷ by a nonzero integer behaves as a fraction, kept in lowest terms.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 20px; color: #9EC1F5">fraction · cancel</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 21px">1/2 + 1/2 ↦ 1<br>k · (x ÷ k) ↦ x</span>
+</div>
+<span aria-hidden="true" style="flex: 0 0 auto; align-self: center; font-size: 26px; color: #7D828C">→</span>
+<div style="flex: 1.2 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #23262E; border: 1px solid #3A3E48; border-radius: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9BDC6">3 · POWERS</span>
+<span style="font-weight: 600; font-size: 18px; line-height: 24px">Only what holds on every branch</span>
+<span style="font-size: 14px; line-height: 21px; color: #D9DCE2"><b style="color: #FFFFFF">Law:</b> <span style="font-family: 'JetBrains Mono', monospace">Interp.Powers</span>, three equations.</span>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; line-height: 21px">
+<span style="font-family: 'JetBrains Mono', monospace; color: #9EC1F5">same-base</span><span style="font-family: 'JetBrains Mono', monospace">x<sup>p</sup> · x<sup>q</sup> = x<sup>p+q</sup></span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #9EC1F5">int-pow</span><span><span style="font-family: 'JetBrains Mono', monospace">x<sup>n</sup></span> evaluated for a nonzero integer x, or n = 0</span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #9EC1F5">pow-log</span><span style="font-family: 'JetBrains Mono', monospace">x<sup>log<sub style="font-size: 0.8em">x</sub> y</sup> = y</span>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #23262E; border: 1px solid #3A3E48; border-radius: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9BDC6">A LOGGED RUN · simplify (a · a · a), as the playground prints it</span>
+<div style="display: grid; grid-template-columns: 22px 96px 120px 1fr; gap: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 22px">
+<span style="color: #7D828C">#</span><span style="color: #7D828C">rule</span><span style="color: #7D828C">path</span><span style="color: #7D828C">subterm before ↦ after</span>
+<span style="color: #7D828C">1</span><span style="color: #9EC1F5">same-base</span><span>[left]</span><span>(−1)^(1/2) · (−1)^(1/2) ↦ (−1)^(1/2 + 1/2)</span>
+<span style="color: #7D828C">2</span><span style="color: #9EC1F5">fraction</span><span>[left, right]</span><span>1/2 + 1/2 ↦ 1</span>
+<span style="color: #7D828C">3</span><span style="color: #9EC1F5">int-pow</span><span>[left]</span><span>(−1)^1 ↦ −1</span>
+</div>
+<span style="font-size: 14px; line-height: 21px; color: #D9DCE2">Result <span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">(−1) · (−1)^(1/2)</span>. The auditor replays the log against the rules and accepts it; nothing here decreed i<sup>2</sup> = −1.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #23262E; border: 1px dashed #7D828C; border-radius: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #F2A660">NOT APPLIED · EACH WOULD BE ITS OWN QUOTIENT</span>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 14px; line-height: 21px; color: #D9DCE2">
+<span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">(x<sup>p</sup>)<sup>q</sup> = x<sup>pq</sup></span><span>fails across branches; would make 1<sup>b/2</sup> = a</span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">x<sup>p</sup> y<sup>p</sup> = (xy)<sup>p</sup></span><span>fails across branches</span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">0<sup>q</sup> = 0</span><span>absorbing zero; would close c</span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">a · c = c · a</span><span>products commute</span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">a(x + y)</span><span>products distribute</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">ONE COMBINE, FIVE RULES, ONE PROOF</span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46">A <b style="color: #15171C">combine</b> says when two operands of one + or · merge. It gets a rule at the root, two across associativity and, for + only, two around commutativity, so operands meet anywhere in a sum.</span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46">Keeping the value and shrinking the weight are proved once, for every combine: a new combine proves only its merge of two operands, and its other rules inherit the proofs.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #555A63">Combine.allRules_sound · allRules_shrink</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">A MODEL · THE LAWS ARE NOT EMPTY</span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46">Read in ℂ with <span style="font-family: 'JetBrains Mono', monospace">x<sup>e</sup> = exp(e · L x)</span> and <span style="font-family: 'JetBrains Mono', monospace">log<sub style="font-size: 0.68em">x</sub> y = L y / L x</span>, where L is the principal log except <b style="color: #15171C">L 1 = 2πi</b>: 1 is a full turn.</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 21px">
+<span>a = i</span><span>b = 1/2</span><span>j = −1</span><span>c<sup>3</sup> = e</span>
+</div>
+<span style="font-size: 14px; line-height: 21px; color: #8A4208">0<sup>e</sup> reads as exp(e) there: a witness that the laws are consistent, not the meaning of c. That needs the zero-scale reading Z = p · 0<sup>q</sup>.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #555A63">PROVED</span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46"><b style="color: #15171C">simplify keeps the value</b> in every reading that satisfies the three law sets. <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #555A63">eval_simplify</span></span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46"><b style="color: #15171C">It stops only where no rule applies.</b> <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #555A63">simplify_normal</span></span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46"><b style="color: #15171C">The turn model satisfies every law.</b> <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #555A63">turn_fractions · turn_powers</span></span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46">Axioms: only propext, Quot.sound, Classical.choice.</span>
+</div>
+
+</div>
+
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #15171C; color: #F6F5F1; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9BDC6">DESIGN YOUR OWN · CottLean/IR/Playground.lean</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 16px; line-height: 24px; color: #FFFFFF">lake env lean CottLean/IR/Playground.lean</span>
+<span style="font-size: 15px; line-height: 23px; color: #D9DCE2">Name generators: any base, any exponent, any logarithm, as <span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">[("a", i), ("c", c)]</span>. <span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">table d n</span> prints every product up to length n with its result, in your names; <span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">elements</span>, <span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">bases</span> and <span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">growth</span> count what it spans; a step log shows each rule, path, before and after.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 24px; background: #FFFFFF; border: 1px solid #DAD7CE; border-radius: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #8A4208">NOT YET</span>
+<span style="font-size: 15px; line-height: 23px; color: #3A3E46">A zero-scale reading as a model · the optional quotient passes above · confluence · lowering terms into C, SD and Q.</span>
+<span style="font-size: 14px; line-height: 21px; color: #555A63">The earlier canvas, COTT types, shows the i/j consolidation this replaces.</span>
+</div>
+</div>
+
+</div>
+</body>
+</html>
