@@ -107,9 +107,9 @@ Rules:
 | Endpoint ±0 | the pair-level shadow of ±ε | keeps sign, drops rate |
 
 - Multiplying by an exact zero is an explicit conversion (exact zero → ε) written in the term, so a·(b − b) and ab − ab are visibly different terms.
-- Distributivity is a typed lemma: a·(b + c) = ab + ac whenever b + c is not an exact zero.
+- Distributivity is a typed lemma: a·(b + c) = ab + ac whenever none of b, c and b + c is an exact zero. **Proved (Lean, `Zero.lean`).** The weaker condition first stated here, b + c not an exact zero, is not enough: with an exact-zero summand, a·(0 + c) = ac but a·0 + a·c = ac + εa.
 - The guards become types: denominators are residuals or nonzero values, so (0, 0) is unrepresentable.
-- Open design choice: whether a cancellation between residuals (εa − εa) returns a plain exact zero, forgetting the order, or a zero tagged with order k that converts to ε^(k+1) when multiplied.
+- Open design choice: whether a cancellation between residuals (εa − εa) returns a plain exact zero, forgetting the order, or a zero tagged with order k that converts to ε^(k+1) when multiplied. `Zero.lean` takes the first and proves the order is forgotten; the second is not yet modelled.
 
 No normalization rule is needed: (0, 0) cannot be constructed, given two guards. Division is total (x/0 = xω gives (x, ε), not an exact (x, 0)), and exact endpoint seeds either take ε form (ω = (1, ε)) or live in their own type outside field multiplication.
 
@@ -659,8 +659,8 @@ These checks are cheap and could invalidate the theory before any formal work. T
 - [x] The invariant t = trace²/det is well defined on the projective quotient, and the four classes partition invertible matrices, including loxodromic via det < 0. *Done, `MotionClass.lean`,* over Gaussian integers, with the null cone and the 0/0 hole kept apart.
 - [ ] The tessarine algebra with m² = k: exactly four square roots, and the e₊/e₋ split sends k to (i, −i). *Partly done, `MotionClass.lean`:* the e₊/e₋ components are the eigenvalues of every tessarine on complex pairs, and every square root of k is a quarter-turn on points. "Exactly four" is not yet proved.
 - [ ] The ε layer: f(x + ε) = f(x) + f′(x)·ε for polynomial f, and (a + bε)² = k forces b = 0.
-- [ ] Free-variable arithmetic (ε, ω = 1/ε, ⊥) is associative, multiplication on values aεᵏ is a group, and with the two guards no operation constructs (0, 0).
-- [ ] Define exact zero, residual and endpoint as separate types with an explicit exact-zero → ε conversion, and prove distributivity under the hypothesis that b + c is not an exact zero.
+- [ ] Free-variable arithmetic (ε, ω = 1/ε, ⊥) is associative, multiplication on values aεᵏ is a group, and with the two guards no operation constructs (0, 0). *Done for one ε, `Zero.lean`:* values are rational functions in ε, so the arithmetic is a field's. Multiplication holds an exact zero as ε, is associative and commutative, and gives every value an inverse, the exact zero included (its inverse is ω). Nothing is divided by 0. Open: ⊥, which needs a second, independent ε.
+- [ ] Define exact zero, residual and endpoint as separate types with an explicit exact-zero → ε conversion, and prove distributivity under the hypothesis that b + c is not an exact zero. *Partly done, `Zero.lean`:* the conversion is the map `held` (0 ↦ ε) that multiplication and division apply, not yet separate types. Distributivity holds when none of b, c, b + c is an exact zero, and fails under the stated hypothesis alone. Endpoints (the shadow to ±0, ±∞) are not yet modelled.
 
 ### Engine prototypes
 

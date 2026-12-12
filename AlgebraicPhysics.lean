@@ -4,3 +4,4 @@ import AlgebraicPhysics.Vertex
 import AlgebraicPhysics.SpinSign
 import AlgebraicPhysics.FullTurn
 import AlgebraicPhysics.MotionClass
+import AlgebraicPhysics.Zero
