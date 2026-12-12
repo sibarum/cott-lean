@@ -81,6 +81,7 @@ import CottLean.Physics.Triality
 import CottLean.Physics.Center
 import CottLean.Physics.SpinSign
 import CottLean.Physics.FullTurn
+import CottLean.Physics.MotionClass
 import CottLean.Physics.Vertex
 import CottLean.Float.Basic
 import CottLean.Float.Residue
