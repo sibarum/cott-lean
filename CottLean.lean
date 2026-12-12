@@ -80,6 +80,7 @@ import CottLean.Nested.Compare
 import CottLean.Physics.Triality
 import CottLean.Physics.Center
 import CottLean.Physics.SpinSign
+import CottLean.Physics.FullTurn
 import CottLean.Physics.Vertex
 import CottLean.Float.Basic
 import CottLean.Float.Residue
