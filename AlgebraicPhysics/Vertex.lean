@@ -1,4 +1,4 @@
-import CottLean.Physics.Center
+import AlgebraicPhysics.Center
 
 /-!
 # Vertices that cannot violate the ℤ₆ quotient
@@ -15,7 +15,9 @@ gives a vertex again (`glue`), so every diagram built from vertices is neutral t
 ℤ₆ accepts and the full hypercharge rejects.
 -/
 
-namespace T
+namespace AlgebraicPhysics
+
+open T
 
 /-- A center charge: the exponent of `1` in the Eisenstein unit group. -/
 abbrev Charge := ZMod 6
@@ -79,4 +81,4 @@ but its hypercharges sum to `(−1 + 3 + 4)/6 = 1`, not `0`. -/
 theorem center_too_weak :
     ([-cQ, cH, cU] : List Charge).sum = 0 ∧ (-1 + 3 + 4 : ℤ) ≠ 0 := by decide
 
-end T
+end AlgebraicPhysics

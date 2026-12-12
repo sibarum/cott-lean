@@ -1,4 +1,4 @@
-import CottLean.Physics.Center
+import AlgebraicPhysics.Center
 
 /-!
 # The ℤ₂ of the Eisenstein ℤ₆ as fermion parity, through 3(B − L)
@@ -20,7 +20,9 @@ The results:
   for a fermion and `0` for a boson.
 -/
 
-namespace T
+namespace AlgebraicPhysics
+
+open T
 
 /-- A field with the `Center.lean` columns (`6Y`, doublet-ness `d`, triality `t`), plus
 `3(B − L)` and fermion parity `f` (1 = fermion). -/
@@ -72,4 +74,4 @@ theorem h1'_units :
 /-- The mod-(1 − ω) reduction of the unit reads fermion parity as a sign. -/
 theorem tri_unitBL : ∀ f ∈ smBL, tri (unitBL f) = (if f.f = 1 then -1 else 1) := by decide
 
-end T
+end AlgebraicPhysics

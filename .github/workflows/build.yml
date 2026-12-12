@@ -14,7 +14,7 @@ jobs:
       # Installs the toolchain in lean-toolchain, fetches Mathlib's prebuilt files, and runs `lake build`.
       - uses: leanprover/lean-action@v1
 
-      # Fails if any declaration in any CottLean module uses an axiom other than
+      # Fails if any declaration in CottLean or an experiment library uses an axiom other than
       # propext, Classical.choice and Quot.sound. `sorry` and `native_decide` both would.
       - name: Every declaration uses only the standard axioms
         run: lake env lean AxiomCheck.lean

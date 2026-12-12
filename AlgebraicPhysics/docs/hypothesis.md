@@ -13,7 +13,7 @@ Status labels used throughout:
 - **Established**: standard mathematics or physics, with a named source.
 - **Derived here**: worked out in the founding conversation and checked by hand or by computation, not yet in Lean.
 - **Hypothesis**: a conjecture to test. Each one has a test in Section 11.
-- **Proved (Lean)**: checked in cott-lean, with the file named. Everything so far is in `CottLean/Physics/`.
+- **Proved (Lean)**: checked in cott-lean, with the file named. Everything so far is in the `AlgebraicPhysics` library.
 
 Framing: this is a low-level simulation of physics using mathematics. It makes no ontological claim. Where a match to physics looks striking, it stays a hypothesis until a theorem forces it without the target being put in by hand.
 

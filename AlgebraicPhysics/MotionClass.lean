@@ -54,7 +54,7 @@ layer fixes `±1`: it is one axis, and the class on points reads only `z₊ / z�
 
 open Matrix
 
-namespace Motion
+namespace AlgebraicPhysics.Motion
 
 /-- The Gaussian `i`. -/
 def gi : GaussianInt := ⟨0, 1⟩
@@ -285,4 +285,4 @@ theorem lox_witness : classify (inv (mat lox)).1 (inv (mat lox)).2 = .loxodromic
 
 end Tess
 
-end Motion
+end AlgebraicPhysics.Motion

@@ -1,6 +1,6 @@
 import CottLean.T.Spin
 import CottLean.T.Fraction
-import CottLean.Physics.SpinSign
+import AlgebraicPhysics.SpinSign
 
 /-!
 # A full turn on pairs: `+1` under the vector law, `−1` under the spinor law
@@ -35,13 +35,15 @@ the scale is 1; for other pairs it is `N(r)` under the spinor law and `N(r)²` u
 
 **Step 2, on the shared-pairs reading.** `−1` is one map in every product channel
 (`qtimes_negOne`): every `qtimes a b` sends `(_0, x)` to `−x`. So the Eisenstein cube
-`1³ = _0` (`Center.one_sq_cube`) is not only the same symbol as `fullTurn` but the same map on
+`1³ = _0` (`one_sq_cube`) is not only the same symbol as `fullTurn` but the same map on
 pairs (`eis_cube_acts_as_fullTurn`). This fixes one embedding, separate channels `⊗` and `eis`
 on the same pairs; the tessarine and `ℤ[ζ₁₂]` embeddings are not treated. It is automatic, not
 evidence: `−1` is the only nontrivial scalar unit, so any channel's `−1` would agree.
 -/
 
-namespace T
+namespace AlgebraicPhysics
+
+open T
 
 /-! ## The two laws -/
 
@@ -149,4 +151,4 @@ theorem eis_cube_eq_fullTurn : eisPow «1» 3 = fullTurn := by decide
 theorem eis_cube_acts_as_fullTurn (x : T) : eis (eisPow «1» 3) x = spinorAct fullTurn x := by
   rw [eis_cube_eq_fullTurn, fullTurn_eq, eis, qtimes_negOne, ← fullTurn_eq, spinorAct_fullTurn]
 
-end T
+end AlgebraicPhysics

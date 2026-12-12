@@ -1,4 +1,4 @@
-import CottLean.Physics.Triality
+import AlgebraicPhysics.Triality
 import Mathlib.Tactic.IntervalCases
 
 /-!
@@ -13,7 +13,9 @@ SU(2)'s center is taken from the Standard Model. The table at the bottom checks 
 encoding is consistent with the known fields. It predicts nothing.
 -/
 
-namespace T
+namespace AlgebraicPhysics
+
+open T
 
 
 /-! ## Which products respect the mod-(1 − ω) reduction -/
@@ -87,4 +89,4 @@ def sm : List Field :=
 for every field in the table: the ℤ₆ quotient, as a statement about T's unit group. -/
 theorem sm_consistent : ∀ f ∈ sm, f.y6 % 2 = f.d ∧ f.y6 % 3 = f.t := by decide
 
-end T
+end AlgebraicPhysics

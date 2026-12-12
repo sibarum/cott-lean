@@ -10,7 +10,9 @@ import Mathlib.Tactic.Linarith
 Imports the product and unit from `T`, and adds the Eisenstein product and triality.
 -/
 
-namespace T
+namespace AlgebraicPhysics
+
+open T
 
 /-- Eisenstein product, `ω² = −1 − ω`. -/
 def eis := qtimes (-1) (-1)
@@ -78,4 +80,4 @@ theorem lightlike_probe_iff (u : T) (hl : u.q ^ 2 - u.p ^ 2 = 0) :
       rw [hp, hq] at this; revert this; decide
   · rintro ⟨he, hp⟩; exact ⟨hp, he ▸ hp⟩
 
-end T
+end AlgebraicPhysics
