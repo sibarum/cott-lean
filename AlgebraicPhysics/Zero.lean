@@ -1,4 +1,5 @@
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.FieldTheory.RatFunc.Degree
 
 /-!
 # The zero layer: a free `ε`, `ω = 1/ε`, and a zero that is multiplied
@@ -35,8 +36,21 @@ mul x y = held x · held y        div x y = held x / held y        held 0 = ε
   is the exact zero, and it multiplies like any exact zero, as `ε`; a zero that kept its order would
   act as `ε³` (`cancel_forgets_order`).
 
-`⊥ = ε₁/ε₂` needs two independent zeros, so a second variable; it is not modelled here. With one `ε`,
-`0/0 = 1`: one zero divided by itself.
+* **0/0 is a ratio of coefficients.** Every multiplied zero is the one `ε`, so `(a·0)/(b·0) = a/b` and
+  `0/0 = 1` (`div_mul_zero_mul_zero`). No further variable is needed.
+
+## Orders
+
+`ord x` is the power of `ε` a nonzero value starts at: `ord ε = 1`, `ord ω = −1`, `ord 1 = 0`. Values
+are ranked by it, `… ω² ≫ ω ≫ 1 ≫ ε ≫ ε² ≫ …`:
+
+* `ord_mul`: orders add under multiplication, so `1/0` and `0/1` sit at the same order with opposite
+  signs, because `ε·ω = 1`. Each multiplied zero adds one order (`ord_mul_zero`).
+* `ord_add_ge`: in a sum the order is at least the lower of the two, and `ord_add_of_lt`: if the
+  orders differ, the lower order wins. So `ε² + ε³` has order 2 (`ord_eps_sq_add_eps_cube`).
+
+`ε` is Mathlib's `X⁻¹` in `RatFunc ℚ`, so that `ord` is the negated degree at infinity
+(`RatFunc.intDegree`).
 -/
 
 namespace AlgebraicPhysics.Zero
@@ -46,13 +60,13 @@ open RatFunc
 /-- Values: rational functions in the free infinitesimal. -/
 abbrev V := RatFunc ℚ
 
-/-- The free infinitesimal. -/
-noncomputable def ε : V := RatFunc.X
+/-- The free infinitesimal. It is `X⁻¹`, so that its order is the negated degree at infinity. -/
+noncomputable def ε : V := RatFunc.X⁻¹
 
 /-- The free infinity, `1/ε`. -/
 noncomputable def ω : V := ε⁻¹
 
-theorem ε_ne_zero : ε ≠ 0 := RatFunc.X_ne_zero
+theorem ε_ne_zero : ε ≠ 0 := inv_ne_zero RatFunc.X_ne_zero
 
 theorem ω_ne_zero : ω ≠ 0 := inv_ne_zero ε_ne_zero
 
@@ -117,7 +131,7 @@ theorem one_div_one_div_zero : div 1 (div 1 0) = ε := by
   rw [div_zero_right one_ne_zero, one_mul, div, held_of_ne one_ne_zero, held_of_ne ω_ne_zero, ω,
     one_div, inv_inv]
 
-/-- One zero divided by itself: with a single `ε` there is no `⊥`. -/
+/-- One zero divided by itself. -/
 theorem div_zero_zero : div 0 0 = 1 := by rw [div, held_zero, div_self ε_ne_zero]
 
 /-! ## The product -/
@@ -172,5 +186,63 @@ as `ε`, so `(ε² − ε²)·ε = ε²`. A zero tagged with its order would giv
 theorem cancel_forgets_order (x : V) : mul (ε ^ 2 - ε ^ 2) x = mul 0 x ∧ mul (ε ^ 2 - ε ^ 2) ε = ε ^ 2 := by
   rw [sub_self]
   exact ⟨rfl, by rw [mul, held_zero, held_of_ne ε_ne_zero, sq]⟩
+
+/-- A ratio of zeros is the ratio of their coefficients. -/
+theorem div_mul_zero_mul_zero {a b : V} (ha : a ≠ 0) (hb : b ≠ 0) : div (mul a 0) (mul b 0) = a / b := by
+  rw [mul_zero_right ha, mul_zero_right hb, div, held_of_ne (mul_ne_zero ε_ne_zero ha),
+    held_of_ne (mul_ne_zero ε_ne_zero hb)]
+  field_simp [ε_ne_zero]
+
+/-! ## Orders -/
+
+/-- The order of a value: the power of `ε` it starts at. -/
+noncomputable def ord (x : V) : ℤ := -RatFunc.intDegree x
+
+theorem ord_ε : ord ε = 1 := by
+  simp [ord, ε, RatFunc.intDegree_inv, RatFunc.intDegree_X]
+
+theorem ord_ω : ord ω = -1 := by
+  simp [ord, ω, ε, RatFunc.intDegree_X]
+
+theorem ord_one : ord 1 = 0 := by simp [ord, RatFunc.intDegree_one]
+
+/-- Orders add under multiplication. -/
+theorem ord_mul {x y : V} (hx : x ≠ 0) (hy : y ≠ 0) : ord (x * y) = ord x + ord y := by
+  simp only [ord, RatFunc.intDegree_mul hx hy]; ring
+
+theorem ord_ε_pow (n : ℕ) : ord (ε ^ n) = n := by
+  induction n with
+  | zero => simp [ord_one]
+  | succ n ih =>
+    rw [pow_succ, ord_mul (pow_ne_zero n ε_ne_zero) ε_ne_zero, ih, ord_ε]; push_cast; ring
+
+/-- Each multiplied zero adds one order. -/
+theorem ord_mul_zero {a : V} (ha : a ≠ 0) : ord (mul a 0) = ord a + 1 := by
+  rw [mul_zero_right ha, ord_mul ε_ne_zero ha, ord_ε]; ring
+
+theorem ord_held_mul (x y : V) : ord (mul x y) = ord (held x) + ord (held y) :=
+  ord_mul (held_ne_zero x) (held_ne_zero y)
+
+/-- In a sum the order is at least the lower of the two. -/
+theorem ord_add_ge {x y : V} (hy : y ≠ 0) (hxy : x + y ≠ 0) : min (ord x) (ord y) ≤ ord (x + y) := by
+  have := RatFunc.intDegree_add_le hy hxy
+  simp only [ord]; omega
+
+/-- If the orders differ, the lower order wins. -/
+theorem ord_add_of_lt {x y : V} (hx : x ≠ 0) (hy : y ≠ 0) (h : ord x < ord y) : ord (x + y) = ord x := by
+  have hxy : x + y ≠ 0 := by
+    intro h0
+    have : y = -x := by linear_combination h0
+    rw [this, ord, ord, RatFunc.intDegree_neg] at h
+    exact lt_irrefl _ h
+  have h1 := RatFunc.intDegree_add_le hy hxy
+  have h2 := RatFunc.intDegree_add_le (neg_ne_zero.mpr hy) (by simpa using hx : x + y + -y ≠ 0)
+  simp only [add_neg_cancel_right, RatFunc.intDegree_neg] at h2
+  simp only [ord] at h ⊢; omega
+
+/-- `ε² ≫ ε³`: their sum has the order of `ε²`. -/
+theorem ord_eps_sq_add_eps_cube : ord (ε ^ 2 + ε ^ 3) = 2 := by
+  rw [ord_add_of_lt (pow_ne_zero 2 ε_ne_zero) (pow_ne_zero 3 ε_ne_zero) (by rw [ord_ε_pow, ord_ε_pow]; norm_num),
+    ord_ε_pow]; rfl
 
 end AlgebraicPhysics.Zero

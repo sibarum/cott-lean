@@ -26,11 +26,16 @@ Last change 2026-12-12.
   a quarter turn on points, though it grows on pairs.
 * **Proved:** the zero layer with one free `ε` and `ω = 1/ε`. A multiplied exact zero is held as `ε`,
   every value has an inverse, and the document's table and rules hold. Distributivity needs none of
-  `b`, `c`, `b + c` to be an exact zero, which is stronger than the document first said.
+  `b`, `c`, `b + c` to be an exact zero, which is stronger than the document first said. Values are
+  ranked by order, the power of `ε`: orders add under multiplication and the lower order wins in a sum.
+  `0/0` is a ratio of coefficients, `(a·0)/(b·0) = a/b`.
+* **Decided (2026-12-12):** one `ε` and plain orders. The document's `⊥ = ε₁/ε₂` is dropped, since nothing
+  produces a second, independent `ε`, and higher derivatives come from higher orders of the one `ε`.
+  A quarter turn changes direction, not order.
 * **Open:** where `3(B − L)` comes from in the pairs. The tessarine and `ℤ[ζ₁₂]` embeddings of the
-  Eisenstein layer. "Exactly four square roots of `k`". `⊥`, which needs a second `ε`. Zeros that keep
-  their order through a cancellation. Endpoints as shadows. Every engine prototype. The test plan is
-  Section 11 of the hypothesis.
+  Eisenstein layer. "Exactly four square roots of `k`". Zeros that keep their order through a
+  cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
+  test plan is Section 11 of the hypothesis.
 
 ## From CottLean
 
@@ -39,8 +44,8 @@ Last change 2026-12-12.
 directly; it does not yet link its tessarines to `CottLean`'s bicomplex `CC`.
 
 **Where it departs:** the zero layer (`Zero.lean`). Here `ε` is free and invertible, `ω = 1/ε`, a
-multiplied exact zero is `ε`, and one zero divided by itself is `1`; the document's `⊥ = ε₁/ε₂`, which does
-not absorb, is still to come. In `CottLean`'s `Q`, `ε = 0/1` has no inverse and `0/0` absorbs. That
+multiplied exact zero is `ε`, and a ratio of zeros is a ratio of coefficients, `0/0 = 1` among them.
+In `CottLean`'s `Q`, `ε = 0/1` has no inverse and `0/0` absorbs. That
 departure is the reason this is an experiment: it is formalized here, in this namespace, and never in
 `CottLean`. `Zero.lean` imports nothing from `CottLean`; its `ε` is closest to the atom IR's `0^1`,
 whose power pass already gives `0^1 · 0^(−1) = 1`.
@@ -55,7 +60,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `SpinSign.lean` | H1′ Step 3: the isospin sign is not fermion parity (`u_R`, `d_R`, `e_R`, `ν_R` and the Higgs break it), while `3(B − L)` is triality mod 3 and fermion parity mod 2 on every field; on pairs, the unit `1^(3(B − L))` squares to `ω^t` and cubes to `_0` exactly for fermions. Input checked for consistency, not derived |
 | `FullTurn.lean` | H1′ Steps 1 and 2: a full turn under the spinor law `x ↦ r ⊗ x` gives `−x`, and under the vector law `v ↦ (r ⊗ r) ⊗ v` gives `v`, and on points both are the identity; four quarter turns give `−4·x` and `16·v`; `−1` is one map in every product channel, so `1³` is the spinor full turn on pairs |
 | `MotionClass.lean` | `(trace², det)` kept as a pair, whose class (hole, null cone, elliptic, parabolic, hyperbolic, loxodromic) does not change under any nonzero scaling and matches the ranges of `t` on real matrices; the tessarines on complex pairs form one commuting family fixing `±1`; every square root of a nonzero multiple of `j` is a quarter turn on points (`t = 2`); `2 + i + k` is loxodromic |
-| `Zero.lean` | the zero layer: values are rational functions in a free `ε`, `ω = 1/ε`; addition is exact, and multiplication and division hold an exact zero as `ε`; the document's table, `(a·0)/0 = a`, `0·0 = ε²`, `1/(1/0) = ε`, every value invertible; distributivity when no exact zero is multiplied, and not with an exact-zero summand; a cancellation between residuals forgets its order |
+| `Zero.lean` | the zero layer: values are rational functions in a free `ε`, `ω = 1/ε`; addition is exact, and multiplication and division hold an exact zero as `ε`; the document's table, `(a·0)/0 = a`, `0·0 = ε²`, `1/(1/0) = ε`, every value invertible, `(a·0)/(b·0) = a/b`; distributivity when no exact zero is multiplied, and not with an exact-zero summand; a cancellation between residuals forgets its order; orders (powers of `ε`) add under multiplication and the lower wins in a sum, so `ε² + ε³` has order 2 |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
 ## Building

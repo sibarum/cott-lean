@@ -82,13 +82,15 @@ With ω free, associativity holds: (ω + ω) + 1 = 2ω + 1 = ω + (ω + 1). Unli
 
 ### Zero, infinity and the indeterminate
 
-Three free variables record what each degenerate value would lose:
+One free variable, ε, and its inverse record what each degenerate value would lose:
 
 | Degenerate value | Free variable | What it records |
 | --- | --- | --- |
 | 0 | ε | rate of vanishing |
 | ∞ | ω = 1/ε | rate of growth |
-| 0/0 | ⊥ = ε₁/ε₂ | relative rate of two independent zeros |
+| 0/0 | none needed | a ratio of zeros, carried by their coefficients: (a·0)/(b·0) = a/b |
+
+Values are ranked by **order**, the power of ε: … ω² ≫ ω ≫ 1 ≫ ε ≫ ε² ≫ …. Orders add under multiplication, and in a sum the lowest order wins, so ε² + ε³ has order 2. 1/0 and 0/1 are at the same order with opposite signs (−1 and +1), because ε·ω = 1. **Proved (Lean, `Zero.lean`).**
 
 Rules:
 
@@ -96,7 +98,7 @@ Rules:
 - **Multiplicative zero acts as ε.** a·0 = εa, a/0 = aω, so (a·0)/0 = a, 0·ω = 1 and εⁿ·ωⁿ = 1. Each zero factor adds one order (0·0 = ε²). Values aεᵏ form a group under multiplication.
 - **First-order pairs keep the rate.** (0, q) is ε/q and (p, 0) is p/ε, so (0, 3)·(5, 0) = 5/3 and (0, 1)·(1, 0) = 1. Chains of products need explicit powers of ε in the entries, because literal zeros cannot record the order.
 - **Zeros keep direction.** A zero coefficient on a unit keeps the unit: 0i·2j = 2εk.
-- **⊥ arises only where two independent zeros meet,** and stays a free variable rather than absorbing. This is the blow-up of the origin: the point (0, 0), fixed by every scaling, is replaced by the line of directions of approach.
+- **0/0 needs no variable of its own.** Every multiplied zero is the same ε, so zeros reached by different routes differ only in their coefficients, and their ratio is the ratio of those: (a·0)/(b·0) = a/b, and 0/0 = 1. The direction of approach that a blow-up of the origin would record is already in the coefficients. An earlier draft had a free ⊥ = ε₁/ε₂ for two independent zeros; nothing in the algebra produces a second, independent ε, so it is dropped.
 
 **Zero as explicit types.** The rules above give zero more than one role, so each role gets its own type rather than a contextual reading:
 
@@ -283,7 +285,7 @@ With ε commuting with i and j, the algebra is 8-dimensional, with basis 1, i, j
 - **Generators.** εi, εj, εk and ε are the infinitesimal rotation, boost, k-rotation and scaling. Elements 1 + εX are infinitesimal transformations, so the ε layer holds the Lie algebra (tangent space) of the tessarine layer.
 - **Structure.** The ε-elements form an ideal (the radical). Dividing it out returns the tessarines.
 - **Effect on m.** No new square roots of k appear: (a + bε)² = a² + 2ab·ε = k forces b = 0. Nearby targets have nearby roots: k + εc has square root m + εc/(2m). And e^(θ(m + nε)) = e^(θm)·(1 + θnε).
-- **Extensions.** ε^(n+1) = 0 gives derivatives up to order n. Several independent nilsquare units give partial derivatives (hyper-dual numbers). Smooth infinitesimal analysis (Kock–Lawvere axiom) is the theory built on this.
+- **Extensions.** ε^(n+1) = 0 gives derivatives up to order n; with ε free, every order is kept and the nth derivative is the coefficient of εⁿ (times n!). Higher derivatives come from higher orders of the one ε, not from further independent units. Smooth infinitesimal analysis (Kock–Lawvere axiom) is the theory built on the truncated case.
 
 ### Towers
 
@@ -437,7 +439,7 @@ The engine's state is a motion element of the unit algebra; its ε part carries 
 ### A primitive process, not an approximation
 
 - **The engine is the process.** Steps (transformations applied in order) are primitive, and time is the residual they accumulate. There is no underlying continuous time that the steps approximate: real numbers are not real.
-- **Arithmetic is exact.** Pairs over the integers or rationals, with ε, ω and ⊥ as formal variables. There is no rounding, so floating-point error and shadowing arguments do not apply. The cost to watch is growth in denominators and ε-orders over long runs.
+- **Arithmetic is exact.** Pairs over the integers or rationals, with ε (and ω = 1/ε) as a formal variable. There is no rounding, so floating-point error and shadowing arguments do not apply. The cost to watch is growth in denominators and ε-orders over long runs.
 - **Step strength is physics.** What can vary is the size of each transformation (the ε in e^(εX)), and it is part of the model, not a numerical knob. The KAM picture describes regimes of step strength, not approximation error.
 - **Shortcuts are out of scope.** Order of application is a flat loop with no generally applicable shortcuts (a general shortcut would solve the halting problem). A safe shortcut needs a proof that it equals stepping, which means dependent types; any such proofs live in Lean as separate lemmas.
 - **Conventional use.** When the algebra is used to approximate a continuous model, standard practice applies: symplectic integrators, and Sundman or Poincaré time transformations to adapt the step without breaking symplecticity. That is a separate mode, not the engine.
@@ -484,16 +486,15 @@ Two Möbius maps other than the identity commute exactly when they have the same
 | Dual, through its units 1 + n·g | x ↦ x + n | ∞ (double) |
 | Tessarines u + v·j, on complex pairs | \[u v; v u\] | ±1 (proved, `MotionClass.lean`) |
 
-- **Commutative by construction:** the scalars (ε, ω, ⊥), the unit algebra, and everything within one ring or one axis.
+- **Commutative by construction:** the scalars (ε, ω), the unit algebra, and everything within one ring or one axis.
 - **Non-commutative:** composing transformations with different fixed points, whether across channels (⊗ then eis) or across motions (a rotation about ±i then the Fibonacci step about φ and ψ).
 - **Not a source in the engine:** Clifford's derivation (v² = |v|²) explains anticommutation but is not a mechanism the engine uses.
 - **Consequences.** The golden step and the mediant quarter-turn share the axis ±i, so they commute and leave no residual. A nonzero residual ε²·\[X, Y\], and so time in this framework, needs at least two distinct axes. The two-channel answer to color placement (Section 11) works because ⊗ and eis have different axes.
 
 ### Speculative notes (not load-bearing)
 
-- Each independent 0/0 adds a free ⊥ that nothing cancels, so the count of unresolved ratios only grows while ε and ω stay reversible. That makes it a candidate monotone quantity. Caveats: resolving a ratio lowers the count, and a count is not yet thermodynamic entropy.
-- As an ontology, ⊥ would be a hidden variable. If no observable depends on it, it is a gauge freedom; if outcomes depend on it, Bell's theorem requires it to be nonlocal or contextual.
-- Phase analogy: a hydrogen atom in a definite energy state carries no record of its age. Its overall phase e^(−iEt/ħ) grows but is unobservable, while relative phases between levels are measurable (atomic clocks, the 1.42 GHz hydrogen maser). Candidate rule: no observable depends on a single ⊥, only on relations between ⊥'s.
+- Phase analogy: a hydrogen atom in a definite energy state carries no record of its age. Its overall phase e^(−iEt/ħ) grows but is unobservable, while relative phases between levels are measurable (atomic clocks, the 1.42 GHz hydrogen maser). Candidate rule: no observable depends on an overall phase, only on relative phases.
+- Two notes in an earlier draft rested on a free ⊥ (a count of unresolved 0/0's as a candidate monotone quantity, and ⊥ as a hidden variable). They were dropped with ⊥ (Section 2).
 
 ## Problem statement: electromagnetism
 
@@ -593,7 +594,7 @@ Most individual pieces are established; the engine's distinct content is the ass
 | Projective geometry, homogeneous coordinates | pairs up to scale; points at infinity | never quotients; arithmetic runs on representatives; signed endpoints ±0, ±∞ |
 | Cayley / Weierstrass half-angle substitution | rational coordinates on the circle; rotations as Möbius maps | p/q = tan θ, not tan(θ/2); the lost bit is kept in the pair's sign |
 | Stern–Brocot tree, Farey sequences | the mediant; unimodular neighbors | four seeds around the full circle instead of one quadrant |
-| Wheels (Carlström) | total division keeping ∞ | ⊥ = ε₁/ε₂ stays a free variable (a blow-up) instead of absorbing; ω = 1/ε is free |
+| Wheels (Carlström) | total division keeping ∞ | 0/0 is the ratio of its zeros' coefficients, (a·0)/(b·0) = a/b, instead of absorbing; ω = 1/ε is free |
 | Meadows (Bergstra and Tucker) | total division | a/0 = aω instead of 0, and a multiplicative zero acts as ε, so multiplication stays reversible |
 | Möbius classification | elliptic, parabolic, hyperbolic, loxodromic | one invariant t = trace²/det; loxodromic reached with real matrices via det < 0 |
 | Split-quaternions (coquaternions) | real 2×2 matrices, norm = det | classification read from vector type plus norm sign; null cone handled unquotiented |
@@ -614,10 +615,10 @@ Each row is a quotient that standard treatments assume silently and the engine r
 | Assumed quotient | Replaced by | What it bought | What it cost |
 | --- | --- | --- | --- |
 | ω as the single projective point | free ω = 1/ε | associativity; determinate products | none found |
-| 0/0 → 0/1 normalization | free ⊥ plus two guards | commutes with Möbius maps; no special case | type-level guards |
+| 0/0 → 0/1 normalization | zeros held as ε, so 0/0 is a ratio of coefficients | commutes with Möbius maps; no special case | multiplication cannot tell 0 from ε |
 | ε² = 0 | free ε | commutators at second order; order tracking | infinite series, truncated by choice |
 | x·0 = 0 | multiplicative zero acts as ε | reversible multiplication | distributivity at exact cancellations |
-| ⊥ absorbing | ⊥ as a free ratio | direction-of-approach data (a blow-up) | more free variables |
+| 0/0 absorbing | (a·0)/(b·0) = a/b, from the one ε | direction-of-approach data, with no further variable | none found; a free ⊥ = ε₁/ε₂ was considered and dropped, since nothing produces a second, independent ε |
 | commutativity | composition order kept | phase residuals, the candidate for time | bracketing discipline |
 | the reals as completed digit strings | values as closures of operations | the algebraic / transcendental split as finite versus counter-driven processes | transcendental values never finish |
 | angles as state | pairs (tangents) as state | exact rotations; no branch cuts or poles | angles only as readouts |
@@ -659,7 +660,7 @@ These checks are cheap and could invalidate the theory before any formal work. T
 - [x] The invariant t = trace²/det is well defined on the projective quotient, and the four classes partition invertible matrices, including loxodromic via det < 0. *Done, `MotionClass.lean`,* over Gaussian integers, with the null cone and the 0/0 hole kept apart.
 - [ ] The tessarine algebra with m² = k: exactly four square roots, and the e₊/e₋ split sends k to (i, −i). *Partly done, `MotionClass.lean`:* the e₊/e₋ components are the eigenvalues of every tessarine on complex pairs, and every square root of k is a quarter-turn on points. "Exactly four" is not yet proved.
 - [ ] The ε layer: f(x + ε) = f(x) + f′(x)·ε for polynomial f, and (a + bε)² = k forces b = 0.
-- [ ] Free-variable arithmetic (ε, ω = 1/ε, ⊥) is associative, multiplication on values aεᵏ is a group, and with the two guards no operation constructs (0, 0). *Done for one ε, `Zero.lean`:* values are rational functions in ε, so the arithmetic is a field's. Multiplication holds an exact zero as ε, is associative and commutative, and gives every value an inverse, the exact zero included (its inverse is ω). Nothing is divided by 0. Open: ⊥, which needs a second, independent ε.
+- [x] Free-variable arithmetic (ε, ω = 1/ε) is associative, multiplication on values aεᵏ is a group, and with the two guards no operation constructs (0, 0). *Done, `Zero.lean`:* values are rational functions in ε, so the arithmetic is a field's. Multiplication holds an exact zero as ε, is associative and commutative, and gives every value an inverse, the exact zero included (its inverse is ω). Nothing is divided by 0. Orders add under multiplication, and the lowest order wins in a sum.
 - [ ] Define exact zero, residual and endpoint as separate types with an explicit exact-zero → ε conversion, and prove distributivity under the hypothesis that b + c is not an exact zero. *Partly done, `Zero.lean`:* the conversion is the map `held` (0 ↦ ε) that multiplication and division apply, not yet separate types. Distributivity holds when none of b, c, b + c is an exact zero, and fails under the stated hypothesis alone. Endpoints (the shadow to ±0, ±∞) are not yet modelled.
 
 ### Engine prototypes
@@ -678,7 +679,7 @@ These checks are cheap and could invalidate the theory before any formal work. T
 - **Order of cancelled residuals.** How should a cancellation between residuals (εa − εa) record its order, if at all?
 - **Field dynamics.** What structure supplies Maxwell's equations: a field over a spacetime lattice, and in what discretization?
 - **Source of B − L.** H1′ needs an integer label 3(B − L) on every field. Where does it come from in the pairs?
-- **Observability of ⊥.** Does any observable depend on a single ⊥, or only on relations between ⊥'s?
+- **Orders and turns.** A quarter turn (×i) changes direction and leaves the order alone, so a lap returns to the same order. A helix, where a quarter turn also carries a quarter order (a generator i·0^(1/4), whose fourth power is ε), is the alternative; it is not pursued.
 - **Dimension.** A 2D engine could at most reach Newtonian gravity, through an emergent clock rate (hypothesis), and not full general relativity. Which layer adds the further dimensions?
 
 ## Notation and glossary
