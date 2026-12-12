@@ -1,0 +1,713 @@
+# Algebraic physics engine: hypothesis document
+
+Dec 12, 2026 · @James
+
+## Purpose and status
+
+This document is the working hypothesis for an algebraic physics engine: one algebra of unquotiented pairs whose units cover every kind of 2D motion, with a nilpotent layer that carries derivatives. It is a starting point for formal work in Lean, not a claim of results.
+
+The central open problem is electromagnetism. The local field already has a home in the algebra (Section 8). The open question is whether the same pairs also produce the charge side, and in particular whether the Eisenstein Z2 is the spinor sign.
+
+Status labels used throughout:
+
+- **Established**: standard mathematics or physics, with a named source.
+- **Derived here**: worked out in the founding conversation and checked by hand or by computation, not yet in Lean.
+- **Hypothesis**: a conjecture to test. Each one has a test in Section 11.
+- **Proved (Lean)**: checked in cott-lean, with the file named. Everything so far is in `CottLean/Physics/`.
+
+Framing: this is a low-level simulation of physics using mathematics. It makes no ontological claim. Where a match to physics looks striking, it stays a hypothesis until a theorem forces it without the target being put in by hand.
+
+## Representation: unquotiented pairs
+
+Every value is a pair (p, q), kept unquotiented. Its reading as a number is p/q, and its reading as a vector is q + ip. Dividing out the common scale (the quotient) gives a point of the projective line. The engine works on the pairs and only reads off quotients when needed.
+
+### The tangent convention: p/q = tan, not tan(θ/2)
+
+A pair stands for the slope of its vector: p/q = tan(arg(q + ip)). This differs from the standard Cayley (half-angle) parametrization, where a rotation by θ is coded as t = tan(θ/2).
+
+- **Quotient level:** a slope fixes a line, not a direction, so a projective point determines θ only modulo π.
+- **Pair level:** the signs of p and q restore θ modulo 2π, and the size of the pair keeps the magnitude.
+- **Consequence:** the quotient loses exactly one bit (θ versus θ + π) plus the scale. The engine keeps both.
+- **Spinor reading (both coexist):** the same pair supports both readings. What differs is the transformation law: a physical rotation by θ multiplies a vector-type pair by e^(iθ) and a spinor-type pair by e^(iθ/2), so for a spinor p/q = tan(θ\_physical / 2). Each quantity carries its own law, fermion-type quantities the spinor law and boson-type the vector law. The laws are linked by squaring: (q + ip)² = (q² − p²) + i·2pq, so a spinor pair (p, q) gives the vector pair (2pq, q² − p²), which is Euclid's parametrization of Pythagorean triples.
+
+### Signed endpoints
+
+The sign sits in whichever entry is nonzero.
+
+| Endpoint | Pair | Sign carried by |
+| --- | --- | --- |
+| +0 | (0, 1) | denominator |
+| −0 | (0, −1) | denominator |
+| +∞ | (1, 0) | numerator |
+| −∞ | (−1, 0) | numerator |
+
+Two maps relate them:
+
+- **Partner map** x ↦ −1/x, on pairs (p, q) ↦ (−q, p). On the vector q + ip it is multiplication by −i, a quarter-turn. It cycles +∞ → +0 → −∞ → −0 → +∞, so it has order 4 on pairs but order 2 on projective points. The difference is the sign bit.
+- **Reciprocal** x ↦ 1/x, on pairs (p, q) ↦ (q, p). It swaps 0 and ∞ and keeps each sign.
+
+On the projective circle, 0 and ∞ are the two points where the positive and negative arcs meet, and the partner map exchanges them. Sign language for 0 and ∞ is an analogy at the point level; literally, the sign lives in the representatives.
+
+### One pair, three readings
+
+The same pair means different things depending on how it is read:
+
+| Pair | Projective value p/q | Vector q + ip | Ring element q + p·(generator) |
+| --- | --- | --- | --- |
+| (0, 1) | 0 | 1 | 1 |
+| (1, 0) | ∞ (the endpoint) | i | the generator g: i under ⊗, ζ₃ under eis |
+
+So infinity and a ring's generator are one pair, and 0 and 1 are one pair: ∞ is to g as 0 is to 1.
+
+Multiplying by the generator is an elliptic Möbius map, with the rotation set by the product:
+
+- **Gaussian (⊗):** (p, q) ↦ (q, −p), so x ↦ −1/x. Order 4 on pairs, order 2 on points, fixed points ±i.
+- **Eisenstein (eis):** (p, q) ↦ (q − p, −p), so x ↦ (x − 1)/x. This is a 120° rotation (t = 1) fixing e^(±iπ/3), of order 3 on points. The unit 1 + ζ₃ has order 6 on pairs and 3 on points.
+
+The projective quotient kills exactly ±1, the only scalar units: Z4 drops to Z2 and Z6 drops to Z3. The −1 it kills is the sign bit of the tangent convention, which is also the spinor sign (Section 8).
+
+### ω as a free variable
+
+ω = 1/ε is a free variable, not an ordinal and not the projective point at infinity. That point, the endpoint ∞ = (1, 0), is its shadow. Arithmetic is then rational-function arithmetic in ω, which is a field.
+
+| Expression | ω collapsed to the endpoint ∞ = (1, 0) | ω as a free variable |
+| --- | --- | --- |
+| ω + ω | (0, 0) | 2ω |
+| ω − ω | 0 | 0 |
+| 0 · ω | (0, 0) | 1 (a multiplicative zero acts as ε) |
+| ω / ω | (0, 0) | 1 |
+| ω + 1 | ω | ω + 1 |
+
+With ω free, associativity holds: (ω + ω) + 1 = 2ω + 1 = ω + (ω + 1). Unlike ordinals, 1 + ω = ω + 1. The projective point at infinity is recovered as the limit ω → ∞, which forgets rate and direction, the same information the pair keeps.
+
+### Zero, infinity and the indeterminate
+
+Three free variables record what each degenerate value would lose:
+
+| Degenerate value | Free variable | What it records |
+| --- | --- | --- |
+| 0 | ε | rate of vanishing |
+| ∞ | ω = 1/ε | rate of growth |
+| 0/0 | ⊥ = ε₁/ε₂ | relative rate of two independent zeros |
+
+Rules:
+
+- **Additive zero is exact.** Inserting +(x − x) anywhere changes nothing and leaves no residual.
+- **Multiplicative zero acts as ε.** a·0 = εa, a/0 = aω, so (a·0)/0 = a, 0·ω = 1 and εⁿ·ωⁿ = 1. Each zero factor adds one order (0·0 = ε²). Values aεᵏ form a group under multiplication.
+- **First-order pairs keep the rate.** (0, q) is ε/q and (p, 0) is p/ε, so (0, 3)·(5, 0) = 5/3 and (0, 1)·(1, 0) = 1. Chains of products need explicit powers of ε in the entries, because literal zeros cannot record the order.
+- **Zeros keep direction.** A zero coefficient on a unit keeps the unit: 0i·2j = 2εk.
+- **⊥ arises only where two independent zeros meet,** and stays a free variable rather than absorbing. This is the blow-up of the origin: the point (0, 0), fixed by every scaling, is replaced by the line of directions of approach.
+
+**Zero as explicit types.** The rules above give zero more than one role, so each role gets its own type rather than a contextual reading:
+
+| Type | Comes from | Behavior |
+| --- | --- | --- |
+| Exact zero | x − x, any exact cancellation | additive identity; never a denominator |
+| Residual aεᵏ (a ≠ 0) | multiplying by zero, or ε itself | invertible; carries order k |
+| Endpoint ±0 | the pair-level shadow of ±ε | keeps sign, drops rate |
+
+- Multiplying by an exact zero is an explicit conversion (exact zero → ε) written in the term, so a·(b − b) and ab − ab are visibly different terms.
+- Distributivity is a typed lemma: a·(b + c) = ab + ac whenever b + c is not an exact zero.
+- The guards become types: denominators are residuals or nonzero values, so (0, 0) is unrepresentable.
+- Open design choice: whether a cancellation between residuals (εa − εa) returns a plain exact zero, forgetting the order, or a zero tagged with order k that converts to ε^(k+1) when multiplied.
+
+No normalization rule is needed: (0, 0) cannot be constructed, given two guards. Division is total (x/0 = xω gives (x, ε), not an exact (x, 0)), and exact endpoint seeds either take ε form (ω = (1, ε)) or live in their own type outside field multiplication.
+
+The quotients form a chain: free variables (every order) → pairs (first order; rate and sign) → projective points (neither). The signed endpoints are shadows: ε → +0, −ε → −0, ω → +∞, −ω → −∞. Indeterminate forms are exactly where the projective quotient fails to respect multiplication.
+
+Costs:
+
+- **Distributivity fails at exact cancellations.** a·(b − b) = εa, but ab − ab = 0. The engine evaluates processes in the order they occur (Section 7, working principles), so this is accepted; distributivity holds as a conditional lemma wherever no sum cancels exactly.
+- **1/(1/0) = ε,** whose shadow is 0: the round trip returns an infinitesimal.
+- **Open:** a cancellation between residuals (εa − εa) gives exact 0, which a later product turns into ε rather than ε², so the order the residuals had is lost.
+
+### Values as closures of operations
+
+A value is the closure of the operations that produce it, not a digit string. The real numbers are themselves a quotient: Cauchy sequences (converging processes) identified when they share a limit. A digit string is one representative of such a class. The engine keeps the process.
+
+**Attractors.** Which values have finite closures depends on which operations are primitive:
+
+| Kind | Process | Finite closure | Examples |
+| --- | --- | --- | --- |
+| Algebraic attractor | one fixed rule repeated (autonomous) | yes: the fixed-point equation | φ, fixed point of r ↦ 1 + 1/r |
+| Transcendental attractor | rule depends on the step count (non-autonomous, a pullback attractor) | not with field operations alone | e = Σ 1/k!; π/4 = 1 − 1/3 + 1/5 − … |
+
+- Any fixed point of a rational map with rational coefficients is algebraic, so a transcendental value cannot be an autonomous attractor of such a map. Its process must carry a counter, a clock.
+- Continued fractions show the same split: eventually periodic ones are exactly the quadratic irrationals (Lagrange), φ = \[1; 1, 1, …\]; e = \[2; 1, 2, 1, 1, 4, 1, 1, 6, …\] has a counter-driven pattern; π's simple continued fraction has no known pattern, though Brouncker's generalized one is counter-driven.
+- Primitives move the cost without removing it. With exp, e = exp(1) is finite. With sin, π is the superattracting fixed point of x ↦ x + sin(x) (derivative 1 + cos π = 0), but building sin from rational steps needs a counter again (k!).
+
+**Tangent, sine, angle.** Each step down this hierarchy is a quotient that brings in a new class of numbers:
+
+| Level | A rotation is represented by | Numbers needed |
+| --- | --- | --- |
+| Pair (tangent) | slope p/q | rational |
+| Unit vector (sin, cos) | dividing the pair by its length √(p² + q²) | algebraic (square roots), rational only for Pythagorean pairs |
+| Angle | arc length | transcendental (π) |
+
+- Rotations with rational tangent compose exactly: x ↦ (x + t)/(1 − t·x). Half-turns (a sign flip) and quarter-turns (the partner map) are exact. π appears only when a rotation is measured as arc length.
+- Angles carry branch cuts (defined only up to 2π), compose only through infinite series across different axes, and suffer gimbal lock; tangents have a pole at 90°, which pairs absorb as the endpoint ∞ = (1, 0). In the engine, angles are a readout, not state.
+- Turn-fraction form: write a rotation as (−1)^a. Rotations about one center compose by adding exponents, exactly, with exponents in ℚ(φ). Coordinates are needed only to compose rotations about different centers, and that is where transcendental values return: by Gelfond–Schneider, (−1)^(2/φ²) is transcendental, so the golden step has no exact rational-tangent form. Its finite approximants are the Fibonacci rotations by F(n−1)/F(n) of a turn.
+
+**Polar form as division with remainder.** n = q·d + r splits an integer into a count of whole cycles and a position within one. Polar form does the same: total angle = 2π·(winding number) + principal angle. Pairs keep one bit of the winding count, the parity of the half-turn count, which is the spinor sign. Clocks read only the remainder (phase within a cycle); elapsed time is the quotient, which has to be accumulated.
+
+### The mediant
+
+The mediant (a, b) ⊕ (c, d) = (a + c, b + d) is vector addition, so it depends on the representatives chosen. It is well defined on unimodular neighbors (|ad − bc| = 1), which is what makes the Stern–Brocot tree reach every rational exactly once. It is the main reason pairs must stay unquotiented.
+
+## The four motion classes
+
+Every invertible 2×2 matrix that is not a scalar multiple of the identity, read as a Möbius map, falls into exactly one of four classes, decided by one scale-free invariant:
+
+t = trace² / det
+
+Scaling the matrix by c multiplies trace² and det both by c², so t is well defined on the projective quotient. This is established (the standard conjugacy invariant of Möbius maps). What is specific here is reading all four classes, including the loxodromic one, off real matrices by allowing det < 0.
+
+**Proved (Lean, `MotionClass.lean`).** The invariant is kept as an unquotiented pair (trace², det) of Gaussian integers, so real and complex matrices are covered together. Scaling a matrix by c scales the pair by c². The class is read from w = trace²·conj(det) and n = |det|²: loxodromic if w is not real or w < 0, elliptic if 0 ≤ w < 4n, parabolic if w = 4n, hyperbolic if w > 4n. It is unchanged by scaling the pair by any nonzero Gaussian integer, so it is a function of the point t. The degenerate cases stay apart: det = 0 with trace ≠ 0 is the null cone (t = ∞), and trace = det = 0 is the hole (0/0). On real matrices the class is exactly the range of t in the table below, and the founding examples (Fibonacci, cat map, shear, partner map, mediant quarter-turn, nilpotent shear, a projector) land in the classes given.
+
+| Class | t | Motion | Example from the founding work |
+| --- | --- | --- | --- |
+| Elliptic | 0 ≤ t < 4 | rotation | mediant quarter-turn, t = 2; partner map x ↦ −1/x, t = 0 |
+| Parabolic | t = 4 | shear | standard map's linear part \[1 1; 0 1\] |
+| Hyperbolic | t > 4 | stretch | cat map \[2 1; 1 1\], t = 9 |
+| Loxodromic | t < 0, or t not real | stretch and turn (spiral) | Fibonacci matrix \[1 1; 1 0\], t = −1 |
+
+Useful formulas:
+
+- Rotation by angle θ: t = 4·cos²(θ/2). So a quarter-turn gives 2 and a half-turn gives 0.
+- Loxodromic map with multiplier k: t = k + 2 + 1/k. For Fibonacci, k = φ/ψ = −φ², so t = 2 − (φ² + 1/φ²) = 2 − 3 = −1.
+- With real entries, t is real, so the only real route into the loxodromic class is det < 0 with trace ≠ 0. Requiring det = 1 removes it, which is why the usual real classification shows only three classes.
+
+### Split-quaternion view
+
+Real 2×2 matrices are the split-quaternions, with norm N = det. Write q = a + v, with scalar part a = trace/2 and vector part v, where v² is an ordinary real number. Then N = a² − v² and t = 4a² / (a² − v²).
+
+| Vector part | Norm | t | Class |
+| --- | --- | --- | --- |
+| v² < 0 (i-like) | N > a² | 0 to 4 | elliptic |
+| v² = 0 (null) | N = a² | 4 | parabolic |
+| 0 < v² < a² (small j-like) | 0 < N < a² | above 4 | hyperbolic |
+| v² > a² (large j-like) | N < 0 | negative | loxodromic |
+
+The three vector types give the first three classes. The fourth comes from the norm going negative (the "divergent" split-quaternions: their powers alternate sign while one eigenvalue grows and the other shrinks).
+
+### The cycle and its boundaries
+
+Because t passes through ∞, the classes form a cycle:
+
+loxodromic → half-turns (t = 0) → elliptic → parabolic (t = 4) → hyperbolic → zero divisors (t = ∞) → loxodromic
+
+- **t = 0:** pure vectors (a = 0) of either norm sign, the half-turn involutions: rotation by π (N > 0) and x ↦ −x (N < 0). Only the second sits next to the loxodromic class.
+- **t = ∞:** the null cone N = 0 (v² = a²), singular matrices. This is the wall between hyperbolic and loxodromic.
+
+### Boundary cases
+
+The invariant t does not settle every case on its own:
+
+- **t = 4 includes the identity.** Scalar matrices also satisfy trace² = 4·det, so t cannot tell a shear from doing nothing. The classification covers non-scalar maps only; separating them at t = 4 needs the Jordan form (a shear is not diagonalizable).
+- **Nilpotents have no t.** Rank-one maps give t = ∞, but nilpotent ones give 0/0. The cycle through t = ∞ therefore has a hole exactly where the shear generator N sits, and these elements are handled only in unquotiented coordinates.
+- **Convention.** Standard references on complex Möbius maps treat hyperbolic as a special case of loxodromic (multiplier real and positive). This document uses four mutually exclusive classes: loxodromic means a stretch with a nontrivial turn.
+- **t = 0 is a true boundary.** A rotation by π (det > 0) and x ↦ −x (det < 0) both have t = 0 and are half-turns on the Riemann sphere, but the second reverses orientation on the real line, and its slightly stretched neighbors are loxodromic.
+
+### The null cone needs unquotiented coordinates
+
+On the null cone the quotient fails, in two different ways:
+
+- **Rank one with trace ≠ 0 (projection-like):** t = ∞. The homogeneous pair \[trace² : det\] = \[1 : 0\] handles it.
+- **Nilpotent (trace 0, det 0):** \[0 : 0\], not a point. Only the full element carries its information.
+
+As Möbius maps, null elements collapse the whole sphere to a point. Acting linearly on pairs they are ordinary: each kills one direction (its kernel) and maps onto one line (its image). When image and kernel coincide, q² = 0. This is the justification for keeping every level of the algebra unquotiented (Section 4).
+
+## The unit algebra
+
+The engine's motions come from exponentiating units. Within one complex plane, one complex number z decides the class of a unit m through m² = z. This is the class **on pairs**, the shape of the path e^(θm) traces in that plane. It is not the same as the class **on points** of Section 3, which reads only a ratio and ignores scale (see "Class on pairs versus class on points" below).
+
+| m² = z | Exponential | Class |
+| --- | --- | --- |
+| z negative real (i² = −1) | e^(θi) = cos θ + i·sin θ | elliptic (rotation) |
+| z = 0 (N² = 0, the shear generator N = \[0 1; 0 0\]) | e^(θN) = 1 + θN | parabolic (shear) |
+| z positive real (j² = +1) | e^(θj) = cosh θ + j·sinh θ | hyperbolic (boost) |
+| z not real | a boost with complex rapidity | loxodromic (spiral) |
+
+The size of z only rescales θ. Its angle sets the pitch of the spiral: the rapidity per unit θ is √z, so the spiral's pitch is half the angle of z.
+
+- m² = i or m² = −i: 45° spirals of opposite handedness. Complex conjugation swaps them.
+- m² = 1 + i = √2·e^(iπ/4): a 22.5° spiral, mostly stretch.
+- Fibonacci: multiplier −φ², rapidity ln φ + iπ/2 or ln φ − iπ/2. These are the same map, because a half-turn has no handedness. The Fibonacci step sits where the two spiral families meet.
+
+### The founding construction
+
+Units ε, i, j, k, m with
+
+- ε a free infinitesimal (Section 2), with i² = −1 and j² = +1
+- k = ij, with i and j commuting, so k² = i²j² = −1
+- m² = k
+
+Commuting i and j make this the tessarines (a form of the bicomplex numbers). If i and j anticommuted instead, this would be the split-quaternions and k² would be +1. Commutativity is a design choice and should be stated explicitly in Lean.
+
+**Splitting into two complex planes.** With e₊ = (1 + j)/2 and e₋ = (1 − j)/2, the algebra splits into two independent copies of ℂ. j acts as +1 on one and −1 on the other, so k = (i, −i). Then m² = k means m² = i in one copy and m² = −i in the other: on pairs, m is a pair of mirror-image spirals with equal stretch and opposite turn. On points the equal stretches cancel and m is a quarter-turn (below).
+
+**The four square roots of k:**
+
+- m = ±(1 + k)/√2. Check: (1 + 2k + k²)/2 = k. Then e^(θm) = e^(θ/√2)·e^(θk/√2): uniform growth with k-rotation.
+- m = ±(i + j)/√2. Check: (i² + 2ij + j²)/2 = (−1 + 2k + 1)/2 = k. Then e^(θm) = e^(θi/√2)·e^(θj/√2): rotation by i combined with boost by j, elliptic and hyperbolic in equal parts.
+
+### Class on pairs versus class on points
+
+The tessarines cannot act faithfully on real pairs: a commutative algebra acting faithfully on ℝ² has dimension at most 2. They act on complex pairs: u + v·j (u, v complex, i inside them) acts as the matrix \[u v; v u\]. This is a representation (products go to products).
+
+**Proved (Lean, `MotionClass.lean`):**
+
+- **One axis.** All these matrices commute and share the eigenvectors (1, 1) and (1, −1), with eigenvalues z₊ = u + v and z₋ = u − v, the e₊ and e₋ components. On points the whole tessarine layer fixes ±1, so it is one commuting family (Section 7), and its class on points reads only the ratio z₊/z₋.
+- **i is a scalar,** the identity on points. All of the i-rotation lives in the pair.
+- **Every square root of k is a quarter-turn on points.** If x² = c·j for any nonzero c (every square root of k = i·j, at every scale, is such an x), then trace² = 2·det, so t = 2. Both m's above are covered; the √2 is a scale, which points never see.
+- **On pairs the same element grows.** 1 + k has det 2 and (1 + k)⁴ = −4, the same −4 as four quarter-turns T(1, 1)⁴ under ⊗ (`FullTurn.lean`). The stretch Section 4 sees is real, but it is all scale, which is exactly what the point quotient removes.
+- **The layer does contain loxodromic points:** 2 + i + k, where |z₊| ≠ |z₋|. A mirror pair of spirals with equal stretch is never one of them, since equal stretches cancel in z₊/z₋.
+
+Consequences: t classifies points, and the m² = z table classifies pairs; the engine needs both and must say which one a statement is about. The commutative tessarine layer is a single axis, so it cannot produce the commutator residual of Section 7 on its own; that needs maps with different fixed points, outside the layer.
+
+### The ε layer as differential
+
+ε is a free infinitesimal, so every order is kept: f(x + ε) = f(x) + f′(x)·ε + f″(x)·ε²/2 + … The derivative is the ε coefficient. Truncating at ε² = 0 (the dual numbers) is a projection, used only for first-order work: the truncations form a tower … → ℝ\[ε\]/(ε³) → ℝ\[ε\]/(ε²) → ℝ whose inverse limit is the full power series in ε. These projections respect multiplication only on finite elements: with ω present, ω·ε² = ε in the free algebra but becomes ω·0 after truncation, so truncation is a readout for finite quantities only. Two kinds of nilpotency are kept apart: structural nilpotency (the shear generator N, whose square is the zero matrix by plain multiplication) carries the parabolic class, while ε² = 0 on a scalar is an imposed quotient.
+
+Non-commutativity first appears at second order. For transformations X and Y,
+
+e^(εX)·e^(εY)·e^(−εX)·e^(−εY) = 1 + ε²·\[X, Y\] + …
+
+so the commutator, the phase residual of Section 7's working principles, is exactly what a first-order truncation erases. When two first-order zeros multiply into (0, 0), the information lost is this ε² term.
+
+Under the first-order truncation (ε² = 0), the following holds:
+
+With ε commuting with i and j, the algebra is 8-dimensional, with basis 1, i, j, k, ε, εi, εj, εk. The four ε-elements are nilpotent ((εi)² = ε²i² = 0), and any product of two of them is 0. Every element is a + bε with a, b tessarines.
+
+- **Derivatives (established: dual numbers).** f(x + ε) = f(x) + f′(x)·ε for smooth f. The ε coefficient is the derivative, which is forward-mode automatic differentiation. Product and chain rules come out of the arithmetic.
+- **Generators.** εi, εj, εk and ε are the infinitesimal rotation, boost, k-rotation and scaling. Elements 1 + εX are infinitesimal transformations, so the ε layer holds the Lie algebra (tangent space) of the tessarine layer.
+- **Structure.** The ε-elements form an ideal (the radical). Dividing it out returns the tessarines.
+- **Effect on m.** No new square roots of k appear: (a + bε)² = a² + 2ab·ε = k forces b = 0. Nearby targets have nearby roots: k + εc has square root m + εc/(2m). And e^(θ(m + nε)) = e^(θm)·(1 + θnε).
+- **Extensions.** ε^(n+1) = 0 gives derivatives up to order n. Several independent nilsquare units give partial derivatives (hyper-dual numbers). Smooth infinitesimal analysis (Kock–Lawvere axiom) is the theory built on this.
+
+### Towers
+
+A level-2 value is a/b + (c/d)·i with each term separately unquotiented.
+
+- **Separate denominators give a torus.** Two independent scalings, (a, b) \~ λ(a, b) and (c, d) \~ μ(c, d), quotient to projective line × projective line, which is a torus. A common denominator, (ad + bc·i)/(bd), would quotient to the Riemann sphere instead.
+- **Infinity per component.** The real part can be infinite (b = 0) while the imaginary part is finite. Each component has its own null cone, which is the justification for nesting.
+- **Operations.** Multiplying by i sends (a/b, c/d) to (−c/d, a/b), exchanging the torus's two circle directions. Fraction addition and multiplication are compatible with rescaling representatives (denominators grow). The mediant still needs specific representatives.
+- The second unit need not be i: j, ε or m give the same torus-shaped coordinates on the split-complex, dual or loxodromic numbers.
+
+## Golden and Fibonacci structure
+
+The Fibonacci recurrence is the founding example: its step matrix is loxodromic (t = −1), its square is the hyperbolic cat map, and its constants organize the geometry below. All items here are established mathematics or derived here and checked numerically.
+
+### Constants and identities
+
+- φ = (1 + √5)/2 ≈ 1.618 and ψ = (1 − √5)/2 ≈ −0.618, the roots of x² = x + 1. Also ψ = 1 − φ = −1/φ.
+- Cassini: F(n+1)·F(n−1) − F(n)² = (−1)^n, the determinant of the nth power of \[1 1; 1 0\]. This is why adjacent Fibonacci numbers are coprime, and why A − I has determinant −1 in Section 6.
+- Any sequence G(n+1) = G(n) + G(n−1) from (a, b) has gcd(G(n), G(n+1)) = gcd(a, b) for all n. The stronger gcd(F(m), F(n)) = F(gcd(m, n)) is special to the start 0, 1.
+- φ^n = (L(n) + F(n)·√5)/2, with L the Lucas numbers. The irrational parts cancel in Binet's formula; φ is a Pisot number, so φ^n approaches L(n).
+- Index of a Fibonacci number: n = round(log\_φ(F·√5)) for n ≥ 2. Test: x is Fibonacci exactly when 5x² + 4 or 5x² − 4 is a perfect square.
+
+### Continuation and the spiral
+
+F(x) = (φ^x − (−1)^x·φ^(−x)) / √5, with (−1)^x = e^(iπx) on the principal branch.
+
+- The imaginary part is sin(πx)·φ^(−x)/√5, zero exactly at integers. The path crosses the real axis at every F(n), loops shrink for positive x and grow for negative x.
+- The real part, (φ^x − cos(πx)·φ^(−x))/√5, is the usual real continuation. It is not unique; other branches (3π, 5π, …) agree at integers.
+- No real-valued (−1)^x keeps the exponent law: f(1) = f(1/2)² ≥ 0 contradicts f(1) = −1. A real coordinate that keeps a group law is t = tan(πx/2), with composition t(x + y) = (t(x) + t(y)) / (1 − t(x)·t(y)), a Möbius map. Note this is the half-angle convention, unlike the engine's p/q = tan convention (Section 2).
+- ln ψ = −ln φ + iπ(2k + 1). The real part is the shrink and the imaginary part the half-turn, which is the loxodromic split.
+
+### Möbius fixed points
+
+- The ratio map r ↦ 1 + 1/r (the Fibonacci matrix acting on F(n+1)/F(n)) has fixed points φ (attracting) and ψ (repelling). Iterating it is power iteration.
+- Rotations about i and −i fix i and −i. The partner map x ↦ −1/x swaps φ and ψ and fixes i and −i.
+- The eigenvectors (1, φ) and (1, ψ) are perpendicular: arctan φ − arctan ψ = 90°.
+
+### Circles through i and −i
+
+- Each circle through i and −i has center c on the real axis and radius √(c² + 1). The partner map sends each one to itself, so its points pair up as z and −1/z.
+- Each circle meets the real axis in one pair with product −1, the roots of x² = s·x + 1 with s = 2c. These are the metallic means: s = 1 golden (φ, ψ), s = 2 silver (1 ± √2), s = 3 bronze.
+- Every pair is the fixed-point pair of x ↦ s + 1/x, the step of a(n+1) = s·a(n) + a(n−1). Off the real axis, s is complex. i and −i are the self-paired degenerate cases (s = ±2i).
+- The golden circle has center 1/2 and radius √5/2 and passes through φ, ψ, i, −i, 1 + i and 1 − i. Concyclicity follows from intersecting chords at the origin: |φ|·|ψ| = 1 = |i|·|−i|.
+
+### The mediant quarter-turn
+
+The mediant of z/1 with its partner written as −1/z is M(z) = (z − 1)/(z + 1).
+
+- M fixes i and −i, and M(M(z)) = −1/z: M is a quarter-turn about i and −i. Its matrix \[1 −1; 1 1\] is multiplication by 1 − i on the vector q + ip (it would be 1 + i only under the other reading, p + iq).
+- M preserves the pairing: M(−1/z) = −1/M(z).
+- M sends the golden circle to the perpendicular circle with center −2 and radius √5, through φ⁻³ ≈ 0.236 and −φ³ ≈ −4.236 (s = −4; 2 + √5 = φ³ is the fourth metallic mean). In general the partner of the s circle is the −4/s circle.
+- M has period 4: φ → φ⁻³ → ψ → −φ³ → φ. Iterated mediants produce only these two circles.
+- Area ratio of a circle to its perpendicular partner: 4/s². Golden: 4. Silver: 1, so the silver circle and its partner are congruent mirror images.
+- Overlap of the two golden-family circles: lens area = 5π/2 − (15/2)·arctan(1/φ) − 5/2 ≈ 1.2022, using arctan 2 = 2·arctan(1/φ).
+- The two circles are exchanged by inversion in either of two bisecting circles: center 3, radius √10 (sends φ to −φ³) and center −1/3, radius √10/3 (sends φ to φ⁻³). Two mirrors 45° apart compose to M; 90° apart, to the partner map.
+
+### The golden step
+
+- The circle family repeats every 180°, so the evenly spreading step is 180°/φ² ≈ 68.75° (360°/φ² ≈ 137.5° when tracking one arc for a full trip around the tube in Section 6).
+- A circle at half-angle θ crosses the real axis at cot θ and −tan θ. The golden circle has θ = arctan(1/φ). Each step adds 90°/φ² ≈ 34.38°.
+- Without trig, intercepts step by x′ = (c·x − 1)/(x + c) with c = cot(34.38°) ≈ 1.4617: an elliptic Möbius map that never settles.
+
+## Tori and 3-manifolds
+
+The circles of Section 5 are slices of a 3D coordinate system made of nested tori, and gluing a torus to itself through each motion class gives one of three 3D geometries. All of this is established mathematics; the numerical tables were computed here.
+
+### From bipolar to toroidal coordinates
+
+- In the plane, the circles through i and −i (labeled by an angle σ) and the perpendicular circles around i and −i (labeled by τ = log(|z − i| / |z + i|)) are bipolar coordinates. σ is periodic and τ is a full real line, so the plane is a cylinder, capped by i and −i into the Riemann sphere.
+- Spinning the picture about the real axis gives toroidal coordinates. i and −i sweep out a ring of radius 1. Constant τ gives nested tori around the ring; constant σ gives spheres through the ring. The drawn circles through i and −i are slices of those spheres, not cross-sections of the tori.
+- Coordinates of a point (τ, σ, ϕ): distance from the axis ρ = sinh τ / (cosh τ − cos σ), height z = sin σ / (cosh τ − cos σ), and x = ρ·cos ϕ, y = ρ·sin ϕ.
+- Each torus has R = coth τ and r = 1/sinh τ, so R/r = cosh τ and R² − r² = 1. Every ring-torus shape appears exactly once; horn tori appear only as the limit τ → 0 and spindle tori never. With moving and scaling, every round ring torus belongs to exactly one such family.
+- The tori form a continuous family filling space minus the ring and the axis. Adding a point at infinity, space becomes the 3-sphere split into nested tori around two core circles (related to the Hopf fibration).
+- σ is the angle around the tube, but equal steps in σ are not equal arc lengths; points crowd to the outer side on fat tori.
+
+### The golden step on the tori
+
+- A rotation about i and −i moves every point around the tube of every torus at once and never changes τ. It is elliptic.
+- Changing the torus shape (moving in τ) is the job of hyperbolic maps with the same fixed points i and −i.
+- Golden steps spread evenly around the tube. Each drawn circle has two arcs (inner and outer side), so 180° in the circle family is a half-turn around the tube.
+
+### Algebraic coordinates on a torus
+
+- tan(σ/2) and tan(ϕ/2) are points on two projective lines, and rotation in either angle is a Möbius map on that coordinate alone. Projective line × projective line embeds as the quadric x·w = y·z, which is a torus. This matches the tower construction of Section 4.
+- Fibonacci lattices: points (k/F(n), k·F(n−1)/F(n) mod 1), k = 0 … F(n) − 1, are a standard way to spread points evenly on a torus (quasi-Monte Carlo), a discrete form of the golden winding.
+- Elliptic curves are the classical algebraic coordinates on a complex torus, with addition built in (y² = 4x³ − g₂x − g₃ via the Weierstrass function).
+
+### Torus bundles: one geometry per motion class
+
+Gluing a torus to itself through a map (the mapping torus) gives a 3D space whose geometry depends only on how the map acts on the two basic loops (Thurston):
+
+| Gluing map | Trace | Class | Geometry |
+| --- | --- | --- | --- |
+| Golden rotation (isotopic to the identity) | below 2 | elliptic | flat; the 3-torus T³ |
+| Standard map (linear part \[1 1; 0 1\]) | 2 | parabolic | Nil (Heisenberg) |
+| Cat map \[2 1; 1 1\] | 3 | hyperbolic | Sol |
+
+- The golden-winding T³ (tube angle, hole angle, time) carries a straight line of golden slope that never closes: a Kronecker flow.
+- The standard map's sin term does not change its loops, so its space stays Nil for every K. Raising K adds chaotic motion inside the same space.
+- Gluing with the Fibonacci matrix itself (det −1) gives a non-orientable bundle whose double cover is the cat-map Sol manifold.
+
+### The cat-map Sol manifold
+
+- **Geometry.** ds² = e^(2z)·dx² + e^(−2z)·dy² + dz². With x along the stretch direction (slope 1/φ) and y along the squeeze direction (slope −φ), one loop is a climb of 2·ln φ in z. Sol has no rotational symmetry at any point.
+- **Homology.** A − I = \[1 1; 1 0\], the Fibonacci matrix, with determinant −1, so H₁ = ℤ.
+- **Covers.** The k-fold cover is glued by A^k. Its H₁ is ℤ plus a finite part from A^k − I (Smith normal form, computed here):
+
+| k | Finite part of H₁ | Order = L(2k) − 2 |
+| --- | --- | --- |
+| 1 | trivial | 1 |
+| 2 | ℤ/5 | 5 |
+| 3 | ℤ/4 ⊕ ℤ/4 | 16 |
+| 4 | ℤ/3 ⊕ ℤ/15 | 45 |
+| 5 | ℤ/11 ⊕ ℤ/11 | 121 |
+| 6 | ℤ/8 ⊕ ℤ/40 | 320 |
+| 7 | ℤ/29 ⊕ ℤ/29 | 841 |
+
+Pattern: odd k gives (ℤ/L(k))² and even k gives ℤ/F(k) ⊕ ℤ/5F(k). The orders count the fixed points of A^k on the torus.
+
+### The cat map as a scrambler
+
+- It is a pure permutation of points (no values are combined), not a convolution. A convolution multiplies each Fourier mode in place; the cat map moves wavevectors outward by about φ² per step.
+- Kolmogorov–Sinai entropy (a dynamical mixing rate, not thermodynamic entropy): 2·ln φ ≈ 0.962 nats (about 1.39 bits) per step, uniform over the torus.
+- On an N×N grid it cycles back after half the Pisano period (computed here): N = 100 → 150 steps, 101 → 25, 128 → 96, 256 → 192.
+- The quantum cat map is a standard model of information scrambling in quantum chaos.
+
+## Engine design
+
+The engine's state is a motion element of the unit algebra; its ε part carries velocity and the tangent map, and every step is area-preserving. This section collects the design requirements that follow, with the physics each one reaches.
+
+### State and physics regimes
+
+- **State.** A body's configuration is a motion element (tessarine layer). Its ε part is the velocity or generator. Pushing the ε part through a step yields the step's Jacobian at no extra cost.
+- **Newtonian and relativistic in one algebra (established).** A Galilean boost, x′ = x − vt, is a shear (parabolic, ε-type). A Lorentz boost is hyperbolic (j-type). Letting the speed of light go to infinity turns the second into the first (a Lie algebra contraction). The choice of unit selects the physics.
+- **Other motions.** Rotations are i-type, scalings and spirals are m-type on pairs, and the null cone handles degenerate (collapsing) maps. On points an m-type motion is a quarter-turn; its spiral is scale (Section 4).
+
+### Symplectic stepping and chaos
+
+- Steps should be symplectic: they preserve phase-space area, like the det-1 cat map. Symplectic integrators keep motion near its invariant tori instead of drifting off them.
+- **The standard map is a symplectic Euler step (established).** p′ = p + K·sin θ, θ′ = θ + p′ is a kicked rotor with kick strength K. Read conventionally it is one symplectic Euler step for a pendulum with K = (time step)² × g/L, so its phase portrait also shows what a growing time step does to a conventional simulation.
+- **KAM breakup (established).** Small K: invariant tori everywhere. As K grows, tori break into chaos; the last to break is the golden torus (winding ratio from φ), at K ≈ 0.9716 (Greene, via the Fibonacci approximants 1/2, 2/3, 3/5, 5/8, …). At the threshold the golden curve is self-similar under Fibonacci-step zooms (MacKay's renormalization).
+- **Islands.** The fixed point at θ = π, p = 0 has linearization \[1 − K, 1; −K, 1\], trace 2 − K: elliptic for 0 < K < 4, so its island survives until K = 4. The point θ = 0 has trace 2 + K and is hyperbolic from the start. Islands nest within islands; chaotic orbits stick near island edges. Whether the chaotic region has positive area for any K is an open problem.
+- **Why the map looks digital.** A map is a stroboscopic sample (Poincaré section) of continuous motion, so dots slide and clump like wagon-wheel aliasing as K changes. The discreteness is essential: 2D continuous flows cannot be chaotic (Poincaré–Bendixson). The map is a slice of a 3D flow on its mapping torus.
+
+### The ε layer as chaos detector
+
+- The tangent map from the ε part gives the finite-time Lyapunov exponent for free each step. That is a built-in chaos detector that sorts regions into regular and chaotic. In conventional-integrator use it can also drive step-size control.
+- The same derivatives give local error estimates.
+- Reference rates for calibrating estimators (via Pesin's formula, dynamical entropy = positive Lyapunov exponent; not thermodynamic entropy): cat map exactly 2·ln φ ≈ 0.962 per step everywhere; standard map approximately ln(K/2) at large K (Chirikov), but not known rigorously.
+
+### A primitive process, not an approximation
+
+- **The engine is the process.** Steps (transformations applied in order) are primitive, and time is the residual they accumulate. There is no underlying continuous time that the steps approximate: real numbers are not real.
+- **Arithmetic is exact.** Pairs over the integers or rationals, with ε, ω and ⊥ as formal variables. There is no rounding, so floating-point error and shadowing arguments do not apply. The cost to watch is growth in denominators and ε-orders over long runs.
+- **Step strength is physics.** What can vary is the size of each transformation (the ε in e^(εX)), and it is part of the model, not a numerical knob. The KAM picture describes regimes of step strength, not approximation error.
+- **Shortcuts are out of scope.** Order of application is a flat loop with no generally applicable shortcuts (a general shortcut would solve the halting problem). A safe shortcut needs a proof that it equals stepping, which means dependent types; any such proofs live in Lean as separate lemmas.
+- **Conventional use.** When the algebra is used to approximate a continuous model, standard practice applies: symplectic integrators, and Sundman or Poincaré time transformations to adapt the step without breaking symplecticity. That is a separate mode, not the engine.
+
+### Dissipation: analogies only
+
+These are analogies to keep in view, not claims about the engine.
+
+- **Tori and mixing.** Established: harmonic systems move on invariant tori, one angle per mode (Liouville–Arnold), and real lattices need anharmonic coupling to thermalize. Analogy: the engine's elliptic motions resemble the non-dissipating case and its hyperbolic mixing resembles one ingredient of dissipation. Physical dissipation also needs many degrees of freedom, coarse-graining and statistics, which the motion classes do not supply, so no general correspondence is claimed.
+- **Finer scales.** The cat map pushes wavevectors outward, and thermalization also moves energy toward short wavelengths. The cat map is linear and has no energy, so this is a picture, not a model.
+- **Wrap-around.** Established: a lattice's wavevectors live on a torus (the Brillouin zone), and umklapp scattering, which wraps around it, is a main source of thermal resistance in crystals. Whether wrap-around in the engine has any thermodynamic meaning is open.
+- **Recurrence.** The Fermi–Pasta–Ulam chain nearly returned to its start, and a finite cat-map grid returns exactly after half a Pisano period. Both show finite systems returning, but the mechanisms differ: near-integrability for FPU, a finite permutation for the cat map.
+
+### Fluids
+
+- **Velocity field.** One unquotiented pair per point is a velocity field: the quotient gives the streamline slope and the pair keeps the speed.
+- **Incompressible flow = det-1 flow maps (established).** Arnold (1966): Euler's equations for an ideal fluid describe geodesics in the group of volume-preserving maps.
+- **Compressible flow = det as density.** For a small blob, density now = density at start / det. The unquotiented layer keeps the determinant, so compressibility lives exactly in what the quotient would discard. Symplectic stepping still applies, because it preserves phase-space volume (positions and momenta), not physical volume.
+- **Chaotic advection (established).** A periodically stirred 2D flow (e.g. Aref's blinking vortex) has tracer snapshots that look like the standard map: mixing regions around islands that never mix.
+- **Methods that fit.** Incompressible: vortex methods; 2D point vortices are an exact Hamiltonian system with incompressibility built in and no pressure solve. Compressible: smoothed particle hydrodynamics (SPH), which has variational and symplectic formulations and relativistic versions. Pressure comes from a local equation of state; steps are limited by the sound speed (the CFL condition).
+- **Still needed.** A pressure solve (incompressible), viscosity (real dissipation, breaks det 1; the ε layer supplies the derivatives), and the many-scale energy cascade of turbulence.
+
+### Working principles
+
+- **Operational semantics.** The engine evaluates processes in the order they occur; the universe does not rewrite terms. Algebraic laws such as distributivity are rewrites of descriptions, kept as conditional lemmas, not definitions.
+- **Observables are invariant under change of description.** Observers in different frames, bases or coordinates write different expressions for one process, and measurable results must agree. That invariance, not the full ring axioms, is what to prove. By Noether's theorem each such symmetry gives a conserved quantity.
+- **Laws and symmetries are quotients.** A law identifies expression trees (commutativity is the free algebra with xy = yx imposed); a symmetry identifies descriptions. Observables are functions on the quotient. A quotient fails at points with extra symmetry, such as the pair (0, 0) or a cone point, and there the engine keeps the unquotiented form.
+- **Time is accumulated phase residual of non-commuting transformations.** Commutative cancellation leaves nothing; a non-commuting round trip leaves ε²·\[X, Y\] (Section 4). Time therefore lives in the commutator subgroup, the part abelianization forgets, and the commutative tessarine layer is timeless on its own. Related established ideas: holonomy and Berry phase; Thomas–Wigner rotation (two boosts in different directions give a boost plus a rotation); fields as loop residuals (Aharonov–Bohm). The closest existing proposal, Connes and Rovelli's thermal time hypothesis, is speculative.
+- **Gravity as time dilation, in the Newtonian limit.** In weak fields dτ = (1 + Φ/c²)·dt, and Newtonian gravity follows from the gradient in clock rate. In the engine the clock rate would have to emerge from accumulated residuals rather than be set by hand; that is a hypothesis, not yet a mechanism. The conventional parallel: Sundman time was invented for Kepler orbits, and Levi-Civita regularization combines the spinor-to-vector squaring map of Section 2 (z = w²) with dt = |z|·ds and turns 2D Kepler motion into a harmonic oscillator, a rotation in spinor coordinates; Kustaanheimo–Stiefel does the same in 3D with 4-component spinors.
+- **Limits of that picture.** Light bending needs spatial curvature as well as time dilation. In 2+1 dimensions general relativity has no gravitational waves and no local field. Einstein's equations would have to be added, as Maxwell's would.
+- **Non-commutativity is the default; commutativity is a quotient.** Composing operations is non-commutative unless proven otherwise. Taking actions on pairs as primitive, the composition rule (the matrix product) is computed, not defined, so its non-commutativity is derived from order of application. Written as an algebra-first object, the same table (2×2 matrices are split-quaternions in an idempotent basis) would be a stipulation, as Hamilton's relations are. A second derivation: assuming only v² = |v|², perpendicular unit vectors satisfy (e₁ + e₂)² = 2 by Pythagoras, which forces e₁e₂ = −e₂e₁ (Clifford).
+- **A residual zero forces a law to give.** With additive identity and distributivity, 0·x = (0 + 0)·x = 0·x + 0·x, so 0·x = 0. A zero that leaves a residual (0·x = εx) therefore requires dropping distributivity or additive cancellation somewhere. The engine drops distributivity at exact cancellations, the minimal break this proof points to.
+
+### Where non-commutativity lives
+
+Two Möbius maps other than the identity commute exactly when they have the same fixed points, except for a pair of half-turns each of which swaps the other's fixed points (established). Multiplication by any element of one quadratic ring acts on pairs with the same fixed points, the ring's axis, so each ring is a commuting family:
+
+| Ring (channel) | Multiplication by g | Fixed points (axis) |
+| --- | --- | --- |
+| Gaussian (⊗) | x ↦ −1/x | ±i |
+| Eisenstein (eis) | x ↦ (x − 1)/x | e^(±iπ/3) |
+| Split-complex | x ↦ 1/x | ±1 |
+| Golden ℤ\[φ\] | x ↦ 1 + 1/x | φ, ψ |
+| Dual, through its units 1 + n·g | x ↦ x + n | ∞ (double) |
+| Tessarines u + v·j, on complex pairs | \[u v; v u\] | ±1 (proved, `MotionClass.lean`) |
+
+- **Commutative by construction:** the scalars (ε, ω, ⊥), the unit algebra, and everything within one ring or one axis.
+- **Non-commutative:** composing transformations with different fixed points, whether across channels (⊗ then eis) or across motions (a rotation about ±i then the Fibonacci step about φ and ψ).
+- **Not a source in the engine:** Clifford's derivation (v² = |v|²) explains anticommutation but is not a mechanism the engine uses.
+- **Consequences.** The golden step and the mediant quarter-turn share the axis ±i, so they commute and leave no residual. A nonzero residual ε²·\[X, Y\], and so time in this framework, needs at least two distinct axes. The two-channel answer to color placement (Section 11) works because ⊗ and eis have different axes.
+
+### Speculative notes (not load-bearing)
+
+- Each independent 0/0 adds a free ⊥ that nothing cancels, so the count of unresolved ratios only grows while ε and ω stay reversible. That makes it a candidate monotone quantity. Caveats: resolving a ratio lowers the count, and a count is not yet thermodynamic entropy.
+- As an ontology, ⊥ would be a hidden variable. If no observable depends on it, it is a gauge freedom; if outcomes depend on it, Bell's theorem requires it to be nonlocal or contextual.
+- Phase analogy: a hydrogen atom in a definite energy state carries no record of its age. Its overall phase e^(−iEt/ħ) grows but is unobservable, while relative phases between levels are measurable (atomic clocks, the 1.42 GHz hydrogen maser). Candidate rule: no observable depends on a single ⊥, only on relations between ⊥'s.
+
+## Problem statement: electromagnetism
+
+The local electromagnetic field already fits the algebra as a loxodromic Lorentz generator; the open problem is whether the charge side comes from the same pairs. The working hypothesis is that the Z2 inside the Eisenstein Z6 is the spinor sign.
+
+### The field side (established)
+
+- The proper Lorentz group is the group of complex Möbius maps of the celestial sphere. A loxodromic Lorentz transformation is a boost and a rotation about the same axis.
+- An electromagnetic field acts on a charge's 4-velocity as an infinitesimal Lorentz transformation: du/dτ = (q/m)·F·u. E generates boosts and B generates rotations.
+- With the Riemann–Silberstein vector F = E + iB, the invariant F² = (E² − B²) + 2i·(E·B) plays the role of z in m² = z (Section 4):
+
+| F² | Field type | Class |
+| --- | --- | --- |
+| positive real (E dominant, E ⊥ B) | electric-like | hyperbolic |
+| negative real (B dominant, E ⊥ B) | magnetic-like | elliptic |
+| zero (E ⊥ B, equal size) | null: radiation, light | parabolic |
+| not real (E·B ≠ 0) | generic | loxodromic |
+
+- A charge in parallel E and B moves on an accelerating helix, the physical loxodromic spiral.
+- **Not derived:** Maxwell's equations (propagation, sources), gauge potentials, and the values charges take. These need a field over spacetime with its own dynamics.
+
+### The charge side (prior Lean work)
+
+From earlier formal work on pairs T(p, q) = q + p·ζ₃, where ζ₃ is the Eisenstein generator (the pair (1, 0) read under eis, Section 2):
+
+- **Center.lean:** the Eisenstein unit group is cyclic of order 6, generated by T(1, 1). It splits as Z3 × Z2, matched to the color and isospin centers, with Standard Model field assignments checked by decide.
+- **Triality.lean:** reduction mod (1 − ζ₃) is a ring homomorphism to ZMod 3 (color triality). T(1, 1) is light-like under the split product and is also the probe that reads off triality.
+- **Vertex.lean:** a vertex type whose constructor requires Z6 neutrality, so charge-violating processes cannot be represented.
+
+Established context: the Standard Model gauge group is (SU(3) × SU(2) × U(1)) / Z6, because a Z6 subgroup acts trivially on every known particle. This is the formal reason quark charges come in thirds aligned with color. The Standard Model does not explain it; grand unification is one proposed explanation.
+
+The force on a particle is charge (internal) times field (spacetime generator). The same element, T(1, 1), appears on both sides: light-like on the spacetime side and the triality probe on the charge side.
+
+### Constraints and the allowed route
+
+- **Coleman–Mandula (established):** in 4D quantum field theory, continuous spacetime and internal symmetries combine only trivially. Known loopholes: supersymmetry, conformal symmetry, lower dimensions, and discrete structure.
+- **The discrete route already exists.** Pairs read as two-component spinors are exactly the homogeneous coordinates of the celestial sphere. A full 360° rotation acts as −1 on spinors: fermion parity (−1)^F, the Lorentz group's own Z2. The Standard Model admits a Spin-Z4 structure, (Spin × Z4)/Z2 with the Z2 identified with (−1)^F, built using a combination X of hypercharge and B − L ([Dai–Freed anomalies in particle physics](https://arxiv.org/pdf/1808.00009)). Gauging B − L also works, since all fermions have odd B − L charge, giving a spin-c structure ([Global anomalies in the Standard Model(s) and Beyond](https://arxiv.org/pdf/1910.11277)).
+
+### Hypothesis H1
+
+Revised form (H1′): the Eisenstein unit 1 + ζ₃ = T(1, 1) acts on each field as (1 + ζ₃)^(3(B − L)). Its Z3 part, 3(B − L) mod 3, is color triality. Its Z2 part, 3(B − L) mod 2, is fermion parity: the element (1 + ζ₃)³ = −1, the same −1 as the spinor sign from a full rotation. The algebraic identification is automatic, because −1 is the only nontrivial scalar unit and the projective quotient kills exactly ±1 (Section 2). The physical content is the assignment through 3(B − L). The original form, with the Z2 taken as the SU(2) isospin center, fails on paper (Section 11, pre-Lean checks).
+
+Two cautions come with it:
+
+- **Representation.** Pairs need no single reading; a quantity's transformation law decides it (Section 2). A full physical rotation gives +1 under the vector law and −1 under the spinor law. H1 claims that T(1, 1)³ equals the 2π rotation acting under the spinor law, the law fermion-type quantities carry.
+- **Extra charge.** The published constructions need B − L or X in addition to the plain gauge center, and H1′ uses B − L directly. The open question becomes where 3(B − L) comes from in the pairs.
+
+**Status (Lean).** All three H1 steps of Section 11 are proved: Step 1 in `FullTurn.lean`, Step 3 in `SpinSign.lean`, and Step 2 in `FullTurn.lean` for one embedding (separate ⊗ and eis channels on the same pairs). These check consistency; they do not derive the assignment. Step 2 in particular is automatic: −1 is one map in every product channel. What remains open is the source of 3(B − L).
+
+On coincidences: T(1, 1) is the simplest nonzero element, and Z2, Z3 and Z6 appear everywhere, so some matches will be accidental. Each match stays a hypothesis until a theorem forces it without the target being put in by hand.
+
+## Gaussian, Eisenstein and tessarine integers
+
+The integer rings supply the engine's discrete symmetries (finite unit groups), while the continuous motions come from exponentials of units. All rings below share one pair representation and one sum; only the product changes.
+
+### One product family
+
+Read a pair as T(p, q) = q + p·g, where g is the generator, the pair (1, 0), with g² = a + b·g. The product is T(p, q)·T(r, s) = T(ps + rq + b·pr, qs + a·pr). The discriminant b² + 4a sorts the rings into the same classes as the motions:
+
+| Ring | g² | Discriminant | Type | Unit group |
+| --- | --- | --- | --- | --- |
+| Gaussian ℤ\[i\] | −1 | −4 | elliptic | Z4 |
+| Eisenstein ℤ\[ζ₃\] | −1 − g | −3 | elliptic | Z6, generated by 1 + ζ₃ = T(1, 1) |
+| Dual numbers | 0 | 0 | parabolic | infinite (1 + nε) |
+| Split-complex | +1 | +4 | hyperbolic | ±1, ±j |
+| Golden ℤ\[φ\] | 1 + g | +5 | hyperbolic | ±φ^n |
+
+No real choice of (a, b) gives a loxodromic ring; that class needs complex coefficients, matching Section 3.
+
+A distinction to keep straight for ℤ\[φ\]: the ring is hyperbolic-type (two real embeddings, discriminant 5), but its fundamental unit φ has norm −1. Multiplication by φ in the basis {1, φ} is the Fibonacci matrix, so the map is loxodromic (t = −1) even though the ring is not.
+
+### Gaussian integers
+
+- Square lattice; the units 1, i, −1, −i act on pairs as quarter-turns.
+- The partner map is multiplication by −i, so the four signed endpoints (±0, ±∞) form one orbit of the Gaussian units.
+- From prior work: with these four as seeds, the mediant (Stern–Brocot) construction reaches every rational direction around the circle exactly once. Multiplying by z scales the neighbor determinant by N(z), so only the Gaussian units preserve neighbor structure.
+
+### Eisenstein integers
+
+- Triangular lattice; the units form Z6 = Z3 × Z2. (1 + ζ₃)³ = −1, so the Z2 factor is −1.
+- Triality is reduction mod (1 − ζ₃), whose norm is 3: T(p, q) ↦ (p + q) mod 3.
+- This is the ring behind the charge side of Section 8.
+
+### Tessarines
+
+- Commuting i (i² = −1) and j (j² = +1); isomorphic to ℂ ⊕ ℂ via e₊ and e₋ (Section 4). k = ij is a second elliptic unit.
+- The integer tessarines ℤ\[i, j\] contain the Gaussian integers but not the Eisenstein ones, since ζ₃ = (−1 + i√3)/2 needs √3.
+- A ring containing both i and ζ₃ is ℤ\[ζ₁₂\] (ζ₁₂³ = i, ζ₁₂⁴ = ζ₃). It is a commutative field of degree 4, dense in the plane, and different from the tessarines: it has no hyperbolic unit.
+- Open: whether the engine should carry the Eisenstein structure inside the tessarine layer (by adjoining √3), alongside it (as a separate charge label), or through ℤ\[ζ₁₂\].
+
+## Prior art and differences
+
+Most individual pieces are established; the engine's distinct content is the assembly and a few specific choices: no quotient anywhere, the p/q = tan convention, a free ω, a commutative unit algebra with a loxodromic unit, and ε as the differential layer for every unit.
+
+| Prior art | What the engine shares | Where the engine differs |
+| --- | --- | --- |
+| Projective geometry, homogeneous coordinates | pairs up to scale; points at infinity | never quotients; arithmetic runs on representatives; signed endpoints ±0, ±∞ |
+| Cayley / Weierstrass half-angle substitution | rational coordinates on the circle; rotations as Möbius maps | p/q = tan θ, not tan(θ/2); the lost bit is kept in the pair's sign |
+| Stern–Brocot tree, Farey sequences | the mediant; unimodular neighbors | four seeds around the full circle instead of one quadrant |
+| Wheels (Carlström) | total division keeping ∞ | ⊥ = ε₁/ε₂ stays a free variable (a blow-up) instead of absorbing; ω = 1/ε is free |
+| Meadows (Bergstra and Tucker) | total division | a/0 = aω instead of 0, and a multiplicative zero acts as ε, so multiplication stays reversible |
+| Möbius classification | elliptic, parabolic, hyperbolic, loxodromic | one invariant t = trace²/det; loxodromic reached with real matrices via det < 0 |
+| Split-quaternions (coquaternions) | real 2×2 matrices, norm = det | classification read from vector type plus norm sign; null cone handled unquotiented |
+| Tessarines (bicomplex numbers) | commuting i, j with j² = +1 | adds m with m² = k (a mirror pair of spirals on pairs, a quarter-turn on points) and a commuting ε |
+| Dual numbers, automatic differentiation, smooth infinitesimal analysis | ε² = 0 carries the first derivative | ε spans every unit, giving a Lie algebra layer used for step control |
+| Projective geometric algebra; dual quaternions (Gunn, De Keninck) | homogeneous coordinates plus a null basis vector; rigid motions as exponentials; physics simulation | PGA is a Clifford algebra with anticommuting generators covering Euclidean motion; the engine is commutative and includes boosts and loxodromic spirals |
+| Symplectic integrators; Sundman and Poincaré time transformations | area-preserving steps; adaptive time via fictitious time | apply only when the algebra is used as a conventional integrator; the engine itself is a primitive discrete process |
+| KAM theory; standard map (Chirikov, Greene, MacKay) | breakup thresholds, golden torus | used as the engine's step-size test case |
+| Toroidal coordinates; Thurston's 3D geometries | nested tori; flat, Nil, Sol by trace | read as one geometry per motion class |
+| Riemann–Silberstein vector; 2-spinors and the celestial sphere (Penrose) | E + iB; spinors as homogeneous coordinates | the field's class read off the same m² = z table |
+| Spin-Z4 and spin-c structures of the Standard Model | a discrete link between (−1)^F and internal charges | target for hypothesis H1, derived from the Eisenstein Z6 if possible |
+| Arnold's Euler geodesics; vortex methods; SPH | fluids as volume-preserving flow; particle methods | det kept unquotiented as density; same algebra for both regimes |
+
+### Quotient ledger
+
+Each row is a quotient that standard treatments assume silently and the engine removes, with what removing it bought and cost. New rows are added as further assumed quotients are found.
+
+| Assumed quotient | Replaced by | What it bought | What it cost |
+| --- | --- | --- | --- |
+| ω as the single projective point | free ω = 1/ε | associativity; determinate products | none found |
+| 0/0 → 0/1 normalization | free ⊥ plus two guards | commutes with Möbius maps; no special case | type-level guards |
+| ε² = 0 | free ε | commutators at second order; order tracking | infinite series, truncated by choice |
+| x·0 = 0 | multiplicative zero acts as ε | reversible multiplication | distributivity at exact cancellations |
+| ⊥ absorbing | ⊥ as a free ratio | direction-of-approach data (a blow-up) | more free variables |
+| commutativity | composition order kept | phase residuals, the candidate for time | bracketing discipline |
+| the reals as completed digit strings | values as closures of operations | the algebraic / transcendental split as finite versus counter-driven processes | transcendental values never finish |
+| angles as state | pairs (tangents) as state | exact rotations; no branch cuts or poles | angles only as readouts |
+| motion class read on points | class on pairs kept beside class on points | the stretch of an m-type motion, which points do not see | two classifications to keep apart |
+| background continuous time | primitive steps | time as an output | no retiming; step size is physics |
+
+## Open questions and test plan
+
+The first milestone is hypothesis H1, tested in three Lean steps; the rest of the plan formalizes the algebra and then prototypes the engine. Every test states its target without building the answer into the definitions.
+
+### Pre-Lean checks
+
+These checks are cheap and could invalidate the theory before any formal work. The first two were run on the Standard Model field table, and are now also proved by decide in `SpinSign.lean`:
+
+| Field | Fermion parity | Isospin sign | (−1)^(3(B − L)) | Color triality | 3(B − L) mod 3 |
+| --- | --- | --- | --- | --- | --- |
+| q\_L | −1 | −1 | −1 | 1 | 1 |
+| u\_R, d\_R | −1 | +1 | −1 | 1 | 1 |
+| l\_L | −1 | −1 | −1 | 0 | 0 |
+| e\_R, ν\_R | −1 | +1 | −1 | 0 | 0 |
+| Higgs | +1 | −1 | +1 | 0 | 0 |
+| gluon, W, B | +1 | +1 | +1 | 0 | 0 |
+
+1. **Isospin Z2 as the spin sign: fails.** Right-handed fermions and the Higgs break the match. The Z2 of the Z6 cannot be the SU(2) center if it is also the spinor sign.
+2. **Z6 through 3(B − L): passes.** 3(B − L) mod 3 equals triality and 3(B − L) mod 2 equals fermion parity on every field, including ν\_R. This is H1′ (Section 8), and it reproduces the B − L requirement of the published Spin-Z4 and spin-c constructions.
+3. **Placement of color: constraint.** If the Eisenstein generator used the same unit as spatial rotation, color would be a 240° spinor rotation, which is false (rotating a proton does not change quark colors). Two ways out: separate product channels on the same pairs (⊗ for space, eis for color), or ζ₃ in the k-circle of the tessarines. In the tessarines, e^(iα)·e^(kβ) form (U(1) × U(1))/Z2: the two circles share only −1, the same gluing as a spin-c structure.
+4. **Sphere versus torus: open.** The Lorentz layer needs complex pairs with one shared scale (the celestial sphere). The tower of Section 4 has separate scales (a torus). The engine must say which layer uses which, or how they coexist.
+5. **Anomalies: open.** A B − L-based symmetry is consistent only with three right-handed neutrinos or a replacement sector. H1′ fails if the theory forbids ν\_R. Check against the discrete-anomaly literature before formalizing.
+6. **Engine warm-up: to run.** A short script stepping the pendulum symplectically should see the ε-based Lyapunov estimate flag breakup near K ≈ 0.9716.
+
+### Tests for H1 (Lean)
+
+- [x] **Step 1.** Define the rotation action on unquotiented pairs. Prove a full physical rotation acts as −1 on pairs and as the identity on projective points. Both laws act on the same pairs: prove 2π gives +1 under the vector law and −1 under the spinor law. *Done, `FullTurn.lean`:* spinor law x ↦ r ⊗ x, vector law v ↦ (r ⊗ r) ⊗ v. Two half-turns give −x and v; four quarter-turns give −4·x and 16·v (same sign, the scale is the residual); any r whose rotation is the identity acts by r.q and r.q², so the vector law's scale is always positive.
+- [x] **Step 2.** Fix an embedding of the Eisenstein layer into the engine (see the tessarines open question). Prove T(1, 1)³ is the same map on pairs as the −1 of step 1, not merely the same symbol. *Done for the separate-channels embedding, `FullTurn.lean`.* Automatic: −1 acts as −x in every product channel. The tessarine and ℤ\[ζ₁₂\] embeddings are not treated.
+- [x] **Step 3.** Encode H1′ and check every Standard Model field by decide, as in Center.lean: 3(B − L) mod 3 equals triality and 3(B − L) mod 2 equals fermion parity. *Done, `SpinSign.lean`,* with ν\_R and the gauge bosons. Also on the pairs: the field's unit 1^(3(B − L)) squares to ω^t and cubes to −1 exactly for fermions. The isospin reading fails on u\_R, d\_R, e\_R, ν\_R and the Higgs.
+
+### Formalizing the algebra (Lean)
+
+- [x] The invariant t = trace²/det is well defined on the projective quotient, and the four classes partition invertible matrices, including loxodromic via det < 0. *Done, `MotionClass.lean`,* over Gaussian integers, with the null cone and the 0/0 hole kept apart.
+- [ ] The tessarine algebra with m² = k: exactly four square roots, and the e₊/e₋ split sends k to (i, −i). *Partly done, `MotionClass.lean`:* the e₊/e₋ components are the eigenvalues of every tessarine on complex pairs, and every square root of k is a quarter-turn on points. "Exactly four" is not yet proved.
+- [ ] The ε layer: f(x + ε) = f(x) + f′(x)·ε for polynomial f, and (a + bε)² = k forces b = 0.
+- [ ] Free-variable arithmetic (ε, ω = 1/ε, ⊥) is associative, multiplication on values aεᵏ is a group, and with the two guards no operation constructs (0, 0).
+- [ ] Define exact zero, residual and endpoint as separate types with an explicit exact-zero → ε conversion, and prove distributivity under the hypothesis that b + c is not an exact zero.
+
+### Engine prototypes
+
+- [ ] A pendulum stepped symplectically. The ε-derived Lyapunov detector should flag golden-torus breakup near K ≈ 0.9716.
+- [ ] Exact-arithmetic stepping stays tractable over long runs: measure how fast denominators and ε-orders grow.
+- [ ] 2D point vortices conserve their invariants (energy, impulse, angular impulse) under the stepper.
+- [ ] An SPH prototype computes density as density at start / det from the unquotiented layer.
+
+### Open design questions
+
+- **Transformation laws.** Pairs carry no fixed reading; each quantity declares a vector or spinor law. Open: how the law attaches to a quantity, as an explicit type tag or derived from its charge.
+- **Commuting or anticommuting i and j.** Commuting gives tessarines (k² = −1); anticommuting gives split-quaternions (k² = +1). Commuting puts the whole unit algebra on one axis (±1) on points, so it has no commutator residual; the time mechanism of Section 7 needs state outside it.
+- **Where the Eisenstein structure lives.** Inside the tessarine layer (adjoining √3), alongside it as a separate charge label, or through ℤ\[ζ₁₂\].
+- **How ε mixes** if any of the other units do not commute.
+- **Order of cancelled residuals.** How should a cancellation between residuals (εa − εa) record its order, if at all?
+- **Field dynamics.** What structure supplies Maxwell's equations: a field over a spacetime lattice, and in what discretization?
+- **Source of B − L.** H1′ needs an integer label 3(B − L) on every field. Where does it come from in the pairs?
+- **Observability of ⊥.** Does any observable depend on a single ⊥, or only on relations between ⊥'s?
+- **Dimension.** A 2D engine could at most reach Newtonian gravity, through an emergent clock rate (hypothesis), and not full general relativity. Which layer adds the further dimensions?
+
+## Notation and glossary
+
+ω always means the free infinity 1/ε. Its shadow, the pair (1, 0), is written ∞ as an endpoint and g as a ring generator (i under ⊗, ζ₃ under eis). Likewise (0, 1) is 0 as an endpoint and 1 as a ring element.
+
+| Symbol or term | Meaning |
+| --- | --- |
+| (p, q) | an unquotiented pair; value p/q, vector q + ip |
+| ±0, ±∞ | signed endpoints (0, ±1) and (±1, 0) |
+| ω | 1/ε, the free infinity; its shadow is the endpoint ∞ |
+| ζ₃ | (−1 + i√3)/2, with ζ₃² + ζ₃ + 1 = 0 |
+| T(p, q) | q + p·g in a quadratic ring with g² = a + b·g |
+| g | ring generator: the pair (1, 0) read as a ring element; i under ⊗, ζ₃ under eis |
+| t | trace²/det, the projective class invariant |
+| i, j, k, m, ε | units with i² = −1, j² = +1, k = ij, m² = k; ε a free infinitesimal |
+| e₊, e₋ | idempotents (1 ± j)/2 splitting the tessarines into two copies of ℂ |
+| φ, ψ | (1 ± √5)/2; ψ = 1 − φ = −1/φ |
+| F(n), L(n) | Fibonacci and Lucas numbers |
+| s | recurrence coefficient in a(n+1) = s·a(n) + a(n−1); circle center s/2 |
+| M(z) | mediant map (z − 1)/(z + 1), a quarter-turn about i and −i |
+| τ, σ, ϕ | toroidal coordinates: torus label, tube angle, hole angle |
+| A | cat map \[2 1; 1 1\] |
+| K | standard-map coupling, (time step)² × g/L for a pendulum |
+| Elliptic | rotation-type; 0 ≤ t < 4 |
+| Parabolic | shear-type; t = 4 |
+| Hyperbolic | stretch-type; t > 4 |
+| Loxodromic | spiral (stretch and turn); t < 0 or not real |
+| Null cone | det = 0; singular elements, t = ∞ or undefined |
+| Unquotiented | kept as a pair, not reduced to a ratio (homogeneous coordinates) |
+| Symplectic | preserving phase-space area or volume |
+| Discretization artifacts | errors from finite steps: energy drift, spurious chaos, step resonance |
