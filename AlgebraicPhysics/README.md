@@ -17,7 +17,7 @@ with the Lean statuses and decisions recorded here.
 
 ## Status
 
-Last change 2026-12-12.
+Last change 2026-12-13.
 
 * **Proved:** all three steps of hypothesis H1′ as consistency checks, not derivations. On the Standard
   Model table, `3(B − L)` is triality mod 3 and fermion parity mod 2 on every field. On pairs, a full
@@ -38,8 +38,14 @@ Last change 2026-12-12.
   Eisenstein layer. "Exactly four square roots of `k`". Zeros that keep their order through a
   cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
   test plan is Section 11 of the hypothesis.
-* **Open (2026-12-13):** space as the tessarine read as a 2-spinor `(z₊, z₋)`, whose ratio is a point of
-  the Riemann sphere (Section 4, "Space: the tessarine as a spinor (3+1)"); nothing of it is in Lean yet.
+* **Proved (2026-12-13):** Stage 1 of space as the tessarine read as a 2-spinor `(z₊, z₋)` (Section 4,
+  "Space: the tessarine as a spinor (3+1)"). Multiplying by `x` scales the direction `z₊ : z₋` by
+  `ρ = x₊/x₋`, and for every tessarine the class of `t = trace²/det` is the class of `ρ`. On directions
+  `i` is the identity, `j` and `k` are half turns, `a + c·k` is a rotation, `a + c·j` is a boost when
+  `0 < |c| < |a|` (a boost times a half turn when `|c| > |a| > 0`), and a rotation times a boost is a
+  spiral. These are single elements, not the document's flows `e^(θX)`.
+* **Open:** Stage 2, matrices mixing `z₊` and `z₋` (a second axis and its commutator); Stage 3, the
+  4-vector `ψψ†`; Stage 4, spinors over `ε`; Stage 5, the Dirac-like 8-real version.
 
 ## From CottLean
 
@@ -65,6 +71,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `FullTurn.lean` | H1′ Steps 1 and 2: a full turn under the spinor law `x ↦ r ⊗ x` gives `−x`, and under the vector law `v ↦ (r ⊗ r) ⊗ v` gives `v`, and on points both are the identity; four quarter turns give `−4·x` and `16·v`; `−1` is one map in every product channel, so `1³` is the spinor full turn on pairs |
 | `MotionClass.lean` | `(trace², det)` kept as a pair, whose class (hole, null cone, elliptic, parabolic, hyperbolic, loxodromic) does not change under any nonzero scaling and matches the ranges of `t` on real matrices; the tessarines on complex pairs form one commuting family fixing `±1`; every square root of a nonzero multiple of `j` is a quarter turn on points (`t = 2`); `2 + i + k` is loxodromic |
 | `Zero.lean` | the zero layer: values are rational functions in a free `ε`, `ω = 1/ε`; addition is exact, and multiplication and division hold an exact zero as `ε`; the document's table, `(a·0)/0 = a`, `0·0 = ε²`, `1/(1/0) = ε`, every value invertible, `(a·0)/(b·0) = a/b`; distributivity when no exact zero is multiplied, and not with an exact-zero summand; a cancellation between residuals forgets its order; orders (powers of `ε`) add under multiplication and the lower wins in a sum, so `ε² + ε³` has order 2 |
+| `Spinor.lean` | the tessarine as a 2-spinor: the split `(x₊, x₋)` is multiplicative and injective; multiplying by `x` scales the direction by `x₊/x₋`; for every tessarine the class on points is the class of that multiplier (`classify_mat`); Gaussian scalars (`i`) move no direction, `j` and `k` are half turns, `a + c·k` (`c ≠ 0`) is elliptic, `a + c·j` is hyperbolic for `0 < |c| < |a|` and loxodromic for `0 < |a| < |c|`, and a rotation times a boost is loxodromic |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
 ## Building
