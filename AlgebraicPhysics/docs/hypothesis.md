@@ -303,7 +303,7 @@ The route to 3+1 dimensions changes the object, not the number of entries in the
 | e^(θj) | (e^θ·z₊, e^(−θ)·z₋) | boost of rapidity 2θ along that axis |
 | e^(θi) | (e^(iθ)z₊, e^(iθ)z₋) | none: an overall phase |
 
-- k rotates and j boosts, both with the spinor half-angle; products such as m are loxodromic spirals about the same axis.
+- k rotates and j boosts, both with the spinor half-angle; on points, the flow e^(θX) of an element X multiplies the ratio z₊/z₋ by e^(θ·(x₊ − x₋)), where x₊ and x₋ are X's two components, so only its j and k parts act. A flow is loxodromic about the axis only if it has both: e^(θ(a·j + b·k)) with a, b ≠ 0 multiplies the ratio by e^(2θ(a + ib)), for example (j + k)/√2, whose square is i. The square roots of k are not loxodromic flows: the flow of (1 + k)/√2 is a pure rotation and that of (i + j)/√2 a pure boost, and each root, taken as a single element, is a quarter-turn on points (see "Class on pairs versus class on points").
 - i is the hidden overall phase: present in the unquotiented spinor, invisible in its direction (compare the hydrogen phase, Section 7). The i-circle and the k-circle share only −1, the spin-c gluing of Section 11.
 - Generators: j and k suffice, since i = jk. Roles: k is the rotation unit, j the chirality split, and i the phase that acts the same on both halves.
 
