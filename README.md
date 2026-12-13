@@ -77,6 +77,7 @@ space. Each stage below is proved in Lean over the integers, with nothing quotie
 | 5 | `Dirac.lean` | with tessarine components, one matrix gives a left-handed and a right-handed Weyl spinor; `j` is `γ⁵`, flipping `j` is parity, and the mass pairing scales by `det A` |
 | 6 | `Clifford.lean` | four gammas built only from tessarine operations satisfy the Clifford relation `γ^μγ^ν + γ^νγ^μ = 2η^{μν}`, and the Dirac operator squares to the Minkowski form |
 | 7 | `Covariance.lean` | the gammas are Lorentz covariant: a spinor map carries the Dirac operator of one momentum to that of the transformed momentum, up to the unquotiented scale `\|det A\|²`, so the Dirac equation holds in every frame; boosting a particle at rest gives an integer solution with energy 5, momentum 4 and mass 3 |
+| 8 | `Current.lean` | the Dirac current built from the gammas is a 4-vector that is never spacelike; for the moving particle it flows along with it at `4/5` |
 
 [Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md) explains each stage in plain
 terms, with its theorems and what is still open.

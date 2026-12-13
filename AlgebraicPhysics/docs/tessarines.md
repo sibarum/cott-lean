@@ -16,8 +16,8 @@ is a **pair of complex numbers**, and a pair of complex numbers is exactly what 
 the object that describes a direction in space with its spin. The question this work asks is how much of
 3+1-dimensional spacetime that one reading delivers. So far it gives rotations and boosts, the
 Thomas–Wigner rotation, light rays and events, infinitesimal directions, left- and right-handed Weyl
-spinors, and the Clifford relation of the Dirac matrices with its Lorentz covariance, each as a theorem
-about the tessarine arithmetic.
+spinors, and the Clifford relation of the Dirac matrices with its Lorentz covariance and the Dirac current,
+each as a theorem about the tessarine arithmetic.
 
 ## The split: a tessarine is a spinor
 
@@ -164,6 +164,19 @@ determinant `d` and carries the event of `p` to that of `q`, then `q̸(Sψ) = (d
 spinor solves the equation for the transformed momentum, with the mass scaled by `d`. Boosting the particle
 at rest `(1, −j)` by `2 + j` gives a moving particle with integer energy 5, momentum 4 and mass 3, so
 `5² − 4² = 3²` (`moving_particle`).
+
+## Stage 8: the Dirac current (`Current.lean`)
+
+A Dirac particle carries a current: its density and the direction it flows. Defined from the gammas alone,
+the current is `ψ̄γ^μψ = tr(σ̄^μ·J(ψ))`, where `J(ψ) = L·L† + R*·R*†` adds the light ray of the left half
+to that of the conjugated right half (`current_gamma`). Under a spinor map it moves as an event,
+`J(Sψ) = A·J(ψ)·A†` (`current_vector`), so the current is a 4-vector. Its determinant is
+`|L₀R₁* − L₁R₀*|² ≥ 0` (`current_det`): a sum of two light rays is never spacelike, so the current never
+flows faster than light.
+
+For the particle at rest `(1, −j)`, the current is pure density, `event(2, 0, 0, 0)` (`rest_current`).
+Boosted by `2 + j`, it is `event(10, 0, 0, 8) = 2·(5, 0, 0, 4)` (`moving_current`): it flows along `Z` at
+`4/5`, the speed of the moving particle of Stage 7.
 
 ## What is open
 

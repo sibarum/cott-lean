@@ -39,6 +39,7 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
 | 5 | `Dirac.lean` | tessarine components give left- and right-handed Weyl spinors, with `j` as `γ⁵` |
 | 6 | `Clifford.lean` | gammas built from tessarine operations satisfy the Clifford relation |
 | 7 | `Covariance.lean` | the gammas transform as a 4-vector under every Lorentz map, up to the scale `\|det A\|²`, so the Dirac equation holds in every frame |
+| 8 | `Current.lean` | the Dirac current built from the gammas is a 4-vector, never spacelike, and flows with the particle |
 
 * **Proved (2026-12-13):** Stage 1 of space as the tessarine read as a 2-spinor `(z₊, z₋)` (Section 4,
   "Space: the tessarine as a spinor (3+1)"). Multiplying by `x` scales the direction `z₊ : z₋` by
@@ -78,6 +79,11 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
   The Dirac equation therefore holds in every frame: if `p̸ψ = mψ` and `A`, with an integer determinant `d`,
   carries the event of `p` to that of `q`, then `q̸(Sψ) = (d·m)(Sψ)`. Boosting the particle at rest
   `(1, −j)` by `2 + j` gives an integer solution with energy 5, momentum 4 and mass 3.
+* **Proved (2026-12-13):** the Dirac current is a 4-vector. Defined by the gammas alone,
+  `ψ̄γ^μψ = tr(σ̄^μ·J(ψ))` with `J(ψ) = L·L† + R*·R*†`, the sum of the left half's light ray and the
+  conjugated right half's; under a spinor map `J(Sψ) = A·J(ψ)·A†`, so the current moves as an event;
+  `det J = |L₀R₁* − L₁R₀*|² ≥ 0`, never spacelike. The particle at rest has `J = event(2, 0, 0, 0)`, and
+  boosted by `2 + j`, `J = event(10, 0, 0, 8)`, flowing along `Z` at `4/5`, the particle's speed.
 * **Open:** flows `e^(θX)` (not exact over the integers), and complex components over `ε` beyond leading
   terms.
 
@@ -143,7 +149,8 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Dirac.lean` | tessarine spinors (eight integers) under matrices with entries `a + c·k`: `A` on the left half, `A*` on the right; `E·A* = (adj A)ᴴ·E`, so the halves are left- and right-handed Weyl spinors; `j` as `γ⁵` with projectors `1 ± j`; `i` the vector and `k` the axial phase; `conjJ` as parity; the currents, the mirror `adj` on events, and the mass pairing scaling by `det A` |
 | `Clifford.lean` | gammas from tessarine operations, `γ^μ ψ = j · (Γ_μ ⋆ conjJ ψ)` with `Γ_μ = σ^μ·E`; the Clifford relation `γ^μγ^ν + γ^νγ^μ = 2η^{μν}` for all sixteen pairs; `i·γ⁰γ¹γ²γ³ = −j`; `j` anticommutes with every `γ^μ`; `p̸ = Σ p_μ γ^μ` with `p̸p̸ = p·p`; the mass shell from `p̸ψ = mψ`; the rest solution `(1, −j)` |
 | `Covariance.lean` | Lorentz covariance of the gammas: `adj A ⋆` as the exact inverse of `A ⋆`; `S` carries the gamma of `H·E` to that of `A·H·A†·E`; `p̸ = H(p)·E`; `S·p̸·S̃ = q̸` when `A·H(p)·A† = H(q)`; the quarter turn and the boost on `p̸`; `dirac_frame`, the Dirac equation in every frame; `moving_particle`, energy 5, momentum 4, mass 3 |
-| `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation and its covariance, with each stage's theorems |
+| `Current.lean` | the Dirac current: `J(ψ) = L·L† + R*·R*†`; `ψ̄γ^μψ = tr(σ̄^μ·J(ψ))` from the gammas; `J(Sψ) = A·J(ψ)·A†`; `det J = \|L₀R₁* − L₁R₀*\|²`, never spacelike; the current of the particle at rest and of the moving particle |
+| `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance and the Dirac current, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
 ## Building
