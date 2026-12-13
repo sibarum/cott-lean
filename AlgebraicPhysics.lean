@@ -10,3 +10,4 @@ import AlgebraicPhysics.TwoAxes
 import AlgebraicPhysics.Spacetime
 import AlgebraicPhysics.Orders
 import AlgebraicPhysics.Dirac
+import AlgebraicPhysics.Clifford
