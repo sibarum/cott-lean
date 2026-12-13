@@ -21,7 +21,7 @@ halves are `z` and `conj z`. So:
 
 ## Weyl spinors
 
-* `E_conj`: `E·A* = (adj A)ᴴ·E` with `E = , 1; −1, 0]`, and `adj A = det A·A⁻¹` (Stage 2). So the
+* `E_conj`: `E·A* = (adj A)ᴴ·E` with `E = [0, 1; −1, 0]`, and `adj A = det A·A⁻¹` (Stage 2). So the
   right half, turned by `E` (`weylR`), transforms by `(adj A)ᴴ`, the inverse adjoint up to the scale
   `conj(det A)`: a **right-handed Weyl spinor**, while the left half is a **left-handed** one
   (`weylR_dact`).
@@ -98,7 +98,7 @@ theorem dact_right (A : M2) (ψ : DSpinor) : right (dact A ψ) = conjM A *ᵥ ri
 
 /-! ## Weyl spinors -/
 
-/-- `E = , 1; −1, 0]`. -/
+/-- `E = [0, 1; −1, 0]`. -/
 def E : M2 := !![0, 1; -1, 0]
 
 /-- `E·A* = (adj A)ᴴ·E`: the conjugate representation is the inverse adjoint, up to `conj(det A)`. -/
