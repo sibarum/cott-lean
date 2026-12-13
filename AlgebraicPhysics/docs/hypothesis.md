@@ -8,7 +8,7 @@ Working draft: <https://claude.ai/artifact/KH3QJ9eM43WJq67YdGMcUA>. This file is
 
 This document is the working hypothesis for an algebraic physics engine: one algebra of unquotiented pairs whose units cover every kind of 2D motion, with a nilpotent layer that carries derivatives. It is a starting point for formal work in Lean, not a claim of results.
 
-The central open problem is electromagnetism. The local field already has a home in the algebra (Section 8). The open question is whether the same pairs also produce the charge side, and in particular whether the Eisenstein Z2 is the spinor sign.
+The central open problem is electromagnetism. The local field already has a home in the algebra (Section 8). The spinor-sign question (H1′) is settled in Lean as a consistency check, and the space side now reaches Weyl spinors, the Clifford relation and a Lorentz-covariant Dirac equation (Section 4). What remains open is where 3(B − L) comes from in the pairs, and coupling the Dirac equation to the electromagnetic field.
 
 Status labels used throughout:
 
@@ -322,7 +322,7 @@ The route to 3+1 dimensions changes the object, not the number of entries in the
 
 One axis leaves no residual and two axes do, as Section 7 requires of time read as a phase residual. A closed loop of boosts leaves a rotation, the Thomas–Wigner rotation of the established physics.
 
-**Spacetime points (established).** A spinor ψ gives the null 4-vector ψψ†, a light ray. General 4-vectors are the Hermitian matrices X = \[t + z, x − iy; x + iy, t − z\], with det X = t² − x² − y² − z², transformed by X ↦ A·X·A†. This generalizes the 2D squaring map (p, q) ↦ (2pq, q² − p²): spinors square to light rays.
+**Spacetime points (established; proved below in `Spacetime.lean`).** A spinor ψ gives the null 4-vector ψψ†, a light ray. General 4-vectors are the Hermitian matrices X = \[t + z, x − iy; x + iy, t − z\], with det X = t² − x² − y² − z², transformed by X ↦ A·X·A†. This generalizes the 2D squaring map (p, q) ↦ (2pq, q² − p²): spinors square to light rays.
 
 **Proved (Lean, `Spacetime.lean`).** In doubled coordinates, so that everything stays integral, an event is the Hermitian matrix \[T + Z, X − iY; X + iY, T − Z\] with det = T² − X² − Y² − Z². A map A sends it to A·H·A†, which stays Hermitian and has its determinant multiplied by |det A|²: the Minkowski form is kept up to the unquotiented scale. ψψ† is Hermitian with determinant 0 and transforms as an event, (Aψ)(Aψ)† = A·ψψ†·A†. Its coordinates are T = |ψ₀|² + |ψ₁|², Z = |ψ₀|² − |ψ₁|², X + iY = 2ψ₁·conj(ψ₀), with T² = X² + Y² + Z². A real spinor (q, p) gives (q² + p², 2pq, 0, q² − p²), the 2D squaring map as the slice Y = 0. On events 1 + k is a quarter turn about Z, (T, X, Y, Z) ↦ 2·(T, Y, −X, Z), and 2 + j is the boost (T, Z) ↦ (5T + 4Z, 4T + 5Z) with X and Y tripled, scale 3: divided by 3, γ = 5/3 and Doppler factor 3.
 
@@ -330,7 +330,7 @@ One axis leaves no residual and two axes do, as Section 7 requires of time read 
 
 **Proved (Lean, `Orders.lean`).** On the real slice, with components any values of `Zero.lean`: scaling a spinor by s adds ord s to both orders and leaves the direction's order ord ψ₀ − ord ψ₁ unchanged; the direction ψ₀/ψ₁ has that order, so it is infinitesimal (near 0) when the order is positive and infinite (near ∞) when it is negative; and the light ray has T + Z = 2ψ₀², T − Z = 2ψ₁², X = 2ψ₀ψ₁ of orders 2·ord ψ₀, 2·ord ψ₁ and ord ψ₀ + ord ψ₁, so with direction order d > 0 the ray leans off the pole by an angle of order ε^d. For complex components, read by their leading terms c·εⁿ (c a Gaussian integer): a spinor's shadow is (0 : 1), (1 : 0) or (c₀ : c₁) as ψ₀ is of higher, lower or equal order; scaling by any term leaves the shadow, every finite tessarine commutes with taking shadows, and the boost with Doppler factor ω sends every direction not already near 0 to the pole ∞, the headlight effect of a boost at v → c. `Zero.lean` has real coefficients only, so complex components are not yet values of the zero layer.
 
-**Larger version (hypothesis).** Taking each spinor component to be a full tessarine (8 real numbers) with transformation entries built from 1 and k makes one matrix act as A on the e₊ half and as its conjugate A* on the e₋ half. That resembles a Dirac spinor (left- and right-handed Weyl spinors, with j as chirality) and needs checking.
+**Larger version (proved below in `Dirac.lean`).** Taking each spinor component to be a full tessarine (8 real numbers) with transformation entries built from 1 and k makes one matrix act as A on the e₊ half and as its conjugate A* on the e₋ half. The halves are left- and right-handed Weyl spinors, with j as chirality (γ⁵).
 
 **Proved (Lean, `Dirac.lean`).** With each component a full tessarine and the entries a + c·k, one matrix acts as A on the left half (the e₊ components) and as A* on the right half (the e₋ components). Since E·A* = (adj A)†·E with E = \[0, 1; −1, 0\] and adj A = det A·A⁻¹, the right half turned by E transforms by the inverse adjoint up to the scale conj(det A): the halves are a left-handed and a right-handed Weyl spinor. Multiplying by j fixes the left half and negates the right one and commutes with every transformation, so j is γ⁵, with 1 ± j annihilating one half each; i multiplies both halves by i (the vector phase) and k = i·j multiplies them by i and −i (the axial phase). Flipping j and k in every component swaps the halves and turns A into A*: parity exchanges the chiralities. The left current ψψ† transforms as an event; the right-handed one by H ↦ (adj A)†·H·adj A, which the adjugate, the mirror (T, X, Y, Z) ↦ (T, −X, −Y, −Z) on events, carries to the event action. The pairing of the right-handed Weyl spinor with the left half, as in a Dirac mass term, is multiplied by det A alone.
 
@@ -599,6 +599,16 @@ Two cautions come with it:
 
 On coincidences: T(1, 1) is the simplest nonzero element, and Z2, Z3 and Z6 appear everywhere, so some matches will be accidental. Each match stays a hypothesis until a theorem forces it without the target being put in by hand.
 
+### Next step: coupling the Dirac equation
+
+With a covariant Dirac equation in hand (`Clifford.lean`, `Covariance.lean`), the route to electromagnetism is gauge coupling. Status labels per item.
+
+- **Minimal coupling (established).** Replace p_μ by p_μ − q·A_μ. A gauge transformation multiplies ψ by a phase e^(iqα) and shifts A by the change in α, leaving the coupled equation unchanged.
+- **Which phase (derived, from `Dirac.lean`).** i multiplies both Weyl halves by i (the vector phase) and is invisible on points; k multiplies them by i and −i (the axial phase). The electromagnetic gauge phase, which treats left and right alike, is the i-circle.
+- **A lead for 3(B − L) (hypothesis).** B − L is vector-like (the same on left- and right-handed fields), so its phase also lives on the i-circle, where an integer label 3(B − L) would act as a power of the vector phase, matching (1 + ζ₃)^(3(B − L)) on the Eisenstein side. Hypercharge is chiral (different on left and right), so it needs both i and k.
+- **Discretization (established prior art).** Lattice gauge theory (Wilson) puts phases on the links between sites, and the field strength is the phase residual around a smallest loop (a plaquette). That fits the engine's primitive steps and its reading of fields and time as loop residuals. With link phases restricted to Gaussian or Eisenstein units, the gauge group is Z4 or Z6, discrete gauge theories that are also established.
+- **Lean target.** A lattice Dirac operator with Z4 or Z6 link phases that is exactly gauge invariant, with the plaquette residual as its field strength.
+
 ## Gaussian, Eisenstein and tessarine integers
 
 The integer rings supply the engine's discrete symmetries (finite unit groups), while the continuous motions come from exponentials of units. All rings below share one pair representation and one sum; only the product changes.
@@ -698,7 +708,7 @@ These checks are cheap and could invalidate the theory before any formal work. T
 1. **Isospin Z2 as the spin sign: fails.** Right-handed fermions and the Higgs break the match. The Z2 of the Z6 cannot be the SU(2) center if it is also the spinor sign.
 2. **Z6 through 3(B − L): passes.** 3(B − L) mod 3 equals triality and 3(B − L) mod 2 equals fermion parity on every field, including ν\_R. This is H1′ (Section 8), and it reproduces the B − L requirement of the published Spin-Z4 and spin-c constructions.
 3. **Placement of color: constraint.** If the Eisenstein generator used the same unit as spatial rotation, color would be a 240° spinor rotation, which is false (rotating a proton does not change quark colors). Two ways out: separate product channels on the same pairs (⊗ for space, eis for color), or ζ₃ in the k-circle of the tessarines. In the tessarines, e^(iα)·e^(kβ) form (U(1) × U(1))/Z2: the two circles share only −1, the same gluing as a spin-c structure.
-4. **Sphere versus torus: open.** The Lorentz layer needs complex pairs with one shared scale (the celestial sphere). The tower of Section 4 has separate scales (a torus). The engine must say which layer uses which, or how they coexist.
+4. **Sphere versus torus: resolved for space.** The Lorentz layer needs complex pairs with one shared scale (the celestial sphere). The tower of Section 4 has separate scales (a torus). Space uses the sphere: a tessarine read as the spinor (z₊, z₋) has one shared complex scale, and its ratio is a point of the celestial sphere (`Spinor.lean`, `Spacetime.lean`). Towers with separate scales remain a different construction, not used for space.
 5. **Anomalies: open.** A B − L-based symmetry is consistent only with three right-handed neutrinos or a replacement sector. H1′ fails if the theory forbids ν\_R. Check against the discrete-anomaly literature before formalizing.
 6. **Engine warm-up: to run.** A short script stepping the pendulum symplectically should see the ε-based Lyapunov estimate flag breakup near K ≈ 0.9716.
 
@@ -741,8 +751,9 @@ These checks are cheap and could invalidate the theory before any formal work. T
 - **Orders and turns.** A quarter turn (×i) changes direction and leaves the order alone, so a lap returns to the same order. A helix, where a quarter turn also carries a quarter order (a generator i·0^(1/4), whose fourth power is ε), is the alternative; it is not pursued.
 - **Dimension.** A 2D engine could at most reach Newtonian gravity, through an emergent clock rate (hypothesis), and not full general relativity. Which layer adds the further dimensions?
 - **Spacetime in tessarine terms.** How is the null vector ψψ† written with tessarine operations, and which of the tessarine conjugations (flipping i and k, flipping j, or both) plays the role of †? *Answered, `Spacetime.lean`:* for a tessarine x read as the spinor (x₊, x₋), the diagonal of ψψ† is x · conjI(x) and the off-diagonal is x · conjIJ(x), where conjI flips i and k (conjugating both components) and conjIJ flips i and j (conjugating and swapping them). So † on a spinor is conjI, and the light ray also needs conjIJ, because tessarine multiplication alone never mixes the two components.
-- **Complex structure of the mixing matrices.** Should the 2×2 matrices that mix z₊ and z₋ have entries built from i or from k, given that i is the hidden phase and k the rotation unit?
+- **Complex structure of the mixing matrices.** Should the 2×2 matrices that mix z₊ and z₋ have entries built from i or from k, given that i is the hidden phase and k the rotation unit? Answered by the Lean work: for a 2-spinor (z₊, z₋) they are ordinary complex matrices with entries built from i (`TwoAxes.lean` uses [1 i; i 1]); entries a + c·k are the choice when each component is itself a tessarine, where one matrix gives A on one half and A* on the other (`Dirac.lean`).
 - **Dirac version.** Does the 8-real construction (full tessarine components, transformations built from 1 and k) reproduce left- and right-handed Weyl spinors with j as chirality? *Answered, `Dirac.lean`:* yes. The left half is a left-handed Weyl spinor, the right half turned by E a right-handed one, j acts as γ⁵, conjJ is parity, and the halves pair into a mass term invariant for det A = 1.
+- **Gauge coupling.** Which link group: Z4 (Gaussian units), Z6 (Eisenstein units, carrying triality and fermion parity), or a continuous phase? And can 3(B − L) be read as a power of the vector phase i rather than assigned as data?
 
 ## Notation and glossary
 
