@@ -19,6 +19,6 @@ rev = "v4.33.0"
 [[lean_lib]]
 name = "CottLean"
 
-# An experiment: see AlgebraicPhysics/README.md and "Experiments" in README.md.
+# An experiment: see AlgebraicPhysics/README.md and docs/experiments.md.
 [[lean_lib]]
 name = "AlgebraicPhysics"

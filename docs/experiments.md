@@ -1,0 +1,35 @@
+# Experiments
+
+Part of the [cott-lean documentation](../README.md#documentation).
+
+The repository holds more than one Lean library. `CottLean` is the specification that cott-engine cites.
+Beside it, each **experiment** is a library of its own: a place to try a direction without being bound by
+the specification's settled choices, and without changing what the engine cites.
+
+| experiment | what it explores | README |
+|---|---|---|
+| `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors and the Clifford relation | [`AlgebraicPhysics/README.md`](../AlgebraicPhysics/README.md) |
+
+## How an experiment is laid out
+
+* **A library.** A `[[lean_lib]]` entry in `lakefile.toml` named after the experiment, listed in
+  `defaultTargets`, so `lake build` builds it and `lake build <Name>` builds it alone.
+* **A root file and a folder.** `<Name>.lean` at the top level imports every module, and the modules live
+  in `<Name>/`.
+* **Its own namespace.** Declarations go in `namespace <Name>`, opening what they use (`open T`), never
+  adding to `CottLean`'s namespaces.
+* **One direction of import.** An experiment may import `CottLean`. `CottLean` never imports an
+  experiment. A result that should become part of the specification is moved into `CottLean` on purpose,
+  with its README entry.
+* **Checked, not cited.** `AxiomCheck.lean` imports every experiment and checks it like `CottLean`
+  (add a `#check_axioms_under <Name>` line). Experiments stay out of `declarations.txt`.
+* **A README in its folder**, `<Name>/README.md`, with these sections:
+  1. *Question*: what the experiment tries to find out, in a few sentences.
+  2. *Status*: what is proved, what is open, and the date of the last change.
+  3. *From CottLean*: what it imports, and **where it departs** from the specification's settled
+     choices (a different zero, a different `ω`, a law it drops), so the departure is never silent.
+  4. *Files*: a table, one row per module, as in [files.md](files.md).
+  5. *Building*: `lake build <Name>`, and anything else it needs.
+* **Longer writing in `<Name>/docs/`**: hypothesis documents, design notes and test plans. Each claim in
+  them says whether it is established, derived, a hypothesis, or proved, naming the Lean file.
+* **Listed here**, one row in the table above, and in the root README's table.

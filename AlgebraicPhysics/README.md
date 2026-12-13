@@ -1,7 +1,12 @@
 # AlgebraicPhysics
 
-An experiment beside `CottLean`. See "Experiments" in the [root README](../README.md) for how
-experiments are laid out.
+An experiment beside `CottLean`. See [Experiments](../docs/experiments.md) for how experiments are laid
+out.
+
+**Start here.** [Tessarines, spinors and spacetime](docs/tessarines.md) walks through the latest results,
+the tessarine read as a spinor, stage by stage and in plain terms. The
+[hypothesis document](docs/hypothesis.md) is the full statement, and this README is the status and the
+file list.
 
 ## Question
 
@@ -19,25 +24,21 @@ with the Lean statuses and decisions recorded here.
 
 Last change 2026-12-13.
 
-* **Proved:** all three steps of hypothesis H1′ as consistency checks, not derivations. On the Standard
-  Model table, `3(B − L)` is triality mod 3 and fermion parity mod 2 on every field. On pairs, a full
-  turn is `−1` under the spinor law and `+1` under the vector law. The Eisenstein cube `1³` is the same
-  map on pairs as the spinor full turn, for the separate-channels embedding.
-* **Proved:** the motion class `t = trace²/det`, kept as the pair `(trace², det)`, does not change when
-  the pair is scaled. The tessarines act on complex pairs along one axis, so every square root of `k` is
-  a quarter turn on points, though it grows on pairs.
-* **Proved:** the zero layer with one free `ε` and `ω = 1/ε`. A multiplied exact zero is held as `ε`,
-  every value has an inverse, and the document's table and rules hold. Distributivity needs none of
-  `b`, `c`, `b + c` to be an exact zero, which is stronger than the document first said. Values are
-  ranked by order, the power of `ε`: orders add under multiplication and the lower order wins in a sum.
-  `0/0` is a ratio of coefficients, `(a·0)/(b·0) = a/b`.
-* **Decided (2026-12-12):** one `ε` and plain orders. The document's `⊥ = ε₁/ε₂` is dropped, since nothing
-  produces a second, independent `ε`, and higher derivatives come from higher orders of the one `ε`.
-  A quarter turn changes direction, not order.
-* **Open:** where `3(B − L)` comes from in the pairs. The tessarine and `ℤ[ζ₁₂]` embeddings of the
-  Eisenstein layer. "Exactly four square roots of `k`". Zeros that keep their order through a
-  cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
-  test plan is Section 11 of the hypothesis.
+### Space and spacetime: the tessarine as a spinor
+
+A single tessarine, split by `e₊ = (1 + j)/2` and `e₋ = (1 − j)/2`, is a 2-spinor `(z₊, z₋)`, and its
+ratio is a direction in 3D. The stages build from that one reading up to Weyl spinors and the Clifford
+relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
+
+| stage | file | in one line |
+|---|---|---|
+| 1 | `Spinor.lean` | multiplying by `k` rotates a direction, by `j` boosts it, by `i` only changes its phase |
+| 2 | `TwoAxes.lean` | one axis leaves no residual; two axes do, and a loop of boosts leaves the Thomas–Wigner rotation |
+| 3 | `Spacetime.lean` | spinors square to light rays, which transform as events |
+| 4 | `Orders.lean` | over `ε`, orders separate scale from direction; a boost by `ω` is the headlight effect |
+| 5 | `Dirac.lean` | tessarine components give left- and right-handed Weyl spinors, with `j` as `γ⁵` |
+| 6 | `Clifford.lean` | gammas built from tessarine operations satisfy the Clifford relation |
+
 * **Proved (2026-12-13):** Stage 1 of space as the tessarine read as a 2-spinor `(z₊, z₋)` (Section 4,
   "Space: the tessarine as a spinor (3+1)"). Multiplying by `x` scales the direction `z₊ : z₋` by
   `ρ = x₊/x₋`, and for every tessarine the class of `t = trace²/det` is the class of `ρ`. On directions
@@ -63,8 +64,44 @@ Last change 2026-12-13.
   Weyl spinors (`E·A* = (adj A)ᴴ·E`), `j` is `γ⁵`, `i` the vector phase and `k` the axial phase, `conjJ`
   is parity, the right-handed current is the mirror image of an event, and the mass pairing scales by
   `det A`.
+* **Proved (2026-12-13):** the Clifford relation. Built only from tessarine operations,
+  `γ^μ ψ = j · (Γ_μ ⋆ conjJ ψ)` with `Γ_μ = σ^μ·E`, the four gammas satisfy
+  `γ^μγ^ν + γ^νγ^μ = 2η^{μν}`; `i·γ⁰γ¹γ²γ³ = −j`, so the tessarine `j` is `γ⁵`; the Dirac operator squares
+  to the Minkowski form, `p̸p̸ = p·p`; `p̸ψ = mψ` forces `p·p = m²`; and `(1, −j)` is a particle at rest.
+  Lorentz covariance of the gammas is not formalized.
 * **Open:** flows `e^(θX)` (not exact over the integers), and complex components over `ε` beyond leading
   terms.
+
+### Motion classes
+
+* **Proved:** the motion class `t = trace²/det`, kept as the pair `(trace², det)`, does not change when
+  the pair is scaled. The tessarines act on complex pairs along one axis, so every square root of `k` is
+  a quarter turn on points, though it grows on pairs.
+
+### The zero layer
+
+* **Proved:** the zero layer with one free `ε` and `ω = 1/ε`. A multiplied exact zero is held as `ε`,
+  every value has an inverse, and the document's table and rules hold. Distributivity needs none of
+  `b`, `c`, `b + c` to be an exact zero, which is stronger than the document first said. Values are
+  ranked by order, the power of `ε`: orders add under multiplication and the lower order wins in a sum.
+  `0/0` is a ratio of coefficients, `(a·0)/(b·0) = a/b`.
+* **Decided (2026-12-12):** one `ε` and plain orders. The document's `⊥ = ε₁/ε₂` is dropped, since nothing
+  produces a second, independent `ε`, and higher derivatives come from higher orders of the one `ε`.
+  A quarter turn changes direction, not order.
+
+### The charge side: hypothesis H1′
+
+* **Proved:** all three steps of hypothesis H1′ as consistency checks, not derivations. On the Standard
+  Model table, `3(B − L)` is triality mod 3 and fermion parity mod 2 on every field. On pairs, a full
+  turn is `−1` under the spinor law and `+1` under the vector law. The Eisenstein cube `1³` is the same
+  map on pairs as the spinor full turn, for the separate-channels embedding.
+
+### Open
+
+* **Open:** where `3(B − L)` comes from in the pairs. The tessarine and `ℤ[ζ₁₂]` embeddings of the
+  Eisenstein layer. "Exactly four square roots of `k`". Zeros that keep their order through a
+  cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
+  test plan is Section 11 of the hypothesis.
 
 ## From CottLean
 
@@ -95,6 +132,8 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Spacetime.lean` | events `[T + Z, X − iY; X + iY, T − Z]` (doubled coordinates) with `det = T² − X² − Y² − Z²`; `A·H·A†` keeps them Hermitian and multiplies `det` by `|det A|²`; `ψψ†` is Hermitian, null and equivariant, with `T² = X² + Y² + Z²`; real spinors give the 2D squaring map; the three tessarine conjugations, and `ψψ†` from `x · conjI x` and `x · conjIJ x`; `1 + k` and `2 + j` on events |
 | `Orders.lean` | spinors whose components carry orders of `ε`: on the real slice over `Zero.lean`'s values, scaling shifts both orders and keeps the direction's order `ord ψ₀ − ord ψ₁`, which is the order of `ψ₀/ψ₁`, and the light ray's orders; by leading terms `c·εⁿ` with Gaussian `c`, the shadow (`0`, `∞` or `c₀ : c₁`) is unmoved by scaling, commutes with finite tessarines, and the boost `diag(ω, 1)` sends every finite direction to `∞` |
 | `Dirac.lean` | tessarine spinors (eight integers) under matrices with entries `a + c·k`: `A` on the left half, `A*` on the right; `E·A* = (adj A)ᴴ·E`, so the halves are left- and right-handed Weyl spinors; `j` as `γ⁵` with projectors `1 ± j`; `i` the vector and `k` the axial phase; `conjJ` as parity; the currents, the mirror `adj` on events, and the mass pairing scaling by `det A` |
+| `Clifford.lean` | gammas from tessarine operations, `γ^μ ψ = j · (Γ_μ ⋆ conjJ ψ)` with `Γ_μ = σ^μ·E`; the Clifford relation `γ^μγ^ν + γ^νγ^μ = 2η^{μν}` for all sixteen pairs; `i·γ⁰γ¹γ²γ³ = −j`; `j` anticommutes with every `γ^μ`; `p̸ = Σ p_μ γ^μ` with `p̸p̸ = p·p`; the mass shell from `p̸ψ = mψ`; the rest solution `(1, −j)` |
+| `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors and the Clifford relation, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
 ## Building
