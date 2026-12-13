@@ -58,7 +58,13 @@ Last change 2026-12-13.
   scaling, commutes with finite tessarines, and the boost with Doppler factor `ω` sends every finite
   direction to `∞` (the headlight effect). Real slice over `Zero.lean`; complex components by leading
   terms only, since `Zero.lean` has real coefficients.
-* **Open:** Stage 5, the Dirac-like 8-real version.
+* **Proved (2026-12-13):** Stage 5, the Dirac-like version. With tessarine components and entries `a + c·k`,
+  one matrix acts as `A` on the left half and `A*` on the right; the halves are left- and right-handed
+  Weyl spinors (`E·A* = (adj A)ᴴ·E`), `j` is `γ⁵`, `i` the vector phase and `k` the axial phase, `conjJ`
+  is parity, the right-handed current is the mirror image of an event, and the mass pairing scales by
+  `det A`.
+* **Open:** flows `e^(θX)` (not exact over the integers), and complex components over `ε` beyond leading
+  terms.
 
 ## From CottLean
 
@@ -88,6 +94,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `TwoAxes.lean` | a second axis: tessarines act on spinors as `diag(x₊, x₋)`, one axis through `0` and `∞`, so their round trip `A·B·adj A·adj B` is a scalar; across the axis through `±1` (`[1 i; i 1]`, `[2 1; 1 2]`) two quarter turns leave a turn by 120° (`t = 1`), two boosts leave the Thomas–Wigner rotation (`t = 196/81`), and a rotation and a boost leave a boost (`t = 64/9`) |
 | `Spacetime.lean` | events `[T + Z, X − iY; X + iY, T − Z]` (doubled coordinates) with `det = T² − X² − Y² − Z²`; `A·H·A†` keeps them Hermitian and multiplies `det` by `|det A|²`; `ψψ†` is Hermitian, null and equivariant, with `T² = X² + Y² + Z²`; real spinors give the 2D squaring map; the three tessarine conjugations, and `ψψ†` from `x · conjI x` and `x · conjIJ x`; `1 + k` and `2 + j` on events |
 | `Orders.lean` | spinors whose components carry orders of `ε`: on the real slice over `Zero.lean`'s values, scaling shifts both orders and keeps the direction's order `ord ψ₀ − ord ψ₁`, which is the order of `ψ₀/ψ₁`, and the light ray's orders; by leading terms `c·εⁿ` with Gaussian `c`, the shadow (`0`, `∞` or `c₀ : c₁`) is unmoved by scaling, commutes with finite tessarines, and the boost `diag(ω, 1)` sends every finite direction to `∞` |
+| `Dirac.lean` | tessarine spinors (eight integers) under matrices with entries `a + c·k`: `A` on the left half, `A*` on the right; `E·A* = (adj A)ᴴ·E`, so the halves are left- and right-handed Weyl spinors; `j` as `γ⁵` with projectors `1 ± j`; `i` the vector and `k` the axial phase; `conjJ` as parity; the currents, the mirror `adj` on events, and the mass pairing scaling by `det A` |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
 ## Building
