@@ -159,6 +159,12 @@ whenever `A` carries the event of `p` to that of `q`, `S·p̸·S̃ = q̸`: the g
 with the unquotiented scale `|det A|²`. This is checked concretely for the quarter turn `1 + k` and the
 boost `2 + j`.
 
+So the Dirac equation holds in every frame (`dirac_frame`). If `p̸ψ = mψ`, and `A` has an integer
+determinant `d` and carries the event of `p` to that of `q`, then `q̸(Sψ) = (d·m)(Sψ)`: the transformed
+spinor solves the equation for the transformed momentum, with the mass scaled by `d`. Boosting the particle
+at rest `(1, −j)` by `2 + j` gives a moving particle with integer energy 5, momentum 4 and mass 3, so
+`5² − 4² = 3²` (`moving_particle`).
+
 ## What is open
 
 - **Flows.** `e^(θX)` is not exact over the integers. Every result is about single elements.

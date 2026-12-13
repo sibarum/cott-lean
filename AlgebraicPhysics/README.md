@@ -38,7 +38,7 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
 | 4 | `Orders.lean` | over `ε`, orders separate scale from direction; a boost by `ω` is the headlight effect |
 | 5 | `Dirac.lean` | tessarine components give left- and right-handed Weyl spinors, with `j` as `γ⁵` |
 | 6 | `Clifford.lean` | gammas built from tessarine operations satisfy the Clifford relation |
-| 7 | `Covariance.lean` | the gammas transform as a 4-vector under every Lorentz map, up to the scale `\|det A\|²` |
+| 7 | `Covariance.lean` | the gammas transform as a 4-vector under every Lorentz map, up to the scale `\|det A\|²`, so the Dirac equation holds in every frame |
 
 * **Proved (2026-12-13):** Stage 1 of space as the tessarine read as a 2-spinor `(z₊, z₋)` (Section 4,
   "Space: the tessarine as a spinor (3+1)"). Multiplying by `x` scales the direction `z₊ : z₋` by
@@ -75,6 +75,9 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
   of `A·H·A†·E`; the Dirac operator is `p̸ = H(p)·E` with `H(p)` the event of `p`, so `S·p̸·S̃ = q̸`
   whenever `A` carries the event of `p` to that of `q`: the gammas transform as a 4-vector, with the scale
   `|det A|²`. Checked concretely for the quarter turn `1 + k` and the boost `2 + j`.
+  The Dirac equation therefore holds in every frame: if `p̸ψ = mψ` and `A`, with an integer determinant `d`,
+  carries the event of `p` to that of `q`, then `q̸(Sψ) = (d·m)(Sψ)`. Boosting the particle at rest
+  `(1, −j)` by `2 + j` gives an integer solution with energy 5, momentum 4 and mass 3.
 * **Open:** flows `e^(θX)` (not exact over the integers), and complex components over `ε` beyond leading
   terms.
 
@@ -139,7 +142,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Orders.lean` | spinors whose components carry orders of `ε`: on the real slice over `Zero.lean`'s values, scaling shifts both orders and keeps the direction's order `ord ψ₀ − ord ψ₁`, which is the order of `ψ₀/ψ₁`, and the light ray's orders; by leading terms `c·εⁿ` with Gaussian `c`, the shadow (`0`, `∞` or `c₀ : c₁`) is unmoved by scaling, commutes with finite tessarines, and the boost `diag(ω, 1)` sends every finite direction to `∞` |
 | `Dirac.lean` | tessarine spinors (eight integers) under matrices with entries `a + c·k`: `A` on the left half, `A*` on the right; `E·A* = (adj A)ᴴ·E`, so the halves are left- and right-handed Weyl spinors; `j` as `γ⁵` with projectors `1 ± j`; `i` the vector and `k` the axial phase; `conjJ` as parity; the currents, the mirror `adj` on events, and the mass pairing scaling by `det A` |
 | `Clifford.lean` | gammas from tessarine operations, `γ^μ ψ = j · (Γ_μ ⋆ conjJ ψ)` with `Γ_μ = σ^μ·E`; the Clifford relation `γ^μγ^ν + γ^νγ^μ = 2η^{μν}` for all sixteen pairs; `i·γ⁰γ¹γ²γ³ = −j`; `j` anticommutes with every `γ^μ`; `p̸ = Σ p_μ γ^μ` with `p̸p̸ = p·p`; the mass shell from `p̸ψ = mψ`; the rest solution `(1, −j)` |
-| `Covariance.lean` | Lorentz covariance of the gammas: `adj A ⋆` as the exact inverse of `A ⋆`; `S` carries the gamma of `H·E` to that of `A·H·A†·E`; `p̸ = H(p)·E`; `S·p̸·S̃ = q̸` when `A·H(p)·A† = H(q)`; the quarter turn and the boost on `p̸` |
+| `Covariance.lean` | Lorentz covariance of the gammas: `adj A ⋆` as the exact inverse of `A ⋆`; `S` carries the gamma of `H·E` to that of `A·H·A†·E`; `p̸ = H(p)·E`; `S·p̸·S̃ = q̸` when `A·H(p)·A† = H(q)`; the quarter turn and the boost on `p̸`; `dirac_frame`, the Dirac equation in every frame; `moving_particle`, energy 5, momentum 4, mass 3 |
 | `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation and its covariance, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
