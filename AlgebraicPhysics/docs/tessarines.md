@@ -16,8 +16,8 @@ is a **pair of complex numbers**, and a pair of complex numbers is exactly what 
 the object that describes a direction in space with its spin. The question this work asks is how much of
 3+1-dimensional spacetime that one reading delivers. So far it gives rotations and boosts, the
 Thomas–Wigner rotation, light rays and events, infinitesimal directions, left- and right-handed Weyl
-spinors, and the Clifford relation of the Dirac matrices with its Lorentz covariance and the Dirac current,
-each as a theorem about the tessarine arithmetic.
+spinors, the Clifford relation of the Dirac matrices with its Lorentz covariance, the Dirac current, and a
+lattice gauge coupling, each as a theorem about the tessarine arithmetic.
 
 ## The split: a tessarine is a spinor
 
@@ -178,10 +178,28 @@ For the particle at rest `(1, −j)`, the current is pure density, `event(2, 0, 
 Boosted by `2 + j`, it is `event(10, 0, 0, 8) = 2·(5, 0, 0, 4)` (`moving_current`): it flows along `Z` at
 `4/5`, the speed of the moving particle of Stage 7.
 
+## Stage 9: coupling to a gauge field (`Gauge.lean`)
+
+So far the spinor has been free. Electromagnetism couples it to a field, and on a lattice the field lives
+on the links between sites. Here the lattice is `ℤ⁴`, each site carries a tessarine spinor, and each link
+carries a Gaussian unit `1`, `i`, `−1` or `−i`, a `Z4` phase. The lattice Dirac operator hops along every
+link, multiplying by the link's phase:
+`(D_U ψ)(x) = Σ_μ γ^μ (U_μ(x)·ψ(x + e_μ) − U_μ(x − e_μ)*·ψ(x − e_μ))`.
+
+- Every `γ^μ` commutes with the vector phase `i` (`gamma_cs`). So changing the phase of the spinor at each
+  site, and the links to match, leaves the equation exactly unchanged, with or without a mass term
+  (`gauge_covariant`, `dirac_gauge`). Over the integers this is exact, not approximate.
+- The field strength is the **plaquette**, the product of the links around the smallest square: the
+  residual of the smallest round trip, as in Stage 2. It is gauge invariant (`plaquette_gauge`).
+- The Landau field `U₂(x) = i^(x₁)` has plaquette `i` everywhere (`landau_plaquette`): a uniform magnetic
+  field. No change of gauge removes it (`landau_not_pure_gauge`).
+
 ## What is open
 
 - **Flows.** `e^(θX)` is not exact over the integers. Every result is about single elements.
 - **Complex components over `ε`** beyond leading terms, which need complex coefficients in the zero layer.
+- **The gauge coupling beyond `Z4`.** `Z6` phases, which the Eisenstein charge side needs, the continuum
+  limit, and the doublers of the lattice Dirac operator.
 - **"Exactly four square roots of `k`"**, and the tessarine and `ℤ[ζ₁₂]` embeddings of the Eisenstein
   layer that the charge side needs.
 - **The link to `CottLean`.** `CottLean`'s bicomplex integers `C(C, C)` (`Nested/Bicomplex.lean`) are this

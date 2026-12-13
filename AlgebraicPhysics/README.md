@@ -40,6 +40,7 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
 | 6 | `Clifford.lean` | gammas built from tessarine operations satisfy the Clifford relation |
 | 7 | `Covariance.lean` | the gammas transform as a 4-vector under every Lorentz map, up to the scale `\|det A\|²`, so the Dirac equation holds in every frame |
 | 8 | `Current.lean` | the Dirac current built from the gammas is a 4-vector, never spacelike, and flows with the particle |
+| 9 | `Gauge.lean` | on a lattice with `Z4` link phases, the Dirac equation is exactly gauge invariant, and a uniform magnetic field exists |
 
 * **Proved (2026-12-13):** Stage 1 of space as the tessarine read as a 2-spinor `(z₊, z₋)` (Section 4,
   "Space: the tessarine as a spinor (3+1)"). Multiplying by `x` scales the direction `z₊ : z₋` by
@@ -84,6 +85,13 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
   conjugated right half's; under a spinor map `J(Sψ) = A·J(ψ)·A†`, so the current moves as an event;
   `det J = |L₀R₁* − L₁R₀*|² ≥ 0`, never spacelike. The particle at rest has `J = event(2, 0, 0, 0)`, and
   boosted by `2 + j`, `J = event(10, 0, 0, 8)`, flowing along `Z` at `4/5`, the particle's speed.
+* **Proved (2026-12-13):** coupling the Dirac equation, for `Z4`. On the lattice `ℤ⁴`, with a tessarine
+  spinor at each site and a Gaussian unit on each link, the lattice Dirac operator
+  `(D_U ψ)(x) = Σ_μ γ^μ (U_μ(x)·ψ(x + e_μ) − U_μ(x − e_μ)*·ψ(x − e_μ))` is exactly gauge invariant, with or
+  without mass, because every `γ^μ` commutes with the vector phase `i`; plaquettes are gauge invariant, the
+  field strength as the residual of the smallest round trip; and the Landau field `U₂(x) = i^(x₁)` has
+  plaquette `i` everywhere, a uniform magnetic field that is not pure gauge. `Z6`, the continuum limit and
+  the doublers are open.
 * **Open:** flows `e^(θX)` (not exact over the integers), and complex components over `ε` beyond leading
   terms.
 
@@ -150,7 +158,8 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Clifford.lean` | gammas from tessarine operations, `γ^μ ψ = j · (Γ_μ ⋆ conjJ ψ)` with `Γ_μ = σ^μ·E`; the Clifford relation `γ^μγ^ν + γ^νγ^μ = 2η^{μν}` for all sixteen pairs; `i·γ⁰γ¹γ²γ³ = −j`; `j` anticommutes with every `γ^μ`; `p̸ = Σ p_μ γ^μ` with `p̸p̸ = p·p`; the mass shell from `p̸ψ = mψ`; the rest solution `(1, −j)` |
 | `Covariance.lean` | Lorentz covariance of the gammas: `adj A ⋆` as the exact inverse of `A ⋆`; `S` carries the gamma of `H·E` to that of `A·H·A†·E`; `p̸ = H(p)·E`; `S·p̸·S̃ = q̸` when `A·H(p)·A† = H(q)`; the quarter turn and the boost on `p̸`; `dirac_frame`, the Dirac equation in every frame; `moving_particle`, energy 5, momentum 4, mass 3 |
 | `Current.lean` | the Dirac current: `J(ψ) = L·L† + R*·R*†`; `ψ̄γ^μψ = tr(σ̄^μ·J(ψ))` from the gammas; `J(Sψ) = A·J(ψ)·A†`; `det J = \|L₀R₁* − L₁R₀*\|²`, never spacelike; the current of the particle at rest and of the moving particle |
-| `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance and the Dirac current, with each stage's theorems |
+| `Gauge.lean` | the lattice Dirac operator with Gaussian link phases (`Z4`); `gamma_cs`, the gammas commute with the vector phase; `gauge_covariant` and `dirac_gauge`, exact gauge invariance with and without mass; `plaquette_gauge`; `landau_plaquette`, a uniform field with plaquette `i`; `landau_not_pure_gauge` |
+| `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current and the lattice gauge coupling, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
 ## Building
