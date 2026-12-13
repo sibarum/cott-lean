@@ -21,3 +21,4 @@ import AlgebraicPhysics.Doublers
 import AlgebraicPhysics.GinspargWilson
 import AlgebraicPhysics.Anomaly
 import AlgebraicPhysics.VectorLike
+import AlgebraicPhysics.Index2D
