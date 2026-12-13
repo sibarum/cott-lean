@@ -52,7 +52,13 @@ Last change 2026-12-13.
   (doubled coordinates); a map multiplies it by `|det A|²`; `ψψ†` is a light ray that transforms as an
   event; the real slice is the 2D squaring map; and `ψψ†` of a tessarine comes from `x · conjI x` and
   `x · conjIJ x`.
-* **Open:** Stage 4, spinors over `ε`; Stage 5, the Dirac-like 8-real version.
+* **Proved (2026-12-13):** Stage 4, spinors over `ε`. A shared order is scale, invisible to the direction;
+  the difference of orders puts the direction near `0` or `∞`; the light ray's components have orders
+  `2·ord ψ₀`, `2·ord ψ₁`, `ord ψ₀ + ord ψ₁`. Read by leading terms, a spinor's shadow is unmoved by
+  scaling, commutes with finite tessarines, and the boost with Doppler factor `ω` sends every finite
+  direction to `∞` (the headlight effect). Real slice over `Zero.lean`; complex components by leading
+  terms only, since `Zero.lean` has real coefficients.
+* **Open:** Stage 5, the Dirac-like 8-real version.
 
 ## From CottLean
 
@@ -81,6 +87,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Spinor.lean` | the tessarine as a 2-spinor: the split `(x₊, x₋)` is multiplicative and injective; multiplying by `x` scales the direction by `x₊/x₋`; for every tessarine the class on points is the class of that multiplier (`classify_mat`); Gaussian scalars (`i`) move no direction, `j` and `k` are half turns, `a + c·k` (`c ≠ 0`) is elliptic, `a + c·j` is hyperbolic for `0 < |c| < |a|` and loxodromic for `0 < |a| < |c|`, and a rotation times a boost is loxodromic |
 | `TwoAxes.lean` | a second axis: tessarines act on spinors as `diag(x₊, x₋)`, one axis through `0` and `∞`, so their round trip `A·B·adj A·adj B` is a scalar; across the axis through `±1` (`[1 i; i 1]`, `[2 1; 1 2]`) two quarter turns leave a turn by 120° (`t = 1`), two boosts leave the Thomas–Wigner rotation (`t = 196/81`), and a rotation and a boost leave a boost (`t = 64/9`) |
 | `Spacetime.lean` | events `[T + Z, X − iY; X + iY, T − Z]` (doubled coordinates) with `det = T² − X² − Y² − Z²`; `A·H·A†` keeps them Hermitian and multiplies `det` by `|det A|²`; `ψψ†` is Hermitian, null and equivariant, with `T² = X² + Y² + Z²`; real spinors give the 2D squaring map; the three tessarine conjugations, and `ψψ†` from `x · conjI x` and `x · conjIJ x`; `1 + k` and `2 + j` on events |
+| `Orders.lean` | spinors whose components carry orders of `ε`: on the real slice over `Zero.lean`'s values, scaling shifts both orders and keeps the direction's order `ord ψ₀ − ord ψ₁`, which is the order of `ψ₀/ψ₁`, and the light ray's orders; by leading terms `c·εⁿ` with Gaussian `c`, the shadow (`0`, `∞` or `c₀ : c₁`) is unmoved by scaling, commutes with finite tessarines, and the boost `diag(ω, 1)` sends every finite direction to `∞` |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
 ## Building
