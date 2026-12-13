@@ -11,7 +11,9 @@ of electromagnetism: whether the ℤ₂ inside the Eisenstein ℤ₆ is the spin
 element, `T(1, 1)`, is both light-like in spacetime and the probe of color triality.
 
 The full statement, with every claim labelled established, derived, hypothesis or proved, is
-[`docs/hypothesis.md`](docs/hypothesis.md).
+[`docs/hypothesis.md`](docs/hypothesis.md). The working draft is edited as a Claude doc,
+<https://claude.ai/artifact/KH3QJ9eM43WJq67YdGMcUA>; `docs/hypothesis.md` is the repository's copy, merged from it
+with the Lean statuses and decisions recorded here.
 
 ## Status
 
@@ -36,6 +38,8 @@ Last change 2026-12-12.
   Eisenstein layer. "Exactly four square roots of `k`". Zeros that keep their order through a
   cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
   test plan is Section 11 of the hypothesis.
+* **Open (2026-12-13):** space as the tessarine read as a 2-spinor `(z₊, z₋)`, whose ratio is a point of
+  the Riemann sphere (Section 4, "Space: the tessarine as a spinor (3+1)"); nothing of it is in Lean yet.
 
 ## From CottLean
 

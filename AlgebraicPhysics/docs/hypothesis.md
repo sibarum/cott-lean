@@ -2,6 +2,8 @@
 
 Dec 12, 2026 · @James
 
+Working draft: <https://claude.ai/artifact/KH3QJ9eM43WJq67YdGMcUA>. This file is the repository's copy, merged from the draft (last on 2026-12-13) with the Lean statuses kept here.
+
 ## Purpose and status
 
 This document is the working hypothesis for an algebraic physics engine: one algebra of unquotiented pairs whose units cover every kind of 2D motion, with a nilpotent layer that carries derivatives. It is a starting point for formal work in Lean, not a claim of results.
@@ -279,13 +281,39 @@ so the commutator, the phase residual of Section 7's working principles, is exac
 
 Under the first-order truncation (ε² = 0), the following holds:
 
-With ε commuting with i and j, the algebra is 8-dimensional, with basis 1, i, j, k, ε, εi, εj, εk. The four ε-elements are nilpotent ((εi)² = ε²i² = 0), and any product of two of them is 0. Every element is a + bε with a, b tessarines.
+Written out under the truncation, with ε commuting with i and j, elements have the form a + bε with a, b tessarines (the list 1, i, j, k, ε, εi, εj, εk); with ε free these are coefficients, not extra units. The four ε-elements are nilpotent ((εi)² = ε²i² = 0), and any product of two of them is 0. Every element is a + bε with a, b tessarines.
 
 - **Derivatives (established: dual numbers).** f(x + ε) = f(x) + f′(x)·ε for smooth f. The ε coefficient is the derivative, which is forward-mode automatic differentiation. Product and chain rules come out of the arithmetic.
 - **Generators.** εi, εj, εk and ε are the infinitesimal rotation, boost, k-rotation and scaling. Elements 1 + εX are infinitesimal transformations, so the ε layer holds the Lie algebra (tangent space) of the tessarine layer.
 - **Structure.** The ε-elements form an ideal (the radical). Dividing it out returns the tessarines.
 - **Effect on m.** No new square roots of k appear: (a + bε)² = a² + 2ab·ε = k forces b = 0. Nearby targets have nearby roots: k + εc has square root m + εc/(2m). And e^(θ(m + nε)) = e^(θm)·(1 + θnε).
 - **Extensions.** ε^(n+1) = 0 gives derivatives up to order n; with ε free, every order is kept and the nth derivative is the coefficient of εⁿ (times n!). Higher derivatives come from higher orders of the one ε, not from further independent units. Smooth infinitesimal analysis (Kock–Lawvere axiom) is the theory built on the truncated case.
+
+### Space: the tessarine as a spinor (3+1)
+
+The route to 3+1 dimensions changes the object, not the number of entries in the pair: a single tessarine is already a complex pair. This is the working foundation for space; the rest of the mathematics is meant to align with it.
+
+**One tessarine is a 2-spinor.** The j-split writes every tessarine as T = z₊·e₊ + z₋·e₋ with z₊, z₋ ordinary complex numbers. So T is a 2-component complex spinor (z₊, z₋), 4 real numbers, and its ratio z₊/z₋ is a point on the Riemann sphere: a direction in 3D. With polar angle θ and azimuth φ the ratio is e^(iφ)·cot(θ/2), so the half-angle (spinor) reading arises by itself here, while the real 2D pairs keep the full-angle (vector) reading.
+
+**Its own multiplication is single-axis Lorentz motion.**
+
+| Exponential | On (z₊, z₋) | On the sphere |
+| --- | --- | --- |
+| e^(θk) | (e^(iθ)z₊, e^(−iθ)z₋) | rotation by 2θ about the axis through 0 and ∞ |
+| e^(θj) | (e^θ·z₊, e^(−θ)·z₋) | boost of rapidity 2θ along that axis |
+| e^(θi) | (e^(iθ)z₊, e^(iθ)z₋) | none: an overall phase |
+
+- k rotates and j boosts, both with the spinor half-angle; products such as m are loxodromic spirals about the same axis.
+- i is the hidden overall phase: present in the unquotiented spinor, invisible in its direction (compare the hydrogen phase, Section 7). The i-circle and the k-circle share only −1, the spin-c gluing of Section 11.
+- Generators: j and k suffice, since i = jk. Roles: k is the rotation unit, j the chirality split, and i the phase that acts the same on both halves.
+
+**Other axes need non-commuting composition.** Transformations that mix z₊ and z₋ are 2×2 complex matrices A, composed in order. As Möbius maps of the sphere these are the Lorentz transformations, classified by t = trace²/det exactly as in Section 3: rotations (elliptic), null rotations (parabolic), boosts (hyperbolic) and the generic boost-plus-rotation (loxodromic). Tessarine multiplication is one commuting family about one axis; a second axis is where non-commutativity begins (Section 7).
+
+**Spacetime points (established).** A spinor ψ gives the null 4-vector ψψ†, a light ray. General 4-vectors are the Hermitian matrices X = \[t + z, x − iy; x + iy, t − z\], with det X = t² − x² − y² − z², transformed by X ↦ A·X·A†. This generalizes the 2D squaring map (p, q) ↦ (2pq, q² − p²): spinors square to light rays.
+
+**Scalars carry orders of magnitude.** ε and ω are scalars, not basis units: the algebra is the tessarines over rational functions of ε, 4-dimensional, with basis 1, i, j, k. A shared order in z₊ and z₋ is the spinor's scale (unquotiented, like an intensity); a difference in order puts the direction infinitesimally near a pole (z₊ \~ ε: near 0; z₊ \~ ω: near ∞). The poles are the shadows of those near-pole directions.
+
+**Larger version (hypothesis).** Taking each spinor component to be a full tessarine (8 real numbers) with transformation entries built from 1 and k makes one matrix act as A on the e₊ half and as its conjugate A* on the e₋ half. That resembles a Dirac spinor (left- and right-handed Weyl spinors, with j as chirality) and needs checking.
 
 ### Towers
 
@@ -662,6 +690,7 @@ These checks are cheap and could invalidate the theory before any formal work. T
 - [ ] The ε layer: f(x + ε) = f(x) + f′(x)·ε for polynomial f, and (a + bε)² = k forces b = 0.
 - [x] Free-variable arithmetic (ε, ω = 1/ε) is associative, multiplication on values aεᵏ is a group, and with the two guards no operation constructs (0, 0). *Done, `Zero.lean`:* values are rational functions in ε, so the arithmetic is a field's. Multiplication holds an exact zero as ε, is associative and commutative, and gives every value an inverse, the exact zero included (its inverse is ω). Nothing is divided by 0. Orders add under multiplication, and the lowest order wins in a sum.
 - [ ] Define exact zero, residual and endpoint as separate types with an explicit exact-zero → ε conversion, and prove distributivity under the hypothesis that b + c is not an exact zero. *Partly done, `Zero.lean`:* the conversion is the map `held` (0 ↦ ε) that multiplication and division apply, not yet separate types. Distributivity holds when none of b, c, b + c is an exact zero, and fails under the stated hypothesis alone. Endpoints (the shadow to ±0, ±∞) are not yet modelled.
+- [ ] Tessarine as spinor: via the j-split, prove e^(θk) multiplies the ratio z₊/z₋ by e^(2iθ), e^(θj) multiplies it by e^(2θ), and e^(θi) leaves it unchanged.
 
 ### Engine prototypes
 
@@ -681,6 +710,9 @@ These checks are cheap and could invalidate the theory before any formal work. T
 - **Source of B − L.** H1′ needs an integer label 3(B − L) on every field. Where does it come from in the pairs?
 - **Orders and turns.** A quarter turn (×i) changes direction and leaves the order alone, so a lap returns to the same order. A helix, where a quarter turn also carries a quarter order (a generator i·0^(1/4), whose fourth power is ε), is the alternative; it is not pursued.
 - **Dimension.** A 2D engine could at most reach Newtonian gravity, through an emergent clock rate (hypothesis), and not full general relativity. Which layer adds the further dimensions?
+- **Spacetime in tessarine terms.** How is the null vector ψψ† written with tessarine operations, and which of the tessarine conjugations (flipping i and k, flipping j, or both) plays the role of †?
+- **Complex structure of the mixing matrices.** Should the 2×2 matrices that mix z₊ and z₋ have entries built from i or from k, given that i is the hidden phase and k the rotation unit?
+- **Dirac version.** Does the 8-real construction (full tessarine components, transformations built from 1 and k) reproduce left- and right-handed Weyl spinors with j as chirality?
 
 ## Notation and glossary
 
