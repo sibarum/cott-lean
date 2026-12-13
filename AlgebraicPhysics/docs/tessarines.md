@@ -258,12 +258,52 @@ The way to remove the doublers and keep a chiral symmetry is the Ginsparg–Wils
   are lifted and the chiral symmetry is kept. Along an axis it is exact at every Pythagorean momentum
   (`overlap_axis`, with `(4, 3, 5)` checked in `overlap_345`).
 
+## Stage 14: the index in a gauge field, 2D (`Index2D.lean`)
+
+In a gauge field `H²` is no longer a scalar, so the overlap's square root is not exact. Its index does not need it.
+The index theorem of the overlap (established, cited) says the number of left-handed minus right-handed zero modes
+is half the signature of `H = γ⁵D_W`: its positive eigenvalues minus its negative ones. A signature is exact in
+integers.
+
+- **The signature is well defined** (`signature_unique`). A positive definite and a negative definite subspace
+  meet only in `0`, so their dimensions add to at most the whole. That is the part of Sylvester's law the index
+  needs, for any form, with no eigenvalues.
+- **A certificate fixes it** (`signature_of_orthogonal`). Vectors pairwise orthogonal for `H`, with norms of nonzero
+  real part: the positive ones span a positive definite subspace and the rest a negative definite one.
+- `ℤ[ζ₁₂]` sits in `ℂ` with `ω = (−1 + i√3)/2` (`emb`). A norm's real part is `(m − r√3)/2`, and its sign is decided
+  in integers (`re_pos`, `re_neg`).
+- A 2D Dirac spinor is one tessarine: `γ⁵ = j`, `γ¹` swaps the halves as `conjJ` does, `γ²` swaps them with `∓i`.
+- On the `3 × 4` torus the background has plaquette `ζ` on every square, 360° in all: one flux quantum
+  (`plaq_links_one`). A field of charge `q` hops with `U^q` and sees `ζ^q` (`plaq_links`).
+- **The index theorem, exactly** (`index_eq_topCharge`). For charges `q = 0, 1, 2, 3, −3, −1`, `H` has signature
+  `(12 + Q, 12 − Q)` with `Q` the topological charge that field sees: `0, 1, 2, 3, −3, −1`. Each is a certificate of
+  24 vectors over `ℤ[ζ₁₂]`, checked in the kernel (`Index2DData.lean`).
+- **The anomaly from zero modes** (`anomaly_from_index`). The index is linear in the charge, so for Weyl fermions of
+  chirality `χ`, `Σ χ·q·index(q) = Σ χ·q²·Q`: the 2D gauge anomaly coefficient.
+
+Numerically (not proved), the index stays `qQ` up to 90° a square, and is 0 at 120° and 180°.
+
+## Stage 15: the 4D index, the theory (`Index4D.lean`)
+
+In 4D the smallest torus with the right index is `2 × 3 × 2 × 3` at 60° a square, one flux quantum in each of the
+planes (1, 2) and (3, 4): 144 dimensions.
+
+- **`H = γ⁵D_W` is Hermitian for every link field** (`form_herm`). The backward hop, shifted along the torus, is the
+  conjugate of the forward hop site by site, because `γ⁵(γ^μ − 1)` and `γ⁵(−γ^μ − 1)` are each other's adjoints.
+- **A triangular certificate fixes the signature** (`signature_of_triangular`). If each `vⱼ` uses only the first `j`
+  basis vectors and `H vⱼ` vanishes on the ones before `j`, the `vⱼ` are pairwise orthogonal. Only `H vⱼ` is computed.
+
+Computed in exact `ℤ[ζ₁₂]` arithmetic outside Lean: signature `(73, 71)`, index `1 = Q₁₂·Q₃₄`. Charge `−1` also has
+index `+1`, since the 4D index goes as `q²·Q₁₂Q₃₄`; opposite flux gives `−1` and flux in one plane `0`. Each
+certificate is about 9 000 entries of up to 490 bits. Checking one in the kernel takes far longer than a build.
+
 ## What is open
 
 - **Flows.** `e^(θX)` is not exact over the integers. Every result is about single elements.
 - **Complex components over `ε`** beyond leading terms, which need complex coefficients in the zero layer.
-- **The overlap in a gauge field.** There `H²` is no longer a scalar, and its square root is exact only in
-  special backgrounds. With it would come the index theorem, the lattice form of anomaly cancellation.
+- **The 4D index in the kernel.** Stage 15's certificates are computed but not yet checked in Lean. Beyond
+  them: charge `−3` needs finer phases than `Z12`, and the color, isospin and gravitational anomalies need
+  nonabelian or curved backgrounds.
 - **The continuum limit** of the lattice operators.
 - **"Exactly four square roots of `k`"**, and an embedding of the Eisenstein layer inside the tessarines
   themselves; `ℤ[ζ₁₂]` (Stage 10) holds both, beside them rather than inside.
