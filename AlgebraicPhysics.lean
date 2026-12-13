@@ -14,3 +14,4 @@ import AlgebraicPhysics.Clifford
 import AlgebraicPhysics.Covariance
 import AlgebraicPhysics.Current
 import AlgebraicPhysics.Gauge
+import AlgebraicPhysics.Charge12
