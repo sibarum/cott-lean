@@ -311,6 +311,17 @@ The route to 3+1 dimensions changes the object, not the number of entries in the
 
 **Other axes need non-commuting composition.** Transformations that mix z₊ and z₋ are 2×2 complex matrices A, composed in order. As Möbius maps of the sphere these are the Lorentz transformations, classified by t = trace²/det exactly as in Section 3: rotations (elliptic), null rotations (parabolic), boosts (hyperbolic) and the generic boost-plus-rotation (loxodromic). Tessarine multiplication is one commuting family about one axis; a second axis is where non-commutativity begins (Section 7).
 
+**Proved (Lean, `TwoAxes.lean`): round trips across two axes.** In spinor coordinates a tessarine x acts as diag(x₊, x₋), so the tessarine layer is the axis through 0 and ∞, and the round trip A·B·A⁻¹·B⁻¹ of two tessarines is a scalar, the identity on points. The inverse is taken as the adjugate, det A · A⁻¹, which is exact over the Gaussian integers and the same map on points. A second axis through ±1 carries the rotation \[1 i; i 1\] and the boost \[2 1; 1 2\]. With the rotation 1 + k and the boost 2 + j on the first axis:
+
+| Round trip | Residual | t | Class |
+| --- | --- | --- | --- |
+| two elements on one axis | a scalar | 4 | identity |
+| quarter turns about the two axes | \[2+2i −2−2i; 2−2i 2−2i\] | 1 | elliptic: a turn by 120° |
+| boosts along the two axes | \[3 12; −4 11\] | 196/81 | elliptic: the Thomas–Wigner rotation, cos(φ/2) = 7/9 |
+| a rotation about one, a boost along the other | \[8−2i −4+4i; −4−4i 8+2i\] | 64/9 | hyperbolic: a boost |
+
+One axis leaves no residual and two axes do, as Section 7 requires of time read as a phase residual. A closed loop of boosts leaves a rotation, the Thomas–Wigner rotation of the established physics.
+
 **Spacetime points (established).** A spinor ψ gives the null 4-vector ψψ†, a light ray. General 4-vectors are the Hermitian matrices X = \[t + z, x − iy; x + iy, t − z\], with det X = t² − x² − y² − z², transformed by X ↦ A·X·A†. This generalizes the 2D squaring map (p, q) ↦ (2pq, q² − p²): spinors square to light rays.
 
 **Scalars carry orders of magnitude.** ε and ω are scalars, not basis units: the algebra is the tessarines over rational functions of ε, 4-dimensional, with basis 1, i, j, k. A shared order in z₊ and z₋ is the spinor's scale (unquotiented, like an intensity); a difference in order puts the direction infinitesimally near a pole (z₊ \~ ε: near 0; z₊ \~ ω: near ∞). The poles are the shadows of those near-pole directions.
@@ -693,6 +704,7 @@ These checks are cheap and could invalidate the theory before any formal work. T
 - [x] Free-variable arithmetic (ε, ω = 1/ε) is associative, multiplication on values aεᵏ is a group, and with the two guards no operation constructs (0, 0). *Done, `Zero.lean`:* values are rational functions in ε, so the arithmetic is a field's. Multiplication holds an exact zero as ε, is associative and commutative, and gives every value an inverse, the exact zero included (its inverse is ω). Nothing is divided by 0. Orders add under multiplication, and the lowest order wins in a sum.
 - [ ] Define exact zero, residual and endpoint as separate types with an explicit exact-zero → ε conversion, and prove distributivity under the hypothesis that b + c is not an exact zero. *Partly done, `Zero.lean`:* the conversion is the map `held` (0 ↦ ε) that multiplication and division apply, not yet separate types. Distributivity holds when none of b, c, b + c is an exact zero, and fails under the stated hypothesis alone. Endpoints (the shadow to ±0, ±∞) are not yet modelled.
 - [ ] Tessarine as spinor: via the j-split, prove e^(θk) multiplies the ratio z₊/z₋ by e^(2iθ), e^(θj) multiplies it by e^(2θ), and e^(θi) leaves it unchanged. *Done for single elements, `Spinor.lean`:* x scales the ratio by x₊/x₋, and the class on points is the class of that multiplier for every tessarine; a + c·k scales it by (a + ci)² up to a positive scale, a + c·j by a real, i by 1. The flows themselves are not exact over the integers and are not formalized.
+- [x] Two axes: the round trip of two tessarines is a scalar, and round trips across a second axis through ±1 leave a residual: a rotation for two rotations, a rotation for two boosts (Thomas–Wigner), a boost for a rotation and a boost. *Done, `TwoAxes.lean`,* for one pair of axes and specific elements.
 
 ### Engine prototypes
 

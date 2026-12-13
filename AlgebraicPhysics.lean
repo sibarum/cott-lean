@@ -6,3 +6,4 @@ import AlgebraicPhysics.FullTurn
 import AlgebraicPhysics.MotionClass
 import AlgebraicPhysics.Zero
 import AlgebraicPhysics.Spinor
+import AlgebraicPhysics.TwoAxes
