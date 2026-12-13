@@ -16,8 +16,8 @@ is a **pair of complex numbers**, and a pair of complex numbers is exactly what 
 the object that describes a direction in space with its spin. The question this work asks is how much of
 3+1-dimensional spacetime that one reading delivers. So far it gives rotations and boosts, the
 Thomas–Wigner rotation, light rays and events, infinitesimal directions, left- and right-handed Weyl
-spinors, and the Clifford relation of the Dirac matrices, each as a theorem about the tessarine
-arithmetic.
+spinors, and the Clifford relation of the Dirac matrices with its Lorentz covariance, each as a theorem
+about the tessarine arithmetic.
 
 ## The split: a tessarine is a spinor
 
@@ -147,13 +147,22 @@ Built only from tessarine operations, `γ^μ ψ = j · (Γ_μ ⋆ conjJ ψ)` wit
 satisfy the Clifford relation `γ^μγ^ν + γ^νγ^μ = 2η^{μν}` for all sixteen pairs. `i·γ⁰γ¹γ²γ³ = −j`, so the
 tessarine `j` is `γ⁵` here too, and it anticommutes with every `γ^μ`. The Dirac operator
 `p̸ = Σ p_μ γ^μ` squares to the Minkowski form, `p̸p̸ = p·p`; so `p̸ψ = mψ` forces the mass shell
-`p·p = m²`, and `(1, −j)` is a particle at rest. Lorentz covariance of the gammas is not formalized.
+`p·p = m²`, and `(1, −j)` is a particle at rest.
+
+## Stage 7: Lorentz covariance (`Covariance.lean`)
+
+The gammas have to transform correctly when a Lorentz map acts on the spinor. A matrix `A` acts on spinors
+as `S = A ⋆`, and `adj A ⋆` undoes it exactly, up to multiplying by the tessarine `det A`. The adjugate
+stands in for the inverse again, so nothing leaves the integers. `S` carries the gamma of `H·E` to the
+gamma of `A·H·A†·E`. The Dirac operator is `p̸ = H(p)·E`, with `H(p)` the event of `p` from Stage 3. So
+whenever `A` carries the event of `p` to that of `q`, `S·p̸·S̃ = q̸`: the gammas transform as a 4-vector,
+with the unquotiented scale `|det A|²`. This is checked concretely for the quarter turn `1 + k` and the
+boost `2 + j`.
 
 ## What is open
 
 - **Flows.** `e^(θX)` is not exact over the integers. Every result is about single elements.
 - **Complex components over `ε`** beyond leading terms, which need complex coefficients in the zero layer.
-- **Lorentz covariance** of the Clifford gammas.
 - **"Exactly four square roots of `k`"**, and the tessarine and `ℤ[ζ₁₂]` embeddings of the Eisenstein
   layer that the charge side needs.
 - **The link to `CottLean`.** `CottLean`'s bicomplex integers `C(C, C)` (`Nested/Bicomplex.lean`) are this
