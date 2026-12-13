@@ -11,3 +11,4 @@ import AlgebraicPhysics.Spacetime
 import AlgebraicPhysics.Orders
 import AlgebraicPhysics.Dirac
 import AlgebraicPhysics.Clifford
+import AlgebraicPhysics.Covariance
