@@ -52,10 +52,34 @@ symbols are new, start with [Reading the notation](#reading-the-notation), then 
 | [Experiments](docs/experiments.md) | how an experiment library is laid out beside the specification |
 
 The experiment [`AlgebraicPhysics`](AlgebraicPhysics/README.md) has its own pages:
-[Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md), the walk-through of its latest
-results, and the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md).
+[Where 3(B − L) comes from](AlgebraicPhysics/docs/charges.md) and
+[Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md), the walk-throughs of its results,
+and the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md).
 
-## Latest: tessarines, spinors and spacetime
+## Latest: where 3(B − L) comes from
+
+The Standard Model's gauge group is `(SU(3) × SU(2) × U(1)) / Z6`, and that `Z6` is why quark charges come in
+thirds. The [`AlgebraicPhysics`](AlgebraicPhysics/README.md) hypothesis reads it as the units of the Eisenstein
+integers, acting on each field through the integer label `3(B − L)`: mod 3 it is color triality, mod 2 fermion
+parity. That label is now derived in Lean rather than taken from a table. No charge value is input; the inputs
+are physics:
+
+1. **Anomaly cancellation** on one generation with a right-handed neutrino leaves exactly the integer lattice
+   spanned by `6Y` and `(3(B − L) − 6Y)/3` (`Anomaly.lean`).
+2. **Mass.** A tessarine phase is a symmetry of massive fermions exactly when it is Gaussian, acting the same on
+   both halves of a Dirac spinor; without mass the axial phase `k` would do too (`VectorLike.lean`).
+3. On the lattice, the charges that act the same on both halves are exactly the multiples of `3(B − L)`: the
+   lepton's charge is `−3` times the quark's, and the `3` is the number of colors.
+4. With `N` colors the label's sign is fermion parity exactly when `N` is odd, and `Z_{2N}` splits as parity
+   × `N`-ality exactly then. `N = 3` gives `Z6`, the Eisenstein units.
+5. In `ℤ[ζ₁₂]`, which holds the Gaussian and Eisenstein units together, the label acts as `ζ^(3(B − L))`. Its
+   square is the Eisenstein unit, its cube the vector phase `i`, and it couples to an exactly gauge-invariant
+   lattice field (`Charge12.lean`, `Lattice12.lean`).
+
+What remains input is the matter content, anomaly cancellation itself, and that the charge is conserved for
+massive fermions. [Where 3(B − L) comes from](AlgebraicPhysics/docs/charges.md) walks through it.
+
+## Tessarines, spinors and spacetime
 
 The newest work is in the [`AlgebraicPhysics`](AlgebraicPhysics/README.md) experiment. It asks how far one
 small commutative algebra, the **tessarines**, goes toward 3+1-dimensional physics. A tessarine is
@@ -79,6 +103,10 @@ space. Each stage below is proved in Lean over the integers, with nothing quotie
 | 7 | `Covariance.lean` | the gammas are Lorentz covariant: a spinor map carries the Dirac operator of one momentum to that of the transformed momentum, up to the unquotiented scale `\|det A\|²`, so the Dirac equation holds in every frame; boosting a particle at rest gives an integer solution with energy 5, momentum 4 and mass 3 |
 | 8 | `Current.lean` | the Dirac current built from the gammas is a 4-vector that is never spacelike; for the moving particle it flows along with it at `4/5` |
 | 9 | `Gauge.lean` | the Dirac equation on a lattice, coupled to a gauge field with `Z4` link phases, is exactly gauge invariant; plaquettes measure the field, and a uniform magnetic field is not pure gauge |
+| 10 | `Lattice12.lean` | with `Z12` link phases the coupling stays exact, every charge couples through its power of one link field, and a flux of 30° a square exists that no `Z4` field reaches |
+| 11 | `Axial12.lean` | the axial charge gauges too, covariant up to a conjugation; a bare mass breaks it and a Higgs restores it |
+| 12 | `Doublers.lean` | the lattice operator has 16 species, half with each axial charge; the Wilson term lifts them and breaks the axial charge |
+| 13 | `GinspargWilson.lean` | the Ginsparg–Wilson relation is a ring identity, and the overlap operator is exact in integers wherever its square root is, removing the doublers and keeping chirality |
 
 [Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md) explains each stage in plain
 terms, with its theorems and what is still open.

@@ -3,17 +3,22 @@
 An experiment beside `CottLean`. See [Experiments](../docs/experiments.md) for how experiments are laid
 out.
 
-**Start here.** [Tessarines, spinors and spacetime](docs/tessarines.md) walks through the latest results,
-the tessarine read as a spinor, stage by stage and in plain terms. The
+**Start here.** Two pages walk through the results in plain terms.
+[Where 3(B − L) comes from](docs/charges.md) is the charge side: the integer label behind the Standard
+Model's `Z6`, derived from the matter content, anomaly cancellation and mass.
+[Tessarines, spinors and spacetime](docs/tessarines.md) is the space side, the tessarine read as a spinor,
+stage by stage up to lattice gauge fields, doublers and the Ginsparg–Wilson relation. The
 [hypothesis document](docs/hypothesis.md) is the full statement, and this README is the status and the
 file list.
 
 ## Question
 
 Can one algebra of unquotiented pairs carry every kind of 2D motion, with a nilpotent layer for
-derivatives, and serve as the state of an exact physics engine? The first open problem is the charge side
+derivatives, and serve as the state of an exact physics engine? The first open problem was the charge side
 of electromagnetism: whether the ℤ₂ inside the Eisenstein ℤ₆ is the spinor sign, so that one pair
-element, `T(1, 1)`, is both light-like in spacetime and the probe of color triality.
+element, `T(1, 1)`, is both light-like in spacetime and the probe of color triality, and where the label
+`3(B − L)` that carries it comes from. Both now have answers in Lean, from stated inputs
+([Where 3(B − L) comes from](docs/charges.md)).
 
 The full statement, with every claim labelled established, derived, hypothesis or proved, is
 [`docs/hypothesis.md`](docs/hypothesis.md). The working draft is edited as a Claude doc,
@@ -27,8 +32,8 @@ Last change 2026-12-13.
 ### Space and spacetime: the tessarine as a spinor
 
 A single tessarine, split by `e₊ = (1 + j)/2` and `e₋ = (1 − j)/2`, is a 2-spinor `(z₊, z₋)`, and its
-ratio is a direction in 3D. The stages build from that one reading up to Weyl spinors and the Clifford
-relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
+ratio is a direction in 3D. The stages build from that one reading up to Weyl spinors, the Clifford
+relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) explains each one.
 
 | stage | file | in one line |
 |---|---|---|
@@ -41,6 +46,10 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
 | 7 | `Covariance.lean` | the gammas transform as a 4-vector under every Lorentz map, up to the scale `\|det A\|²`, so the Dirac equation holds in every frame |
 | 8 | `Current.lean` | the Dirac current built from the gammas is a 4-vector, never spacelike, and flows with the particle |
 | 9 | `Gauge.lean` | on a lattice with `Z4` link phases, the Dirac equation is exactly gauge invariant, and a uniform magnetic field exists |
+| 10 | `Lattice12.lean` | with `Z12` link phases it stays exactly gauge invariant, every charge couples through its power of one link field, and a flux of 30° a square exists |
+| 11 | `Axial12.lean` | the axial charge gauges too, covariant up to the conjugation `σ`; a bare mass breaks it and a Higgs of charge `ζ⁶` restores it |
+| 12 | `Doublers.lean` | the naive operator has 16 species, half with each axial charge; the Wilson term lifts them and breaks the axial charge |
+| 13 | `GinspargWilson.lean` | the Ginsparg–Wilson relation is a ring identity, and the overlap is exact in integers wherever its square root is, lifting the doublers with chirality kept |
 
 * **Proved (2026-12-13):** Stage 1 of space as the tessarine read as a 2-spinor `(z₊, z₋)` (Section 4,
   "Space: the tessarine as a spinor (3+1)"). Multiplying by `x` scales the direction `z₊ : z₋` by
@@ -90,8 +99,29 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
   `(D_U ψ)(x) = Σ_μ γ^μ (U_μ(x)·ψ(x + e_μ) − U_μ(x − e_μ)*·ψ(x − e_μ))` is exactly gauge invariant, with or
   without mass, because every `γ^μ` commutes with the vector phase `i`; plaquettes are gauge invariant, the
   field strength as the residual of the smallest round trip; and the Landau field `U₂(x) = i^(x₁)` has
-  plaquette `i` everywhere, a uniform magnetic field that is not pure gauge. `Z6`, the continuum limit and
-  the doublers are open.
+  plaquette `i` everywhere, a uniform magnetic field that is not pure gauge. `Z12` is Stage 10.
+* **Proved (2026-12-13):** `Z12` link phases. A spinor over `ℤ[ζ₁₂]` is a pair `ψ₀ + ψ₁·ω` of tessarine
+  spinors, the gammas commute with every scalar, and the operator is exactly gauge invariant with and without
+  mass. A field of charge `q` hops with `U^q` and transforms by `g^q`, so quarks and leptons sit on one link
+  field; plaquettes are gauge invariant and a field of charge `q` sees their `q`-th power. `U₂(x) = ζ^(x₁)`
+  has plaquette `ζ`, a flux of 30° a square that no Gaussian link field reaches even up to `Z12` gauge. On
+  Gaussian links the operator is Stage 9's on each part.
+* **Proved (2026-12-13):** the axial charge. Each Gaussian coefficient acts as `c` on the left half and `c*`
+  on the right, so `a + b·ω` acts by itself on the left and by `σ(a + b·ω) = a* + b*·ω` on the right;
+  `σ(ζ) = ζ⁷` gives `X`'s pattern on every Dirac pair. The gammas conjugate by `σ`, and with axial links
+  `D_U′(g·ψ) = σ(g)·D_U(ψ)` exactly. A bare mass breaks it; a Higgs with `φ ↦ σ(g)·φ·g*` restores it
+  through a Yukawa term, and picks up `ζ⁶` under `ζ`.
+* **Proved (2026-12-13):** the doublers. The free operator has 16 zero modes `(−1)^(n·x)·u`. The doubling
+  symmetry `S_μψ(x) = (−1)^(x_μ)·γ^μγ⁵·ψ(x)` commutes with the operator for every `Z12` link field and swaps
+  the halves; with axial links it carries `σ(U)` to `U`, so half the species carry `X` and half `−X`
+  (Nielsen–Ninomiya for this operator). The Wilson term gives masses `4k` (`0, 4, 8, 12, 16` for
+  `1, 4, 6, 4, 1` species), transforming by `g` where the axial operator transforms by `σ(g)`: it breaks the
+  axial charge and keeps triality.
+* **Proved (2026-12-13):** Ginsparg–Wilson. `γ⁵D + Dγ⁵ = Dγ⁵D` holds for `D = 1 + g·ε` in any ring with
+  `g² = ε² = 1`, with Lüscher's chirality `−ε`. The free Wilson operator in momentum space has
+  `(γ⁵D_W)² = Σ sin² + w²`, a scalar, so the overlap is exact in integers wherever that is a perfect square:
+  `0` at `p = 0` and `2` at every doubler, and exact at every Pythagorean momentum along an axis. The
+  overlap in a gauge field, the index theorem and the continuum limit are open.
 * **Open:** flows `e^(θX)` (not exact over the integers), and complex components over `ε` beyond leading
   terms.
 
@@ -119,10 +149,33 @@ relation. [docs/tessarines.md](docs/tessarines.md) explains each one.
   turn is `−1` under the spinor law and `+1` under the vector law. The Eisenstein cube `1³` is the same
   map on pairs as the spinor full turn, for the separate-channels embedding.
 
+### The charge side: where 3(B − L) comes from
+
+[docs/charges.md](docs/charges.md) explains the chain step by step.
+
+* **Proved (2026-12-13):** charges over `Z12` (`Charge12.lean`). `ℤ[ζ₁₂]` holds the Gaussian `Z4` and the
+  Eisenstein `Z6`, meeting in `±1`; `ζ = −i·ω` has `ζ² = T(1, 1)`, `ζ³ = i`, `ζ⁴ = ω`, `ζ⁶ = −1`. Asking
+  for fermion parity as the sixth power and triality as the fourth, the only vector-like charge is
+  `3(B − L)` and the only axial one is `X = 5(B − L) − 4Y`. The field's unit `ζ^(3(B − L))` squares to its
+  H1′ unit and cubes to the vector phase `i` on every fermion.
+* **Proved (2026-12-13):** anomaly cancellation gives the span (`Anomaly.lean`). On one generation with
+  `ν_R`, no charge values input, the linear anomaly conditions hold exactly on the integer lattice of `6Y`
+  and `T = (3(B − L) − 6Y)/3`, and the nonlinear ones on all of it. Its vector-like direction is
+  `3(B − L)`, lepton `−3` times quark from isospin², the `3` the number of colors; its Majorana direction
+  is `6Y`. With `N` colors, parity and `N`-ality split `Z_{2N}` exactly for odd `N`, giving the Eisenstein
+  `Z6` at `N = 3`.
+* **Proved (2026-12-13):** mass makes the charge vector-like (`VectorLike.lean`). The gammas conjugate a
+  tessarine by `conjJ`; every tessarine is a symmetry of the massless equation, and only the Gaussian ones,
+  the same on both halves, of the massive one. Triality's `ω` is vector-like in any case, and on the lattice
+  vector-like is Higgs-neutral is a multiple of `3(B − L)`.
+* **Input, not result:** the matter content, anomaly cancellation, and that the charge is exact on massive
+  fermions.
+
 ### Open
 
-* **Open:** where `3(B − L)` comes from in the pairs. The tessarine and `ℤ[ζ₁₂]` embeddings of the
-  Eisenstein layer. "Exactly four square roots of `k`". Zeros that keep their order through a
+* **Open:** anomaly cancellation from the lattice (the overlap's index in a gauge field), and the matter
+  content. An Eisenstein embedding inside the tessarines themselves; `ℤ[ζ₁₂]` holds both beside them.
+  "Exactly four square roots of `k`". Zeros that keep their order through a
   cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
   test plan is Section 11 of the hypothesis.
 
@@ -159,7 +212,15 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Covariance.lean` | Lorentz covariance of the gammas: `adj A ⋆` as the exact inverse of `A ⋆`; `S` carries the gamma of `H·E` to that of `A·H·A†·E`; `p̸ = H(p)·E`; `S·p̸·S̃ = q̸` when `A·H(p)·A† = H(q)`; the quarter turn and the boost on `p̸`; `dirac_frame`, the Dirac equation in every frame; `moving_particle`, energy 5, momentum 4, mass 3 |
 | `Current.lean` | the Dirac current: `J(ψ) = L·L† + R*·R*†`; `ψ̄γ^μψ = tr(σ̄^μ·J(ψ))` from the gammas; `J(Sψ) = A·J(ψ)·A†`; `det J = \|L₀R₁* − L₁R₀*\|²`, never spacelike; the current of the particle at rest and of the moving particle |
 | `Gauge.lean` | the lattice Dirac operator with Gaussian link phases (`Z4`); `gamma_cs`, the gammas commute with the vector phase; `gauge_covariant` and `dirac_gauge`, exact gauge invariance with and without mass; `plaquette_gauge`; `landau_plaquette`, a uniform field with plaquette `i`; `landau_not_pure_gauge` |
-| `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current and the lattice gauge coupling, with each stage's theorems |
+| `Charge12.lean` | `ℤ[ζ₁₂]` as Eisenstein integers over the Gaussian ones, with `gauss` and `ofT` multiplicative; `zeta_order`, `zeta_powers`, `z4_inter_z6`, `z12_eq_z4_mul_z6`; the search over `α·3(B − L) + β·6Y` mod 12: `z12_vector` (only `3(B − L)`) and `z12_axial` (only `X`), `z12_axial_yukawa`; the units `unit12_sq`, `unit12_cube`, `unit12_four_six` |
+| `Lattice12.lean` | `ℤ[ζ₁₂]` as a commutative ring with conjugation; spinors `ψ₀ + ψ₁·ω` (`ES`), `egamma_esmul`; `gauge_covariant12`, `dirac_gauge12`; `charge_covariant`, one link field for every charge; `plaquette_gauge12`, `plaquette_pow`; `landau12_plaquette`, `landau12_charges`, `landau12_not_gaussian`; `D12_gauss` |
+| `Axial12.lean` | the conjugation `σ` fixing `ω`, `sig_zeta_pow`, `axial_partners`; the axial action `asmul`, `egamma_asmul`; `axial_covariant`, `charge_axial`; `mass_breaks`, `yukawa_covariant`, `higgs_charge` |
+| `Doublers.lean` | `γ^μγ⁵` and `gamma_G`; `free_zero`, `doubler_zero`, `phase_unit`; `doubling` and `doubling_axial`; `G_flips_chirality`; the Wilson term, `wilson_doubler`, `wilson_spectrum`, `wilson_gauge`, `wilson_axial`; `sig_split` |
+| `GinspargWilson.lean` | `gw_scaled`, `gw`, `luscher` as ring identities; 4×4 gammas `gm`, `g5`, tied by `halves4_gamma`, `halves4_j`; Euclidean `gE`; `K_sq`, `wilson_breaks`, `wilson_sq`; `overlap_gw`, `overlap_doublers`, `overlap_axis`, `overlap_345` |
+| `Anomaly.lean` | charges `Ch` on one generation and the six anomalies; `lattice_iff`, `lattice_nonlinear`, `anomalyFree_iff`; `vector_auto`, `vector_iff`, `vector_bl`; `majorana_hypercharge`, `yukawa_lattice`; `colors`, `split_odd`, `eisenstein_three`; `z12_vector_lattice`, `z12_axial_lattice` |
+| `VectorLike.lean` | `gammaM_smul`, the gammas conjugate a tessarine by `conjJ`; `massless_symmetry`; `massive_symmetry_iff`, `k_flips_mass`, `same_on_halves`; `omega_vector`; `higgs_neutral_iff` |
+| `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
+| `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current, the lattice gauge coupling with `Z4` and `Z12` phases, the axial charge, the doublers and Ginsparg–Wilson, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 
 ## Building

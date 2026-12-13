@@ -17,7 +17,9 @@ the object that describes a direction in space with its spin. The question this 
 3+1-dimensional spacetime that one reading delivers. So far it gives rotations and boosts, the
 Thomas–Wigner rotation, light rays and events, infinitesimal directions, left- and right-handed Weyl
 spinors, the Clifford relation of the Dirac matrices with its Lorentz covariance, the Dirac current, and a
-lattice gauge coupling, each as a theorem about the tessarine arithmetic.
+lattice gauge coupling with `Z4` and `Z12` phases, vector and axial, with its doublers and the Ginsparg–Wilson
+relation, each as a theorem about the tessarine arithmetic. The charge side, where `3(B − L)` comes from, has its
+own page, [Where 3(B − L) comes from](charges.md).
 
 ## The split: a tessarine is a spinor
 
@@ -194,14 +196,77 @@ link, multiplying by the link's phase:
 - The Landau field `U₂(x) = i^(x₁)` has plaquette `i` everywhere (`landau_plaquette`): a uniform magnetic
   field. No change of gauge removes it (`landau_not_pure_gauge`).
 
+## Stage 10: `Z12` link phases and charges (`Lattice12.lean`)
+
+`Z4` is the Gaussian phase. The charge side needs the Eisenstein `Z6` as well, and both live in `ℤ[ζ₁₂]`, whose
+roots of unity are `Z12` (`Charge12.lean`, explained in [Where 3(B − L) comes from](charges.md)). A spinor over
+`ℤ[ζ₁₂]` is a pair `ψ₀ + ψ₁·ω` of tessarine spinors. The gammas act on each part and commute with every scalar
+`a + b·ω`, so Stage 9's operator carries over with links in `Z12`.
+
+- The operator is exactly gauge invariant, with and without mass (`gauge_covariant12`, `dirac_gauge12`).
+- **One link field carries every charge.** A field of charge `q` hops with `U^q` and transforms by `g^q` when the
+  links are gauged by `g`, and its operator stays exactly covariant (`charge_covariant`). A quark (`q = 1`) and a
+  lepton (`q = −3 ≡ 9`) sit on the same links, and a field of charge `q` sees the plaquette's `q`-th power.
+- The field `U₂(x) = ζ^(x₁)` has plaquette `ζ`, a flux of 30° a square (`landau12_plaquette`). A quark sees `ζ`, a
+  lepton `ζ⁹ = −i` (`landau12_charges`). No Gaussian link field is gauge equivalent to it, so the flux quantum is a
+  third of Stage 9's (`landau12_not_gaussian`).
+- On Gaussian links the operator is Stage 9's on each part (`D12_gauss`).
+
+## Stage 11: the axial charge (`Axial12.lean`)
+
+The vector phase `i` acts the same on both halves; the axial phase `k` acts as `i` on the left and `−i` on the right.
+Let each Gaussian coefficient of a `ℤ[ζ₁₂]` scalar act that way. Then `a + b·ω` multiplies the left half by itself
+and the right half by `σ(a + b·ω) = a* + b*·ω`, where `σ` conjugates `i` and fixes `ω`. Since `σ(ζ) = ζ⁷`, a left
+half at `ζ^q` has a right half at `ζ^(7q)`: the pattern of the Standard Model's axial charge `X`, pair by pair
+(`axial_partners`).
+
+- The gammas swap the halves, so they conjugate an axial scalar, `γ(z·ψ) = σ(z)·γψ` (`egamma_asmul`).
+- With the links acting axially and gauged as before, the operator is exactly covariant up to `σ`:
+  `D_U′(g·ψ) = σ(g)·D_U(ψ)` (`axial_covariant`). The massless equation is invariant.
+- A bare mass breaks it: under the axial `i`, `m` would have to become `−m` (`mass_breaks`). A Higgs field
+  transforming as `φ ↦ σ(g)·φ·g*` restores it through a Yukawa term (`yukawa_covariant`), and under `ζ` the Higgs
+  picks up `ζ⁶`, the Higgs charge of `X` (`higgs_charge`).
+
+## Stage 12: the doublers (`Doublers.lean`)
+
+The lattice operator replaces a derivative by the symmetric difference `ψ(x + e_μ) − ψ(x − e_μ)`, which cannot see
+a field that alternates in sign: a second particle at momentum `π`. In four dimensions there are `2⁴ = 16`.
+
+- On the free lattice every field with `ψ(x + e_μ) = ψ(x − e_μ)` is a zero mode, so each of the 16 sign patterns
+  `(−1)^(n·x)` times a constant spinor solves the equation (`free_zero`, `doubler_zero`).
+- `S_μψ(x) = (−1)^(x_μ)·γ^μγ⁵·ψ(x)` commutes with the operator for every `Z12` link field (`doubling`), and swaps the
+  halves (`G_flips_chirality`), so the doublers alternate in chirality.
+- With axial links, `S_μ` carries a solution on `σ(U)` to one on `U` (`doubling_axial`): half the species carry `X`
+  and half `−X`. The naive lattice cannot hold one chiral species, the Nielsen–Ninomiya theorem for this operator.
+- The Wilson term gives the doubler with `k` momenta at `π` the mass `4k`: masses `0, 4, 8, 12, 16` for
+  `1, 4, 6, 4, 1` species (`wilson_doubler`, `wilson_spectrum`). It transforms by `g` where the axial operator
+  transforms by `σ(g)`, so it breaks the axial charge and keeps triality (`wilson_axial`).
+
+## Stage 13: Ginsparg–Wilson (`GinspargWilson.lean`)
+
+The way to remove the doublers and keep a chiral symmetry is the Ginsparg–Wilson relation
+`γ⁵D + Dγ⁵ = Dγ⁵D`.
+
+- **It is a ring identity** (`gw`, `luscher`). In any ring, if `g² = 1` and `ε² = 1`, then `D = 1 + g·ε` satisfies
+  it. Lüscher's chirality `g(1 − D)` is `−ε`, an involution, and gives an exact symmetry of the action.
+- The gammas are written as 4×4 Gaussian matrices on the halves, tied to Stage 6's by `halves4_gamma`, with Euclidean
+  gammas `γ⁰` and `i·γᵏ`.
+- In momentum space the free Wilson operator breaks chirality by exactly `2w·γ⁵` (`wilson_breaks`), but `H = γ⁵D_W`
+  squares to the scalar `Σ sin² + w²` (`wilson_sq`). So the overlap `D = 1 + γ⁵·sign(H)` is exact in integers wherever
+  that scalar is a perfect square (`overlap_gw`).
+- At the 16 corners it is exactly `0` at `p = 0` and exactly `2` at every doubler (`overlap_doublers`): the doublers
+  are lifted and the chiral symmetry is kept. Along an axis it is exact at every Pythagorean momentum
+  (`overlap_axis`, with `(4, 3, 5)` checked in `overlap_345`).
+
 ## What is open
 
 - **Flows.** `e^(θX)` is not exact over the integers. Every result is about single elements.
 - **Complex components over `ε`** beyond leading terms, which need complex coefficients in the zero layer.
-- **The gauge coupling beyond `Z4`.** `Z6` phases, which the Eisenstein charge side needs, the continuum
-  limit, and the doublers of the lattice Dirac operator.
-- **"Exactly four square roots of `k`"**, and the tessarine and `ℤ[ζ₁₂]` embeddings of the Eisenstein
-  layer that the charge side needs.
+- **The overlap in a gauge field.** There `H²` is no longer a scalar, and its square root is exact only in
+  special backgrounds. With it would come the index theorem, the lattice form of anomaly cancellation.
+- **The continuum limit** of the lattice operators.
+- **"Exactly four square roots of `k`"**, and an embedding of the Eisenstein layer inside the tessarines
+  themselves; `ℤ[ζ₁₂]` (Stage 10) holds both, beside them rather than inside.
 - **The link to `CottLean`.** `CottLean`'s bicomplex integers `C(C, C)` (`Nested/Bicomplex.lean`) are this
   algebra, with their `i·j` in the role of the tessarine `j`, but no theorem connects the two yet.
 
