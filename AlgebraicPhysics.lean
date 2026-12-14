@@ -24,3 +24,4 @@ import AlgebraicPhysics.VectorLike
 import AlgebraicPhysics.Index2D
 import AlgebraicPhysics.Index4D
 import AlgebraicPhysics.Index4DIndex
+import AlgebraicPhysics.Conservation
