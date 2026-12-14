@@ -81,9 +81,10 @@ massive fermions. [Where 3(B − L) comes from](AlgebraicPhysics/docs/charges.md
 
 The next step is to get anomaly cancellation itself from the lattice, through the index of the overlap operator in a
 gauge field. In 2D this is now exact: on a torus with one flux quantum, a field of charge `q` has index `q`, read as
-half the signature of `γ⁵D_W` from certificates checked in the kernel, with no square root (`Index2D.lean`). In 4D,
-`γ⁵D_W` is proved Hermitian and a triangular certificate fixes the index (`Index4D.lean`); the index `q²·Q₁₂Q₃₄` is
-computed exactly but not yet checked in the kernel.
+half the signature of `γ⁵D_W` from certificates checked in the kernel, with no square root (`Index2D.lean`). In 4D it is
+exact too: on a `2 × 3 × 2 × 3` torus with one flux quantum in each of two planes, the index is `q²·Q₁₂Q₃₄` for
+`q = ±1`, the shape of the 4D abelian anomaly, and `−1` for opposite flux, from 144-dimensional certificates checked
+in the kernel (`Index4D.lean`, `Index4DIndex.lean`).
 
 ## Tessarines, spinors and spacetime
 
@@ -114,7 +115,7 @@ space. Each stage below is proved in Lean over the integers, with nothing quotie
 | 12 | `Doublers.lean` | the lattice operator has 16 species, half with each axial charge; the Wilson term lifts them and breaks the axial charge |
 | 13 | `GinspargWilson.lean` | the Ginsparg–Wilson relation is a ring identity, and the overlap operator is exact in integers wherever its square root is, removing the doublers and keeping chirality |
 | 14 | `Index2D.lean` | the overlap index in a 2D gauge field, computed exactly without a square root: in one flux quantum a field of charge `q` has index `q`, so the lattice zero modes give the 2D gauge anomaly |
-| 15 | `Index4D.lean` | in 4D, `γ⁵D_W` is Hermitian for every link field and a triangular certificate fixes the index; the 4D index itself is computed outside Lean, not yet kernel-checked |
+| 15 | `Index4D.lean`, `Index4DIndex.lean` | the overlap index in a 4D gauge field, exactly: index `q²·Q₁₂Q₃₄` for `q = ±1`, and `−1` for opposite flux, from certificates checked in the kernel |
 
 [Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md) explains each stage in plain
 terms, with its theorems and what is still open.

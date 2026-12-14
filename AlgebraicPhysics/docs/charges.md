@@ -122,16 +122,16 @@ charge names:
   wherever its square root is.
 - `Index2D.lean`: the overlap index in a gauge field, exactly, in 2D. In one flux quantum a field of charge `q` has
   index `q` for `q = −3, −1, 0, 1, 2, 3`, so `Σ χ·q·index(q) = Σ χ·q²`: the 2D gauge anomaly from zero modes.
-- `Index4D.lean`: the 4D theory, with `γ⁵D_W` Hermitian and a triangular certificate. Computed outside Lean, the
-  4D index is `q²·Q₁₂Q₃₄` for `q = ±1`, the abelian anomalies' shape; not yet checked in the kernel.
+- `Index4D.lean`, `Index4DIndex.lean`: the 4D index, exactly. With one flux quantum in each of two planes it is
+  `q²·Q₁₂Q₃₄` for `q = ±1`, the abelian anomalies' shape, from certificates checked in the kernel.
 
 [Tessarines, spinors and spacetime](tessarines.md) covers these as Stages 10 to 15.
 
 ## What is open
 
 - **Anomaly cancellation from the lattice.** Anomalies show up through the index of the overlap operator in a gauge
-  field. In 2D this is now exact (`Index2D.lean`); in 4D it is computed but not kernel-checked, and only for abelian
-  backgrounds and charges up to 2 at 30° a square, so leptons (charge −3) and the color, isospin and gravitational
+  field. In 2D and 4D this is now exact (`Index2D.lean`, `Index4DIndex.lean`), but only for abelian
+  backgrounds and small charges, so leptons (charge −3) and the color, isospin and gravitational
   anomalies are still out of reach. Removing the second input needs those.
 - **The matter content.** Why one generation has these representations.
 - **The axial charge's role.** `X` is the Spin-`Z4` charge of the Standard Model; whether the engine needs it beyond

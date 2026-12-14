@@ -23,3 +23,4 @@ import AlgebraicPhysics.Anomaly
 import AlgebraicPhysics.VectorLike
 import AlgebraicPhysics.Index2D
 import AlgebraicPhysics.Index4D
+import AlgebraicPhysics.Index4DIndex

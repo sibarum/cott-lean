@@ -283,7 +283,7 @@ integers.
 
 Numerically (not proved), the index stays `qQ` up to 90° a square, and is 0 at 120° and 180°.
 
-## Stage 15: the 4D index, the theory (`Index4D.lean`)
+## Stage 15: the 4D index (`Index4D.lean`, `Index4DIndex.lean`)
 
 In 4D the smallest torus with the right index is `2 × 3 × 2 × 3` at 60° a square, one flux quantum in each of the
 planes (1, 2) and (3, 4): 144 dimensions.
@@ -293,16 +293,22 @@ planes (1, 2) and (3, 4): 144 dimensions.
 - **A triangular certificate fixes the signature** (`signature_of_triangular`). If each `vⱼ` uses only the first `j`
   basis vectors and `H vⱼ` vanishes on the ones before `j`, the `vⱼ` are pairwise orthogonal. Only `H vⱼ` is computed.
 
-Computed in exact `ℤ[ζ₁₂]` arithmetic outside Lean: signature `(73, 71)`, index `1 = Q₁₂·Q₃₄`. Charge `−1` also has
-index `+1`, since the 4D index goes as `q²·Q₁₂Q₃₄`; opposite flux gives `−1` and flux in one plane `0`. Each
-certificate is about 9 000 entries of up to 490 bits. Checking one in the kernel takes far longer than a build.
+- **A certificate the kernel can carry** (`signature_of_gaps`). Each row of `H` has 17 entries (`Hop_eq_row`); a
+  certificate stores the rows sorted, as gaps between columns, checked once to be those of `H`, so that a row sum walks
+  the vector once; vector `j` is stored up to its entry `j`, triangular by construction. Each vector is its own theorem:
+  in one kernel check the cost grows far faster than the number of vectors.
+
+**The index, exactly** (`index_4d`). A field of charge 1 has signature `(73, 71)`: index `1 = Q₁₂·Q₃₄`. Charge `−1`
+also has index `+1`, so the 4D index goes as `q²·Q₁₂Q₃₄`, the shape of the 4D abelian anomaly. With the flux in the
+plane (3, 4) reversed it is `−1`. The plaquettes are checked (`plaq_same`, `plaq_opp`, `plaq_charge11`), and each
+certificate, about 9 000 entries of up to 490 bits, takes a few minutes. Flux in one plane, index 0 numerically, has
+no certificate in this order.
 
 ## What is open
 
 - **Flows.** `e^(θX)` is not exact over the integers. Every result is about single elements.
 - **Complex components over `ε`** beyond leading terms, which need complex coefficients in the zero layer.
-- **The 4D index in the kernel.** Stage 15's certificates are computed but not yet checked in Lean. Beyond
-  them: charge `−3` needs finer phases than `Z12`, and the color, isospin and gravitational anomalies need
+- **Beyond the 4D index.** Charge `−3` needs finer phases than `Z12`, and the color, isospin and gravitational anomalies need
   nonabelian or curved backgrounds.
 - **The continuum limit** of the lattice operators.
 - **"Exactly four square roots of `k`"**, and an embedding of the Eisenstein layer inside the tessarines

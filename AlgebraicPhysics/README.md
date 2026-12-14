@@ -51,7 +51,7 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
 | 12 | `Doublers.lean` | the naive operator has 16 species, half with each axial charge; the Wilson term lifts them and breaks the axial charge |
 | 13 | `GinspargWilson.lean` | the Ginsparg–Wilson relation is a ring identity, and the overlap is exact in integers wherever its square root is, lifting the doublers with chirality kept |
 | 14 | `Index2D.lean` | the overlap index in a 2D gauge field, exactly, without the square root: in one flux quantum a field of charge `q` has index `q`, giving the 2D anomaly `Σ χ q²` |
-| 15 | `Index4D.lean` | in 4D, `γ⁵D_W` is Hermitian for every link field and a triangular certificate fixes the signature; the 4D index is computed, not yet kernel-checked |
+| 15 | `Index4D.lean`, `Index4DIndex.lean` | the overlap index in a 4D gauge field, exactly: on `2 × 3 × 2 × 3` with one flux quantum in each of two planes, index `q²·Q₁₂Q₃₄` for `q = ±1` and `−1` for opposite flux, 144-dimensional certificates checked in the kernel |
 
 * **Proved (2026-12-13):** Stage 1 of space as the tessarine read as a 2-spinor `(z₊, z₋)` (Section 4,
   "Space: the tessarine as a spinor (3+1)"). Multiplying by `x` scales the direction `z₊ : z₋` by
@@ -130,10 +130,12 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
   `ζ` everywhere, one flux quantum, a field of charge `q = 0, 1, 2, 3, −3, −1` has signature `(12 + Q, 12 − Q)`
   with `Q = q`, from 24-vector certificates checked in the kernel. So `Σ χ·q·index(q) = Σ χ·q²·Q`, the 2D gauge
   anomaly from zero modes. Numerically the index fails beyond 90° a square.
-* **Proved (2026-12-13):** the 4D theory. `H = γ⁵D_W` is Hermitian for every link field, and a triangular
-  certificate (each `vⱼ` on the first `j` basis vectors, `H vⱼ` zero before `j`) fixes the signature. Computed
-  outside Lean on `2 × 3 × 2 × 3` at 60° a square: index `1 = Q₁₂·Q₃₄`, `+1` also for charge `−1` (the `q²` law),
-  `−1` for opposite flux. A certificate is about 9 000 entries of up to 490 bits; the kernel check is not done.
+* **Proved (2026-12-13):** the overlap index in a 4D gauge field, exactly. `H = γ⁵D_W` is Hermitian for every link
+  field, and a triangular certificate (each `vⱼ` on the first `j` basis vectors, `H vⱼ` zero before `j`) fixes the
+  signature. On `2 × 3 × 2 × 3` at 60° a square, one flux quantum in each of the planes (1, 2) and (3, 4), a field of
+  charge 1 has signature `(73, 71)`, index `1 = Q₁₂·Q₃₄`; charge `−1` also `+1`, the `q²` of the 4D anomaly; opposite
+  flux `−1`. Each is a 144-vector certificate over `ℤ[ζ₁₂]` checked in the kernel, one theorem per vector, a few
+  minutes each.
 * **Open:** flows `e^(θX)` (not exact over the integers), and complex components over `ε` beyond leading
   terms.
 
@@ -185,7 +187,7 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
 
 ### Open
 
-* **Open:** the 4D index in the kernel, leptons (charge −3) and the nonabelian and gravitational anomalies on
+* **Open:** flux in one plane (index 0) in 4D, leptons (charge −3) and the nonabelian and gravitational anomalies on
   the lattice, and the matter content. An Eisenstein embedding inside the tessarines themselves; `ℤ[ζ₁₂]` holds both beside them.
   "Exactly four square roots of `k`". Zeros that keep their order through a
   cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
@@ -233,10 +235,9 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `VectorLike.lean` | `gammaM_smul`, the gammas conjugate a tessarine by `conjJ`; `massless_symmetry`; `massive_symmetry_iff`, `k_flips_mass`, `same_on_halves`; `omega_vector`; `higgs_neutral_iff` |
 | `Index2D.lean` | `Signature`, `pos_add_neg_le`, `signature_unique`, `signature_of_orthogonal`; `emb : ℤ[ζ₁₂] →+* ℂ`, `emb_star`, `emb_re`, `posTest_sound`, `re_pos`, `re_neg`; the 2D `Hop`, `Hc`, `form`, `form_emb`; `plaq_links_one`, `plaq_links`; `signature_of_cert`, `IndexIs`, `index_unique`, `index0` to `index11`, `index_eq_topCharge`, `index_linear`, `anomaly_from_index` |
 | `Index2DData.lean` | the six 2D signature certificates, generated data checked in `Index2D.lean` |
-| `Index4D.lean` | the 4D `Hop`, `gam_add`, `gam_smul`, `shift`; `form_split`, `bw_fw_point`, `bw_fw`, `dg_herm`, `form_herm`; `signature_of_triangular`; `emb_gam`, `emb_Hop`, `form_emb`, `Hc_emb` |
-| `Index2D.lean` | `Signature`, `pos_add_neg_le`, `signature_unique`, `signature_of_orthogonal`; `emb : ℤ[ζ₁₂] →+* ℂ`, `emb_star`, `emb_re`, `posTest_sound`, `re_pos`, `re_neg`; the 2D `Hop`, `Hc`, `form`, `form_emb`; `plaq_links_one`, `plaq_links`; `signature_of_cert`, `IndexIs`, `index_unique`, `index0` to `index11`, `index_eq_topCharge`, `index_linear`, `anomaly_from_index` |
-| `Index2DData.lean` | the six 2D signature certificates, generated data checked in `Index2D.lean` |
-| `Index4D.lean` | the 4D `Hop`, `gam_add`, `gam_smul`, `shift`; `form_split`, `bw_fw_point`, `bw_fw`, `dg_herm`, `form_herm`; `signature_of_triangular`; `emb_gam`, `emb_Hop`, `form_emb`, `Hc_emb` |
+| `Index4D.lean` | the 4D `Hop`, `gam_add`, `gam_smul`, `shift`; `form_split`, `bw_fw_point`, `bw_fw`, `dg_herm`, `form_herm`; `signature_of_triangular`; `emb_gam`, `emb_Hop`, `form_emb`, `Hc_emb`; `Hop_eq_row`, `Hop_vecOf`; the gap certificate `rsg`, `rsg_toAbs`, `chkVec`, `signature_of_gaps`, `index_of_gaps`; the `2 × 3 × 2 × 3` torus, `links`, `plaq_same`, `plaq_opp`, `plaq_charge11` |
+| `Index4DQ1.lean`, `Index4DQ11.lean`, `Index4DOpp.lean` | the three 4D certificates, generated data with one kernel-checked theorem per vector, and their `index` |
+| `Index4DIndex.lean` | `index_4d`: index 1 for charge 1, `+1` for charge `−1`, `−1` for opposite flux |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current, the lattice gauge coupling with `Z4` and `Z12` phases, the axial charge, the doublers and Ginsparg–Wilson, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
