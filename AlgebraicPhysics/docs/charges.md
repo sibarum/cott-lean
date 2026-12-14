@@ -123,7 +123,8 @@ charge names:
 - `Index2D.lean`: the overlap index in a gauge field, exactly, in 2D. In one flux quantum a field of charge `q` has
   index `q` for `q = −3, −1, 0, 1, 2, 3`, so `Σ χ·q·index(q) = Σ χ·q²`: the 2D gauge anomaly from zero modes.
 - `Index4D.lean`, `Index4DIndex.lean`: the 4D index, exactly. With one flux quantum in each of two planes it is
-  `q²·Q₁₂Q₃₄` for `q = ±1`, the abelian anomalies' shape, from certificates checked in the kernel.
+  `q²·Q₁₂Q₃₄` for `q = ±1`, the abelian anomalies' shape, and `0` with flux in one plane only, from certificates
+  checked in the kernel.
 
 [Tessarines, spinors and spacetime](tessarines.md) covers these as Stages 10 to 15.
 

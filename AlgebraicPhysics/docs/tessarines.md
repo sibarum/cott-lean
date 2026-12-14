@@ -300,9 +300,11 @@ planes (1, 2) and (3, 4): 144 dimensions.
 
 **The index, exactly** (`index_4d`). A field of charge 1 has signature `(73, 71)`: index `1 = Q₁₂·Q₃₄`. Charge `−1`
 also has index `+1`, so the 4D index goes as `q²·Q₁₂Q₃₄`, the shape of the 4D abelian anomaly. With the flux in the
-plane (3, 4) reversed it is `−1`. The plaquettes are checked (`plaq_same`, `plaq_opp`, `plaq_charge11`), and each
-certificate, about 9 000 entries of up to 490 bits, takes a few minutes. Flux in one plane, index 0 numerically, has
-no certificate in this order.
+plane (3, 4) reversed it is `−1`, and with flux in the plane (3, 4) alone it is `0`: the index needs flux in both
+planes. The plaquettes are checked (`plaq_same`, `plaq_opp`, `plaq_charge11`, `plaq_one`), and each certificate, about
+9 000 entries of up to 490 bits, takes a few minutes. The same single flux in the plane (1, 2) meets a vector of norm
+zero at step 68 in this order, so it has no certificate of this kind; the elimination order is a choice, and the
+plane (3, 4) avoids it.
 
 ## What is open
 

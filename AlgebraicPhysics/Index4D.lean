@@ -29,11 +29,11 @@ This file proves what lets a certificate be checked by computing only `H vⱼ`, 
   (`rsg`) walks the vector once (`rsg_toAbs`); each vector `j` is stored up to its entry `j`, so it is triangular by
   construction, and is checked on its own (`chkVec`). The walks use the recursors, which the kernel reduces directly.
 * The `2 × 3 × 2 × 3` torus: `links k kk q`, with plaquette `ζ^k` on every square of the plane (1, 2) and `ζ^kk` on
-  every square of (3, 4), and the plaquettes checked (`plaq_same`, `plaq_opp`, `plaq_charge11`).
+  every square of (3, 4), and the plaquettes checked (`plaq_same`, `plaq_opp`, `plaq_charge11`, `plaq_one`).
 
-The certificates themselves, and the index they give, are in `Index4DQ1.lean`, `Index4DQ11.lean`, `Index4DOpp.lean`
-and `Index4DIndex.lean`. Checking 144 vectors in one kernel check slows down far more than linearly; one theorem
-per vector keeps each certificate to a few minutes.
+The certificates themselves, and the index they give, are in `Index4DQ1.lean`, `Index4DQ11.lean`, `Index4DOpp.lean`,
+`Index4DOne.lean` and `Index4DIndex.lean`. Checking 144 vectors in one kernel check slows down far more than
+linearly; one theorem per vector keeps each certificate to a few minutes.
 -/
 open Module
 
@@ -530,6 +530,11 @@ theorem plaq_opp : ∀ x, plaq (links 2 (-2) 1) 0 1 x = zeta ^ 2 ∧ plaq (links
 /-- Charge `−1`, as `11`, sees `ζ⁻²` in both planes. -/
 theorem plaq_charge11 : ∀ x, plaq (links 2 2 11) 0 1 x = zeta ^ 10 ∧ plaq (links 2 2 11) 2 3 x = zeta ^ 10 := by
   decide +kernel
+
+/-- Flux in the plane (3, 4) only: `ζ²` there, and every other plane flat, so `Q₁₂·Q₃₄ = 0`. -/
+theorem plaq_one : ∀ x, plaq (links 0 2 1) 0 1 x = 1 ∧ plaq (links 0 2 1) 2 3 x = zeta ^ 2 ∧
+    plaq (links 0 2 1) 0 2 x = 1 ∧ plaq (links 0 2 1) 0 3 x = 1 ∧ plaq (links 0 2 1) 1 2 x = 1 ∧
+      plaq (links 0 2 1) 1 3 x = 1 := by decide +kernel
 
 end Torus
 
