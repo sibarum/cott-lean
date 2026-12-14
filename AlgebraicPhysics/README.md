@@ -52,6 +52,7 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
 | 13 | `GinspargWilson.lean` | the Ginsparg–Wilson relation is a ring identity, and the overlap is exact in integers wherever its square root is, lifting the doublers with chirality kept |
 | 14 | `Index2D.lean` | the overlap index in a 2D gauge field, exactly, without the square root: in one flux quantum a field of charge `q` has index `q`, giving the 2D anomaly `Σ χ q²` |
 | 15 | `Index4D.lean`, `Index4DIndex.lean` | the overlap index in a 4D gauge field, exactly: on `2 × 3 × 2 × 3` with one flux quantum in each of two planes, index `q²·Q₁₂Q₃₄` for `q = ±1`, `−1` for opposite flux and `0` for flux in one plane, 144-dimensional certificates checked in the kernel |
+| 16 | `Conservation.lean` | conservation of 4-momentum holds in every frame, with an integer decay `(10, 0, 0, 0) → (5, 0, 0, ±4)`; on the lattice, translation symmetry keeps the lattice momentum (discrete Noether); the transition current is conserved in momentum space |
 
 * **Proved (2026-12-13):** Stage 1 of space as the tessarine read as a 2-spinor `(z₊, z₋)` (Section 4,
   "Space: the tessarine as a spinor (3+1)"). Multiplying by `x` scales the direction `z₊ : z₋` by
@@ -238,6 +239,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Index4D.lean` | the 4D `Hop`, `gam_add`, `gam_smul`, `shift`; `form_split`, `bw_fw_point`, `bw_fw`, `dg_herm`, `form_herm`; `signature_of_triangular`; `emb_gam`, `emb_Hop`, `form_emb`, `Hc_emb`; `Hop_eq_row`, `Hop_vecOf`; the gap certificate `rsg`, `rsg_toAbs`, `chkVec`, `signature_of_gaps`, `index_of_gaps`; the `2 × 3 × 2 × 3` torus, `links`, `plaq_same`, `plaq_opp`, `plaq_charge11`, `plaq_one` |
 | `Index4DQ1.lean`, `Index4DQ11.lean`, `Index4DOpp.lean`, `Index4DOne.lean` | the four 4D certificates, generated data with one kernel-checked theorem per vector, and their `index` |
 | `Index4DIndex.lean` | `index_4d`: index 1 for charge 1, `+1` for charge `−1`, `−1` for opposite flux, `0` for flux in one plane |
+| `Conservation.lean` | `ev`, `ev_sum`, `ev_injective`; `frame_sum`, `balance_every_frame`, `conserved_every_frame`, `invariant_mass`; the decay `decay_rest`, `decay_boosted`, `decay_masses`; on the torus of `Index4D.lean`, `trans`, `up_up`, `dn_up_comm`, `Hop_trans`, `Hop_trans_const`, `Hop_smul`, `momentum_kept`, `eigen_trans`, `wave_trans`, `wave_kept`; `dinner_slash`, `continuity` |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current, the lattice gauge coupling with `Z4` and `Z12` phases, the axial charge, the doublers and Ginsparg–Wilson, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
