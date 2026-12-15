@@ -17,7 +17,7 @@ library proves the tableau's rules before any kernel is written, so that the ker
 Last change 2026-12-15.
 
 **Proved**, for every number of qubits: the Pauli encoding and its phases; the row rules of `H`, `S`, `X`, `Y`, `Z`,
-`CZ` and `CNOT`, against their matrices; that the diagonal layer commutes; `rowsum`; the tableau's invariants through
+`CZ` and `CNOT`, against their matrices; that `CZ` is `CNOT` between two `H` on the target; that the diagonal layer commutes; `rowsum`; the tableau's invariants through
 every circuit; that the deterministic measurement is a product in any order; that measured outcomes are right about
 the state, with a fair coin in the random case; `CZ` as an Ising coupling; and that `T` has no row rule.
 
@@ -25,6 +25,9 @@ the state, with a fair coin in the random case; `CZ` as an Ising coupling; and t
 `O(n)`, a measurement is `O(n²)`, and the deterministic measurement can be taken `⌈log₂ n⌉` rounds deep rather than
 `n`. With correctness that is Gottesman–Knill for this algorithm, and the depth bound is the shape of its
 `⊕L ⊆ NC²` completeness.
+
+**Proved about the packed layout**: the gates, the pivot search and both cases of measurement, written on 32-bit words
+in columns, compute the row rules for every `n`, through every circuit.
 
 **Proved about the oscillator picture**: Kuramoto dynamics with symmetric links descends an energy, which on bits is
 Ising's. Without a pinning term its minimum can lie below every bit string. With pinning at twice the link strength an
@@ -48,6 +51,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `Pauli.lean` | one qubit as two bits; `g`, its masks and popcount form; the symplectic product; the Pauli group with phases in `ZMod 4`; rows with one sign bit, `rowsum`'s product and when it is defined; order-free reduction |
 | `Gates.lean` | the gates as row updates; homomorphisms, symplectic; orders; the diagonal layer is abelian |
 | `Tableau.lean` | the tableau, its invariants, and the rows as a basis; `rowsum` in parallel; both cases of measurement; whole circuits; a Bell pair |
+| `Packed.lean` | the kernels on 32-bit words: gates, pivot search, the bit-sliced random measurement, row-major `rowsum`, whole circuits |
 | `Matrices.lean` | Pauli strings and gates as matrices over `ℤ[i]`, the rules checked against them, and the unitaries over `ℂ` |
 | `States.lean` | what a tableau says about a state; gates and measurements are right about it; the random outcome is fair |
 | `Phases.lean` | `CZ` as an Ising coupling; the link phase; `T` leaves the quarter-turn lattice |

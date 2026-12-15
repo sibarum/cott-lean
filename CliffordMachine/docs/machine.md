@@ -18,6 +18,7 @@ Last change 2026-12-15.
 | 3c | Outcomes are right about the state (added here) | **done** | `States.lean` |
 | 3d | Cost and depth bounds (added here) | **done** | `Cost.lean` |
 | 3e | The oscillator picture: descent, Ising on bits, pinning (added here) | **done** | `Kuramoto.lean` |
+| 3f | The packed 32-bit layout computes the row rules (added here) | **done** | `Packed.lean` |
 | 4 | SupirVast kernels for `H`, `S`, `CZ`, `X`, `Z` | not started | |
 | 5 | SupirVast `measureZ`, with the row-major or transpose decision | not started | |
 | 6 | Validation against Stim on random circuits | not started | |
@@ -143,6 +144,39 @@ circuits do reach it (`odd_total_occurs`: `S` then `H` on one qubit). Its new co
 copy overwrites them. A kernel should skip the row, or at least not assert that totals are even there. On every
 other row the total is even (`step1_total_even`).
 
+### The same on packed words
+
+`Packed.lean` writes all of the above on 32-bit words and proves it equal to the row rules, for every `n`. Row `k` is
+bit `k % 32` of word `k / 32` (`slot`, `addr`). A kernel can be copied from these definitions.
+
+| kernel | definition | theorem |
+|---|---|---|
+| Gates, 32 rows per word | `Packed.act` | `decode_act` |
+| Pivot search | `pivotW` | `pivotW_eq` |
+| All `rowsum`s of step 2 at once, on the columns | `step1W`, `stepPhase` | `decode_step1W` |
+| The whole of step 2 | `randomW` | `decode_randomW` |
+| One `rowsum`, row-major, with `BIT_COUNT` | `PRow.mul` | `PRow.unpack_mul` |
+| Step 3, in order or as any tree | `scratchW`, `PRow.Tree` | `unpack_scratchW`, `tree_scratch` |
+| A whole circuit | `runW` | `runW_correct`, `runW_init` |
+
+What a kernel has to respect:
+
+* **Mask the pivot search.** The stabilizers start at bit `n`, inside a word unless `32 ∣ n`, and the last word can have
+  bits past row `2n − 1`. `stabMask` covers both ends.
+* **Unused bits in the columns are harmless.** Gates and step 2 may leave anything there.
+* **Unused bits in a copied-out row are not.** They would be counted, so the left factor of a row-major `rowsum` needs
+  them `0` (`PRow.Clean`). Copying out sets them to `0`, and products keep them so.
+* **The total may wrap.** It is only read mod 4, so 32-bit arithmetic is enough.
+
+**Step 2 needs no row-major copy.** For each word of rows, go over the qubits once. Each qubit spreads the pivot's `x`
+and `z` bits to whole words, forms the two masks, and adds them into a mod 4 counter kept as two words, one for the low
+bits and one for the high:
+
+```
+lo', hi' = lo ^ plus ^ minus,  hi ^ (lo & plus) ^ (~lo & minus)
+r       ^= (spread(r[p]) ^ hi) & selected
+```
+
 ### What SupirVast already has
 
 `BIT_COUNT` and `LOWEST_BIT` are in its core IR (its `TODO.md`, 2026-12-15): the first is what `rowsum` needs, the
@@ -196,7 +230,8 @@ nothing — while every XOR and AND is counted.
 | 12 | Order-free reduction | `Reduction.eval_eq_of_perm` |
 | 13 | Quarter-turn lattice | `decodeC_act` for the Clifford side; `t_conj_x`, `t_not_pauli` for `T` |
 
-Beyond the list: the `2n` rows are a basis (`Valid.spans`), the deterministic scratch row really is `± Z_a`
+Beyond the list: `CZ` is `CNOT` between two `H` on the target, on rows and as matrices (`H_CNOT_H`, `hMat_cnot_hMat`,
+`matC_H_CNOT_H`), the `2n` rows are a basis (`Valid.spans`), the deterministic scratch row really is `± Z_a`
 (`scratch_eq`), a repeated measurement agrees with itself (`measure_twice`), a Bell pair's outcomes agree (`bell`),
 the outcomes are right about the state (`Tracks.deterministic`, `Tracks.random`, `random_equal`), and the costs
 and depths above.
@@ -215,8 +250,9 @@ and depths above.
 
 ## Not proved
 
-* The packed, column-major layout itself: that a word-wise kernel computes the row rules. Each rule is bitwise, so
-  this is a statement about packing, and milestone 6 tests it.
+* The kernels as compiled. `Packed.lean` is about functions from old buffers to new ones: that a shader is the same
+  function, and that an in-place update reads before it writes, is for milestone 6 to test.
+* The cost of the packed kernels. `Cost.lean` counts bits, not words.
 * That a tableau determines its state. The measurement theorems do not need it: they hold for every state the
   tableau tracks.
 * That the cost model's primitives are primitive. `andB`, `xorB` and `notB` are charged one operation each by
@@ -238,7 +274,9 @@ and depths above.
   (`field_ofBits`).
 * **The pinning schedule.** Between `s = 0`, where the ground state can leave the bits, and `s ≥ 2κ`, where every bit
   string is a trap, is there a schedule with a guarantee?
-* **Row-major copy or transpose for measurement.** The main kernel decision, open until milestone 5.
+* **Row-major copy or transpose for measurement.** The main kernel decision, open until milestone 5. It is now only
+  about the deterministic case, since the random one works on the columns (`decode_randomW`). `scratchW` copies out
+  just the selected rows; whether that beats a transpose is a matter of timing.
 
 ## Log
 
@@ -247,6 +285,10 @@ and depths above.
   deterministic product `O(log n)` deep (`Cost.lean`).
 * **2026-12-15.** The oscillator picture added (`Kuramoto.lean`), with a pinning term: the energy descends, on bits it
   is Ising's, and pinning at `2κ` puts an Ising ground state at the bottom of the phases too.
+* **2026-12-15.** The packed layout proved (`Packed.lean`): gates, pivot search, both measurements and whole circuits
+  on 32-bit words. The random measurement turned out to need no row-major copy.
+* **2026-12-15.** `CZ` derived from `CNOT` and `H`: on rows (`H_CNOT_H`), over `ℤ[i]` with a factor `2`
+  (`hMat_cnot_hMat`), and as unitaries (`matC_H_CNOT_H`).
 
 ## Sources
 

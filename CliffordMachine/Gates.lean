@@ -237,6 +237,22 @@ theorem CZ_CZ (a b : Fin n) (h : a ≠ b) (P : Row n) : (P.act (.CZ a b h)).act 
 theorem CZ_symm (a b : Fin n) (h : a ≠ b) (P : Row n) : P.act (.CZ a b h) = P.act (.CZ b a h.symm) := by
   simp only [Row.act, Gate.bits, Gate.sgn, czBits_symm a b, czSgn_symm a b]
 
+/-- **`CZ` is `CNOT` between two `H` on the target**, on rows, signs included. -/
+theorem H_CNOT_H (a b : Fin n) (h : a ≠ b) (P : Row n) :
+    ((P.act (.H b)).act (.CNOT a b h)).act (.H b) = P.act (.CZ a b h) := by
+  refine Row.ext (funext fun j => ?_) ?_
+  · by_cases hb : j = b
+    · subst hb
+      simp [Row.act, Gate.bits, at1, hBit, cnotBits, czBits, h, h.symm]
+    · by_cases ha : j = a
+      · subst ha
+        simp [Row.act, Gate.bits, at1, hBit, cnotBits, czBits, h]
+      · simp [Row.act, Gate.bits, at1, cnotBits, czBits, ha, hb]
+  · simp only [Row.act, Gate.bits, Gate.sgn, at1, hBit, cnotBits, cnotSgn, czSgn, if_true, if_neg h,
+      if_neg h.symm, add_zero]
+    generalize P.p a = u, P.p b = v, P.r = r
+    revert u v r; decide
+
 /-! ## The diagonal layer -/
 
 /-- The diagonal gates, for every choice of indices: `CZ a a` is allowed and does nothing. -/

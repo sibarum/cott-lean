@@ -210,6 +210,56 @@ theorem mat_decode (G : Gate n) (P : Pauli n) : G.mat * decode P = decode (P.act
     linear_combination (iu P.k * ∏ j ∈ (univ.erase a).erase b, σ (P.p j) (c j + if j = b then c a else 0) (e j)) *
       cnot_agree (P.p a) (P.p b) (c a) (c b) (e a) (e b)
 
+/-! ## CZ from CNOT -/
+
+/-- A one-qubit matrix acts on the rows that differ at its qubit only. -/
+theorem on1_mul {R : Type*} [CommRing R] (a : Fin n) (m : Matrix (ZMod 2) (ZMod 2) R)
+    (M : Matrix (Fin n → ZMod 2) (Fin n → ZMod 2) R) (c e : Fin n → ZMod 2) :
+    (on1 a m * M) c e = ∑ x, m (c a) x * M (Function.update c a x) e := by
+  rw [Matrix.mul_apply]
+  symm
+  refine sum_of_injOn (Function.update c a) (Function.update_injective c a).injOn (by simp) ?_ ?_
+  · intro d _ hd
+    obtain ⟨j, hj, hne⟩ : ∃ j, j ≠ a ∧ c j ≠ d j := by
+      by_contra hcon
+      push Not at hcon
+      exact hd ⟨d a, by simp, funext fun j => by
+        by_cases hj : j = a
+        · subst hj; simp
+        · simp [hj, hcon j hj]⟩
+    rw [on1, tensor_apply, prod_eq_zero (mem_univ j) (by simp [hj, hne]), zero_mul]
+  · intro x _
+    rw [on1, tensor_apply, prod_split1 a, prod_eq_one fun j hj => by
+      rw [if_neg (ne_of_mem_erase hj), Function.update_of_ne (ne_of_mem_erase hj), Matrix.one_apply_eq]]
+    simp
+
+/-- `CZ` from `CNOT` over `ℤ[i]`: the two unnormalized `H` leave a factor `2`. -/
+theorem hMat_cnot_hMat (a b : Fin n) (h : a ≠ b) :
+    (Gate.H b).mat * (Gate.CNOT a b h).mat * (Gate.H b).mat = (2 : GaussianInt) • (Gate.CZ a b h).mat := by
+  ext1 c e
+  rw [Matrix.mul_assoc, show (Gate.H b).mat = on1 b hMat from rfl, on1_mul]
+  simp only [cnot_mul]
+  have hx : ∀ x, on1 b hMat (flip a b (Function.update c b x)) e =
+      hMat (x + c a) (e b) * ∏ j ∈ univ.erase b, (1 : Matrix (ZMod 2) (ZMod 2) GaussianInt) (c j) (e j) := by
+    intro x
+    rw [on1, tensor_apply, prod_split1 b]
+    congr 1
+    · simp [flip, h]
+    · exact prod_congr rfl fun j hj => by
+        have hb := ne_of_mem_erase hj
+        rw [if_neg hb, show flip a b (Function.update c b x) j = c j by simp [flip, hb]]
+  have hz : (Gate.CZ a b h).mat c e = iu (dbl (c a * c b)) *
+      ((1 : Matrix (ZMod 2) (ZMod 2) GaussianInt) (c b) (e b) *
+        ∏ j ∈ univ.erase b, (1 : Matrix (ZMod 2) (ZMod 2) GaussianInt) (c j) (e j)) := by
+    rw [← prod_split1 b (fun j => (1 : Matrix (ZMod 2) (ZMod 2) GaussianInt) (c j) (e j)),
+      ← tensor_apply (fun _ => 1), tensor_one]
+    simp [Gate.mat, Matrix.diagonal_apply, Matrix.one_apply]
+  have key : ∀ p q r : ZMod 2, ∑ x, hMat q x * hMat (x + p) r =
+      2 * (iu (dbl (p * q)) * (1 : Matrix (ZMod 2) (ZMod 2) GaussianInt) q r) := by decide
+  simp only [hx, ← mul_assoc, ← sum_mul]
+  rw [key, Matrix.smul_apply, hz, smul_eq_mul]
+  ring
+
 /-! ## Over `ℂ` -/
 
 /-- The squared scale of the integer matrix: `2` for `H`, `1` for the rest. -/
@@ -300,5 +350,20 @@ theorem decodeC_act (G : Gate n) (P : Pauli n) : decodeC (P.act G) = G.matC * de
   have h' : G.matC * decodeC P = decodeC (P.act G) * G.matC := by
     rw [Gate.matC, Matrix.smul_mul, Matrix.mul_smul]; exact congrArg _ h
   rw [h', Matrix.mul_assoc, matC_unitary, Matrix.mul_one]
+
+/-- **`CZ` is `CNOT` between two `H` on the target**, as unitaries, for every `n`. -/
+theorem matC_H_CNOT_H (a b : Fin n) (h : a ≠ b) :
+    (Gate.H b).matC * (Gate.CNOT a b h).matC * (Gate.H b).matC = (Gate.CZ a b h).matC := by
+  have hm := congrArg (fun M => M.map cx) (hMat_cnot_hMat a b h)
+  simp only [Matrix.map_mul] at hm
+  have hs : (Real.sqrt 2 : ℂ) * Real.sqrt 2 = 2 := by
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; simp
+  have h2 : (Real.sqrt 2 : ℂ)⁻¹ * (Real.sqrt 2 : ℂ)⁻¹ * 2 = 1 := by
+    rw [← mul_inv, hs]; norm_num
+  simp only [Gate.matC, Gate.scale, Nat.cast_one, Real.sqrt_one, Complex.ofReal_one, inv_one, one_smul,
+    Nat.cast_ofNat, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hm]
+  ext1 c e
+  simp only [Matrix.smul_apply, Matrix.map_apply, smul_eq_mul, map_mul, map_ofNat]
+  rw [← mul_assoc, h2, one_mul]
 
 end CliffordMachine

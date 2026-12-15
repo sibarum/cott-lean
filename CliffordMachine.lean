@@ -6,3 +6,4 @@ import CliffordMachine.States
 import CliffordMachine.Phases
 import CliffordMachine.Cost
 import CliffordMachine.Kuramoto
+import CliffordMachine.Packed
