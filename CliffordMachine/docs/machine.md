@@ -1,0 +1,257 @@
+# The Clifford machine: design and progress
+
+The living successor of the handoff document
+[Clifford machine on silicon](https://claude.ai/artifact/NY89Vij4YkiURy2BUeAGvP) (2026-12-15). The handoff
+stays as it was written; this file is the current design and is edited as the implementation moves. When the two
+disagree, this one is right, and the reason is under [Changes from the handoff](#changes-from-the-handoff).
+
+Last change 2026-12-15.
+
+## Where it stands
+
+| # | milestone | state | where |
+|---|---|---|---|
+| 1 | Encoding, `g`, symplectic gates, abelian diagonal layer (theorems 1–7) | **done** | `Pauli.lean`, `Gates.lean` |
+| 2 | Matrix agreement, CZ as Ising coupling (8, 9) | **done**, for every `n` | `Matrices.lean`, `Phases.lean` |
+| 3 | `rowsum`, invariants, order-free reduction (10–12) | **done** | `Pauli.lean`, `Tableau.lean` |
+| 3b | `T` has no row rule (13) | **done** | `Phases.lean` |
+| 3c | Outcomes are right about the state (added here) | **done** | `States.lean` |
+| 3d | Cost and depth bounds (added here) | **done** | `Cost.lean` |
+| 3e | The oscillator picture: descent, Ising on bits, pinning (added here) | **done** | `Kuramoto.lean` |
+| 4 | SupirVast kernels for `H`, `S`, `CZ`, `X`, `Z` | not started | |
+| 5 | SupirVast `measureZ`, with the row-major or transpose decision | not started | |
+| 6 | Validation against Stim on random circuits | not started | |
+| 7 | Scaling: gates per second against Stim, up to the memory limit | not started | |
+
+## Goal
+
+A machine on mainstream silicon (GPU-style or ASIC, `N` cores) that copies both the shape and the algebra of a
+quantum computer. The first milestone is the Clifford part alone: `H`, `S`, `CZ` and `Z` measurement, simulated
+exactly with a stabilizer tableau and written as SupirVast compute kernels. By the Gottesman–Knill theorem that
+part is efficient on classical hardware, so the milestone is known to be reachable. `T` makes the gate set
+universal and is out of scope for now.
+
+The Lean library is the specification. A kernel implements a rule that is proved here, and cites it by name.
+
+## Architecture
+
+`N` cores, and a shared read/write block for every pair, `N(N − 1)/2` links. Core `i` holds a phase `θ_i`, with
+Kuramoto / XY dynamics:
+
+```
+H        = − Σ J_ij cos(θ_i − θ_j)
+dθ_i/dt  = ω_i + Σ_j K_ij sin(θ_j − θ_i)
+b        = (1 − cos θ) / 2          θ = 0 reads 0, θ = π reads 1
+```
+
+A two-qubit phase belongs to the pair, so `CZ` lives in the shared block. Its link phase is `π · b_i · b_j`, which
+is the Ising exponent with `cos θ` for `Z` (`link_phase`), and `CZ` itself is that coupling run for a quarter turn
+(`cz_ising`).
+
+A caution kept from the handoff: a cosine from continuous phases is classical. Bell's correlation is a cosine of
+*binary outcomes*, and the sign of hidden local phases gives a zigzag instead. Any quantum-like behavior has to
+show up in the phase-to-bit step.
+
+Nothing in the Clifford milestone uses the oscillator dynamics. It is bits throughout.
+
+### What the dynamics does
+
+`Kuramoto.lean` proves the following, for symmetric links `K`. It adds one term the handoff does not have, a *pinning*
+`− s · sin(2θ_i)` that pulls each phase towards `0` or `π`; `s = 0` is the plain model. `κ_i = Σ_j |K_ij|` is the
+total link strength at core `i`. The statements about bits take `ω = 0`.
+
+| statement | Lean |
+|---|---|
+| A trajectory never raises the energy, which falls at the rate `Σ (dθ_i/dt)²` | `energy_flow`, `energy_antitone` |
+| Two cores can lock exactly when their frequencies differ by at most `2k` | `two_cores`, `lock_iff` |
+| On bits the energy is Ising's, up to a constant | `energy_ofBits` |
+| Every bit string is stationary | `field_ofBits` |
+| On bits, `CZ`'s link phase is three links: core to core, and each core to a reference at phase `0` | `link_phase_links` |
+| With no negative link, all phases equal is a ground state | `sync_ground` |
+| Without pinning, the antiferromagnetic triangle reaches `−3/2`, its minimum; bits stop at `−1` | `triangle_phases`, `triangle_bound`, `triangle_bits` |
+| With `s ≥ 2κ_i` at every core, rounding to bits never raises the energy, so an Ising ground state is a ground state of the phases | `energy_round_le`, `ising_ground` |
+| With `s > κ_i` at every core, every bit string is a strict local minimum | `bits_strict_min` |
+| A local readout cannot give the correlation `cos(a − b)` | `chsh`, `no_local_cosine` |
+
+Three consequences for the design:
+
+* **The plain model's ground state can leave the bits** when links conflict, so a bit machine needs the pinning. It
+  also needs a reference: without pinning, only phase differences matter (`field_shift`).
+* **Pinning strong enough to make bits correct also makes every bit string a trap.** At a fixed `s ≥ 2κ` the right
+  answer is the lowest point, but a flow that starts near any bit string has nowhere lower to go nearby. Finding the
+  ground state needs something more, such as raising `s` slowly or adding noise, and nothing here says that works.
+* **The phase-to-bit step has to be nonlocal** to look quantum. `no_local_cosine` covers every readout in which a
+  core's bit depends only on its own setting and on a shared hidden state (finitely many), so the pair blocks would
+  have to take part in it.
+
+## Specification for the kernels
+
+### Data
+
+Column-major, packed in 32-bit words, one bit per row, `2n` rows: destabilizer `i` is row `i`, stabilizer `i` is
+row `n + i` (`inl i` and `inr i` in Lean).
+
+```
+xcol[a], zcol[a] : uint[ceil(2n / 32)]
+rcol             : uint[ceil(2n / 32)]
+```
+
+Start: `x` is the identity on the destabilizers, `z` the identity on the stabilizers, `r = 0` (`init`).
+
+### Gates
+
+Every bit on the right is read before the gate writes, and the sign is written first.
+
+| gate | rule, on every row | Lean |
+|---|---|---|
+| `H a` | `r ^= x[a] & z[a]; swap(x[a], z[a])` | `hBit`, `hRow` |
+| `S a` | `r ^= x[a] & z[a]; z[a] ^= x[a]` | `sBit`, `sRow` |
+| `X a` | `r ^= z[a]` | `Gate.sgn`, `xRowOp` |
+| `Y a` | `r ^= x[a] ^ z[a]` | `Gate.sgn`, `yRowOp` |
+| `Z a` | `r ^= x[a]` | `Gate.sgn`, `zRowOp` |
+| `CZ a b` | `r ^= x[a] & x[b] & (z[a] ^ z[b]); z[a] ^= x[b]; z[b] ^= x[a]` | `czSgn`, `czBits`, `czRow` |
+| `CNOT a b` | `r ^= x[a] & z[b] & (x[b] ^ z[a] ^ 1); x[b] ^= x[a]; z[a] ^= z[b]` | `cnotSgn`, `cnotBits`, `cnotRow` |
+
+`Z`, `S` and `CZ` may be applied in any order inside a layer, for any indices, shared ones included
+(`Diag.act_comm`). `CZ a a` does nothing (`Diag.act_CZ_self`). `CNOT` needs two different qubits.
+
+### rowsum
+
+Row `h` becomes row `i` times row `h`. With `u` the bits of row `i` and `v` those of row `h`:
+
+```
+plus  = x1&z1&~x2&z2 | x1&~z1&x2&z2 | ~x1&z1&x2&~z2
+minus = x1&z1&x2&~z2 | x1&~z1&~x2&z2 | ~x1&z1&x2&z2
+total = 2 r[h] + 2 r[i] + popcount(plus) − popcount(minus)      mod 4
+r[h]  = bit 1 of total
+x[h] ^= x[i];  z[h] ^= z[i]
+```
+
+The masks are `plusMask` and `minusMask`, and the popcount form is `gSum_popcount`. The terms of each mask are
+disjoint, so `|` and `^` agree.
+
+### measureZ a, with random bit c
+
+1. Find the first stabilizer `p` with `x[p][a] = 1` (`pivot`).
+2. If there is one: `rowsum(i, p)` for every other row with `x[i][a] = 1`, in parallel (`rowsum_parallel`); copy
+   row `p` to row `p − n`; set row `p` to `(−1)^c Z_a`; the outcome is `c`.
+3. If there is none: multiply together the stabilizers `n + i` whose destabilizer `i` has `x[i][a] = 1`, as a tree
+   in any shape (`Valid.reduction_eq_scratch`); the outcome is the sign. The tableau does not change.
+
+**Row `p − n` in step 2.** It anticommutes with the pivot, so its total is always odd (`step1_total_odd`), and
+circuits do reach it (`odd_total_occurs`: `S` then `H` on one qubit). Its new contents are meaningless and the
+copy overwrites them. A kernel should skip the row, or at least not assert that totals are even there. On every
+other row the total is even (`step1_total_even`).
+
+### What SupirVast already has
+
+`BIT_COUNT` and `LOWEST_BIT` are in its core IR (its `TODO.md`, 2026-12-15): the first is what `rowsum` needs, the
+second finds the pivot inside a word.
+
+## What the rules cost
+
+`Cost.lean` counts elementary bit operations in a ticked monad (`Counted`), whose primitives are `andB`, `xorB`
+and `notB`, one operation each, and `popcount`, charged `n` for an `n`-bit mask (on hardware it is one `BIT_COUNT`
+per word, so the charge is an upper bound). Each program is proved to compute the rule it implements
+(`rowProg_val`, `rowsumProg_val`), so these are the costs of *these* algorithms rather than a separate account of
+them.
+
+| | bit operations | depth, one processor per row |
+|---|---|---|
+| one gate, whole tableau | `≤ 14n` (`gate_cost_le`) | `≤ 7` (`gate_depth_le`) |
+| one `rowsum` | `= 34n` (`rowsumProg_cost`) | |
+| measurement, random | `≤ 68n² + n` (`randomCost_le`) | |
+| measurement, deterministic | `≤ 34n² + n` (`detCost_le`) | `⌈log₂ n⌉` rowsums (`scratch_log_depth`) |
+
+With the correctness theorems, the first lines are Gottesman–Knill for this algorithm, stated rather than cited: a
+gate is `O(n)` and a measurement `O(n²)`.
+
+The last line is the one worth having. `Reduction.eval_eq_of_perm` said the deterministic product may be taken in
+any order; `scratch_log_depth` says a *balanced* order exists, so that measurement is `O(log n)` deep rather than
+`O(n)`. That is the shape of Aaronson and Gottesman's result that simulating stabilizer circuits is complete for
+`⊕L ⊆ NC²`: the parallelism the architecture is built around is a property of the problem, not of this encoding.
+The same result says the Clifford milestone cannot show quantum advantage, since a problem in `NC` is one an
+ordinary parallel machine solves. The interest has to live past Clifford.
+
+**What the model assumes.** Each primitive takes bits and returns a bit, so an operation cannot hide inside an
+argument unless a compound expression is written there by hand. That discipline is the one thing a reader checks,
+as in any cost model, and the proofs take it as given. Rewiring is free — `H`'s swap of the `x` and `z` words costs
+nothing — while every XOR and AND is counted.
+
+## The thirteen theorems
+
+| # | handoff | Lean |
+|---|---|---|
+| 1 | `symp` is symmetric and bilinear | `symp_comm`, `symp_add_left`, `symp_smul_left` |
+| 2 | `g` is correct, and in `{−1, 0, 1}` | `σ_mul`, `gInt_range`; for strings `decode_mul` |
+| 3 | Commute exactly when `symp = 0` | `Pauli.commute_iff`, and `Pauli.anticommute` otherwise |
+| 4 | Gates are symplectic | `Gate.symp_bits` |
+| 5 | Gates are homomorphisms, signs included | `Pauli.act_mul`; on rows `Row.act_mul` |
+| 6 | Gate orders | `H_H`, `S_S`, `S_four`, `Z_Z`, `CZ_CZ`, `CZ_symm` |
+| 7 | The diagonal layer is abelian | `Diag.act_comm` |
+| 8 | Matrix agreement | `mat_decode` over `ℤ[i]`, `decodeC_act` over `ℂ`, `matC_unitary` |
+| 9 | CZ as Ising coupling | `cz_ising` |
+| 10 | `rowsum` is well formed | `Row.total_even_iff`, `Row.toPauli_mul` |
+| 11 | Invariants are preserved | `valid_init`, `Valid.act`, `Valid.measureZ`, `valid_run` |
+| 12 | Order-free reduction | `Reduction.eval_eq_of_perm` |
+| 13 | Quarter-turn lattice | `decodeC_act` for the Clifford side; `t_conj_x`, `t_not_pauli` for `T` |
+
+Beyond the list: the `2n` rows are a basis (`Valid.spans`), the deterministic scratch row really is `± Z_a`
+(`scratch_eq`), a repeated measurement agrees with itself (`measure_twice`), a Bell pair's outcomes agree (`bell`),
+the outcomes are right about the state (`Tracks.deterministic`, `Tracks.random`, `random_equal`), and the costs
+and depths above.
+
+## Changes from the handoff
+
+* **Theorems 8 and 9 hold for every `n`**, not only 1 and 2. The matrices are products over the qubits, so the
+  general case costs the same finite checks.
+* **`H` is checked without its `1/√2`.** Over the Gaussian integers `U P = P' U` is exact and finite. The factor
+  enters once, in `Gate.matC`.
+* **Two types for Paulis.** `Pauli n` has phases in `ZMod 4` and is a group; `Row n` has the one sign bit the kernels
+  store. With only a sign bit, the product of two anticommuting rows does not exist, so theorems 3 and 5 are stated
+  on `Pauli n` and carried to commuting rows.
+* **"Never odd for valid rows" is false on one row**, the pivot's own destabilizer, as described above.
+* **`CZ` and `CNOT` ask for different qubits**, in the type. The diagonal layer does not.
+
+## Not proved
+
+* The packed, column-major layout itself: that a word-wise kernel computes the row rules. Each rule is bitwise, so
+  this is a statement about packing, and milestone 6 tests it.
+* That a tableau determines its state. The measurement theorems do not need it: they hold for every state the
+  tableau tracks.
+* That the cost model's primitives are primitive. `andB`, `xorB` and `notB` are charged one operation each by
+  definition; nothing stops a compound expression being written as an argument, and no theorem forbids it.
+* Any lower bound. `t_not_pauli` says `T` has no rule *in this representation*; it is not a statement about
+  classical simulation in general, and nothing here says any problem needs more than polynomial time.
+* That a trajectory exists from every start. `energy_flow` is about any trajectory there is (`Flows`).
+* That the dynamics finds a ground state, pinned or not.
+
+## Open questions
+
+* **`H` in the oscillator picture.** The tableau handles `H` exactly, but the phase machine still has no "both 0 and
+  1" core state. How does one core hold two branches, so that `CZ`'s pair phase differs between them?
+* **`T` and the quarter-turn lattice.** `T` falls off the lattice (`t_not_pauli`). What does the architecture do with
+  a phase between lattice points? Cost grows with the `T` count rather than stopping: the stabilizer rank of `t`
+  magic states is about `2^(0.23t)` (Bravyi–Gosset), polynomial in `n`. Even that exponential is conjectured.
+* **The role of the Kuramoto dynamics.** Only past Clifford, or also as a hardware realization of the Clifford layer?
+  With `ω = 0` every bit string is stationary, so fixed links hold a bit string but do not compute with it
+  (`field_ofBits`).
+* **The pinning schedule.** Between `s = 0`, where the ground state can leave the bits, and `s ≥ 2κ`, where every bit
+  string is a trap, is there a schedule with a guarantee?
+* **Row-major copy or transpose for measurement.** The main kernel decision, open until milestone 5.
+
+## Log
+
+* **2026-12-15.** Handoff received. Milestones 1 to 3 and theorem 13 proved, with the state semantics added.
+* **2026-12-15.** Cost and depth bounds added: a gate is `O(n)` and `O(1)` deep, a measurement `O(n²)`, and the
+  deterministic product `O(log n)` deep (`Cost.lean`).
+* **2026-12-15.** The oscillator picture added (`Kuramoto.lean`), with a pinning term: the energy descends, on bits it
+  is Ising's, and pinning at `2κ` puts an Ising ground state at the bottom of the phases too.
+
+## Sources
+
+* Aaronson and Gottesman, ["Improved simulation of stabilizer circuits"](https://arxiv.org/abs/quant-ph/0406196)
+  (2004): the tableau, `rowsum` and `g`, and the `⊕L`-completeness behind the depth bound.
+* [Stim](https://github.com/quantumlib/Stim), Craig Gidney: the simulator to validate against.
+* Bravyi and Gosset, ["Improved classical simulation of quantum circuits dominated by Clifford
+  gates"](https://arxiv.org/abs/1601.07601) (2016): the cost of adding `T`.

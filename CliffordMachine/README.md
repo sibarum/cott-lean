@@ -1,0 +1,61 @@
+# CliffordMachine
+
+An experiment beside `CottLean`. See [Experiments](../docs/experiments.md) for how experiments are laid
+out.
+
+**Start here:** [The Clifford machine: design and progress](docs/machine.md), the living design document. It has the
+specification the kernels follow, the state of every milestone, and the theorem behind each rule.
+
+## Question
+
+Can a machine on ordinary silicon copy both the shape and the algebra of a quantum computer? The first step is the
+part known to be possible: Clifford gates and `Z` measurement, simulated exactly with a stabilizer tableau. This
+library proves the tableau's rules before any kernel is written, so that the kernels have a specification to follow.
+
+## Status
+
+Last change 2026-12-15.
+
+**Proved**, for every number of qubits: the Pauli encoding and its phases; the row rules of `H`, `S`, `X`, `Y`, `Z`,
+`CZ` and `CNOT`, against their matrices; that the diagonal layer commutes; `rowsum`; the tableau's invariants through
+every circuit; that the deterministic measurement is a product in any order; that measured outcomes are right about
+the state, with a fair coin in the random case; `CZ` as an Ising coupling; and that `T` has no row rule.
+
+**Proved about cost**, in a counted model of bit operations: a gate is `O(n)` and `O(1)` deep, one `rowsum` is
+`O(n)`, a measurement is `O(n²)`, and the deterministic measurement can be taken `⌈log₂ n⌉` rounds deep rather than
+`n`. With correctness that is Gottesman–Knill for this algorithm, and the depth bound is the shape of its
+`⊕L ⊆ NC²` completeness.
+
+**Proved about the oscillator picture**: Kuramoto dynamics with symmetric links descends an energy, which on bits is
+Ising's. Without a pinning term its minimum can lie below every bit string. With pinning at twice the link strength an
+Ising ground state is a ground state of the phases, but every bit string is then a local minimum. No local readout of
+hidden phases gives Bell's cosine.
+
+**Open:** whether the dynamics finds a ground state, the kernels, their validation and scaling, and how the oscillator picture holds `H` and `T`. They are listed
+in [docs/machine.md](docs/machine.md).
+
+## From CottLean
+
+Nothing is imported. The library departs from the specification in its carrier: values here are bits in `ZMod 2` with
+phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels store. It shares one habit with it:
+`H` is kept as an integer matrix with its scale `2` apart, and the quotient by `√2` is taken last, by name
+(`Gate.matC`).
+
+## Files
+
+| file | contents |
+|---|---|
+| `Pauli.lean` | one qubit as two bits; `g`, its masks and popcount form; the symplectic product; the Pauli group with phases in `ZMod 4`; rows with one sign bit, `rowsum`'s product and when it is defined; order-free reduction |
+| `Gates.lean` | the gates as row updates; homomorphisms, symplectic; orders; the diagonal layer is abelian |
+| `Tableau.lean` | the tableau, its invariants, and the rows as a basis; `rowsum` in parallel; both cases of measurement; whole circuits; a Bell pair |
+| `Matrices.lean` | Pauli strings and gates as matrices over `ℤ[i]`, the rules checked against them, and the unitaries over `ℂ` |
+| `States.lean` | what a tableau says about a state; gates and measurements are right about it; the random outcome is fair |
+| `Phases.lean` | `CZ` as an Ising coupling; the link phase; `T` leaves the quarter-turn lattice |
+| `Kuramoto.lean` | the oscillator picture: the energy and its descent, locking, bits as Ising spins, the frustrated triangle, pinning, and the bound on a local readout |
+| `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
+
+## Building
+
+```
+lake build CliffordMachine
+```

@@ -1,5 +1,6 @@
 import CottLean
 import AlgebraicPhysics
+import CliffordMachine
 
 /-!
 # Every declaration uses only the standard axioms
@@ -41,3 +42,4 @@ elab "#check_axioms_under " pfx:ident : command => do
 
 #check_axioms_under CottLean
 #check_axioms_under AlgebraicPhysics
+#check_axioms_under CliffordMachine

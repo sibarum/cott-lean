@@ -9,6 +9,7 @@ the specification's settled choices, and without changing what the engine cites.
 | experiment | what it explores | README |
 |---|---|---|
 | `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆, with `3(B − L)` derived from anomaly cancellation and mass; the tessarine as a spinor, up to Weyl spinors, the Clifford relation and lattice gauge fields with doublers, Ginsparg–Wilson and the overlap index in a gauge field (exact in 2D and 4D) | [`AlgebraicPhysics/README.md`](../AlgebraicPhysics/README.md) |
+| `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](../CliffordMachine/README.md) |
 
 ## How an experiment is laid out
 
