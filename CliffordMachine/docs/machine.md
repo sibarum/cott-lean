@@ -19,6 +19,7 @@ Last change 2026-12-15.
 | 3d | Cost and depth bounds (added here) | **done** | `Cost.lean` |
 | 3e | The oscillator picture: descent, Ising on bits, pinning (added here) | **done** | `Kuramoto.lean` |
 | 3f | The packed 32-bit layout computes the row rules (added here) | **done** | `Packed.lean` |
+| 3g | The same results as the full state vector (added here) | **done** | `Hilbert.lean` |
 | 4 | SupirVast kernels for `H`, `S`, `CZ`, `X`, `Z` | not started | |
 | 5 | SupirVast `measureZ`, with the row-major or transpose decision | not started | |
 | 6 | Validation against Stim on random circuits | not started | |
@@ -182,6 +183,26 @@ r       ^= (spread(r[p]) ^ hi) & selected
 `BIT_COUNT` and `LOWEST_BIT` are in its core IR (its `TODO.md`, 2026-12-15): the first is what `rowsum` needs, the
 second finds the pivot inside a word.
 
+## Against the full state vector
+
+`Hilbert.lean` defines the naive simulator without mentioning Paulis. It keeps all `2^n` amplitudes, a gate multiplies
+them by its unitary, and a measurement erases the amplitudes that disagree with the outcome (`collapse`), with
+probability `‖P ψ‖² / ‖ψ‖²` (`born`). The machine is `measureZ` with one fair coin per measurement (`machine`). Both
+start from `|0…0⟩`.
+
+| statement | Lean |
+|---|---|
+| Every list of outcomes has the same probability, for every circuit, even when later steps depend on earlier outcomes | `born_eq_machine` |
+| The same from any valid tableau that is right about a nonzero vector | `Tracks.born_eq` |
+| For a fixed circuit with `m` measurements, that probability is the number of coin strings on which `run` prints the list, over `2^m` | `born_eq_count` |
+| The same for the packed machine, `runW` | `born_eq_countW` |
+| A tableau determines its state, up to a scalar | `Tracks.unique` |
+| After any run, the vectors that fit the tableau are exactly the multiples of the naive simulator's vector | `run_state` |
+
+The scalar is the length and the global phase, which no measurement sees (`born_smul`). The agreement is about Clifford
+gates and `Z` measurements only: `T` has no row rule, and an input vector that is not a stabilizer state has no tableau.
+It also gives milestone 6 its exact target: validation on random circuits tests the compiled kernels, not the algorithm.
+
 ## What the rules cost
 
 `Cost.lean` counts elementary bit operations in a ticked monad (`Counted`), whose primitives are `andB`, `xorB`
@@ -253,8 +274,6 @@ and depths above.
 * The kernels as compiled. `Packed.lean` is about functions from old buffers to new ones: that a shader is the same
   function, and that an in-place update reads before it writes, is for milestone 6 to test.
 * The cost of the packed kernels. `Cost.lean` counts bits, not words.
-* That a tableau determines its state. The measurement theorems do not need it: they hold for every state the
-  tableau tracks.
 * That the cost model's primitives are primitive. `andB`, `xorB` and `notB` are charged one operation each by
   definition; nothing stops a compound expression being written as an argument, and no theorem forbids it.
 * Any lower bound. `t_not_pauli` says `T` has no rule *in this representation*; it is not a statement about
@@ -289,6 +308,8 @@ and depths above.
   on 32-bit words. The random measurement turned out to need no row-major copy.
 * **2026-12-15.** `CZ` derived from `CNOT` and `H`: on rows (`H_CNOT_H`), over `ℤ[i]` with a factor `2`
   (`hMat_cnot_hMat`), and as unitaries (`matC_H_CNOT_H`).
+* **2026-12-15.** The tableau proved against the full state vector (`Hilbert.lean`): the same distribution for every
+  adaptive circuit, and the same final state up to a scalar. That a tableau determines its state is no longer open.
 
 ## Sources
 

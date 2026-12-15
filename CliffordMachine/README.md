@@ -21,6 +21,10 @@ Last change 2026-12-15.
 every circuit; that the deterministic measurement is a product in any order; that measured outcomes are right about
 the state, with a fair coin in the random case; `CZ` as an Ising coupling; and that `T` has no row rule.
 
+**Proved against the full state vector**: a naive simulator that keeps all `2ⁿ` amplitudes and measures by Born's rule gives
+every list of outcomes the same probability as the tableau with fair coins, for every circuit of these gates and
+measurements from `|0…0⟩`, adaptive ones included. The final tableau fixes the final vector up to a scalar.
+
 **Proved about cost**, in a counted model of bit operations: a gate is `O(n)` and `O(1)` deep, one `rowsum` is
 `O(n)`, a measurement is `O(n²)`, and the deterministic measurement can be taken `⌈log₂ n⌉` rounds deep rather than
 `n`. With correctness that is Gottesman–Knill for this algorithm, and the depth bound is the shape of its
@@ -54,6 +58,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `Packed.lean` | the kernels on 32-bit words: gates, pivot search, the bit-sliced random measurement, row-major `rowsum`, whole circuits |
 | `Matrices.lean` | Pauli strings and gates as matrices over `ℤ[i]`, the rules checked against them, and the unitaries over `ℂ` |
 | `States.lean` | what a tableau says about a state; gates and measurements are right about it; the random outcome is fair |
+| `Hilbert.lean` | the naive `2ⁿ`-amplitude simulator and the tableau: the same distribution for every adaptive circuit, counted on the runs of `run` and `runW`, and the same final state up to a scalar |
 | `Phases.lean` | `CZ` as an Ising coupling; the link phase; `T` leaves the quarter-turn lattice |
 | `Kuramoto.lean` | the oscillator picture: the energy and its descent, locking, bits as Ising spins, the frustrated triangle, pinning, and the bound on a local readout |
 | `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
