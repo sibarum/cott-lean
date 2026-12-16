@@ -6,6 +6,9 @@ out.
 **Start here:** [The Clifford machine: design and progress](docs/machine.md), the living design document. It has the
 specification the kernels follow, the state of every milestone, and the theorem behind each rule.
 
+**New to this?** [A better representation than the Hilbert vector](docs/representation.md) is a note for readers from
+outside the project: why a tableau can replace the state vector for these circuits, with links to the proofs.
+
 ## Question
 
 Can a machine on ordinary silicon copy both the shape and the algebra of a quantum computer? The first step is the
