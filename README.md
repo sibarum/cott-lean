@@ -54,9 +54,45 @@ symbols are new, start with [Reading the notation](#reading-the-notation), then 
 The experiment [`AlgebraicPhysics`](AlgebraicPhysics/README.md) has its own pages:
 [Where 3(B − L) comes from](AlgebraicPhysics/docs/charges.md) and
 [Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md), the walk-throughs of its results,
-and the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md).
+the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md), and
+[Bell correlations](AlgebraicPhysics/docs/bell-correlations.md), a working note that keeps interpretation apart from
+what is proved. The experiment [`CliffordMachine`](CliffordMachine/README.md) has its
+[living design document](CliffordMachine/docs/machine.md) and
+[Memory: tableau vs. state vector](CliffordMachine/docs/representation.md).
 
-## Latest: where 3(B − L) comes from
+## Latest
+
+**Bell correlations as a map carried along a path** (`AlgebraicPhysics/Bell.lean`, 2026-12-16). The correlation of an
+entangled pair of spins is `−cos(a − b)`, which no local model gives (`no_local_cosine` in
+`CliffordMachine/Kuramoto.lean`).
+
+- A correlation that is linear in each setting direction, `−1` at equal settings and at most `1` in size has to be that
+  cosine (`cosine_of_linear`).
+- The singlet is a map from one side, through the source, to the other: a spin comes out flipped, and the correlation is
+  half the trace of the closed path (`bond_flip`, `mean_path`). Each half alone is completely random.
+- Two settings multiply to a scalar `cos(a − b)`, which the trace keeps, and a bivector of size `sin(a − b)`, which it
+  drops. The dropped part is the part that does not commute, and it sets the size of the Bell violation (`spin_mul`,
+  `spin_comm`, `singlet_chsh_sq`).
+- If the paths turn the two halves, as gravity can, the correlation shifts by the difference of the turns and turning
+  one setting gives it back (`carried_corr`, `carried_realign`). The turns are given, not computed from a metric.
+
+This is standard quantum mechanics, proved; the [working note](AlgebraicPhysics/docs/bell-correlations.md) holds the
+interpretation, and marks it as such.
+
+**Which pairs are Clifford algebras** (`CottLean/T/CliffordPairs.lean`, `CottLean/Nested/CliffordPairs.lean`,
+2026-12-16). Over ℤ, with `⊕` as addition and nothing quotiented, `⊗` is Cl(0,1), `⊚` is Cl(1,0) and fraction `+` is
+Cl(0,0,1). The generator is `ω`, and the residue that `x · (-x)` leaves is the Clifford norm. `*` is a Clifford algebra
+for no form until 2 is invertible, yet every quadratic ring, `*` included, is the even part of one on two generators.
+One level up, `C(C, C)` is a Clifford algebra over ℤ[i] and none over ℤ. [The rings on one carrier](docs/rings.md) has
+the details.
+
+**A Clifford simulator proved against the full state vector** (`CliffordMachine`, 2026-12-15). Every list of measurement
+outcomes has the same probability from the stabilizer tableau as from all `2^n` amplitudes, for every circuit on every
+number of qubits, adaptive ones included (`born_eq_machine`). The state vector itself runs on Gaussian integers, with
+the square root and the probability's quotient deferred to the end (`Integral.lean`). The Walsh–Hadamard transform is
+read off the tableau (`Fourier.lean`), H₂ is solved in a minimal basis, and H₄ is certified at two geometries.
+
+## Where 3(B − L) comes from
 
 The Standard Model's gauge group is `(SU(3) × SU(2) × U(1)) / Z6`, and that `Z6` is why quark charges come in
 thirds. The [`AlgebraicPhysics`](AlgebraicPhysics/README.md) hypothesis reads it as the units of the Eisenstein
@@ -88,8 +124,7 @@ exact too: on a `2 × 3 × 2 × 3` torus with one flux quantum in each of two pl
 
 ## Tessarines, spinors and spacetime
 
-The newest work is in the [`AlgebraicPhysics`](AlgebraicPhysics/README.md) experiment. It asks how far one
-small commutative algebra, the **tessarines**, goes toward 3+1-dimensional physics. A tessarine is
+This part of the [`AlgebraicPhysics`](AlgebraicPhysics/README.md) experiment asks how far one small commutative algebra, the **tessarines**, goes toward 3+1-dimensional physics. A tessarine is
 `a + b·i + c·j + d·k`, with integer coefficients, `i² = −1`, `j² = +1`, `k = i·j`, and every unit
 commuting with every other. It is the algebra of `CottLean`'s bicomplex integers
 ([The tower](docs/tower.md)), where `i·j` squares to `1` and plays the part of the tessarine `j`. The two
@@ -116,6 +151,9 @@ space. Each stage below is proved in Lean over the integers, with nothing quotie
 | 13 | `GinspargWilson.lean` | the Ginsparg–Wilson relation is a ring identity, and the overlap operator is exact in integers wherever its square root is, removing the doublers and keeping chirality |
 | 14 | `Index2D.lean` | the overlap index in a 2D gauge field, computed exactly without a square root: in one flux quantum a field of charge `q` has index `q`, so the lattice zero modes give the 2D gauge anomaly |
 | 15 | `Index4D.lean`, `Index4DIndex.lean` | the overlap index in a 4D gauge field, exactly: index `q²·Q₁₂Q₃₄` for `q = ±1`, `−1` for opposite flux and `0` for flux in one plane, from certificates checked in the kernel |
+
+Beside the stages, `Conservation.lean` proves that a balance of energy and momentum in one frame is a balance in every
+frame, and that on the 4D lattice the operator keeps lattice momentum along any direction its links do not vary in.
 
 [Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md) explains each stage in plain
 terms, with its theorems and what is still open.
@@ -247,8 +285,8 @@ the specification's settled choices, and without changing what the engine cites.
 
 | experiment | what it explores | README |
 |---|---|---|
-| `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors and the Clifford relation | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md) |
-| `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](CliffordMachine/README.md); [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md) |
+| `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors, the Clifford relation and lattice gauge fields with an exact overlap index in 2D and 4D; Bell correlations, the singlet as a map | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md) |
+| `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, its equality with the full state vector, the Walsh–Hadamard transform read off the tableau, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](CliffordMachine/README.md); [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md) |
 
 ## Building
 
