@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -25,6 +26,10 @@ interpretation of quantum mechanics is right.
 * **Paths that turn the halves shift the angle and leave the bond intact** (`carried_corr`, `carried_realign`): if one
   half is turned by `g` on its way and the other by `h`, the correlation is `−cos(a − b − (g − h))`. Neither side sees
   it alone (`carried_left`, `carried_right`); the joint record does (`carried_flat_iff`).
+* **A record of one half weakens the violation smoothly** (`recorded_chsh_le`, `recorded_chsh_reach`): if the
+  environment carries off a record of one half along one direction, of fullness `sin t`, the largest `S²` left in a plane
+  through that direction is `8 − 4 sin² t`. It passes the local `4` until the record is complete
+  (`recorded_no_threshold`). Noise in every direction at once does have a threshold (`noise_threshold`).
 * **No-signaling does not pick out the cosine** (`no_signal_left`, `no_signal_right`): with fair outcomes on each side every correlation
   is no-signaling, and one such box reaches `S = 4` (`box_nonneg`, `box_chsh`).
 * **Zero interval does not compose** (`back_to_back`, `null_bridge`): two detections, each at zero interval from the
@@ -357,6 +362,118 @@ turn by the same amount, up to whole turns. -/
 theorem carried_flat_iff (g h a : ℝ) :
     carriedMean g h (spin a ⊗ₖ spin a) = -1 ↔ ∃ n : ℤ, (n : ℝ) * (2 * π) = g - h := by
   rw [carried_corr, sub_self, zero_sub, cos_neg, neg_inj, cos_eq_one_iff]
+
+/-! ## A record of one half, from none to complete
+
+The environment meets the left half and carries off a record of its spin along one direction, angle `0`. It starts in one
+state and ends in one of two, `mark t 0` or `mark t 1`, at an angle `t` to each other: `t = 0` is no record, `t = π / 2` a
+complete one. Nobody looks at the environment; the pair is measured as before. -/
+
+/-- The environment's two end states, at an angle `t`. -/
+noncomputable def mark (t : ℝ) : Fin 2 → Fin 2 → ℝ := !![1, 0; cos t, sin t]
+
+/-- **How full the record is: `sin t`.** No `spin` reading of the environment tells its two states apart by more than
+`2 sin t`, out of the `2` of two perfectly distinct states. -/
+theorem mark_le (t c : ℝ) :
+    |mark t 0 ⬝ᵥ (spin c *ᵥ mark t 0) - mark t 1 ⬝ᵥ (spin c *ᵥ mark t 1)| ≤ 2 * |sin t| := by
+  have e : mark t 0 ⬝ᵥ (spin c *ᵥ mark t 0) - mark t 1 ⬝ᵥ (spin c *ᵥ mark t 1) = 2 * sin t * sin (t - c) := by
+    simp [mark, spin, dotProduct, mulVec, sin_sub]
+    linear_combination (-cos c) * sin_sq_add_cos_sq t
+  rw [e, abs_mul, abs_mul, abs_two]
+  exact mul_le_of_le_one_right (by positivity) (abs_sin_le_one _)
+
+/-- Some reading of the environment reaches it. -/
+theorem mark_reach (t : ℝ) : mark t 0 ⬝ᵥ (spin (t - π / 2) *ᵥ mark t 0)
+    - mark t 1 ⬝ᵥ (spin (t - π / 2) *ᵥ mark t 1) = 2 * sin t := by
+  simp [mark, spin, dotProduct, mulVec, cos_sub, sin_sub]
+  linear_combination (sin t) * sin_sq_add_cos_sq t
+
+/-- The singlet with the environment's record of the left half beside it. -/
+noncomputable def recorded (t : ℝ) : (Fin 2 × Fin 2) × Fin 2 → ℝ := fun i => singlet i.1 * mark t i.1.1 i.2
+
+/-- The mean of an observable of the pair, the environment left alone. -/
+noncomputable def recordedMean (t : ℝ) (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ) : ℝ :=
+  recorded t ⬝ᵥ ((M ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) *ᵥ recorded t) / (recorded t ⬝ᵥ recorded t)
+
+theorem recorded_len (t : ℝ) : recorded t ⬝ᵥ recorded t = 2 := by
+  simp [recorded, singlet, mark, dotProduct, Fintype.sum_prod_type]
+  linear_combination sin_sq_add_cos_sq t
+
+/-- **The record shrinks the correlation across its direction and leaves it along it.** -/
+theorem recorded_corr (t a b : ℝ) :
+    recordedMean t (spin a ⊗ₖ spin b) = -(cos a * cos b + cos t * (sin a * sin b)) := by
+  rw [recordedMean, recorded_len]
+  simp [recorded, singlet, mark, spin, dotProduct, mulVec, Fintype.sum_prod_type, Matrix.one_apply]
+  linear_combination (-(cos a * cos b) / 2) * sin_sq_add_cos_sq t
+
+/-- The CHSH sum at four settings, with the record taken. -/
+noncomputable def recordedS (t a a' b b' : ℝ) : ℝ :=
+  recordedMean t (spin a ⊗ₖ spin b) + recordedMean t (spin a ⊗ₖ spin b')
+    + recordedMean t (spin a' ⊗ₖ spin b) - recordedMean t (spin a' ⊗ₖ spin b')
+
+/-- **The violation left is at most `S² = 8 − 4 sin² t`**, for settings in any plane through the recorded direction. -/
+theorem recorded_chsh_le (t a a' b b' : ℝ) : recordedS t a a' b b' ^ 2 ≤ 8 - 4 * sin t ^ 2 := by
+  obtain ⟨p, q, rfl, rfl⟩ : ∃ p q, b = p + q ∧ b' = p - q := ⟨(b + b') / 2, (b - b') / 2, by ring, by ring⟩
+  simp only [recordedS, recorded_corr, cos_add, sin_add, cos_sub, sin_sub]
+  have hg := sin_sq_add_cos_sq t
+  have ha := sin_sq_add_cos_sq a
+  have ha' := sin_sq_add_cos_sq a'
+  have hp := sin_sq_add_cos_sq p
+  have hq := sin_sq_add_cos_sq q
+  set g := cos t
+  -- the two directions `b + b'` and `b − b'` are perpendicular
+  set X := cos a * cos p + g * (sin a * sin p) with hX
+  set Y := g * (sin a' * cos p) - cos a' * sin p with hY
+  have eX : X ^ 2 + (sin a * cos p - g * (cos a * sin p)) ^ 2 = cos p ^ 2 + g ^ 2 * sin p ^ 2 := by
+    rw [hX]; linear_combination (cos p ^ 2 + g ^ 2 * sin p ^ 2) * ha
+  have eY : Y ^ 2 + (g * (cos a' * cos p) + sin a' * sin p) ^ 2 = sin p ^ 2 + g ^ 2 * cos p ^ 2 := by
+    rw [hY]; linear_combination (sin p ^ 2 + g ^ 2 * cos p ^ 2) * ha'
+  have eS : (cos q * X + sin q * Y) ^ 2 + (cos q * Y - sin q * X) ^ 2 = X ^ 2 + Y ^ 2 := by
+    linear_combination (X ^ 2 + Y ^ 2) * hq
+  have sum : cos p ^ 2 + g ^ 2 * sin p ^ 2 + (sin p ^ 2 + g ^ 2 * cos p ^ 2) = 1 + g ^ 2 := by
+    linear_combination (1 + g ^ 2) * hp
+  have le : (cos q * X + sin q * Y) ^ 2 ≤ 1 + g ^ 2 := by
+    linarith [sq_nonneg (sin a * cos p - g * (cos a * sin p)), sq_nonneg (g * (cos a' * cos p) + sin a' * sin p),
+      sq_nonneg (cos q * Y - sin q * X)]
+  calc _ = 4 * (cos q * X + sin q * Y) ^ 2 := by rw [hX, hY]; ring
+    _ ≤ 4 * (1 + g ^ 2) := by linarith
+    _ = _ := by linear_combination 4 * hg
+
+/-- **And that much is reached**, by turning the right side's two settings toward the recorded direction. -/
+theorem recorded_chsh_reach (t : ℝ) :
+    recordedS t 0 (π / 2) (arctan (cos t)) (-arctan (cos t)) ^ 2 = 8 - 4 * sin t ^ 2 := by
+  have h : (0 : ℝ) < 1 + cos t ^ 2 := by positivity
+  have hs := sq_sqrt h.le
+  have h0 : √(1 + cos t ^ 2) ≠ 0 := (sqrt_pos.2 h).ne'
+  simp only [recordedS, recorded_corr, cos_zero, sin_zero, cos_pi_div_two, sin_pi_div_two, cos_neg, sin_neg,
+    cos_arctan, sin_arctan]
+  have e : -(1 * (1 / √(1 + cos t ^ 2)) + cos t * (0 * (cos t / √(1 + cos t ^ 2))))
+      + -(1 * (1 / √(1 + cos t ^ 2)) + cos t * (0 * -(cos t / √(1 + cos t ^ 2))))
+      + -(0 * (1 / √(1 + cos t ^ 2)) + cos t * (1 * (cos t / √(1 + cos t ^ 2))))
+      - -(0 * (1 / √(1 + cos t ^ 2)) + cos t * (1 * -(cos t / √(1 + cos t ^ 2)))) = -2 * √(1 + cos t ^ 2) := by
+    field_simp; rw [hs]; ring
+  rw [e, mul_pow, hs]
+  linear_combination 4 * sin_sq_add_cos_sq t
+
+/-- **No threshold**: some settings break the local bound exactly when the record is not complete. -/
+theorem recorded_no_threshold (t : ℝ) : (∃ a a' b b', 4 < recordedS t a a' b b' ^ 2) ↔ sin t ^ 2 < 1 := by
+  constructor
+  · rintro ⟨a, a', b, b', h⟩
+    linarith [recorded_chsh_le t a a' b b']
+  · intro h
+    exact ⟨_, _, _, _, by rw [recorded_chsh_reach]; linarith⟩
+
+/-- **Noise in every direction at once does have a threshold** for the violation: if a fraction `v` of the correlation is
+left whatever the settings, the local bound is broken exactly when `v² > 1/2`. -/
+theorem noise_threshold (v : ℝ) : (∃ a a' b b', 4 < (v * recordedS 0 a a' b b') ^ 2) ↔ 1 / 2 < v ^ 2 := by
+  constructor
+  · rintro ⟨a, a', b, b', h⟩
+    have := recorded_chsh_le 0 a a' b b'
+    rw [sin_zero] at this
+    rw [mul_pow] at h
+    nlinarith [mul_le_mul_of_nonneg_left this (sq_nonneg v)]
+  · intro h
+    exact ⟨_, _, _, _, by rw [mul_pow, recorded_chsh_reach, sin_zero]; linarith⟩
 
 /-! ## Zero interval -/
 

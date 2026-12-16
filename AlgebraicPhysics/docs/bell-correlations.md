@@ -6,7 +6,7 @@ A working note that maps my intuition about Bell correlations onto standard phys
 
 ## 1. The claim in one paragraph
 
-Bell correlations are **macro entanglement**: the correlation is a property of the whole experimental setup (source, both detectors, both setting choices), not of the particles alone. The source creates a **probability bond** between two outcomes. It fixes a *relation*, not answers: each outcome on its own is a fair coin flip, and neither is decided in advance. The bond sets only how often the two outcomes match, and the angle between the two settings decides whether it shows up as matching, opposite, or nothing at all. It lasts until something disturbs it, however far apart the ends are and whatever carries them, and a full-strength bond has room for only one partner. No signal is sent and nothing travels backward. Each side's setting choice is free. Because the bond never fixes either end, only the relation between them, it can't be used to send a message. Bell's theorem says every model has to give something up. This one keeps free choice, single outcomes and no backward influence. What it gives up is the idea that each end has its own complete, separate state (*nonseparability*).
+Bell correlations are **macro entanglement**: the correlation is a property of the whole experimental setup (source, both detectors, both setting choices), not of the particles alone. The source creates a **probability bond** between two outcomes. It fixes a *relation*, not answers: each outcome on its own is a fair coin flip, and neither is decided in advance. The bond sets only how often the two outcomes match, and the angle between the two settings decides whether it shows up as matching, opposite, or nothing at all. It lasts until something disturbs it, however far apart the ends are and whatever carries them, and a full-strength bond has room for only one partner. No signal is sent and nothing travels backward. Each side's setting choice is free. Because the bond never fixes either end, only the relation between them, it can't be used to send a message. Bell's theorem says every model has to give something up. This one keeps free choice and no backward influence. What it gives up is the idea that each end has its own complete, separate state (*nonseparability*). Seen from inside, each measurement has one result; whether the other results also occur is left open.
 
 ---
 
@@ -21,7 +21,7 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 | The pinch | Zero-interval connection between emission and absorption events | One case of an undisturbed bond: light in flight. *Not* a backward signal, and not the reason the bond holds (Section 6, question 1). |
 | Two threads meeting at the source | The "zigzag" (Costa de Beauregard): detector A → source → detector B | Both legs are null paths for photons. |
 | Spacetime crochet | Retrocausal / time-symmetric interpretations (broad family) | Mine differs: no backward-propagating influence, only a bond that spans both ends. |
-| Striking a hole | Measurement event; the interaction that makes an outcome definite | |
+| Striking a hole | Measurement event; the interaction that records an outcome | A matter of degree, with no threshold (Section 6, question 4). |
 | The stitch attaches to whatever requires the information | Relational quantum mechanics (Rovelli); the absorber's role in the transactional interpretation (Cramer) | The detector is an active participant. |
 | Abelian field carrying non-abelian information | The EM field is a U(1) (abelian) gauge field; polarization measurements in different bases don't commute (SU(2)-type structure) | The non-commuting part is what lets S pass 2 (`chsh_sq`). The cosine shape comes from linearity in the settings (`cosine_of_linear`). |
 | Alignment of reality, not transfer of information | No-signaling theorem; nonlocal correlation without communication | The alignment belongs to the joint history, not to Bob's local state. |
@@ -98,7 +98,7 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 | Retrocausal (Price, Wharton) | Future settings constrain past hidden states | No faster-than-light signal | In mine the source fixes the relation and the settings only decide how it shows up, so they never shape the origin. |
 | Relational QM (Rovelli) | Properties are definite only relative to an interacting system | "The stitch attaches to whatever requires the information" | Rovelli doesn't use spacetime-interval geometry. |
 | Superdeterminism | Choices and source were correlated in the distant past | — | Mine keeps choices free and independent. |
-| Many-worlds / decoherence views | Entanglement spreads into the apparatus; consistency appears when records meet | Macro entanglement; alignment of the joint history | Mine has a single aligned reality, not branching. |
+| Many-worlds / decoherence views | Entanglement spreads into the apparatus; consistency appears when records meet | Macro entanglement; alignment of the joint history | Compatible. "A single aligned reality" describes the view from inside, not a claim that the other outcomes don't occur (Section 6, question 6). |
 
 ---
 
@@ -106,7 +106,7 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 
 ### Answered
 
-The answers to 1 and 2 are my interpretation. The mathematics they lean on is proved.
+The answers to 1, 2, 4 and 5 are my interpretation. The mathematics behind 1, 3 and 4 is proved.
 
 1. **Timed segments.** *Bell violation survives when a photon is stored as a matter excitation (real proper time, microseconds or more). Does the pinch depend on zero interval?* No. A stored photon is an undisturbed bond, the same as one in flight. Zero interval couldn't be the reason in any case: any two events share an event at zero interval from both (`null_bridge`), so a link that held across every zero interval and composed would link everything to everything (`pinch_total`).
 2. **Matter experiments.** *In Delft and ETH each particle sits in its lab with nonzero proper time before measurement.* The same answer: the bond lasts until disturbed, whatever carries it. Delft adds something. Its two electrons never shared a source; they are linked by a joint measurement on their photons, and only when that measurement gives the right outcome. So a connected path isn't enough, and what happens at each junction is part of the bond.
@@ -119,10 +119,19 @@ The answers to 1 and 2 are my interpretation. The mathematics they lean on is pr
 
    These are proved for spin-1/2. For polarization the same calculation runs with doubled angles and a source that doesn't flip, giving cos(2θ). It is standard quantum mechanics written along the path, so it makes the picture precise but doesn't favor it over other interpretations.
 
+4. **What strikes a hole?** *How big does a disturbance have to be to count as a measurement?* There is no threshold. A measurement is the same thing as any other disturbance, only more complete: something interacts with one half and carries off a record of it, and the bond weakens as the record gets fuller. One atom absorbing the photon and a permanent record in a lab differ in degree, not in kind.
+   - The mathematics agrees for a record of one half along one direction. If D is how full the record is, from 0 (none) to 1 (complete), the strongest violation left is S² = 8 - 4D² (`recorded_chsh_le`, `recorded_chsh_reach`; D is `sin t` there, and the settings lie in a plane through the recorded direction). So S falls smoothly from 2√2 to 2, and the local bound is still broken until the record is complete (`recorded_no_threshold`).
+   - It doesn't hold for every disturbance. Noise that weakens the correlation equally in every direction stops the violation before the correlation is gone, once less than 1/√2 of it is left (`noise_threshold`).
+   - This shows that the bond weakens without a threshold. It doesn't settle when, or whether, one result becomes the only one (question 6).
+5. **Objective-collapse models.** *Does my model take a position?* Yes, it follows from 4. If disturbance is the only thing that weakens the bond, no extra process breaks it at large masses, so my model disagrees with GRW and Penrose-type models. Experiments can test this.
+
 ### Open
 
-4. **What strikes a hole?** Is one atom absorbing the photon enough, or does it take an irreversible record? In terms of the bond: how big does a disturbance have to be to count as a measurement? This is the measurement problem in my terms.
-5. **Objective-collapse models.** GRW and Penrose-type models predict that correlations break down at large masses. Does my model take a position?
+6. **Do the other outcomes also occur?** With no threshold, nothing special happens at a measurement that would pick one result for everyone. Two readings fit, with the same mathematics:
+   - *Many-worlds:* the bond spreads to the detector, the room and the observer, and every result occurs, each in its own branch.
+   - *Relational:* a result is definite only relative to whatever holds a record of it.
+
+   My model doesn't choose between them. From inside, both look the same: one result, and records that agree whenever they are compared.
 
 ---
 
