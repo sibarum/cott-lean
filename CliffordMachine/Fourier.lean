@@ -1,4 +1,6 @@
 import CliffordMachine.Phases
+import CliffordMachine.Hilbert
+import CliffordMachine.Cost
 
 /-!
 # The Fourier transform inside the Clifford machine
@@ -15,7 +17,13 @@ is already in the gate set, so it asks for no machinery of its own:
   tableau is the old one swapped;
 * **the modes are read off the tableau** (`Tracks.fourier_support`): a stabilizer with no `z` bits kills
   every Fourier amplitude off the hyperplane its `x` column names. No state vector is needed to say where
-  the weight is.
+  the weight is;
+* **the two bases are complementary** (`fourier_abs`, `fourier_normSq`): every entry has the same modulus
+  `2^(−n/2)`, so the `Z` and `X` bases are mutually unbiased and a state sharp in one is flat in the other.
+  Lengths are kept (`len2_fourier`), which is Parseval here;
+* **it costs `2n` bit operations a row** (`hAllProg_cost`), all of it one parity: the swap of the `x` and
+  `z` columns is rewiring, which this model charges nothing for. On the tableau that is `4n²` operations
+  and `2n` deep with one processor per row (`hAllProg_tableau_cost`, `hAllProg_depth`).
 
 The other Fourier transform, over `ZMod (2^n)`, is not here and cannot be. `QFT` over `ZMod 2` is `H`;
 over `ZMod 4` it already falls off the quarter-turn lattice (`qft4_not_clifford`), by the same kind of
@@ -298,6 +306,87 @@ theorem fourier_ket0 :
   simp only [Matrix.col_apply, fourierMat, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul,
     hAll_apply]
   simp
+
+/-! ## Complementarity -/
+
+theorem sqrt_two_pow_mul_self : (Real.sqrt 2 ^ n) * (Real.sqrt 2 ^ n) = 2 ^ n := by
+  rw [← mul_pow, Real.mul_self_sqrt (by norm_num)]
+
+/-- **Every entry has the same modulus.** The `Z` basis and the Fourier basis are mutually unbiased: no
+string of one is any nearer a string of the other. -/
+theorem fourier_abs (c b : Fin n → ZMod 2) :
+    ‖fourierMat n c b‖ = ((Real.sqrt 2 ^ n : ℝ))⁻¹ := by
+  rw [fourierMat, Matrix.smul_apply, Matrix.map_apply, hAll_apply, smul_eq_mul, norm_mul]
+  have h : ‖cx (iu (dbl (∑ j, c j * b j)))‖ = 1 := by
+    rcases (by decide : ∀ t : ZMod 2, t = 0 ∨ t = 1) (∑ j, c j * b j) with ht | ht <;> rw [ht]
+    · rw [show iu (dbl (0 : ZMod 2)) = 1 from rfl, map_one, norm_one]
+    · rw [show iu (dbl (1 : ZMod 2)) = -1 from rfl, map_neg, map_one, norm_neg, norm_one]
+  rw [h, mul_one, norm_inv, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_pos (sqrt_two_pow_pos (n := n))]
+
+/-- The same as a probability: reading a basis string in the other basis has chance `2^(−n)`, whatever the
+two strings are. -/
+theorem fourier_normSq (c b : Fin n → ZMod 2) :
+    ‖fourierMat n c b‖ ^ 2 = ((2 : ℝ) ^ n)⁻¹ := by
+  rw [fourier_abs, inv_pow, sq, sqrt_two_pow_mul_self]
+
+/-- **Parseval**: the transform keeps the length, so it changes no probability. -/
+theorem len2_fourier (ψ : State n) : len2 (fourierMat n *ᵥ ψ) = len2 ψ := by
+  have hu : (fourierMat n)ᴴ * fourierMat n = 1 := mul_eq_one_comm.1 fourierMat_unitary
+  apply Complex.ofReal_injective
+  rw [len2_eq, len2_eq, Matrix.star_mulVec, ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, hu,
+    Matrix.one_mulVec]
+
+/-! ## What the layer costs
+
+The `n` gates of the layer act on different qubits, so they can be taken in one pass over the row: an `AND`
+per qubit for the `Y` mask, then the parity of that mask into the sign. The swap of the `x` and `z` columns
+is rewiring and is charged nothing, as `Cost.lean`'s `hRow` already charges nothing for one qubit's swap.
+-/
+
+theorem natCast_val_sum (x : Fin n → ZMod 2) : ((∑ j, (x j).val : ℕ) : ZMod 2) = ∑ j, x j := by
+  rw [Nat.cast_sum]
+  exact sum_congr rfl fun j _ => (by decide : ∀ y : ZMod 2, ((y.val : ℕ) : ZMod 2) = y) _
+
+/-- The `Y` mask of a row: one `AND` per qubit. -/
+def yMask (P : Row n) : Counted (Fin n → ZMod 2) :=
+  ⟨fun j => (andB (P.p j).1 (P.p j).2).val, ∑ j, (andB (P.p j).1 (P.p j).2).cost⟩
+
+/-- **The whole layer on one row**: the `Y` mask, its parity into the sign, and the free swap. -/
+def hAllProg (P : Row n) : Counted (Row n) :=
+  ⟨⟨fun j => hBit (P.p j), P.r + (((popcount (yMask P).val).val : ℕ) : ZMod 2)⟩,
+   (yMask P).cost + (popcount (yMask P).val).cost⟩
+
+/-- The program computes the layer. -/
+theorem hAllProg_val (P : Row n) : (hAllProg P).val = hAllRow P := by
+  refine Row.ext rfl ?_
+  change P.r + ((∑ j, ((andB (P.p j).1 (P.p j).2).val).val : ℕ) : ZMod 2) = P.r + _
+  rw [natCast_val_sum]
+  rfl
+
+/-- **The layer costs `2n` bit operations a row**: `n` `AND`s and one popcount. By comparison the `n`
+gates taken one at a time cost `14n` a row (`rowProg_cost_le`). -/
+theorem hAllProg_cost (P : Row n) : (hAllProg P).cost = 2 * n := by
+  change (∑ _j : Fin n, 1) + n = 2 * n
+  rw [sum_const, card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
+  ring
+
+theorem hAllProg_tableau_val (T : Tableau n) : (onAll hAllProg T).val = fun i => hAllRow (T i) :=
+  funext fun i => hAllProg_val (T i)
+
+/-- **The transform on the tableau is `4n²` bit operations**, against the `2ⁿ` amplitudes a dense
+Walsh--Hadamard transform would touch. -/
+theorem hAllProg_tableau_cost (T : Tableau n) : (onAll hAllProg T).cost = 4 * n ^ 2 := by
+  change (∑ i : Fin n ⊕ Fin n, (hAllProg (T i)).cost) = 4 * n ^ 2
+  rw [sum_congr rfl fun i _ => hAllProg_cost (T i), sum_const, card_univ, Fintype.card_sum,
+    Fintype.card_fin, smul_eq_mul]
+  ring
+
+/-- **And `2n` deep**, with one processor per row. The depth is the parity, not the swap: with one
+processor per qubit as well the `AND`s are one step and the parity a tree, but this model counts bit
+operations along a row. -/
+theorem hAllProg_depth (T : Tableau n) : onAllDepth hAllProg T ≤ 2 * n :=
+  Finset.sup_le fun i _ => le_of_eq (hAllProg_cost (T i))
 
 /-! ## The other Fourier transform: `ZMod 4` leaves the lattice -/
 
