@@ -194,28 +194,8 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
   cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
   test plan is Section 11 of the hypothesis.
 
-### Bell correlations
-
-* **Proved (2026-12-16):** `Bell.lean`, the mathematics behind the note [docs/bell-correlations.md](docs/bell-correlations.md).
-  A correlation that is linear in each setting direction, is `−1` at equal settings and is at most `1` in size is
-  `−cos(a − b)`; the singlet has that correlation and reaches `S = −2√2`. `S² = 4 − [A, A'][B, B']`, so a violation
-  needs both sides not to commute. No-signaling alone allows `S = 4`. Any two events share an event at zero interval
-  from both, so a transitive relation that holds across every zero interval holds between all events: zero interval
-  cannot be what links the two sides.
-* **Proved (2026-12-16):** the note's "probability bond" as a map. Carried from one side through the source, a spin comes
-  out flipped, and the singlet's mean is half the trace of the closed path; each half alone is completely random. Two
-  settings multiply to `cos(a − b)`, which the trace keeps, and a bivector of size `sin(a − b)`, which it drops and which
-  is the part that does not commute. The dropped part sets the violation: in the singlet the mean of `S²` is
-  `4 − 4 sin(a − a') sin(b − b')`, at most `8`.
-* **Proved (2026-12-16):** the bond along paths that turn the halves, as gravity does. Turned by `g` and `h` in the plane
-  of the settings, the singlet's correlation is `−cos(a − b − (g − h))`; turning one setting by the difference gives the
-  flat correlation back, and neither side sees the turns alone.
-* **Proved (2026-12-16):** how a record weakens the violation. If the environment carries off a record of one half along
-  one direction, of fullness `D = sin t`, the largest `S²` left for settings in a plane through that direction is
-  `8 − 4D²`, and it is reached. So the local bound is broken until the record is complete, with no threshold. Noise in
-  every direction at once has one: the violation stops when `1/√2` of the correlation is left.
-* **Open:** the turns `g` and `h` from a metric, and turns out of the plane of the settings; a record along one
-  direction with settings out of its plane.
+The Bell correlations work that began here is now an experiment of its own,
+[`BellCorrelations`](../BellCorrelations/README.md).
 
 ## From CottLean
 
@@ -264,11 +244,9 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Index4DIndex.lean` | `index_4d`: index 1 for charge 1, `+1` for charge `−1`, `−1` for opposite flux, `0` for flux in one plane |
 | `../tools/IndexRows.lean` | not in the library: writes the gap rows of the four 4D certificates; their vectors come from `certgen/Tri4.java` in [lattice-exact](https://github.com/sibarum/lattice-exact), which regenerates all four byte for byte |
 | `Conservation.lean` | `ev`, `ev_sum`, `ev_injective`; `frame_sum`, `balance_every_frame`, `conserved_every_frame`, `invariant_mass`; the decay `decay_rest`, `decay_boosted`, `decay_masses`; on the torus of `Index4D.lean`, `trans`, `up_up`, `dn_up_comm`, `Hop_trans`, `Hop_trans_const`, `Hop_smul`, `momentum_kept`, `eigen_trans`, `wave_trans`, `wave_kept`; `dinner_slash`, `continuity` |
-| `Bell.lean` | the mathematics behind `docs/bell-correlations.md`: `cosine_of_linear`, `line_not_linear`; `chsh_sq`, `chsh_sq_of_commute`; `joint`, `no_signal_right`, `no_signal_left`, `box_nonneg`, `box_chsh`; the singlet, `singlet_corr`, `singlet_joint`, `singlet_chsh`; `bond`, `bond_flip`, `mean_path`, `half_left`, `half_right`; `turn`, `turn_sq`, `spin_mul`, `spin_comm`, `singlet_chsh_sq`, `singlet_chsh_sq_le`; `carry`, `carry_spin`, `carry_add`, `carry_path`, `carried`, `carried_eq`, `carried_same`, `carried_len`, `carried_corr`, `carried_realign`, `carried_left`, `carried_right`, `carried_flat_iff`; `mark`, `mark_le`, `mark_reach`, `recorded`, `recordedMean`, `recorded_len`, `recorded_corr`, `recordedS`, `recorded_chsh_le`, `recorded_chsh_reach`, `recorded_no_threshold`, `noise_threshold`; `back_to_back`, `null_bridge`, `pinch_total` |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current, the lattice gauge coupling with `Z4` and `Z12` phases, the axial charge, the doublers and Ginsparg–Wilson, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
-| `docs/bell-correlations.md` | a working note, interpretation rather than results: Bell correlations as a probability bond, a property of the whole setup, mapped onto standard terms, with the experiments, the neighbouring interpretations and the open questions |
 
 ## Building
 

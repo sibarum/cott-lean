@@ -54,15 +54,15 @@ symbols are new, start with [Reading the notation](#reading-the-notation), then 
 The experiment [`AlgebraicPhysics`](AlgebraicPhysics/README.md) has its own pages:
 [Where 3(B − L) comes from](AlgebraicPhysics/docs/charges.md) and
 [Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md), the walk-throughs of its results,
-the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md), and
-[Bell correlations](AlgebraicPhysics/docs/bell-correlations.md), a working note that keeps interpretation apart from
-what is proved. The experiment [`CliffordMachine`](CliffordMachine/README.md) has its
+and the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md). The experiment
+[`BellCorrelations`](BellCorrelations/README.md) keeps its results apart from its interpretation, which is in a
+[working note](BellCorrelations/docs/bell-correlations.md). The experiment [`CliffordMachine`](CliffordMachine/README.md) has its
 [living design document](CliffordMachine/docs/machine.md) and
 [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md).
 
 ## Latest
 
-**Bell correlations as a map carried along a path** (`AlgebraicPhysics/Bell.lean`, 2026-12-16). The correlation of an
+**Bell correlations as a map carried along a path** (`BellCorrelations/Bell.lean`, 2026-12-16). The correlation of an
 entangled pair of spins is `−cos(a − b)`, which no local model gives (`no_local_cosine` in
 `CliffordMachine/Kuramoto.lean`).
 
@@ -75,9 +75,13 @@ entangled pair of spins is `−cos(a − b)`, which no local model gives (`no_lo
   `spin_comm`, `singlet_chsh_sq`).
 - If the paths turn the two halves, as gravity can, the correlation shifts by the difference of the turns and turning
   one setting gives it back (`carried_corr`, `carried_realign`). The turns are given, not computed from a metric.
+- A record of one half, left in its surroundings, weakens the violation with no threshold. With `sin² t` measuring how
+  full the record is, the largest `S²` left is `8 − 4 sin² t`, so the local bound `4` can still be broken until the
+  record is complete (`recorded_chsh_le`, `recorded_chsh_reach`, `recorded_no_threshold`). This covers settings in a
+  plane through the recorded direction. Noise in every direction at once does have a threshold (`noise_threshold`).
 
-This is standard quantum mechanics, proved; the [working note](AlgebraicPhysics/docs/bell-correlations.md) holds the
-interpretation, and marks it as such.
+This is standard quantum mechanics, proved; the [BellCorrelations README](BellCorrelations/README.md) has every result,
+and the [working note](BellCorrelations/docs/bell-correlations.md) holds the interpretation, and marks it as such.
 
 **Which pairs are Clifford algebras** (`CottLean/T/CliffordPairs.lean`, `CottLean/Nested/CliffordPairs.lean`,
 2026-12-16). Over ℤ, with `⊕` as addition and nothing quotiented, `⊗` is Cl(0,1), `⊚` is Cl(1,0) and fraction `+` is
@@ -285,8 +289,9 @@ the specification's settled choices, and without changing what the engine cites.
 
 | experiment | what it explores | README |
 |---|---|---|
-| `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors, the Clifford relation and lattice gauge fields with an exact overlap index in 2D and 4D; Bell correlations, the singlet as a map | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md) |
+| `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors, the Clifford relation and lattice gauge fields with an exact overlap index in 2D and 4D | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md) |
 | `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, its equality with the full state vector, the Walsh–Hadamard transform read off the tableau, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](CliffordMachine/README.md); [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md) |
+| `BellCorrelations` | the correlation of two entangled spins: what forces the cosine, what allows the violation, the singlet as a map carried along a path, paths that turn the halves, and how a record of one half weakens the violation with no threshold | [`BellCorrelations/README.md`](BellCorrelations/README.md); [working note](BellCorrelations/docs/bell-correlations.md) |
 
 ## Building
 

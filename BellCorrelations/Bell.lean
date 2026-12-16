@@ -43,7 +43,7 @@ That a local model cannot give the cosine at all is `no_local_cosine` in `Cliffo
 open Matrix Real
 open scoped Kronecker
 
-namespace AlgebraicPhysics.Bell
+namespace BellCorrelations
 
 /-! ## Linearity forces the cosine -/
 
@@ -527,4 +527,4 @@ theorem pinch_total (r : Event → Event → Prop) (trans : ∀ P N Q, r P N →
   let ⟨N, h, h'⟩ := null_bridge P Q
   trans P N Q (null P N h) (null N Q h')
 
-end AlgebraicPhysics.Bell
+end BellCorrelations
