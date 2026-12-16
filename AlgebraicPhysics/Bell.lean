@@ -1,0 +1,229 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Matrix.Notation
+
+/-!
+# Bell correlations: what forces the cosine, and what a zero interval cannot do
+
+The parts of `docs/bell-correlations.md` that are mathematics. Nothing here is a claim about which
+interpretation of quantum mechanics is right.
+
+* **Linearity forces the cosine** (`cosine_of_linear`). A correlation that is linear in each setting's direction,
+  is `−1` whenever the settings agree, and never exceeds `1` in size, is `−cos(a − b)`. The straight line of the
+  simplest local model is not linear in the directions (`line_not_linear`).
+* **Non-commuting is what allows more than 2** (`chsh_sq`): `S² = 4 − [A, A'][B, B']`, in any ring. If either side's
+  two observables commute, `S² = 4` (`chsh_sq_of_commute`).
+* **The singlet does it** (`singlet_corr`, `singlet_joint`, `singlet_chsh`): its correlation is `−cos(a − b)`, its
+  outcomes follow `joint`, and at the usual four angles `S = −2√2`.
+* **No-signaling does not pick out the cosine** (`no_signal_left`, `no_signal_right`): with fair outcomes on each side every correlation
+  is no-signaling, and one such box reaches `S = 4` (`box_nonneg`, `box_chsh`).
+* **Zero interval does not compose** (`back_to_back`, `null_bridge`): two detections, each at zero interval from the
+  source, are not at zero interval from each other, and *any* two events share an event at zero interval from both. So a
+  transitive relation that holds across every zero interval holds between all events (`pinch_total`).
+
+That a local model cannot give the cosine at all is `no_local_cosine` in `CliffordMachine/Kuramoto.lean`, and the bound
+`2√2` is Mathlib's `tsirelson_inequality`.
+-/
+
+open Matrix Real
+open scoped Kronecker
+
+namespace AlgebraicPhysics.Bell
+
+/-! ## Linearity forces the cosine -/
+
+/-- A correlation linear in each of the two setting directions `(cos a, sin a)` and `(cos b, sin b)`. -/
+noncomputable def linear (m n p q a b : ℝ) : ℝ :=
+  m * cos a * cos b + n * cos a * sin b + p * sin a * cos b + q * sin a * sin b
+
+/-- **Linear, perfectly anticorrelated and bounded by 1 means `−cos(a − b)`.** -/
+theorem cosine_of_linear (m n p q : ℝ) (same : ∀ a, linear m n p q a a = -1)
+    (le : ∀ a b, |linear m n p q a b| ≤ 1) (a b : ℝ) : linear m n p q a b = -cos (a - b) := by
+  unfold linear at *
+  have h0 := same 0
+  have h1 := same (π / 2)
+  have h2 := same (π / 4)
+  simp only [cos_zero, sin_zero, cos_pi_div_two, sin_pi_div_two, mul_one, mul_zero, add_zero, zero_add]
+    at h0 h1
+  rw [cos_pi_div_four, sin_pi_div_four] at h2
+  have s2 : √2 / 2 * (√2 / 2) = (1 / 2 : ℝ) := by nlinarith [sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
+  have hnp : p = -n := by linear_combination 2 * h2 - h0 - h1 - 2 * (m + n + p + q) * s2
+  -- the antisymmetric part would push the size up to `√(1 + n²)`
+  have hn : n = 0 := by
+    have hz : (⟨1, -n⟩ : ℂ) ≠ 0 := fun h => by simpa using congrArg Complex.re h
+    have := le 0 (Complex.arg ⟨1, -n⟩)
+    rw [Complex.cos_arg hz, Complex.sin_arg] at this
+    have hr : 0 < ‖(⟨1, -n⟩ : ℂ)‖ := norm_pos_iff.2 hz
+    have hs : ‖(⟨1, -n⟩ : ℂ)‖ ^ 2 = 1 + n ^ 2 := by
+      rw [← Complex.normSq_eq_norm_sq, Complex.normSq_mk]; ring
+    set r := ‖(⟨1, -n⟩ : ℂ)‖
+    simp only [cos_zero, sin_zero, h0] at this
+    have e : -1 * 1 * (1 / r) + n * 1 * (-n / r) + p * 0 * (1 / r) + q * 0 * (-n / r) = -r := by
+      field_simp; linear_combination hs
+    rw [e, abs_neg, abs_of_pos hr] at this
+    nlinarith [sq_nonneg n]
+  rw [cos_sub, hnp, hn, h0, h1]; ring
+
+/-- **The straight line is not linear in the directions**: no choice of coefficients gives `−1 + 2θ/π`. -/
+theorem line_not_linear : ¬ ∃ m n p q : ℝ, ∀ θ, 0 ≤ θ → θ ≤ π → linear m n p q 0 θ = -1 + 2 * θ / π := by
+  rintro ⟨m, n, p, q, h⟩
+  have hπ := pi_pos
+  have h0 := h 0 le_rfl hπ.le
+  have h1 := h (π / 2) (by linarith) (by linarith)
+  have h2 := h (π / 3) (by linarith) (by linarith)
+  have e1 : 2 * (π / 2) / π = 1 := by field_simp
+  have e2 : 2 * (π / 3) / π = 2 / 3 := by field_simp
+  rw [e1] at h1
+  rw [e2] at h2
+  simp only [linear, cos_zero, sin_zero, cos_pi_div_two, sin_pi_div_two, cos_pi_div_three, mul_one, mul_zero,
+    zero_mul, add_zero, zero_add, zero_div] at h0 h1 h2
+  rw [h0, h1] at h2
+  norm_num at h2
+
+/-! ## Where non-commuting enters -/
+
+section Ring
+variable {R : Type*} [Ring R]
+
+/-- The CHSH combination. -/
+def chshOp (A A' B B' : R) : R := A * B + A * B' + A' * B - A' * B'
+
+/-- **`S² = 4 − [A, A'][B, B']`**, for observables that square to `1` when each of one side's commutes with each of
+the other's. -/
+theorem chsh_sq (A A' B B' : R) (a : A * A = 1) (a' : A' * A' = 1) (b : B * B = 1) (b' : B' * B' = 1)
+    (h1 : B * A = A * B) (h2 : B' * A = A * B') (h3 : B * A' = A' * B) (h4 : B' * A' = A' * B') :
+    chshOp A A' B B' * chshOp A A' B B' = 4 - (A * A' - A' * A) * (B * B' - B' * B) := by
+  have k : ∀ X Y Z W : R, Y * Z = Z * Y → X * Y * (Z * W) = X * Z * (Y * W) := fun X Y Z W h => by
+    rw [mul_assoc, ← mul_assoc Y, h, mul_assoc Z, ← mul_assoc X]
+  simp only [chshOp, mul_add, add_mul, mul_sub, sub_mul, k _ _ _ _ h1, k _ _ _ _ h2, k _ _ _ _ h3, k _ _ _ _ h4,
+    a, a', b, b', one_mul, mul_one]
+  rw [show (4 : R) = 1 + 1 + 1 + 1 by norm_num]
+  abel
+
+/-- **If one side's two observables commute, `S² = 4`**, so nothing exceeds the local bound. -/
+theorem chsh_sq_of_commute (A A' B B' : R) (a : A * A = 1) (a' : A' * A' = 1) (b : B * B = 1) (b' : B' * B' = 1)
+    (h1 : B * A = A * B) (h2 : B' * A = A * B') (h3 : B * A' = A' * B) (h4 : B' * A' = A' * B')
+    (hc : A * A' = A' * A ∨ B * B' = B' * B) : chshOp A A' B B' * chshOp A A' B B' = 4 := by
+  rw [chsh_sq A A' B B' a a' b b' h1 h2 h3 h4]
+  rcases hc with h | h <;> simp [h]
+
+end Ring
+
+/-! ## Joint outcomes -/
+
+/-- The chance of outcomes `x, y = ±1` when each side is fair and the correlation is `E`. -/
+noncomputable def joint (E x y : ℝ) : ℝ := (1 + x * y * E) / 4
+
+/-- **No-signaling, for every correlation**: the right side's chances do not depend on `E`, and so not on the left
+setting. -/
+theorem no_signal_right (E y : ℝ) : joint E 1 y + joint E (-1) y = 1 / 2 := by unfold joint; ring
+
+/-- The same for the left side. -/
+theorem no_signal_left (E x : ℝ) : joint E x 1 + joint E x (-1) = 1 / 2 := by unfold joint; ring
+
+/-- A box that is no-signaling and stronger than quantum mechanics (Popescu–Rohrlich): the outcomes agree unless both
+settings are `1`. -/
+def box (a b : Fin 2) : ℝ := if a = 1 ∧ b = 1 then -1 else 1
+
+/-- Its chances are chances. -/
+theorem box_nonneg (a b : Fin 2) : ∀ x ∈ ({1, -1} : Set ℝ), ∀ y ∈ ({1, -1} : Set ℝ), 0 ≤ joint (box a b) x y := by
+  rintro x (rfl | rfl) y (rfl | rfl) <;> unfold joint box <;> split_ifs <;> norm_num
+
+/-- **It reaches `S = 4`**, where quantum mechanics stops at `2√2`. -/
+theorem box_chsh : box 0 0 + box 0 1 + box 1 0 - box 1 1 = 4 := by simp [box]; norm_num
+
+/-! ## The singlet -/
+
+/-- Spin along the direction at angle `a` in a plane: `cos a · σ_z + sin a · σ_x`. -/
+noncomputable def spin (a : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![cos a, sin a; sin a, -cos a]
+
+/-- The singlet `|01⟩ − |10⟩`, left unnormalized: its squared length is `2`. -/
+def singlet : Fin 2 × Fin 2 → ℝ := fun i => !![0, 1; -1, 0] i.1 i.2
+
+theorem singlet_len : singlet ⬝ᵥ singlet = 2 := by
+  simp [singlet, dotProduct, Fintype.sum_prod_type]; norm_num
+
+/-- The mean of an observable in the singlet. The squared length is divided out here, once. -/
+noncomputable def mean (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ) : ℝ :=
+  singlet ⬝ᵥ (M *ᵥ singlet) / (singlet ⬝ᵥ singlet)
+
+theorem spin_sq (a : ℝ) : spin a * spin a = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [spin, Matrix.mul_apply] <;> nlinarith [sin_sq_add_cos_sq a]
+
+/-- **The singlet's correlation is `−cos(a − b)`.** -/
+theorem singlet_corr (a b : ℝ) : mean (spin a ⊗ₖ spin b) = -cos (a - b) := by
+  rw [mean, singlet_len, cos_sub]
+  simp [singlet, spin, dotProduct, mulVec, Fintype.sum_prod_type]
+  ring
+
+/-- The projector onto outcome `x = ±1` of `spin a`. -/
+noncomputable def proj (a x : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := (1 / 2 : ℝ) • (1 + x • spin a)
+
+/-- **Born's rule on the singlet is `joint`**, so it is no-signaling. -/
+theorem singlet_joint (a b x y : ℝ) : mean (proj a x ⊗ₖ proj b y) = joint (-cos (a - b)) x y := by
+  rw [mean, singlet_len, cos_sub]
+  simp [singlet, proj, spin, joint, dotProduct, mulVec, Fintype.sum_prod_type, Matrix.one_apply]
+  ring
+
+/-- **The singlet breaks the local bound**: `S = −2√2` at `0, π/2` against `π/4, −π/4`. -/
+theorem singlet_chsh : mean (spin 0 ⊗ₖ spin (π / 4)) + mean (spin 0 ⊗ₖ spin (-(π / 4)))
+    + mean (spin (π / 2) ⊗ₖ spin (π / 4)) - mean (spin (π / 2) ⊗ₖ spin (-(π / 4))) = -(2 * √2) := by
+  simp only [singlet_corr, cos_sub, cos_neg, sin_neg, cos_zero, sin_zero, cos_pi_div_two, sin_pi_div_two,
+    cos_pi_div_four, sin_pi_div_four]
+  ring
+
+/-! ## Zero interval -/
+
+/-- An event in spacetime. -/
+structure Event where
+  /-- time -/
+  t : ℝ
+  /-- space -/
+  x : ℝ
+  /-- space -/
+  y : ℝ
+  /-- space -/
+  z : ℝ
+
+/-- The squared interval between two events, with `c = 1`. -/
+def interval (P Q : Event) : ℝ := (P.t - Q.t) ^ 2 - (P.x - Q.x) ^ 2 - (P.y - Q.y) ^ 2 - (P.z - Q.z) ^ 2
+
+/-- **Two photons sent apart**: each detection is at zero interval from the source, and they are spacelike to each
+other. -/
+theorem back_to_back : interval ⟨0, 0, 0, 0⟩ ⟨1, 0, 0, 1⟩ = 0 ∧ interval ⟨0, 0, 0, 0⟩ ⟨1, 0, 0, -1⟩ = 0 ∧
+    interval ⟨1, 0, 0, 1⟩ ⟨1, 0, 0, -1⟩ = -4 := by
+  norm_num [interval]
+
+/-- **Any two events share an event at zero interval from both.** -/
+theorem null_bridge (P Q : Event) : ∃ N, interval P N = 0 ∧ interval N Q = 0 := by
+  obtain ⟨t₀, x₀, y₀, z₀⟩ := P
+  obtain ⟨t₁, x₁, y₁, z₁⟩ := Q
+  obtain ⟨t, rfl⟩ : ∃ t, t₁ = t₀ + t := ⟨t₁ - t₀, by ring⟩
+  obtain ⟨x, rfl⟩ : ∃ x, x₁ = x₀ + x := ⟨x₁ - x₀, by ring⟩
+  obtain ⟨y, rfl⟩ : ∃ y, y₁ = y₀ + y := ⟨y₁ - y₀, by ring⟩
+  obtain ⟨z, rfl⟩ : ∃ z, z₁ = z₀ + z := ⟨z₁ - z₀, by ring⟩
+  simp only [interval]
+  by_cases h : x ^ 2 + y ^ 2 + z ^ 2 = 0
+  · have hx : x = 0 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+    have hy : y = 0 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+    have hz : z = 0 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+    subst hx hy hz
+    exact ⟨⟨t₀ + t / 2, x₀ + t / 2, y₀, z₀⟩, by ring, by ring⟩
+  · have hp : 0 < x ^ 2 + y ^ 2 + z ^ 2 := lt_of_le_of_ne (by positivity) (Ne.symm h)
+    obtain ⟨r, hr, hrr⟩ : ∃ r : ℝ, 0 < r ∧ r ^ 2 = x ^ 2 + y ^ 2 + z ^ 2 :=
+      ⟨√(x ^ 2 + y ^ 2 + z ^ 2), sqrt_pos.2 hp, sq_sqrt hp.le⟩
+    refine ⟨⟨t₀ + (t + r) / 2, x₀ + (t + r) / 2 * (x / r), y₀ + (t + r) / 2 * (y / r),
+      z₀ + (t + r) / 2 * (z / r)⟩, ?_, ?_⟩ <;> field_simp
+    · linear_combination (t + r) ^ 2 * hrr
+    · linear_combination (t - r) ^ 2 * hrr
+
+/-- **A pinch across every zero interval that composes pinches everything**: such a relation holds between any two
+events. -/
+theorem pinch_total (r : Event → Event → Prop) (trans : ∀ P N Q, r P N → r N Q → r P Q)
+    (null : ∀ P Q, interval P Q = 0 → r P Q) (P Q : Event) : r P Q :=
+  let ⟨N, h, h'⟩ := null_bridge P Q
+  trans P N Q (null P N h) (null N Q h')
+
+end AlgebraicPhysics.Bell

@@ -27,7 +27,7 @@ with the Lean statuses and decisions recorded here.
 
 ## Status
 
-Last change 2026-12-13.
+Last change 2026-12-16.
 
 ### Space and spacetime: the tessarine as a spinor
 
@@ -194,6 +194,15 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
   cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
   test plan is Section 11 of the hypothesis.
 
+### Bell correlations
+
+* **Proved (2026-12-16):** `Bell.lean`, the mathematics behind the note [docs/bell-correlations.md](docs/bell-correlations.md).
+  A correlation that is linear in each setting direction, is `−1` at equal settings and is at most `1` in size is
+  `−cos(a − b)`; the singlet has that correlation and reaches `S = −2√2`. `S² = 4 − [A, A'][B, B']`, so a violation
+  needs both sides not to commute. No-signaling alone allows `S = 4`. Any two events share an event at zero interval
+  from both, so a transitive relation that holds across every zero interval holds between all events: the note's
+  "pinch" needs something beyond the interval. What that is stays open.
+
 ## From CottLean
 
 **Imports:** the pair `T` and its named values (`T.Basic`), `⊗` and `qtimes` (`T.Quadratic`), `scale`
@@ -241,6 +250,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Index4DIndex.lean` | `index_4d`: index 1 for charge 1, `+1` for charge `−1`, `−1` for opposite flux, `0` for flux in one plane |
 | `../tools/IndexRows.lean` | not in the library: writes the gap rows of the four 4D certificates; their vectors come from `certgen/Tri4.java` in [lattice-exact](https://github.com/sibarum/lattice-exact), which regenerates all four byte for byte |
 | `Conservation.lean` | `ev`, `ev_sum`, `ev_injective`; `frame_sum`, `balance_every_frame`, `conserved_every_frame`, `invariant_mass`; the decay `decay_rest`, `decay_boosted`, `decay_masses`; on the torus of `Index4D.lean`, `trans`, `up_up`, `dn_up_comm`, `Hop_trans`, `Hop_trans_const`, `Hop_smul`, `momentum_kept`, `eigen_trans`, `wave_trans`, `wave_kept`; `dinner_slash`, `continuity` |
+| `Bell.lean` | the mathematics behind `docs/bell-correlations.md`: `cosine_of_linear`, `line_not_linear`; `chsh_sq`, `chsh_sq_of_commute`; `joint`, `no_signal_right`, `no_signal_left`, `box_nonneg`, `box_chsh`; the singlet, `singlet_corr`, `singlet_joint`, `singlet_chsh`; `back_to_back`, `null_bridge`, `pinch_total` |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current, the lattice gauge coupling with `Z4` and `Z12` phases, the axial charge, the doublers and Ginsparg–Wilson, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
