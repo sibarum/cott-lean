@@ -40,6 +40,21 @@ The complex, dual and split-complex numbers are the rows with `b = 0`. `*` is no
 product over ℤ: its ring has the idempotent `ω`, and ℤ[j] has none but `0` and `1` (`split_not_prod`).
 The two agree only once 2 is invertible.
 
+**Three of the rows are Clifford algebras** (`T/CliffordPairs.lean`). With `⊕` as addition, `⊗` is Cl(0,1),
+`⊚` is Cl(1,0) and fraction `+` is Cl(0,0,1), each over ℤ with nothing quotiented: `ω` is the generator, `-x`
+is the grade involution, and the residue `x · (-x)` leaves is the Clifford norm `q² − a·p²` (`toCl_otimes`,
+`toCl_splitTimes`, `toCl_plus`, `toCl_omega`, `toCl_neg`, `toCl_mul_involute`). `*` is none, for any form on any
+module, since a Clifford algebra over ℤ reaches only the pairs of one parity in ℤ × ℤ (`prod_not_clifford`);
+with 2 invertible it is Cl(1,0) (`prodEquiv`). Every row, `*` included, is the *even part* of a Clifford
+algebra on two generators, for the form `x² + b·xy − a·y²`, with `ω = e₁e₂` (`evenEquiv`, `prodEvenEquiv`).
+
+A pair whose product commutes has no second generator over ℤ: `C(C, C)`, and every
+pair of Gaussian integers with `ω² = a`, the tessarines' ring among them, is a Clifford algebra over ℤ[i] and
+none over ℤ (`Nested/CliffordPairs.lean`, `CC.toCl_otimes`, `lineEquiv`, `gaussian_not_clifford`). Twisting
+`C(C, C)` by the conjugation gives Cl(0,2) (`CC.twistEquiv_twist`). Operations on
+pairs do anticommute. `Q`'s two undos, `T(q, p)` and `T(−p, q)`, cancel under `⊕` when taken in the two orders
+(`reciprocal_neg_anticomm`), and they generate all of Cl(2,0) (`undoHom_injective`).
+
 **The parallel sum is `+` through the reciprocal** (`T/Parallel.lean`). Of the power sums
 `(xⁿ + yⁿ)^(1/n)`, two stay on the integer pairs: `n = 1`, which is `+`, and `n = −1`, the rule for
 resistors in parallel, `x ∥ y = T(ac, ad + bc)` (`reciprocal_par`). `(T, ⊕, ∥)` is ℤ[ε] again with `0` and

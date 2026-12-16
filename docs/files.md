@@ -49,6 +49,7 @@ READMEs.
 | `CottLean/T/Atlas.lean` | the law atlas: every law, every pairing of an addition and a multiplication, graded and proved strongest |
 | `CottLean/T/NoDivision.lean` | no equality lets `⊕` and division coexist, for any of the five products |
 | `CottLean/T/Transform.lean` | Möbius transformations as matrices; every product as a family of them; discriminants, fixed points, sandwiches |
+| `CottLean/T/CliffordPairs.lean` | which flat pairs are Clifford algebras: `⊗`, `⊚` and fraction `+` with `⊕` are the three on one generator, `*` is none over ℤ, every quadratic ring is an even part, and `Q`'s two undos generate Cl(2,0) |
 | `CottLean/T/Registers.lean` | a traction in `w`-bit registers: the wrap keeps every operation, `⊕` included; a quotient of differences |
 | `CottLean/T/Readings.lean` | the integers in the ratio and complex readings; the maps between them; no isomorphism |
 | `CottLean/T/Unquotiented.lean` | the readings of a real pair that need no π (complex, difference, sum, ratio, product), how they relate, and each one's embedding of a number |
@@ -85,6 +86,7 @@ READMEs.
 | `CottLean/Nested/RatioPoint.lean` | `T(C, C)`, a ratio of Gaussian integers: values, `rationalize` and `combine`, the round trips, the infinities |
 | `CottLean/Nested/Compare.lean` | what each construction of ℚ(i) can undo, and exactly what each map identifies |
 | `CottLean/Nested/Bicomplex.lean` | `C(C, C)`, the bicomplex integers: two units, the evaluations, zero divisors, `⊗` and `⊚` together, the complex norm |
+| `CottLean/Nested/CliffordPairs.lean` | `C(C, C)` is a Clifford algebra over ℤ[i] and none over ℤ; twisted by the conjugation it is Cl(0,2) |
 | `CottLean/Nested/BicomplexRatio.lean` | `C(T(C, C), T(C, C))`: the exact bicomplex inverse, its residue, the light lines, the other three corners inside it, the bicomplex units |
 | `CottLean/Nested/Embeddings.lean` | how the corners fit together: the commuting cube, ℚ(i) twice in the top corner, the bicomplex numbers as `ℂ × ℂ`, and what cannot embed |
 | `CottLean/Float/Basic.lean` | `TF`, `T` over a rounded carrier: each operation rounded once per coordinate, agreeing with `T` while every value stays in range, and a 3-bit rounding where the laws fail |

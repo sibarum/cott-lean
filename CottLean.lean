@@ -35,6 +35,7 @@ import CottLean.T.AnglePower
 import CottLean.T.Atlas
 import CottLean.T.NoDivision
 import CottLean.T.Transform
+import CottLean.T.CliffordPairs
 import CottLean.T.Registers
 import CottLean.T.Readings
 import CottLean.T.Unquotiented
@@ -74,6 +75,7 @@ import CottLean.Nested.Point
 import CottLean.Nested.QuadPoint
 import CottLean.Nested.RatioPoint
 import CottLean.Nested.Bicomplex
+import CottLean.Nested.CliffordPairs
 import CottLean.Nested.BicomplexRatio
 import CottLean.Nested.Embeddings
 import CottLean.Nested.Compare
