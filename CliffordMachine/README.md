@@ -13,11 +13,11 @@ outside the project: why a tableau can replace the state vector for these circui
 
 Can a machine on ordinary silicon copy both the shape and the algebra of a quantum computer? The first step is the
 part known to be possible: Clifford gates and `Z` measurement, simulated exactly with a stabilizer tableau. This
-library proves the tableau's rules before any kernel is written, so that the kernels have a specification to follow.
+library proves the tableau's rules, and the kernels in [`kernels/`](kernels) follow them.
 
 ## Status
 
-Last change 2026-12-15.
+Last change 2026-12-16.
 
 **Proved**, for every number of qubits: the Pauli encoding and its phases; the row rules of `H`, `S`, `X`, `Y`, `Z`,
 `CZ` and `CNOT`, against their matrices; that `CZ` is `CNOT` between two `H` on the target; that the diagonal layer commutes; `rowsum`; the tableau's invariants through
@@ -55,14 +55,18 @@ the ground level to a microhartree and the gap above it, near equilibrium and pu
 `⊕L ⊆ NC²` completeness.
 
 **Proved about the packed layout**: the gates, the pivot search and both cases of measurement, written on 32-bit words
-in columns, compute the row rules for every `n`, through every circuit.
+in columns, compute the row rules for every `n`, through every circuit. Neither kind of measurement has to copy rows out
+of the columns.
+
+**Built and tested, not proved**: the kernels themselves, in SupirVast. They agree with the row rules and with the
+full state vector on random circuits, on the GPU and on the CPU. They have not been compared with Stim.
 
 **Proved about the oscillator picture**: Kuramoto dynamics with symmetric links descends an energy, which on bits is
 Ising's. Without a pinning term its minimum can lie below every bit string. With pinning at twice the link strength an
 Ising ground state is a ground state of the phases, but every bit string is then a local minimum. No local readout of
 hidden phases gives Bell's cosine.
 
-**Open:** whether the dynamics finds a ground state, the kernels, their validation and scaling, and how the oscillator picture holds `H` and `T`. They are listed
+**Open:** whether the dynamics finds a ground state, the kernels' validation against Stim and their scaling, and how the oscillator picture holds `H` and `T`. They are listed
 in [docs/machine.md](docs/machine.md).
 
 ## From CottLean
@@ -80,6 +84,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `Gates.lean` | the gates as row updates; homomorphisms, symplectic; orders; the diagonal layer is abelian |
 | `Tableau.lean` | the tableau, its invariants, and the rows as a basis; `rowsum` in parallel; both cases of measurement; whole circuits; a Bell pair |
 | `Packed.lean` | the kernels on 32-bit words: gates, pivot search, the bit-sliced random measurement, row-major `rowsum`, whole circuits |
+| `Columns.lean` | the deterministic measurement on the columns, by running parities, and whole circuits with it: what the kernels implement |
 | `Matrices.lean` | Pauli strings and gates as matrices over `ℤ[i]`, the rules checked against them, and the unitaries over `ℂ` |
 | `States.lean` | what a tableau says about a state; gates and measurements are right about it; the random outcome is fair |
 | `Hilbert.lean` | the naive `2ⁿ`-amplitude simulator and the tableau: the same distribution for every adaptive circuit, counted on the runs of `run` and `runW`, and the same final state up to a scalar |
@@ -92,6 +97,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `H4Near.lean`, `H4Far.lean` | the certificates for four hydrogen atoms at 1.8 and 4.5 bohr, generated data, and their `levels` |
 | `Kuramoto.lean` | the oscillator picture: the energy and its descent, locking, bits as Ising spins, the frustrated triangle, pinning, and the bound on a local readout |
 | `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
+| `kernels/` | not in the library: the kernels in SupirVast, the machine that runs circuits on them, and their tests |
 | `../tools/H2Terms.java` | not in the library: computes the eight coefficients of H₂ from its integrals, and compares the levels with a numerical diagonalization |
 | `../tools/HChainCert.java` | not in the library: finds and writes the certificates for a chain of hydrogen atoms |
 
@@ -99,4 +105,11 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 
 ```
 lake build CliffordMachine
+```
+
+The kernels need JDK 25 and the stack's Maven artifacts; the GPU tests skip without a Vulkan device:
+
+```
+cd CliffordMachine/kernels
+mvn test
 ```

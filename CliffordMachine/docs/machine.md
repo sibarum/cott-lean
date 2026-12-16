@@ -8,7 +8,7 @@ disagree, this one is right, and the reason is under [Changes from the handoff](
 [Memory: tableau vs. state vector](representation.md) compares the sizes from 8 to 1,000 qubits, and says why a tableau can
 replace the state vector for these circuits.
 
-Last change 2026-12-15.
+Last change 2026-12-16.
 
 ## Where it stands
 
@@ -27,10 +27,11 @@ Last change 2026-12-15.
 | 3i | Spectra of Hamiltonians: tapering, an error bar, and H₂ solved (added here) | **done** | `Spectrum.lean`, `Hydrogen.lean` |
 | 3j | The lowest two levels of H₄, by certificate (added here) | **done** | `Certificate.lean`, `H4Near.lean`, `H4Far.lean` |
 | 3k | The same simulator over `ℤ[i]`, with the scale and the ratio deferred (added here) | **done** | `Integral.lean` |
-| 4 | SupirVast kernels for `H`, `S`, `CZ`, `X`, `Z` | not started | |
-| 5 | SupirVast `measureZ`, with the row-major or transpose decision | not started | |
-| 6 | Validation against Stim on random circuits | not started | |
-| 7 | Scaling: gates per second against Stim, up to the memory limit | not started | |
+| 3l | The deterministic measurement on the columns, with no row copied out (added here) | **done** | `Columns.lean` |
+| 4 | SupirVast kernels for `H`, `S`, `CZ`, `X`, `Z`, and `Y`, `CNOT` | **done** | `kernels/` |
+| 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
+| 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
+| 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
 
 ## Goal
 
@@ -165,7 +166,9 @@ bit `k % 32` of word `k / 32` (`slot`, `addr`). A kernel can be copied from thes
 | The whole of step 2 | `randomW` | `decode_randomW` |
 | One `rowsum`, row-major, with `BIT_COUNT` | `PRow.mul` | `PRow.unpack_mul` |
 | Step 3, in order or as any tree | `scratchW`, `PRow.Tree` | `unpack_scratchW`, `tree_scratch` |
+| Step 3 on the columns (`Columns.lean`) | `detW`, `detQubit` | `detW_eq` |
 | A whole circuit | `runW` | `runW_correct`, `runW_init` |
+| The same with step 3 on the columns, which is what the kernels do | `runC` | `runC_correct`, `runC_init` |
 
 What a kernel has to respect:
 
@@ -185,10 +188,60 @@ lo', hi' = lo ^ plus ^ minus,  hi ^ (lo & plus) ^ (~lo & minus)
 r       ^= (spread(r[p]) ^ hi) & selected
 ```
 
-### What SupirVast already has
+**Step 3 needs none either** (`Columns.lean`). Multiply the marked stabilizers in row order. Before each one, the scratch
+row's bits at a qubit are the parities of the bits of the marked rows above it, which is a running parity down that
+qubit's own column. So every qubit finds its part of the phase alone, and the parts are added mod 4. The marks are the
+destabilizers' `x` column moved up by `n` rows:
 
-`BIT_COUNT` and `LOWEST_BIT` are in its core IR (its `TODO.md`, 2026-12-15): the first is what `rowsum` needs, the
-second finds the pivot inside a word.
+```
+sel       = up(x[a], n) & stabMask
+ux, uz    = x[j] & sel,  z[j] & sel
+vx, vz    = running(ux) ^ ux ^ carry_x,  running(uz) ^ uz ^ carry_z     carry: the parity of the words before
+total    += popcount(plus) − popcount(minus)                            over the words, then over the qubits
+total    += 2 · popcount(r & sel)                                       once
+outcome   = bit 1 of total
+```
+
+The order is the reverse of `scratch`'s, so unlike the rest of the layout this is only right on a valid tableau
+(`Valid`), which every circuit from `|0…0⟩` keeps.
+
+## The kernels
+
+`kernels/` is a Maven project beside the Lean library: the packed layout in SupirVast's core IR (`Kernels.java`), and a
+machine that runs a `Circuit` with it on the GPU, or on SupirVast's CPU backend (`CliffordMachine.java`). It builds
+against the published `0.2.4-SNAPSHOT` with `mvn test`.
+
+A circuit is cut into segments, a run of gates and then at most one measurement, and a segment is five passes. Which
+segment, and which kind of measurement, is read on the device, so the same 64 recorded steps run any circuit in one
+submission each.
+
+| pass | one invocation per | rule |
+|---|---|---|
+| `gates` | word of rows | `Packed.act`, for the whole run of gates |
+| `pivot` | word of rows | `pivotW`, by an atomic minimum |
+| `qubits` | qubit | with a pivot, its row's bits spread; without one, `detQubit` |
+| `random` | word of rows | `randomW` |
+| `advance` | the machine | writes the outcome, moves to the next segment |
+
+**A run of gates needs no barrier at all.** `row_act` says a gate's output word depends on the input words of the same
+number alone, so one invocation owns a word of rows and carries it through every gate.
+
+**What is tested** (`CliffordMachineTest`). On the GPU and on the CPU backend, outcomes and the whole final tableau
+against the rules written row by row, for 16 sizes from 1 to 100 qubits chosen around the edges of a word; on the GPU also
+at 1,000 qubits, over circuits longer than one upload, and against the full state vector over the Gaussian integers up to 8
+qubits. Breaking a kernel on purpose in four places, one at a time, failed the tests each time.
+
+**First timings** (2026-12-16, RTX 5070 Ti Laptop, one run each of `Timing.java`, random `H`, `S`, `CNOT`, upload and
+readback included; not compared with any other simulator):
+
+| qubits | gates per second | random measurement | deterministic measurement |
+|---|---|---|---|
+| 100 | 5.8 million | 57 µs | 37 µs |
+| 1,000 | 3.0 million | 204 µs | 26 µs |
+| 10,000 | 2.3 million | 6,100 µs | 197 µs |
+
+The random measurement is the slow one at 10,000 qubits: each word of rows walks all `n` qubits with a stride of a
+whole column. Nothing has been tuned.
 
 ## Against the full state vector
 
@@ -392,8 +445,8 @@ transform above, and the costs and depths above.
 
 ## Not proved
 
-* The kernels as compiled. `Packed.lean` is about functions from old buffers to new ones: that a shader is the same
-  function, and that an in-place update reads before it writes, is for milestone 6 to test.
+* The kernels as compiled. `Packed.lean` and `Columns.lean` are about functions from old buffers to new ones. That the
+  shaders are the same functions, and that an in-place update reads before it writes, is tested and not proved.
 * The cost of the packed kernels. `Cost.lean` counts bits, not words.
 * That the cost model's primitives are primitive. `andB`, `xorB` and `notB` are charged one operation each by
   definition; nothing stops a compound expression being written as an argument, and no theorem forbids it.
@@ -432,9 +485,8 @@ transform above, and the costs and depths above.
   (`field_ofBits`).
 * **The pinning schedule.** Between `s = 0`, where the ground state can leave the bits, and `s ≥ 2κ`, where every bit
   string is a trap, is there a schedule with a guarantee?
-* **Row-major copy or transpose for measurement.** The main kernel decision, open until milestone 5. It is now only
-  about the deterministic case, since the random one works on the columns (`decode_randomW`). `scratchW` copies out
-  just the selected rows; whether that beats a transpose is a matter of timing.
+* **The layout of the random measurement.** It is the slowest kernel at 10,000 qubits. Does storing the columns word
+  first, so that one invocation's data lies together, make it faster without costing the gates more?
 
 ## Log
 
@@ -461,6 +513,10 @@ transform above, and the costs and depths above.
 * **2026-12-15.** The simulator made integral (`Integral.lean`): amplitudes in `ℤ[i]`, the scale of a run as one
   natural number, and Born's rule as an unreduced pair of naturals. The two quotients `Hilbert.lean` applies are both
   deferrable to the last step; the one that stops `T` is not a quotient at all.
+* **2026-12-16.** The kernels written in SupirVast (`kernels/`), gates and both measurements, and tested on the GPU against
+  the row rules and the state vector. The row-major or transpose question is closed by doing neither: the deterministic
+  measurement reads running parities down each column, proved in `Columns.lean` (`detW_eq`, `runC_correct`). Stim is
+  still to come.
 
 ## Sources
 

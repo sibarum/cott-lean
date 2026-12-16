@@ -7,6 +7,7 @@ import CliffordMachine.Phases
 import CliffordMachine.Cost
 import CliffordMachine.Kuramoto
 import CliffordMachine.Packed
+import CliffordMachine.Columns
 import CliffordMachine.Hilbert
 import CliffordMachine.Integral
 import CliffordMachine.Fourier
