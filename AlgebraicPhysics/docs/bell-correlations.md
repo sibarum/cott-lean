@@ -1,12 +1,12 @@
 # Bell Correlations as Macro Entanglement
 
-A working note that maps my intuition about Bell correlations onto standard physics terminology. It marks clearly which parts are established physics and which parts are my interpretation.
+A working note that maps my intuition about Bell correlations onto standard physics terminology. It marks clearly which parts are established physics and which parts are my interpretation. Names in `code` are theorems in [`Bell.lean`](../Bell.lean).
 
 ---
 
 ## 1. The claim in one paragraph
 
-Bell correlations are **macro entanglement**: the correlation is a property of the whole experimental setup (source, both detectors, both setting choices), not of the particles alone. Along a photon's path the spacetime interval is zero, so the creation event and both detection events are "pinched" together. No signal is sent and nothing travels backward. Each side's setting choice is free and each outcome is random, but the *joint* outcome depends on the angle between the two choices. The rotational symmetry of the entangled state is why nothing absolute gets fixed at either end, only the relation between them, and that is why the link can't be used to send a message.
+Bell correlations are **macro entanglement**: the correlation is a property of the whole experimental setup (source, both detectors, both setting choices), not of the particles alone. The source creates a **probability bond** between two outcomes. It fixes a *relation*, not answers: each outcome on its own is a fair coin flip, and neither is decided in advance. The bond sets only how often the two outcomes match, and the angle between the two settings decides whether it shows up as matching, opposite, or nothing at all. It lasts until something disturbs it, however far apart the ends are and whatever carries them, and a full-strength bond has room for only one partner. No signal is sent and nothing travels backward. Each side's setting choice is free. Because the bond never fixes either end, only the relation between them, it can't be used to send a message.
 
 ---
 
@@ -16,14 +16,15 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 |---|---|---|
 | Macro entanglement | Entanglement as a property of the joint system; nonseparability; correlations in the joint statistics | The correlation is only visible when both sides' records are compared. |
 | Photons don't experience time | The spacetime interval (proper time) along a null path is zero | Say it this way. "A photon's experience" is undefined because a photon has no rest frame. |
-| The pinch | Zero-interval connection between emission and absorption events | My version: an atemporal adjacency, *not* a backward signal. |
+| Probability bond | Entanglement (at full strength, a maximally entangled pair) | It joins the odds, not the objects. The correlation function E(a, b) is how the bond shows up at a given pair of settings. |
+| Nothing disturbed it | Coherence; its loss is decoherence, the environment interacting with one half and picking up information about it | What the bond's survival depends on, rather than time or distance as such. |
+| The pinch | Zero-interval connection between emission and absorption events | One case of an undisturbed bond: light in flight. *Not* a backward signal, and not the reason the bond holds (Section 6, question 1). |
 | Two threads meeting at the source | The "zigzag" (Costa de Beauregard): detector A → source → detector B | Both legs are null paths for photons. |
-| Spacetime crochet | Retrocausal / time-symmetric interpretations (broad family) | Mine differs: no backward-propagating influence, only zero-interval identity. |
+| Spacetime crochet | Retrocausal / time-symmetric interpretations (broad family) | Mine differs: no backward-propagating influence, only a bond that spans both ends. |
 | Striking a hole | Measurement event; the interaction that makes an outcome definite | |
 | The stitch attaches to whatever requires the information | Relational quantum mechanics (Rovelli); the absorber's role in the transactional interpretation (Cramer) | The detector is an active participant. |
-| Abelian field carrying non-abelian information | The EM field is a U(1) (abelian) gauge field; polarization measurements in different bases don't commute (SU(2)-type structure) | The non-commuting part is what produces the cosine curve. |
+| Abelian field carrying non-abelian information | The EM field is a U(1) (abelian) gauge field; polarization measurements in different bases don't commute (SU(2)-type structure) | The non-commuting part is what lets S pass 2 (`chsh_sq`). The cosine shape comes from linearity in the settings (`cosine_of_linear`). |
 | Alignment of reality, not transfer of information | No-signaling theorem; nonlocal correlation without communication | The alignment belongs to the joint history, not to Bob's local state. |
-| Shared luck stat | Correlation function E(a, b), set by the relative angle between settings | Each roll is random on its own; the shared bonus depends on both angles. |
 | Free choice of setting | Measurement independence / "freedom of choice" assumption | My model keeps choices free (unlike superdeterminism). |
 | Wavefunction more centralized for larger amounts | Shorter de Broglie wavelength; decoherence from coupling to the environment | |
 
@@ -38,18 +39,36 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 - For polarization-entangled photons: E = cos(2θ). Same angle → always agree; 90° → always disagree; 45° → no correlation.
 
 ### 3.2 Bell's theorem
-- A local model in which each pair carries preset properties (a "luck stat rolled at the source") gives at most the straight-line pattern, e.g. -1 + 2θ/π for spin.
+- A local model is one in which each side's result comes from preset answers, or from a random roll using a hidden bonus that both sides carry a copy of. The simplest gives the straight line -1 + 2θ/π for spin, and none gives the cosine (`no_local_cosine` in `CliffordMachine/Kuramoto.lean`).
+- So "the answers are not predetermined" is not enough to escape Bell. The randomness has to belong to the pair: the chance of outcomes x, y = ±1 is (1 + x·y·E)/4, where E touches only the product x·y (`joint`, `singlet_joint`).
 - CHSH bound: local models give S ≤ 2. Quantum mechanics allows up to 2√2 ≈ 2.83 (Tsirelson bound).
 - Conservation and rotational symmetry explain the *shape* of the correlation but not the violation. A local model with the same symmetry still can't reach the cosine.
 
 ### 3.3 No-signaling
 - Bob's results on their own are always 50/50, whatever Alice's setting is.
 - This is a measurable condition (local statistics don't depend on the distant setting), confirmed in experiments.
-- Any model with a link between the two sides has to reproduce it. A relational link does this automatically.
+- Any model with a link between the two sides has to reproduce it. A link that affects only how often two fair outcomes match does this automatically (`no_signal_left`, `no_signal_right`).
+- That alone doesn't single out quantum mechanics: such a link could reach S = 4 (`box_chsh`).
 
 ### 3.4 Independence of choices
 - Setting sequences from the two sides are recorded and come out statistically independent.
 - The correlation is in the *outcomes*, conditioned on the *pair* of settings, never in the settings themselves.
+
+### 3.5 Each half is random, the whole is exact
+- One half of a singlet, looked at alone, is completely random in every direction (`half_left`, `half_right`). It can't be told apart from a spin at infinite temperature.
+- The pair together is one exactly specified state, with zero entropy. Classically a whole can't have less entropy than one of its parts. Here it can, because the information is in the relation and in neither part.
+
+### 3.6 Monogamy
+- If two particles are maximally entangled with each other, neither can be entangled with a third, and weaker entanglement is shared out under a fixed limit (Coffman, Kundu, Wootters 2000).
+- A hidden bonus has no such limit, because it could be copied to any number of partners. This is why the bond belongs to the pair and isn't information each side carries a copy of.
+
+### 3.7 Gravity along the path
+- "The angle between the settings" assumes both labs agree on directions. In curved spacetime two distant directions can be compared only by carrying one along a path to the other, and the path can turn it.
+- If one half is turned by g on its way and the other by h, in the plane of the settings, the correlation is -cos(a - b - (g - h)) (`carried_corr`). Only the difference of the two turns matters (`carried_eq`).
+- The bond is intact: turning one setting by the same amount gives the flat correlation back (`carried_realign`). Gravity changes which settings count as the same, not the strength of the bond.
+- Neither side can see this alone (`carried_left`, `carried_right`). It shows only when the records are compared (`carried_flat_iff`).
+- The proofs take the turns g and h as given. Getting them from an actual gravitational field, including the turn caused by the particle's own motion, is the calculation of Terashima and Ueda (2004).
+- So the bond is not a force and not a kind of gravity. Gravity shapes the paths; the bond relates the spin directions at their ends.
 
 ---
 
@@ -74,21 +93,35 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 
 | Interpretation | Core idea | Overlap with mine | Difference |
 |---|---|---|---|
-| Zigzag (Costa de Beauregard, 1950s) | Correlation runs A → source → B through spacetime | Same geometry | Usually framed as backward causation; mine is zero-interval identity. |
+| Zigzag (Costa de Beauregard, 1950s) | Correlation runs A → source → B through spacetime | Same geometry | Usually framed as backward causation; mine is a bond carried along the path, with nothing sent either way. |
 | Transactional (Cramer, 1986) | Offer wave forward, confirmation wave backward; the event is the handshake | Detector is an active participant | Mine has no backward-moving waves. |
-| Retrocausal (Price, Wharton) | Future settings constrain past hidden states | Settings shape the origin; locality kept in spacetime | Mine leans on null-interval adjacency instead of explicit retrocausation. |
+| Retrocausal (Price, Wharton) | Future settings constrain past hidden states | Settings shape the origin; locality kept in spacetime | In mine the source fixes a relation and the settings only decide how it shows up, so nothing is constrained backward. |
 | Relational QM (Rovelli) | Properties are definite only relative to an interacting system | "The stitch attaches to whatever requires the information" | Rovelli doesn't use spacetime-interval geometry. |
 | Superdeterminism | Choices and source were correlated in the distant past | — | Mine keeps choices free and independent. |
 | Many-worlds / decoherence views | Entanglement spreads into the apparatus; consistency appears when records meet | Macro entanglement; alignment of the joint history | Mine has a single aligned reality, not branching. |
 
 ---
 
-## 6. Open questions in my model
+## 6. Questions in my model
 
-1. **Timed segments.** Bell violation survives when a photon is stored as a matter excitation (real proper time, microseconds or more). Does the pinch not really depend on zero interval, or does the stored excitation still count as part of the light's thread? This needs a definition.
-2. **Matter experiments.** In Delft and ETH, entanglement is set up via photons, but each particle then sits in its lab with nonzero proper time before measurement. The same question as (1).
-3. **What strikes a hole?** Is one atom absorbing the photon enough, or does it take an irreversible record? This is the measurement problem in my terms.
-4. **Formalizing the pinch.** State precisely how the zero-interval connection produces cos(2θ) and not the classical straight line, i.e. where the non-commuting (non-abelian) structure enters.
+### Answered
+
+The answers to 1 and 2 are my interpretation. The mathematics they lean on is proved.
+
+1. **Timed segments.** *Bell violation survives when a photon is stored as a matter excitation (real proper time, microseconds or more). Does the pinch depend on zero interval?* No. A stored photon is an undisturbed bond, the same as one in flight. Zero interval couldn't be the reason in any case: any two events share an event at zero interval from both (`null_bridge`), so a link that held across every zero interval and composed would link everything to everything (`pinch_total`).
+2. **Matter experiments.** *In Delft and ETH each particle sits in its lab with nonzero proper time before measurement.* The same answer: the bond lasts until disturbed, whatever carries it. Delft adds something. Its two electrons never shared a source; they are linked by a joint measurement on their photons, and only when that measurement gives the right outcome. So a connected path isn't enough, and what happens at each junction is part of the bond.
+3. **Where the cosine comes from** (previously question 4). Treat the bond as a map ψ carried from one side, through the source, to the other:
+   - Passing through the source flips the spin: ψᵀ · spin(a) · ψ = -spin(a) (`bond_flip`).
+   - The correlation is half the trace of the closed path (`mean_path`), which is -cos(a - b) (`singlet_corr`).
+   - The two settings multiply to a scalar cos(a - b) and a bivector of size sin(a - b) (`spin_mul`). The trace keeps the scalar. The bivector it drops is exactly the part that doesn't commute (`spin_comm`).
+   - The dropped part sets the size of the violation: in the singlet the mean of S² is 4 - 4 sin(a - a') sin(b - b') (`singlet_chsh_sq`), which is at most 8, the square of 2√2.
+   - Why not the straight line: a correlation that is linear in each setting direction, is -1 at equal settings and never exceeds 1 in size has to be the cosine (`cosine_of_linear`), and the straight line isn't linear in that sense (`line_not_linear`).
+
+   These are proved for spin-1/2. For polarization the same calculation runs with doubled angles and a source that doesn't flip, giving cos(2θ). It is standard quantum mechanics written along the path, so it makes the picture precise but doesn't favor it over other interpretations.
+
+### Open
+
+4. **What strikes a hole?** Is one atom absorbing the photon enough, or does it take an irreversible record? In terms of the bond: how big does a disturbance have to be to count as a measurement? This is the measurement problem in my terms.
 5. **Objective-collapse models.** GRW and Penrose-type models predict that correlations break down at large masses. Does my model take a position?
 
 ---
@@ -98,11 +131,15 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 **Use**
 - "The interval along a null path is zero."
 - "The correlation is a property of the joint statistics of the whole setup."
-- "The link is relational: it fixes how the outcomes relate, never either outcome alone."
+- "The bond is relational: it fixes how the outcomes relate, never either outcome alone."
+- "The relation is set at the source. The answers are not."
+- "The bond lasts until something disturbs it."
 - "Each side's local statistics are independent of the distant setting."
 - "Settings stay independent; outcomes are correlated beyond the classical bound."
 
 **Avoid**
+- Any game-style bonus that belongs to one player (it improves that player's own rolls, which is the model Bell rules out).
+- "The relation was there from the start" on its own (sounds like preset answers; add that the answers were not).
 - "Photons don't experience time" (undefined: no rest frame).
 - "Bob is brought closer to Alice's reality" (sounds like a local effect on Bob; say "the joint history is aligned").
 - "The choices are correlated" (the settings are measured to be independent; the outcomes are what correlate).
@@ -114,9 +151,11 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 - J. S. Bell, "On the Einstein Podolsky Rosen paradox," *Physics* 1, 195 (1964).
 - J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, *Phys. Rev. Lett.* 23, 880 (1969). (CHSH)
 - O. Costa de Beauregard, zigzag interpretation of EPR (1950s).
+- V. Coffman, J. Kundu, W. K. Wootters, "Distributed entanglement," *Phys. Rev. A* 61, 052306 (2000). (Monogamy)
 - J. G. Cramer, "The transactional interpretation of quantum mechanics," *Rev. Mod. Phys.* 58, 647 (1986).
 - C. Rovelli, "Relational quantum mechanics," *Int. J. Theor. Phys.* 35, 1637 (1996).
 - B. Hensen et al., *Nature* 526, 682 (2015). (Delft)
+- H. Terashima, M. Ueda, "Einstein-Podolsky-Rosen correlation in a gravitational field," *Phys. Rev. A* 69, 032113 (2004).
 - L. K. Shalm et al., *Phys. Rev. Lett.* 115, 250402 (2015). (NIST)
 - M. Giustina et al., *Phys. Rev. Lett.* 115, 250401 (2015). (Vienna)
 - BIG Bell Test Collaboration, *Nature* 557, 212 (2018).

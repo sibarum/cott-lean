@@ -16,6 +16,15 @@ interpretation of quantum mechanics is right.
   two observables commute, `S² = 4` (`chsh_sq_of_commute`).
 * **The singlet does it** (`singlet_corr`, `singlet_joint`, `singlet_chsh`): its correlation is `−cos(a − b)`, its
   outcomes follow `joint`, and at the usual four angles `S = −2√2`.
+* **The bond is a map** (`bond_flip`, `mean_path`): carried from the left side through the source, a spin comes out
+  flipped, and the mean is half the trace of the closed path. Each half alone is completely random (`half_left`,
+  `half_right`).
+* **What the trace drops sets the violation** (`spin_mul`, `spin_comm`, `singlet_chsh_sq`): two settings multiply to
+  `cos(a − b)` and a bivector of size `sin(a − b)`. The bivector is the part that does not commute, and in the singlet
+  the mean of `S²` is `4 − 4 sin(a − a') sin(b − b')`, at most `8` (`singlet_chsh_sq_le`).
+* **Paths that turn the halves shift the angle and leave the bond intact** (`carried_corr`, `carried_realign`): if one
+  half is turned by `g` on its way and the other by `h`, the correlation is `−cos(a − b − (g − h))`. Neither side sees
+  it alone (`carried_left`, `carried_right`); the joint record does (`carried_flat_iff`).
 * **No-signaling does not pick out the cosine** (`no_signal_left`, `no_signal_right`): with fair outcomes on each side every correlation
   is no-signaling, and one such box reaches `S = 4` (`box_nonneg`, `box_chsh`).
 * **Zero interval does not compose** (`back_to_back`, `null_bridge`): two detections, each at zero interval from the
@@ -173,6 +182,181 @@ theorem singlet_chsh : mean (spin 0 ⊗ₖ spin (π / 4)) + mean (spin 0 ⊗ₖ 
   simp only [singlet_corr, cos_sub, cos_neg, sin_neg, cos_zero, sin_zero, cos_pi_div_two, sin_pi_div_two,
     cos_pi_div_four, sin_pi_div_four]
   ring
+
+/-! ## The bond as a map, carried from one side to the other
+
+The singlet read as a matrix: what it does to an observable on its way from the left side, through the source, to the
+right. Nothing here mentions time or distance. -/
+
+/-- The singlet as a `2 × 2` matrix. -/
+def bond : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; -1, 0]
+
+/-- The quarter turn of the plane of settings, the bivector. -/
+def turn : Matrix (Fin 2) (Fin 2) ℝ := !![0, -1; 1, 0]
+
+theorem turn_sq : turn * turn = -1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [turn, Matrix.mul_apply]
+
+/-- **Passing through the source flips the spin**, whatever its direction. -/
+theorem bond_flip (a : ℝ) : bondᵀ * spin a * bond = -spin a := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [bond, spin, Matrix.mul_apply]
+
+/-- **The closed path**: the singlet's mean of any pair of observables is half the trace of left, source, right. -/
+theorem mean_path (A B : Matrix (Fin 2) (Fin 2) ℝ) : mean (A ⊗ₖ B) = (bondᵀ * A * bond * Bᵀ).trace / 2 := by
+  rw [mean, singlet_len]
+  simp [singlet, bond, dotProduct, mulVec, Fintype.sum_prod_type, Matrix.trace, Matrix.mul_apply]
+  ring
+
+/-- **Each half alone is completely random**: the singlet's mean of any observable of the left side is its mean with
+every direction equally likely. -/
+theorem half_left (A : Matrix (Fin 2) (Fin 2) ℝ) : mean (A ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) = A.trace / 2 := by
+  rw [mean_path]
+  simp [bond, Matrix.trace, Matrix.mul_apply]
+  ring
+
+/-- The same for the right side. -/
+theorem half_right (B : Matrix (Fin 2) (Fin 2) ℝ) : mean ((1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ B) = B.trace / 2 := by
+  rw [mean_path]
+  simp [bond, Matrix.trace, Matrix.mul_apply]
+
+/-- **Two settings multiply to a scalar and a bivector**: the cosine, which the trace keeps, and the sine, which it
+drops. -/
+theorem spin_mul (a b : ℝ) : spin a * spin b = cos (a - b) • (1 : Matrix (Fin 2) (Fin 2) ℝ) + sin (a - b) • turn := by
+  rw [cos_sub, sin_sub]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [spin, turn, Matrix.mul_apply] <;> ring
+
+/-- **What the trace drops is what does not commute.** -/
+theorem spin_comm (a b : ℝ) : spin a * spin b - spin b * spin a = (2 * sin (a - b)) • turn := by
+  rw [spin_mul, spin_mul, ← neg_sub a b, cos_neg, sin_neg]
+  module
+
+/-- **The dropped part sets the size of the violation**: in the singlet the mean of `S²` is
+`4 − 4 sin(a − a') sin(b − b')`, which passes the local `4` exactly when the two sines have opposite signs. -/
+theorem singlet_chsh_sq (a a' b b' : ℝ) :
+    mean (chshOp (spin a ⊗ₖ 1) (spin a' ⊗ₖ 1) (1 ⊗ₖ spin b) (1 ⊗ₖ spin b') *
+      chshOp (spin a ⊗ₖ 1) (spin a' ⊗ₖ 1) (1 ⊗ₖ spin b) (1 ⊗ₖ spin b')) = 4 - 4 * sin (a - a') * sin (b - b') := by
+  have comm : ∀ X Y : Matrix (Fin 2) (Fin 2) ℝ, (1 ⊗ₖ Y) * (X ⊗ₖ 1) = (X ⊗ₖ 1) * (1 ⊗ₖ Y) := fun X Y => by
+    simp [← Matrix.mul_kronecker_mul]
+  have e : ((spin a ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) * (spin a' ⊗ₖ 1) - (spin a' ⊗ₖ 1) * (spin a ⊗ₖ 1)) *
+      (((1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ spin b) * (1 ⊗ₖ spin b') - (1 ⊗ₖ spin b') * (1 ⊗ₖ spin b))
+      = (4 * sin (a - a') * sin (b - b')) • (turn ⊗ₖ turn) := by
+    have l : (spin a ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) * (spin a' ⊗ₖ 1) - (spin a' ⊗ₖ 1) * (spin a ⊗ₖ 1)
+        = (2 * sin (a - a')) • (turn ⊗ₖ 1) := by
+      rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, ← Matrix.smul_kronecker, ← spin_comm]
+      ext i j; simp [sub_mul]
+    have r : ((1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ spin b) * (1 ⊗ₖ spin b') - (1 ⊗ₖ spin b') * (1 ⊗ₖ spin b)
+        = (2 * sin (b - b')) • (1 ⊗ₖ turn) := by
+      rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, ← Matrix.kronecker_smul, ← spin_comm]
+      ext i j; simp [mul_sub]
+    rw [l, r, smul_mul_smul_comm, ← Matrix.mul_kronecker_mul, mul_one, one_mul]
+    congr 1; ring
+  rw [chsh_sq _ _ _ _ (by simp [← Matrix.mul_kronecker_mul, spin_sq]) (by simp [← Matrix.mul_kronecker_mul, spin_sq])
+    (by simp [← Matrix.mul_kronecker_mul, spin_sq]) (by simp [← Matrix.mul_kronecker_mul, spin_sq])
+    (comm _ _) (comm _ _) (comm _ _) (comm _ _), e]
+  have lin : ∀ c : ℝ, mean (4 - c • (turn ⊗ₖ turn)) = 4 - c * mean (turn ⊗ₖ turn) := fun c => by
+    have h4 : (4 : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ) = (4 : ℝ) • 1 := by
+      ext i j; simp [Matrix.ofNat_apply, Matrix.one_apply]
+    rw [h4, mean, mean, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec,
+      dotProduct_sub, dotProduct_smul, dotProduct_smul, singlet_len]
+    simp only [smul_eq_mul]; ring
+  have ht : mean (turn ⊗ₖ turn) = 1 := by
+    rw [mean_path]; simp [bond, turn, Matrix.trace, Matrix.mul_apply]
+  rw [lin, ht, mul_one]
+
+/-- **That mean is at most `8`**, the square of `2√2`, for any four settings. -/
+theorem singlet_chsh_sq_le (a a' b b' : ℝ) : 4 - 4 * sin (a - a') * sin (b - b') ≤ 8 := by
+  have h := abs_mul (sin (a - a')) (sin (b - b'))
+  have := mul_le_one₀ (abs_sin_le_one (a - a')) (abs_nonneg _) (abs_sin_le_one (b - b'))
+  linarith [neg_abs_le (sin (a - a') * sin (b - b'))]
+
+/-! ## Carrying the halves along paths that turn them
+
+In curved spacetime two distant directions can be compared only by carrying one to the other along a path, and the path
+can turn it. Here the turn stays in the plane of the settings, and how far each path turns is given, not computed from
+a metric. -/
+
+/-- Carrying a spin along a path that turns directions by `g`. The half angle is the spin cover. -/
+noncomputable def carry (g : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := cos (g / 2) • 1 + sin (g / 2) • turn
+
+/-- **Carrying turns the direction by `g`.** -/
+theorem carry_spin (g a : ℝ) : carry g * spin a * (carry g)ᵀ = spin (a + g) := by
+  have hc : cos g = cos (g / 2) ^ 2 - sin (g / 2) ^ 2 := by rw [← cos_two_mul']; ring_nf
+  have hs : sin g = 2 * sin (g / 2) * cos (g / 2) := by rw [← sin_two_mul]; ring_nf
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [carry, spin, turn, Matrix.mul_apply, cos_add, sin_add, hc, hs] <;> ring
+
+/-- Two stretches of path, one after the other. -/
+theorem carry_add (g h : ℝ) : carry g * carry h = carry (g + h) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [carry, turn, Matrix.mul_apply, add_div, cos_add, sin_add] <;> ring
+
+/-- **A path is the sum of its turns**, however many steps it has. -/
+theorem carry_path (l : List ℝ) : (l.map carry).prod = carry l.sum := by
+  induction l with
+  | nil => simp [carry]
+  | cons g l ih => rw [List.map_cons, List.prod_cons, ih, carry_add, List.sum_cons]
+
+/-- The singlet after its left half is turned by `g` on its way and its right half by `h`. -/
+noncomputable def carried (g h : ℝ) : Fin 2 × Fin 2 → ℝ := (carry g ⊗ₖ carry h) *ᵥ singlet
+
+/-- The mean of an observable in the carried singlet. -/
+noncomputable def carriedMean (g h : ℝ) (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ) : ℝ :=
+  carried g h ⬝ᵥ (M *ᵥ carried g h) / (carried g h ⬝ᵥ carried g h)
+
+/-- Only the difference of the two turns is left in the state. -/
+theorem carried_eq (g h : ℝ) : carried g h =
+    fun i => !![sin ((g - h) / 2), cos ((g - h) / 2); -cos ((g - h) / 2), sin ((g - h) / 2)] i.1 i.2 := by
+  ext ⟨i, j⟩
+  fin_cases i <;> fin_cases j <;>
+    simp [carried, carry, turn, singlet, mulVec, dotProduct, Fintype.sum_prod_type, sub_div, cos_sub, sin_sub] <;> ring
+
+/-- **The same turn on both sides does nothing.** -/
+theorem carried_same (g : ℝ) : carried g g = singlet := by
+  rw [carried_eq]; ext ⟨i, j⟩; fin_cases i <;> fin_cases j <;> simp [singlet]
+
+/-- Carrying loses none of the state. -/
+theorem carried_len (g h : ℝ) : carried g h ⬝ᵥ carried g h = 2 := by
+  rw [carried_eq]
+  simp [dotProduct, Fintype.sum_prod_type]
+  linear_combination 2 * sin_sq_add_cos_sq ((g - h) / 2)
+
+/-- **The correlation in the carried singlet is `−cos(a − b − (g − h))`**: the cosine is kept, and the paths shift which
+settings count as the same. -/
+theorem carried_corr (g h a b : ℝ) : carriedMean g h (spin a ⊗ₖ spin b) = -cos (a - b - (g - h)) := by
+  have hc : cos (g - h) = cos ((g - h) / 2) ^ 2 - sin ((g - h) / 2) ^ 2 := by rw [← cos_two_mul']; ring_nf
+  have hs : sin (g - h) = 2 * sin ((g - h) / 2) * cos ((g - h) / 2) := by rw [← sin_two_mul]; ring_nf
+  rw [carriedMean, carried_len, carried_eq, cos_sub (a - b), hc, hs, cos_sub a b, sin_sub a b]
+  simp [spin, dotProduct, mulVec, Fintype.sum_prod_type]
+  ring
+
+/-- **The bond is intact**: turning one setting by the same amount gives the flat correlation back, so whatever settings
+do in flat spacetime, the singlet's `2√2` included, the turned settings do here. -/
+theorem carried_realign (g h a b : ℝ) :
+    carriedMean g h (spin (a + (g - h)) ⊗ₖ spin b) = mean (spin a ⊗ₖ spin b) := by
+  rw [carried_corr, singlet_corr]; congr 2; ring
+
+/-- **Neither side sees the paths alone**: the left half is as random as before. -/
+theorem carried_left (g h : ℝ) (A : Matrix (Fin 2) (Fin 2) ℝ) :
+    carriedMean g h (A ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) = A.trace / 2 := by
+  rw [carriedMean, carried_len, carried_eq]
+  simp [dotProduct, mulVec, Fintype.sum_prod_type, Matrix.trace, Matrix.one_apply]
+  linear_combination (A 0 0 + A 1 1) * sin_sq_add_cos_sq ((g - h) / 2)
+
+/-- The same for the right half. -/
+theorem carried_right (g h : ℝ) (B : Matrix (Fin 2) (Fin 2) ℝ) :
+    carriedMean g h ((1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ B) = B.trace / 2 := by
+  rw [carriedMean, carried_len, carried_eq]
+  simp [dotProduct, mulVec, Fintype.sum_prod_type, Matrix.trace, Matrix.one_apply]
+  linear_combination (B 0 0 + B 1 1) * sin_sq_add_cos_sq ((g - h) / 2)
+
+/-- **The joint record does see them**: at equal settings the outcomes are perfectly opposite exactly when the two paths
+turn by the same amount, up to whole turns. -/
+theorem carried_flat_iff (g h a : ℝ) :
+    carriedMean g h (spin a ⊗ₖ spin a) = -1 ↔ ∃ n : ℤ, (n : ℝ) * (2 * π) = g - h := by
+  rw [carried_corr, sub_self, zero_sub, cos_neg, neg_inj, cos_eq_one_iff]
 
 /-! ## Zero interval -/
 
