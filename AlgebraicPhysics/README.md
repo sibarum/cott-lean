@@ -244,6 +244,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current, the lattice gauge coupling with `Z4` and `Z12` phases, the axial charge, the doublers and Ginsparg–Wilson, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
+| `docs/bell-correlations.md` | a working note, interpretation rather than results: Bell correlations as a property of the whole setup, mapped onto standard terms, with the experiments, the neighbouring interpretations and the open questions |
 
 ## Building
 
