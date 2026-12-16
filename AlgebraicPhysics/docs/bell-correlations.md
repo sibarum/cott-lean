@@ -6,7 +6,7 @@ A working note that maps my intuition about Bell correlations onto standard phys
 
 ## 1. The claim in one paragraph
 
-Bell correlations are **macro entanglement**: the correlation is a property of the whole experimental setup (source, both detectors, both setting choices), not of the particles alone. The source creates a **probability bond** between two outcomes. It fixes a *relation*, not answers: each outcome on its own is a fair coin flip, and neither is decided in advance. The bond sets only how often the two outcomes match, and the angle between the two settings decides whether it shows up as matching, opposite, or nothing at all. It lasts until something disturbs it, however far apart the ends are and whatever carries them, and a full-strength bond has room for only one partner. No signal is sent and nothing travels backward. Each side's setting choice is free. Because the bond never fixes either end, only the relation between them, it can't be used to send a message.
+Bell correlations are **macro entanglement**: the correlation is a property of the whole experimental setup (source, both detectors, both setting choices), not of the particles alone. The source creates a **probability bond** between two outcomes. It fixes a *relation*, not answers: each outcome on its own is a fair coin flip, and neither is decided in advance. The bond sets only how often the two outcomes match, and the angle between the two settings decides whether it shows up as matching, opposite, or nothing at all. It lasts until something disturbs it, however far apart the ends are and whatever carries them, and a full-strength bond has room for only one partner. No signal is sent and nothing travels backward. Each side's setting choice is free. Because the bond never fixes either end, only the relation between them, it can't be used to send a message. Bell's theorem says every model has to give something up. This one keeps free choice, single outcomes and no backward influence. What it gives up is the idea that each end has its own complete, separate state (*nonseparability*).
 
 ---
 
@@ -82,8 +82,8 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 | Cosmic Bell, Handsteiner 2017; Rauch 2018 | Photons | Color of light from Milky Way stars, then distant quasars | Any hidden link between choice and source would have to be billions of years old. |
 | ETH Zurich, Storz et al. 2023 | Superconducting qubits (collective states of many electrons), ~30 m apart | Fast RNGs | Loophole-free test with macroscopic circuits; linked by microwave photons. |
 | Caltech, de Riedmatten et al. 2006 | Photon + stored atomic excitation | — | Bell violation preserved after up to 21 µs of storage in an atomic memory. |
-| Geneva, Clausen et al. 2011 | Photon stored in a rare-earth-doped crystal | — | CHSH violation after storage and release. |
-| Liu et al. 2021 | Two remote quantum memories | — | S = 2.43 ± 0.13 after retrieving both halves. |
+| Geneva, Clausen et al. 2011 | Photon stored in a rare-earth-doped crystal | — | CHSH violation after storage and release; S = 2.64 ± 0.23. |
+| Liu et al. 2021 | Two remote quantum memories | — | Entanglement between two memories 3.5 m apart, 80.4 ± 2.2% fidelity after retrieving both halves. S = 2.43 ± 0.13 was measured on the photon pairs *before* storage, so this is not a Bell violation after storage. |
 
 **Pattern:** the same quantum correlation appears whether the system is photons, electrons, atoms or macroscopic circuits, and whatever makes the choice (RNG, human, quasar). It is reduced only by experimental imperfection, never by mass or by the type of chooser.
 
@@ -95,7 +95,7 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 |---|---|---|---|
 | Zigzag (Costa de Beauregard, 1950s) | Correlation runs A → source → B through spacetime | Same geometry | Usually framed as backward causation; mine is a bond carried along the path, with nothing sent either way. |
 | Transactional (Cramer, 1986) | Offer wave forward, confirmation wave backward; the event is the handshake | Detector is an active participant | Mine has no backward-moving waves. |
-| Retrocausal (Price, Wharton) | Future settings constrain past hidden states | Settings shape the origin; locality kept in spacetime | In mine the source fixes a relation and the settings only decide how it shows up, so nothing is constrained backward. |
+| Retrocausal (Price, Wharton) | Future settings constrain past hidden states | No faster-than-light signal | In mine the source fixes the relation and the settings only decide how it shows up, so they never shape the origin. |
 | Relational QM (Rovelli) | Properties are definite only relative to an interacting system | "The stitch attaches to whatever requires the information" | Rovelli doesn't use spacetime-interval geometry. |
 | Superdeterminism | Choices and source were correlated in the distant past | — | Mine keeps choices free and independent. |
 | Many-worlds / decoherence views | Entanglement spreads into the apparatus; consistency appears when records meet | Macro entanglement; alignment of the joint history | Mine has a single aligned reality, not branching. |
@@ -150,7 +150,7 @@ The answers to 1 and 2 are my interpretation. The mathematics they lean on is pr
 
 - J. S. Bell, "On the Einstein Podolsky Rosen paradox," *Physics* 1, 195 (1964).
 - J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, *Phys. Rev. Lett.* 23, 880 (1969). (CHSH)
-- O. Costa de Beauregard, zigzag interpretation of EPR (1950s).
+- O. Costa de Beauregard, "Méchanique quantique," *C. R. Acad. Sci.* 236, 1632 (1953). (Zigzag)
 - V. Coffman, J. Kundu, W. K. Wootters, "Distributed entanglement," *Phys. Rev. A* 61, 052306 (2000). (Monogamy)
 - J. G. Cramer, "The transactional interpretation of quantum mechanics," *Rev. Mod. Phys.* 58, 647 (1986).
 - C. Rovelli, "Relational quantum mechanics," *Int. J. Theor. Phys.* 35, 1637 (1996).
@@ -161,6 +161,6 @@ The answers to 1 and 2 are my interpretation. The mathematics they lean on is pr
 - BIG Bell Test Collaboration, *Nature* 557, 212 (2018).
 - J. Handsteiner et al., *Phys. Rev. Lett.* 118, 060401 (2017); D. Rauch et al., *Phys. Rev. Lett.* 121, 080403 (2018). (Cosmic Bell)
 - S. Storz et al., *Nature* 617, 265 (2023). (ETH Zurich)
-- H. de Riedmatten et al., "Direct measurement of decoherence for entanglement between a photon and stored atomic excitation," arXiv:quant-ph/0606249.
-- C. Clausen et al., "Quantum storage of photonic entanglement in a crystal," arXiv:1009.0489.
-- X. Liu et al., "Heralded entanglement distribution between two absorptive quantum memories," arXiv:2101.04945.
+- H. de Riedmatten et al., "Direct measurement of decoherence for entanglement between a photon and stored atomic excitation," *Phys. Rev. Lett.* 97, 113603 (2006), arXiv:quant-ph/0606249.
+- C. Clausen et al., "Quantum storage of photonic entanglement in a crystal," *Nature* 469, 508 (2011), arXiv:1009.0489.
+- X. Liu et al., "Heralded entanglement distribution between two absorptive quantum memories," *Nature* 594, 41 (2021), arXiv:2101.04945.
