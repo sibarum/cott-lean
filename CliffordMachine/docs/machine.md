@@ -5,6 +5,9 @@ The living successor of the handoff document
 stays as it was written; this file is the current design and is edited as the implementation moves. When the two
 disagree, this one is right, and the reason is under [Changes from the handoff](#changes-from-the-handoff).
 
+[Memory: tableau vs. state vector](representation.md) compares the sizes from 8 to 1,000 qubits, and says why a tableau can
+replace the state vector for these circuits.
+
 Last change 2026-12-15.
 
 ## Where it stands

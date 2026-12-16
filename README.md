@@ -248,7 +248,7 @@ the specification's settled choices, and without changing what the engine cites.
 | experiment | what it explores | README |
 |---|---|---|
 | `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors and the Clifford relation | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md) |
-| `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](CliffordMachine/README.md) |
+| `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](CliffordMachine/README.md); [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md) |
 
 ## Building
 

@@ -7,7 +7,7 @@ out.
 specification the kernels follow, the state of every milestone, and the theorem behind each rule.
 
 **New to this?** [A better representation than the Hilbert vector](docs/representation.md) is a note for readers from
-outside the project: why a tableau can replace the state vector for these circuits, with links to the proofs.
+outside the project: why a tableau can replace the state vector for these circuits, with a table of the memory each needs and links to the proofs.
 
 ## Question
 
