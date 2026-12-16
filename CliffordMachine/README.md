@@ -35,6 +35,12 @@ read off the tableau: a stabilizer with no `z` bits kills every Fourier amplitud
 names, with no state vector consulted. The other Fourier transform cannot follow: over `ZMod 4` the QFT already has
 no row rule, by the same kind of argument that puts `T` off the quarter-turn lattice.
 
+**Proved about eigenvalues**: a gate keeps the spectrum of a Hamiltonian, and a qubit that no term flips can be removed, the
+spectrum being that of the two smaller Hamiltonians together. Some eigenvalue always lies within the residual of a trial
+state. H₂ in a minimal basis is solved this way: all sixteen levels in closed form at every bond length, from its eight
+coefficients, which are taken as given. H₄ is too large for that, and its lowest two levels are bounded by certificates checked in the kernel:
+the ground level to a microhartree and the gap above it, near equilibrium and pulled apart.
+
 **Proved about cost**, in a counted model of bit operations: a gate is `O(n)` and `O(1)` deep, one `rowsum` is
 `O(n)`, a measurement is `O(n²)`, and the deterministic measurement can be taken `⌈log₂ n⌉` rounds deep rather than
 `n`. With correctness that is Gottesman–Knill for this algorithm, and the depth bound is the shape of its
@@ -71,8 +77,14 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `Hilbert.lean` | the naive `2ⁿ`-amplitude simulator and the tableau: the same distribution for every adaptive circuit, counted on the runs of `run` and `runW`, and the same final state up to a scalar |
 | `Phases.lean` | `CZ` as an Ising coupling; the link phase; `T` leaves the quarter-turn lattice |
 | `Fourier.lean` | the Walsh–Hadamard transform: the `H` layer is it, on rows it is the `x`/`z` swap, it carries stabilizer states to stabilizer states, and the modes are read off the tableau; the `ZMod 4` QFT has no row rule |
+| `Spectrum.lean` | Hamiltonians as lists of rows with coefficients: gates and tapering keep the characteristic polynomial; the residual as an error bar |
+| `Hydrogen.lean` | H₂ in a minimal basis: eight one-qubit blocks, the sixteen levels, the ground state at 1.4 and 5 bohr and the triplet just above it at 5 |
+| `Certificate.lean` | lowest levels by certificate: `H − λ = GᵀG + E` in whole numbers, sound by Gershgorin; a lift for the second level; a trial vector for the upper bound |
+| `H4Near.lean`, `H4Far.lean` | the certificates for four hydrogen atoms at 1.8 and 4.5 bohr, generated data, and their `levels` |
 | `Kuramoto.lean` | the oscillator picture: the energy and its descent, locking, bits as Ising spins, the frustrated triangle, pinning, and the bound on a local readout |
 | `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
+| `../tools/H2Terms.java` | not in the library: computes the eight coefficients of H₂ from its integrals, and compares the levels with a numerical diagonalization |
+| `../tools/HChainCert.java` | not in the library: finds and writes the certificates for a chain of hydrogen atoms |
 
 ## Building
 

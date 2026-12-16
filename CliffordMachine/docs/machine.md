@@ -21,6 +21,8 @@ Last change 2026-12-15.
 | 3f | The packed 32-bit layout computes the row rules (added here) | **done** | `Packed.lean` |
 | 3g | The same results as the full state vector (added here) | **done** | `Hilbert.lean` |
 | 3h | The Fourier transform is the `H` layer; the `ZMod 4` QFT is not (added here) | **done** | `Fourier.lean` |
+| 3i | Spectra of Hamiltonians: tapering, an error bar, and H₂ solved (added here) | **done** | `Spectrum.lean`, `Hydrogen.lean` |
+| 3j | The lowest two levels of H₄, by certificate (added here) | **done** | `Certificate.lean`, `H4Near.lean`, `H4Far.lean` |
 | 4 | SupirVast kernels for `H`, `S`, `CZ`, `X`, `Z` | not started | |
 | 5 | SupirVast `measureZ`, with the row-major or transpose decision | not started | |
 | 6 | Validation against Stim on random circuits | not started | |
@@ -233,6 +235,52 @@ inside the cost model below, against Gottesman--Knill. The cost of that transfor
 stabilizer rank, which is the open question under [`T` and the quarter-turn lattice](#open-questions), not as a
 second machine beside this one.
 
+## Eigenvalues
+
+A Hamiltonian is a sum of Pauli strings, and a gate acts on its strings by the same row rules as on the tableau
+(`Ham.act`). So the gate kernels can run on a table of Hamiltonian terms instead of the `2n` rows. A gate only relabels
+strings, so it cannot diagonalize anything by itself. What it does is bring a problem to a form that splits.
+
+| statement | Lean |
+|---|---|
+| A gate keeps the spectrum, with multiplicities | `Ham.charpoly_act` |
+| If no term flips qubit `a`, the spectrum is that of two Hamiltonians with one qubit less | `Ham.charpoly_taper` |
+| Some eigenvalue is within `‖H ψ − E ψ‖ / ‖ψ‖` of `E` | `exists_eigenvalue_near` |
+| For `\|0…0⟩`, the energy and that distance are read off the first column of the matrix | `Ham.ket0_error_bar`, `Row.mat_col_zero` |
+| H₂ in a minimal basis: three `CNOT`s and eight blocks of one qubit | `H2.charpoly_blocks` |
+| All sixteen levels of it in closed form, for every value of its eight coefficients | `H2.charpoly_levels`, `H2.spectrum_eq` |
+| The ground state at 1.4 and at 5 bohr is the level called `ground` | `H2.near_isLeast`, `H2.far_isLeast` |
+| At 5 bohr the triplet is 2.61 to 2.62 millihartree above it | `H2.far_gap` |
+
+The last line is a warning for any search over stabilizer states. Pulled apart, the molecule has an exact level with the
+wrong spin just above the ground state, so a good energy does not mean the right state. The error bar does not help: it
+says that *some* eigenvalue is near.
+
+### H₄, by certificate
+
+Four hydrogen atoms in a row are eight qubits and 185 strings. No square root solves its blocks, so its levels are
+bounded instead. `Certificate.lean` checks `H − λ = GᵀG + E`: `G` is found in floating point and rounded, so `GᵀG` is
+positive whatever it is, and `E` is small enough to be diagonally dominant. Nothing exact is factored, so the numbers stay at
+ten digits or so. Lifting the ground state by `w wᵀ` first and checking again bounds the second level.
+
+| spacing | ground level | every other level is at least | Lean |
+|---|---|---|---|
+| 1.8 bohr | −2.175412 to −2.175411 | −1.917671 | `H4Near.levels` |
+| 4.5 bohr | −1.875204 to −1.875203 | −1.870788 | `H4Far.levels` |
+
+So the ground state is simple, and the gap above it is certified too: at 4.5 bohr it is over 4.4 millihartree. The state with
+every spin up is an exact level at −1.859299 there (`H4Far.allUp`), 15.9 millihartree above the ground state. A search over stabilizer
+states without a penalty on the spin ended at that energy. A certified gap is what tells the two apart: a level
+below it can only be the ground state.
+
+The certificate does not use tapering. It sorts the basis states into blocks by what the strings connect, which keeps the numbers of
+electrons of each spin apart and not only their parities: the largest block is 20, where tapering leaves 32.
+
+**Measured, not proved** (2026-12-15, hydrogen chains and spin models up to 12 qubits, outside the repository). Near
+equilibrium no stabilizer state found was better than Hartree–Fock. For stretched chains in local orbitals it was much
+better, but without a penalty on the spin the search usually ended on an exact level above the ground state, for H₂ the
+triplet. Rotating by a Clifford gave no reliable saving in basis states. None of these uses is new: tapering is Bravyi et al., the search is CAFQA.
+
 ## What the rules cost
 
 `Cost.lean` counts elementary bit operations in a ticked monad (`Counted`), whose primitives are `andB`, `xorB`
@@ -313,6 +361,9 @@ transform above, and the costs and depths above.
   no `Q` exists for any scaling of the matrix.
 * That a trajectory exists from every start. `energy_flow` is about any trajectory there is (`Flows`).
 * That the dynamics finds a ground state, pinned or not.
+* That the strings in `Hydrogen.lean` and the `H4` files are the molecules: the integrals and the Jordan–Wigner map are not formalized.
+  The coefficients come from `tools/H2Terms.java` and `tools/HChainCert.java`, rounded, and no theorem bounds what the rounding or the
+  minimal basis costs. The names of the levels are readings of the bits.
 
 ## Open questions
 
@@ -327,6 +378,9 @@ transform above, and the costs and depths above.
   which are Clifford, so the non-Clifford count is `O(n log n)` rather than `O(n²)`. What is open is the budget,
   not the code. The qudit picture, where `QFT_d` *is* Clifford for the `ZMod d` Weyl–Heisenberg group, only moves
   the hardness: those qudit Paulis are not qubit Paulis, and controlled multiplication is not Clifford there either.
+* **Larger molecules.** One H₄ file takes the kernel about a minute and a half on its own, several in a full build. H₆ has
+  some 170 times as many pairs of states to check, with longer columns and more strings, so the same check would take
+  hours. It needs blocks cut further, by total spin for instance, or a check that is not over all pairs.
 * **The role of the Kuramoto dynamics.** Only past Clifford, or also as a hardware realization of the Clifford layer?
   With `ω = 0` every bit string is stationary, so fixed links hold a bit string but do not compute with it
   (`field_ofBits`).
@@ -352,6 +406,9 @@ transform above, and the costs and depths above.
 * **2026-12-15.** The Fourier transform placed (`Fourier.lean`): over `(ZMod 2)^n` it is the `H` layer, on the tableau
   the `x`/`z` swap, it carries stabilizer states to stabilizer states, and the modes are read off the rows. Over
   `ZMod 4` the QFT has no row rule, so the boundary is proved rather than assumed.
+* **2026-12-15.** Eigenvalues (`Spectrum.lean`, `Hydrogen.lean`): gates and tapering keep the spectrum, a residual gives an
+  error bar, and H₂ in a minimal basis is solved, all sixteen levels in closed form.
+* **2026-12-15.** H₄ certified at two spacings (`Certificate.lean`): the ground level to a microhartree, and the gap above it.
 
 ## Sources
 
@@ -360,3 +417,6 @@ transform above, and the costs and depths above.
 * [Stim](https://github.com/quantumlib/Stim), Craig Gidney: the simulator to validate against.
 * Bravyi and Gosset, ["Improved classical simulation of quantum circuits dominated by Clifford
   gates"](https://arxiv.org/abs/1601.07601) (2016): the cost of adding `T`.
+* Bravyi, Gambetta, Mezzacapo and Temme, ["Tapering off qubits to simulate fermionic
+  Hamiltonians"](https://arxiv.org/abs/1701.08213) (2017).
+* [CAFQA](https://arxiv.org/abs/2202.12924) (2022): the search over stabilizer states for molecules.

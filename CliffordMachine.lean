@@ -9,3 +9,8 @@ import CliffordMachine.Kuramoto
 import CliffordMachine.Packed
 import CliffordMachine.Hilbert
 import CliffordMachine.Fourier
+import CliffordMachine.Spectrum
+import CliffordMachine.Hydrogen
+import CliffordMachine.Certificate
+import CliffordMachine.H4Near
+import CliffordMachine.H4Far
