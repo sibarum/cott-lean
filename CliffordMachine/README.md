@@ -25,6 +25,13 @@ the state, with a fair coin in the random case; `CZ` as an Ising coupling; and t
 every list of outcomes the same probability as the tableau with fair coins, for every circuit of these gates and
 measurements from `|0…0⟩`, adaptive ones included. The final tableau fixes the final vector up to a scalar.
 
+**Proved about the Fourier transform**: over `(ZMod 2)ⁿ` it is already in the gate set. The product of the `n`
+unitaries `H a` is the matrix `(−1)^(c·b)/√2ⁿ`; on the tableau the layer is the swap of the `x` and `z` columns with
+the `Y` count XORed into the sign, so the transform of a stabilizer state is a stabilizer state and its modes are
+read off the tableau: a stabilizer with no `z` bits kills every Fourier amplitude off the hyperplane its `x` column
+names, with no state vector consulted. The other Fourier transform cannot follow: over `ZMod 4` the QFT already has
+no row rule, by the same kind of argument that puts `T` off the quarter-turn lattice.
+
 **Proved about cost**, in a counted model of bit operations: a gate is `O(n)` and `O(1)` deep, one `rowsum` is
 `O(n)`, a measurement is `O(n²)`, and the deterministic measurement can be taken `⌈log₂ n⌉` rounds deep rather than
 `n`. With correctness that is Gottesman–Knill for this algorithm, and the depth bound is the shape of its
@@ -60,6 +67,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `States.lean` | what a tableau says about a state; gates and measurements are right about it; the random outcome is fair |
 | `Hilbert.lean` | the naive `2ⁿ`-amplitude simulator and the tableau: the same distribution for every adaptive circuit, counted on the runs of `run` and `runW`, and the same final state up to a scalar |
 | `Phases.lean` | `CZ` as an Ising coupling; the link phase; `T` leaves the quarter-turn lattice |
+| `Fourier.lean` | the Walsh–Hadamard transform: the `H` layer is it, on rows it is the `x`/`z` swap, it carries stabilizer states to stabilizer states, and the modes are read off the tableau; the `ZMod 4` QFT has no row rule |
 | `Kuramoto.lean` | the oscillator picture: the energy and its descent, locking, bits as Ising spins, the frustrated triangle, pinning, and the bound on a local readout |
 | `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
 

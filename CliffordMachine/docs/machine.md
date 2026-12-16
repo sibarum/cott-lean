@@ -20,6 +20,7 @@ Last change 2026-12-15.
 | 3e | The oscillator picture: descent, Ising on bits, pinning (added here) | **done** | `Kuramoto.lean` |
 | 3f | The packed 32-bit layout computes the row rules (added here) | **done** | `Packed.lean` |
 | 3g | The same results as the full state vector (added here) | **done** | `Hilbert.lean` |
+| 3h | The Fourier transform is the `H` layer; the `ZMod 4` QFT is not (added here) | **done** | `Fourier.lean` |
 | 4 | SupirVast kernels for `H`, `S`, `CZ`, `X`, `Z` | not started | |
 | 5 | SupirVast `measureZ`, with the row-major or transpose decision | not started | |
 | 6 | Validation against Stim on random circuits | not started | |
@@ -203,6 +204,35 @@ The scalar is the length and the global phase, which no measurement sees (`born_
 gates and `Z` measurements only: `T` has no row rule, and an input vector that is not a stabilizer state has no tableau.
 It also gives milestone 6 its exact target: validation on random circuits tests the compiled kernels, not the algorithm.
 
+## The Fourier transform
+
+Over the group `(ZMod 2)^n` the Fourier transform is the Walsh--Hadamard transform, and the machine already has it.
+`Fourier.lean` defines `fourierMat n`, the matrix `(−1)^(c·b)/√2^n`, and proves it is the `H` layer and what that
+layer does to a row.
+
+| statement | Lean |
+|---|---|
+| The product of the `n` unitaries `H a` is `fourierMat n` | `hLayer_matC` |
+| `fourierMat` is unitary | `fourierMat_unitary` |
+| It conjugates a Pauli to a Pauli: `F · P = (hAllRow P) · F` | `fourier_row`, `fourier_conj` |
+| On the tableau the layer *is* `hAllRow`: swap the `x` and `z` columns, XOR the `Y` count into the sign | `act_hLayer` |
+| The transform of a stabilizer state is a stabilizer state, with the swapped tableau | `Tracks.fourier`, `Valid.fourier` |
+| A stabilizer with no `z` bits kills every Fourier amplitude off the hyperplane its `x` column names | `Tracks.fourier_support` |
+| The transform of `\|0…0⟩` is flat | `fourier_ket0` |
+
+So this transform asks for no machinery of its own. In the packed layout the layer is a relabeling of the column
+words, not a kernel, and `Tracks.fourier_support` locates the weight from `2n` rows without touching a state vector.
+Bernstein--Vazirani and Simon's problem over `(ZMod 2)^n` are circuits of these gates whenever their oracle is linear.
+
+**The other Fourier transform is not here and cannot be.** `QFT` over `ZMod 2` is `H`; over `ZMod 4` it already falls
+off the quarter-turn lattice (`qft4_not_clifford`). The proof is the kind `t_not_pauli` uses: if some Pauli `Q` had
+`F · Z₀ = Q · F`, then reading three entries forces `Q`'s `x` bits to vanish and its sign to be both `+1` and `−1`.
+Conjugating `Z` by `F` is `((1+i)/2)·X₄ + ((1−i)/2)·X₄⁻¹`, eight nonzero entries where a two-qubit Pauli string has
+four. This is not a gap in the design: a tableau-native extraction of `ZMod (2^n)` modes would put Shor's algorithm
+inside the cost model below, against Gottesman--Knill. The cost of that transform shows up as `T` count and
+stabilizer rank, which is the open question under [`T` and the quarter-turn lattice](#open-questions), not as a
+second machine beside this one.
+
 ## What the rules cost
 
 `Cost.lean` counts elementary bit operations in a ticked monad (`Counted`), whose primitives are `andB`, `xorB`
@@ -254,8 +284,8 @@ nothing — while every XOR and AND is counted.
 Beyond the list: `CZ` is `CNOT` between two `H` on the target, on rows and as matrices (`H_CNOT_H`, `hMat_cnot_hMat`,
 `matC_H_CNOT_H`), the `2n` rows are a basis (`Valid.spans`), the deterministic scratch row really is `± Z_a`
 (`scratch_eq`), a repeated measurement agrees with itself (`measure_twice`), a Bell pair's outcomes agree (`bell`),
-the outcomes are right about the state (`Tracks.deterministic`, `Tracks.random`, `random_equal`), and the costs
-and depths above.
+the outcomes are right about the state (`Tracks.deterministic`, `Tracks.random`, `random_equal`), the Fourier
+transform above, and the costs and depths above.
 
 ## Changes from the handoff
 
@@ -278,6 +308,9 @@ and depths above.
   definition; nothing stops a compound expression being written as an argument, and no theorem forbids it.
 * Any lower bound. `t_not_pauli` says `T` has no rule *in this representation*; it is not a statement about
   classical simulation in general, and nothing here says any problem needs more than polynomial time.
+  `qft4_not_clifford` is the same kind of statement: no row rule in this representation. It is proved in the
+  form `U · P = Q · U` that a row rule takes, and `qft4` is not proved unitary — nothing rests on that, since
+  no `Q` exists for any scaling of the matrix.
 * That a trajectory exists from every start. `energy_flow` is about any trajectory there is (`Flows`).
 * That the dynamics finds a ground state, pinned or not.
 
@@ -288,6 +321,12 @@ and depths above.
 * **`T` and the quarter-turn lattice.** `T` falls off the lattice (`t_not_pauli`). What does the architecture do with
   a phase between lattice points? Cost grows with the `T` count rather than stopping: the stabilizer rank of `t`
   magic states is about `2^(0.23t)` (Bravyi–Gosset), polynomial in `n`. Even that exponential is conjectured.
+* **The `ZMod (2^n)` QFT, if it is ever wanted.** It needs no new kernel either: `T` by magic-state injection is
+  prepare, `CNOT`, measure, conditional `S`, and an adaptive conditional Clifford correction is already proved
+  end to end (`born_eq_machine`). Coppersmith truncation leaves the bulk of the rotation ladder at `CZ` and `S`,
+  which are Clifford, so the non-Clifford count is `O(n log n)` rather than `O(n²)`. What is open is the budget,
+  not the code. The qudit picture, where `QFT_d` *is* Clifford for the `ZMod d` Weyl–Heisenberg group, only moves
+  the hardness: those qudit Paulis are not qubit Paulis, and controlled multiplication is not Clifford there either.
 * **The role of the Kuramoto dynamics.** Only past Clifford, or also as a hardware realization of the Clifford layer?
   With `ω = 0` every bit string is stationary, so fixed links hold a bit string but do not compute with it
   (`field_ofBits`).
@@ -310,6 +349,9 @@ and depths above.
   (`hMat_cnot_hMat`), and as unitaries (`matC_H_CNOT_H`).
 * **2026-12-15.** The tableau proved against the full state vector (`Hilbert.lean`): the same distribution for every
   adaptive circuit, and the same final state up to a scalar. That a tableau determines its state is no longer open.
+* **2026-12-15.** The Fourier transform placed (`Fourier.lean`): over `(ZMod 2)^n` it is the `H` layer, on the tableau
+  the `x`/`z` swap, it carries stabilizer states to stabilizer states, and the modes are read off the rows. Over
+  `ZMod 4` the QFT has no row rule, so the boundary is proved rather than assumed.
 
 ## Sources
 
