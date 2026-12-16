@@ -28,12 +28,20 @@ the state, with a fair coin in the random case; `CZ` as an Ising coupling; and t
 every list of outcomes the same probability as the tableau with fair coins, for every circuit of these gates and
 measurements from `|0…0⟩`, adaptive ones included. The final tableau fixes the final vector up to a scalar.
 
+**Proved without leaving the integers**: that simulator needs neither `ℝ` nor division. The amplitudes stay Gaussian
+integers, a gate multiplies by its exact matrix, and the whole scale of a run is one natural number beside the vector,
+so the complex amplitudes are recovered from integer data and one `√escale`. Born's rule is then a pair of natural
+numbers that is never reduced, and the real probability is its first coordinate over its second. The ratio is applied
+once, at the end, and lands in `ℝ`; `born` is `noncomputable`, the integral version is not.
+
 **Proved about the Fourier transform**: over `(ZMod 2)ⁿ` it is already in the gate set. The product of the `n`
 unitaries `H a` is the matrix `(−1)^(c·b)/√2ⁿ`; on the tableau the layer is the swap of the `x` and `z` columns with
 the `Y` count XORed into the sign, so the transform of a stabilizer state is a stabilizer state and its modes are
 read off the tableau: a stabilizer with no `z` bits kills every Fourier amplitude off the hyperplane its `x` column
 names, with no state vector consulted. The other Fourier transform cannot follow: over `ZMod 4` the QFT already has
-no row rule, by the same kind of argument that puts `T` off the quarter-turn lattice.
+no row rule, by the same kind of argument that puts `T` off the quarter-turn lattice. Every entry of the transform has
+the same modulus, so the `Z` and Fourier bases are mutually unbiased and lengths are kept; and the whole layer costs
+`2n` bit operations a row, all of it one parity, since the swap of the columns is rewiring.
 
 **Proved about eigenvalues**: a gate keeps the spectrum of a Hamiltonian, and a qubit that no term flips can be removed, the
 spectrum being that of the two smaller Hamiltonians together. Some eigenvalue always lies within the residual of a trial
@@ -75,8 +83,9 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `Matrices.lean` | Pauli strings and gates as matrices over `ℤ[i]`, the rules checked against them, and the unitaries over `ℂ` |
 | `States.lean` | what a tableau says about a state; gates and measurements are right about it; the random outcome is fair |
 | `Hilbert.lean` | the naive `2ⁿ`-amplitude simulator and the tableau: the same distribution for every adaptive circuit, counted on the runs of `run` and `runW`, and the same final state up to a scalar |
+| `Integral.lean` | the same simulator over `ℤ[i]`: the scale of a run as one natural number, and Born's rule as an unreduced pair of naturals whose ratio is the probability |
 | `Phases.lean` | `CZ` as an Ising coupling; the link phase; `T` leaves the quarter-turn lattice |
-| `Fourier.lean` | the Walsh–Hadamard transform: the `H` layer is it, on rows it is the `x`/`z` swap, it carries stabilizer states to stabilizer states, and the modes are read off the tableau; the `ZMod 4` QFT has no row rule |
+| `Fourier.lean` | the Walsh–Hadamard transform: the `H` layer is it, on rows it is the `x`/`z` swap, it carries stabilizer states to stabilizer states, and the modes are read off the tableau; the two bases are mutually unbiased and lengths are kept; the layer costs `2n` a row; the `ZMod 4` QFT has no row rule |
 | `Spectrum.lean` | Hamiltonians as lists of rows with coefficients: gates and tapering keep the characteristic polynomial; the residual as an error bar |
 | `Hydrogen.lean` | H₂ in a minimal basis: eight one-qubit blocks, the sixteen levels, the ground state at 1.4 and 5 bohr and the triplet just above it at 5 |
 | `Certificate.lean` | lowest levels by certificate: `H − λ = GᵀG + E` in whole numbers, sound by Gershgorin; a lift for the second level; a trial vector for the upper bound |

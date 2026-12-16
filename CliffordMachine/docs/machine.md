@@ -23,6 +23,7 @@ Last change 2026-12-15.
 | 3h | The Fourier transform is the `H` layer; the `ZMod 4` QFT is not (added here) | **done** | `Fourier.lean` |
 | 3i | Spectra of Hamiltonians: tapering, an error bar, and H₂ solved (added here) | **done** | `Spectrum.lean`, `Hydrogen.lean` |
 | 3j | The lowest two levels of H₄, by certificate (added here) | **done** | `Certificate.lean`, `H4Near.lean`, `H4Far.lean` |
+| 3k | The same simulator over `ℤ[i]`, with the scale and the ratio deferred (added here) | **done** | `Integral.lean` |
 | 4 | SupirVast kernels for `H`, `S`, `CZ`, `X`, `Z` | not started | |
 | 5 | SupirVast `measureZ`, with the row-major or transpose decision | not started | |
 | 6 | Validation against Stim on random circuits | not started | |
@@ -206,6 +207,37 @@ The scalar is the length and the global phase, which no measurement sees (`born_
 gates and `Z` measurements only: `T` has no row rule, and an input vector that is not a stabilizer state has no tableau.
 It also gives milestone 6 its exact target: validation on random circuits tests the compiled kernels, not the algorithm.
 
+### Without leaving the integers
+
+`Hilbert.lean` is stated over `ℂ` and divides at every measurement, but neither is needed. `Matrices.lean` already keeps
+a gate as an exact matrix over `ℤ[i]` with its squared scale beside it (`Gate.mat`, `Gate.scale`), the factor `1/√2`
+entering only in `Gate.matC`. `Integral.lean` does the same for the state and for the probability.
+
+| statement | Lean |
+|---|---|
+| The amplitudes are Gaussian integers; a gate multiplies by `Gate.mat` | `IState`, `toState_mulVec` |
+| The squared length is a natural number, `re² + im²` summed, with no square root | `inorm`, `ilen2`, `ilen2_toState` |
+| The ℂ simulator's vector is the integral vector over `√escale`, one natural number for the whole run | `collapsed_eq` |
+| Born's rule is a pair of naturals, never reduced; the probability is the first over the second | `iborn`, `born_toState` |
+| From `\|0…0⟩`, and so for the tableau machine too | `born_eq_iborn`, `machine_eq_iborn` |
+
+So the content of `Hilbert.lean` is a reading of integer data. The quotients it applies — the scale `1/√2` per `H`, and
+the division of one length by another — are both deferrable to the last step, and the pair `(1, 2)` is as good an
+answer as `1/2`. `born` is `noncomputable`; `iborn` is not, and the file evaluates a Bell pair to show it: the
+agreeing outcomes come out `(1, 2)` and the disagreeing ones `(0, 2)`, the denominator recording the measurement
+that was random whether or not the numerator vanished.
+
+This changes no boundary. It is tempting to read `t_not_pauli` as a failure of normalization, since the offending
+object is `(X + Y)/√2`; it is not. With the scale deferred that is the integral matrix `X + Y` with scale `2`, an
+ordinary value here. What has no row rule is a *sum of two* Pauli strings, which is a statement about rank and not
+about scale — and `qft4_not_clifford` is already proved in the form that admits any scaling of the matrix. The
+projective quotient the tableau imposes costs two numbers to undo, and undoing it buys nothing past Clifford.
+
+What is deliberately not imported is the other flavour of unquotienting. A `+` that counts exact cancellations is
+non-associative by design, and `Reduction.eval_eq_of_perm` — order-free reduction, theorem 12 — is what licenses the
+parallel tree and so `scratch_log_depth`. In this machine order-freedom is the parallelism, so a residual that
+breaks it would cost the one complexity result the architecture leans on.
+
 ## The Fourier transform
 
 Over the group `(ZMod 2)^n` the Fourier transform is the Walsh--Hadamard transform, and the machine already has it.
@@ -221,9 +253,17 @@ layer does to a row.
 | The transform of a stabilizer state is a stabilizer state, with the swapped tableau | `Tracks.fourier`, `Valid.fourier` |
 | A stabilizer with no `z` bits kills every Fourier amplitude off the hyperplane its `x` column names | `Tracks.fourier_support` |
 | The transform of `\|0…0⟩` is flat | `fourier_ket0` |
+| Every entry has modulus `2^(−n/2)`: the `Z` and Fourier bases are mutually unbiased | `fourier_abs`, `fourier_normSq` |
+| The transform keeps lengths, which is Parseval here | `len2_fourier` |
+| The whole layer on one row is `2n` bit operations, all of it one parity | `hAllProg_val`, `hAllProg_cost` |
+| On the tableau that is `4n²` operations and `2n` deep, one processor per row | `hAllProg_tableau_cost`, `hAllProg_depth` |
 
 So this transform asks for no machinery of its own. In the packed layout the layer is a relabeling of the column
 words, not a kernel, and `Tracks.fourier_support` locates the weight from `2n` rows without touching a state vector.
+The cost line is worth reading carefully: `hAllProg` charges nothing for the swap, because rewiring is free in this
+model, so all `2n` operations a row are the `Y` mask and its parity. The `n` gates taken one at a time would cost
+`14n` a row. The depth `2n` is that parity, counted along a row; with a processor per qubit as well the `AND`s are
+one step and the parity a tree of depth `⌈log₂ n⌉`, but this model has no such measure and nothing here proves it.
 Bernstein--Vazirani and Simon's problem over `(ZMod 2)^n` are circuits of these gates whenever their oracle is linear.
 
 **The other Fourier transform is not here and cannot be.** `QFT` over `ZMod 2` is `H`; over `ZMod 4` it already falls
@@ -359,6 +399,9 @@ transform above, and the costs and depths above.
   `qft4_not_clifford` is the same kind of statement: no row rule in this representation. It is proved in the
   form `U · P = Q · U` that a row rule takes, and `qft4` is not proved unitary — nothing rests on that, since
   no `Q` exists for any scaling of the matrix.
+* The Bell-pair numbers in `Integral.lean`. They are evaluated, not proved: `#eval` prints them, and `decide` will not
+  close them, the kernel refusing to reduce a sum over `Fin n → ZMod 2`. Everything stated as a theorem there is about
+  every circuit, so nothing rests on those four lines.
 * That a trajectory exists from every start. `energy_flow` is about any trajectory there is (`Flows`).
 * That the dynamics finds a ground state, pinned or not.
 * That the strings in `Hydrogen.lean` and the `H4` files are the molecules: the integrals and the Jordan–Wigner map are not formalized.
@@ -406,9 +449,15 @@ transform above, and the costs and depths above.
 * **2026-12-15.** The Fourier transform placed (`Fourier.lean`): over `(ZMod 2)^n` it is the `H` layer, on the tableau
   the `x`/`z` swap, it carries stabilizer states to stabilizer states, and the modes are read off the rows. Over
   `ZMod 4` the QFT has no row rule, so the boundary is proved rather than assumed.
+* **2026-12-15.** The Fourier transform costed and its complementarity proved: every entry has the same modulus, so
+  the two bases are mutually unbiased, lengths are kept, and the layer is `2n` bit operations a row, all of it the
+  parity of the `Y` mask (`hAllProg`).
 * **2026-12-15.** Eigenvalues (`Spectrum.lean`, `Hydrogen.lean`): gates and tapering keep the spectrum, a residual gives an
   error bar, and H₂ in a minimal basis is solved, all sixteen levels in closed form.
 * **2026-12-15.** H₄ certified at two spacings (`Certificate.lean`): the ground level to a microhartree, and the gap above it.
+* **2026-12-15.** The simulator made integral (`Integral.lean`): amplitudes in `ℤ[i]`, the scale of a run as one
+  natural number, and Born's rule as an unreduced pair of naturals. The two quotients `Hilbert.lean` applies are both
+  deferrable to the last step; the one that stops `T` is not a quotient at all.
 
 ## Sources
 
