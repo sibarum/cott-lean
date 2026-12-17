@@ -30,6 +30,9 @@ interpretation of quantum mechanics is right.
   environment carries off a record of one half along one direction, of fullness `sin t`, the largest `S²` left in a plane
   through that direction is `8 − 4 sin² t`. It passes the local `4` until the record is complete
   (`recorded_no_threshold`). Noise in every direction at once does have a threshold (`noise_threshold`).
+* **What the bond loses, the record gains** (`budget_split`, `budget_le`, `budget_reach`): the same test between one half
+  and the record gives at most `S² = 4 sin² t`, so the two shares never pass `8` together and can always reach it. The
+  record knows the far half as well as the near one (`record_corr_far`).
 * **No-signaling does not pick out the cosine** (`no_signal_left`, `no_signal_right`): with fair outcomes on each side every correlation
   is no-signaling, and one such box reaches `S = 4` (`box_nonneg`, `box_chsh`).
 * **Zero interval does not compose** (`back_to_back`, `null_bridge`): two detections, each at zero interval from the
@@ -474,6 +477,78 @@ theorem noise_threshold (v : ℝ) : (∃ a a' b b', 4 < (v * recordedS 0 a a' b 
     nlinarith [mul_le_mul_of_nonneg_left this (sq_nonneg v)]
   · intro h
     exact ⟨_, _, _, _, by rw [mul_pow, recorded_chsh_reach, sin_zero]; linarith⟩
+
+/-! ## What the bond loses, the record gains
+
+The same test, run between a half and the record instead of between the two halves. -/
+
+/-- The mean of an observable of the left half and one of the record, the right half left alone. -/
+noncomputable def recordMean (t : ℝ) (A C : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
+  recorded t ⬝ᵥ (((A ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)) ⊗ₖ C) *ᵥ recorded t) / (recorded t ⬝ᵥ recorded t)
+
+/-- The mean of an observable of the right half and one of the record, the left half left alone. -/
+noncomputable def recordMeanFar (t : ℝ) (B C : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
+  recorded t ⬝ᵥ ((((1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ B) ⊗ₖ C) *ᵥ recorded t) / (recorded t ⬝ᵥ recorded t)
+
+/-- **The record knows the half along one direction only**, with strength `sin t`. -/
+theorem record_corr (t a c : ℝ) : recordMean t (spin a) (spin c) = sin t * (cos a * sin (t - c)) := by
+  rw [recordMean, recorded_len]
+  simp [recorded, singlet, mark, spin, dotProduct, mulVec, Fintype.sum_prod_type, Matrix.one_apply, sin_sub]
+  linear_combination (-(cos a * cos c) / 2) * sin_sq_add_cos_sq t
+
+/-- **The record knows the far half just as well**, with the sign flipped, though it never met it. -/
+theorem record_corr_far (t b c : ℝ) : recordMeanFar t (spin b) (spin c) = -recordMean t (spin b) (spin c) := by
+  rw [record_corr, recordMeanFar, recorded_len]
+  simp [recorded, singlet, mark, spin, dotProduct, mulVec, Fintype.sum_prod_type, Matrix.one_apply, sin_sub]
+  linear_combination ((cos b * cos c) / 2) * sin_sq_add_cos_sq t
+
+/-- The CHSH sum between the left half and the record. -/
+noncomputable def recordS (t a a' c c' : ℝ) : ℝ :=
+  recordMean t (spin a) (spin c) + recordMean t (spin a) (spin c')
+    + recordMean t (spin a') (spin c) - recordMean t (spin a') (spin c')
+
+/-- **The record's share is at most `S² = 4 sin² t`**, so it never passes the local `4`. -/
+theorem record_chsh_le (t a a' c c' : ℝ) : recordS t a a' c c' ^ 2 ≤ 4 * sin t ^ 2 := by
+  have key : ∀ x y u v : ℝ, |x| ≤ 1 → |y| ≤ 1 → |u| ≤ 1 → |v| ≤ 1 → (x * (u + v) + y * (u - v)) ^ 2 ≤ 4 := by
+    intro x y u v hx hy hu hv
+    have h1 : |x * (u + v)| ≤ |u + v| := by rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) hx
+    have h2 : |y * (u - v)| ≤ |u - v| := by rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) hy
+    have h3 : |u + v| + |u - v| ≤ 2 := by
+      rw [abs_le] at hu hv
+      rcases abs_cases (u + v) with h | h <;> rcases abs_cases (u - v) with h' | h' <;> linarith
+    have h4 : |x * (u + v) + y * (u - v)| ≤ 2 := (abs_add_le _ _).trans (by linarith)
+    nlinarith [abs_le.1 h4]
+  have h := key (cos a) (cos a') (sin (t - c)) (sin (t - c')) (abs_cos_le_one _) (abs_cos_le_one _)
+    (abs_sin_le_one _) (abs_sin_le_one _)
+  calc _ = sin t ^ 2 * (cos a * (sin (t - c) + sin (t - c')) + cos a' * (sin (t - c) - sin (t - c'))) ^ 2 := by
+        simp only [recordS, record_corr]; ring
+    _ ≤ sin t ^ 2 * 4 := mul_le_mul_of_nonneg_left h (sq_nonneg _)
+    _ = _ := by ring
+
+/-- And that much is reached, with the same two settings of the left half as in `recorded_chsh_reach`. -/
+theorem record_chsh_reach (t : ℝ) : recordS t 0 (π / 2) (t - π / 2) (t - π / 2) ^ 2 = 4 * sin t ^ 2 := by
+  simp only [recordS, record_corr, cos_zero, cos_pi_div_two, sub_sub_cancel, sin_pi_div_two]
+  ring
+
+/-- **The budget**: what the two halves show together and what one half shows with the record never pass `8` in all,
+whatever the settings, the left half's included. -/
+theorem budget_le (t a a' b b' d d' c c' : ℝ) : recordedS t a a' b b' ^ 2 + recordS t d d' c c' ^ 2 ≤ 8 := by
+  linarith [recorded_chsh_le t a a' b b', record_chsh_le t d d' c c']
+
+/-- **It is always spent in full**: for a record of any fullness, one pair of settings of the left half gives exactly
+`8`. -/
+theorem budget_reach (t : ℝ) : ∃ a a' b b' c c', recordedS t a a' b b' ^ 2 + recordS t a a' c c' ^ 2 = 8 :=
+  ⟨0, π / 2, arctan (cos t), -arctan (cos t), t - π / 2, t - π / 2, by
+    rw [recorded_chsh_reach, record_chsh_reach]; ring⟩
+
+/-- **What the bond loses, the record gains**: the largest `S²` left between the halves and the largest `S²` between a
+half and the record are `8 − 4 sin² t` and `4 sin² t`. -/
+theorem budget_split (t : ℝ) :
+    IsGreatest {s | ∃ a a' b b', s = recordedS t a a' b b' ^ 2} (8 - 4 * sin t ^ 2) ∧
+      IsGreatest {s | ∃ a a' c c', s = recordS t a a' c c' ^ 2} (4 * sin t ^ 2) := by
+  refine ⟨⟨⟨_, _, _, _, (recorded_chsh_reach t).symm⟩, ?_⟩, ⟨⟨_, _, _, _, (record_chsh_reach t).symm⟩, ?_⟩⟩
+  · rintro _ ⟨a, a', b, b', rfl⟩; exact recorded_chsh_le t a a' b b'
+  · rintro _ ⟨a, a', c, c', rfl⟩; exact record_chsh_le t a a' c c'
 
 /-! ## Zero interval -/
 

@@ -60,6 +60,7 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 
 ### 3.6 Monogamy
 - If two particles are maximally entangled with each other, neither can be entangled with a third, and weaker entanglement is shared out under a fixed limit (Coffman, Kundu, Wootters 2000).
+- The Bell test has a limit of the same kind: for three spins, S² for one pair plus S² for another pair sharing a spin is at most 8 (Toner and Verstraete 2006). One case is proved here: the singlet and a record of one half (`budget_le`).
 - A hidden bonus has no such limit, because it could be copied to any number of partners. This is why the bond belongs to the pair and isn't information each side carries a copy of.
 
 ### 3.7 Gravity along the path
@@ -121,6 +122,8 @@ The answers to 1, 2, 4 and 5 are my interpretation. The mathematics behind 1, 3 
 
 4. **What strikes a hole?** *How big does a disturbance have to be to count as a measurement?* There is no threshold. A measurement is the same thing as any other disturbance, only more complete: something interacts with one half and carries off a record of it, and the bond weakens as the record gets fuller. One atom absorbing the photon and a permanent record in a lab differ in degree, not in kind.
    - The mathematics agrees for a record of one half along one direction. If D is how full the record is, from 0 (none) to 1 (complete), the strongest violation left is S² = 8 - 4D² (`recorded_chsh_le`, `recorded_chsh_reach`; D is `sin t` there, and the settings lie in a plane through the recorded direction). So S falls smoothly from 2√2 to 2, and the local bound is still broken until the record is complete (`recorded_no_threshold`).
+   - What the bond loses, the record gains. The same test between one half and the record reaches at most S² = 4D², so the two shares add up to 8 - 4D² + 4D² = 8, however full the record is (`budget_split`, `budget_reach`).
+   - What the record gains is a weaker kind of correlation. Its share never passes the local 4, and it knows both halves equally well although it met only one (`record_corr_far`). A bond at full strength has room for one partner; what the record holds can be shared.
    - It doesn't hold for every disturbance. Noise that weakens the correlation equally in every direction stops the violation before the correlation is gone, once less than 1/√2 of it is left (`noise_threshold`).
    - This shows that the bond weakens without a threshold. It doesn't settle when, or whether, one result becomes the only one (question 6).
 5. **Objective-collapse models.** *Does my model take a position?* Yes, it follows from 4. If disturbance is the only thing that weakens the bond, no extra process breaks it at large masses, so my model disagrees with GRW and Penrose-type models. Experiments can test this.
@@ -161,6 +164,7 @@ The answers to 1, 2, 4 and 5 are my interpretation. The mathematics behind 1, 3 
 - J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, *Phys. Rev. Lett.* 23, 880 (1969). (CHSH)
 - O. Costa de Beauregard, "Méchanique quantique," *C. R. Acad. Sci.* 236, 1632 (1953). (Zigzag)
 - V. Coffman, J. Kundu, W. K. Wootters, "Distributed entanglement," *Phys. Rev. A* 61, 052306 (2000). (Monogamy)
+- B. Toner, F. Verstraete, "Monogamy of Bell correlations and Tsirelson's bound," arXiv:quant-ph/0611001 (2006).
 - J. G. Cramer, "The transactional interpretation of quantum mechanics," *Rev. Mod. Phys.* 58, 647 (1986).
 - C. Rovelli, "Relational quantum mechanics," *Int. J. Theor. Phys.* 35, 1637 (1996).
 - B. Hensen et al., *Nature* 526, 682 (2015). (Delft)

@@ -15,7 +15,7 @@ violation, what do the paths of the two halves do to it, and how does it fade wh
 
 ## Status
 
-Last change 2026-12-16. Everything in this section is proved in `Bell.lean`. It is standard quantum mechanics for
+Last change 2026-12-17. Everything in this section is proved in `Bell.lean`. It is standard quantum mechanics for
 spin-1/2, with settings in one plane, and favors no interpretation.
 
 `S` is the CHSH combination of four correlations, `E(a, b) + E(a, b') + E(a', b) − E(a', b')`. Local models keep
@@ -54,6 +54,12 @@ joint record does (`carried_flat_iff`).
 * **No threshold.** If the surroundings carry off a record of one half along one direction, of fullness `D` from `0` to
   `1` (`sin t` in the proofs), the largest `S²` left is `8 − 4D²`, and it is reached (`recorded_chsh_le`,
   `recorded_chsh_reach`). The local bound can be broken until the record is complete (`recorded_no_threshold`).
+* **What the bond loses, the record gains.** Run the same test between one half and the record instead of between the two
+  halves, and the largest `S²` is `4D²` (`record_chsh_le`, `record_chsh_reach`, `budget_split`). The two shares never add
+  up to more than `8`, whatever the settings (`budget_le`), and for a record of any fullness one pair of settings of the
+  shared half gives exactly `8` (`budget_reach`). The record's share never passes the local `4`, so it breaks no local
+  bound.
+* **The record knows both halves equally well**, though it met only one (`record_corr_far`).
 * **Noise in every direction at once does have one.** The violation is possible only while more than `1/√2` of the
   correlation is left (`noise_threshold`).
 
@@ -74,6 +80,8 @@ sides.
 * The turns `g` and `h` are given, in the plane of the settings. **Open:** getting them from a metric, and turns out of
   that plane.
 * The record is along one direction, with the settings in a plane through it. **Open:** settings out of that plane.
+* The budget of `8` is proved for the singlet with such a record. **Open:** the same limit for every state of three
+  spins (Toner and Verstraete 2006).
 * Polarization, where the angles double, is described in the note but not formalized.
 * Whether the other outcomes also occur is a question of interpretation, left open in the note.
 
@@ -88,7 +96,7 @@ them.
 
 | file | contents |
 |---|---|
-| `Bell.lean` | `cosine_of_linear`, `line_not_linear`; `chsh_sq`, `chsh_sq_of_commute`; `joint`, `no_signal_right`, `no_signal_left`, `box_nonneg`, `box_chsh`; the singlet, `singlet_corr`, `singlet_joint`, `singlet_chsh`; `bond`, `bond_flip`, `mean_path`, `half_left`, `half_right`; `turn`, `turn_sq`, `spin_mul`, `spin_comm`, `singlet_chsh_sq`, `singlet_chsh_sq_le`; `carry`, `carry_spin`, `carry_add`, `carry_path`, `carried`, `carried_eq`, `carried_same`, `carried_len`, `carried_corr`, `carried_realign`, `carried_left`, `carried_right`, `carried_flat_iff`; `mark`, `mark_le`, `mark_reach`, `recorded`, `recordedMean`, `recorded_len`, `recorded_corr`, `recordedS`, `recorded_chsh_le`, `recorded_chsh_reach`, `recorded_no_threshold`, `noise_threshold`; `back_to_back`, `null_bridge`, `pinch_total` |
+| `Bell.lean` | `cosine_of_linear`, `line_not_linear`; `chsh_sq`, `chsh_sq_of_commute`; `joint`, `no_signal_right`, `no_signal_left`, `box_nonneg`, `box_chsh`; the singlet, `singlet_corr`, `singlet_joint`, `singlet_chsh`; `bond`, `bond_flip`, `mean_path`, `half_left`, `half_right`; `turn`, `turn_sq`, `spin_mul`, `spin_comm`, `singlet_chsh_sq`, `singlet_chsh_sq_le`; `carry`, `carry_spin`, `carry_add`, `carry_path`, `carried`, `carried_eq`, `carried_same`, `carried_len`, `carried_corr`, `carried_realign`, `carried_left`, `carried_right`, `carried_flat_iff`; `mark`, `mark_le`, `mark_reach`, `recorded`, `recordedMean`, `recorded_len`, `recorded_corr`, `recordedS`, `recorded_chsh_le`, `recorded_chsh_reach`, `recorded_no_threshold`, `noise_threshold`; `recordMean`, `recordMeanFar`, `record_corr`, `record_corr_far`, `recordS`, `record_chsh_le`, `record_chsh_reach`, `budget_le`, `budget_reach`, `budget_split`; `back_to_back`, `null_bridge`, `pinch_total` |
 | `docs/bell-correlations.md` | a working note, interpretation rather than results: Bell correlations as a probability bond, a property of the whole setup, mapped onto standard terms, with the experiments, the neighbouring interpretations and the open questions |
 
 ## Building
