@@ -1,7 +1,7 @@
 name = "CottLean"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["CottLean", "AlgebraicPhysics", "CliffordMachine", "BellCorrelations"]
+defaultTargets = ["CottLean", "AlgebraicPhysics", "CliffordMachine", "BellCorrelations", "FlatGravity"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -30,3 +30,7 @@ name = "CliffordMachine"
 # An experiment: see BellCorrelations/README.md and docs/experiments.md.
 [[lean_lib]]
 name = "BellCorrelations"
+
+# An experiment: see FlatGravity/README.md and docs/experiments.md.
+[[lean_lib]]
+name = "FlatGravity"

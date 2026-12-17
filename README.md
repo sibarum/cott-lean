@@ -58,9 +58,25 @@ and the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md). The experime
 [`BellCorrelations`](BellCorrelations/README.md) keeps its results apart from its interpretation, which is in a
 [working note](BellCorrelations/docs/bell-correlations.md). The experiment [`CliffordMachine`](CliffordMachine/README.md) has its
 [living design document](CliffordMachine/docs/machine.md) and
-[Memory: tableau vs. state vector](CliffordMachine/docs/representation.md).
+[Memory: tableau vs. state vector](CliffordMachine/docs/representation.md). The experiment
+[`FlatGravity`](FlatGravity/README.md) has a [working note](FlatGravity/docs/flat-gravity.md) for its interpretation.
 
 ## Latest
+
+**Where the second half of light bending comes from** (`FlatGravity/Bending.lean`, 2026-12-17). Around a mass that does not
+spin, general relativity can be written with space exactly flat: free fall has a velocity `w` with `w² = 2M/r`, and
+neighbouring free-fall frames differ by a boost alone.
+
+- Slow clocks give a pull that bends light by `2M/b`, half of what is seen (`pull_grad`, `pull_total`).
+- The boosts along the ray add up to zero but do not commute, and a turn by the area `w` sweeps is left (`boost_comm`,
+  `boost_split`). It equals the pull at every point of the path (`swept_eq_pull`), so light bends by `4M/b`
+  (`bend_light`).
+- The two are equal only when `w² ∝ 1/r`, which is inverse-square gravity (`double_iff`).
+- At speed `v` the bending is `2M/b · (1 + 1/v²)`: everything gets the same turn, and only the pull depends on speed
+  (`bend_eq`).
+
+This is general relativity to leading order in `M`, in other coordinates, and predicts nothing new. The
+[FlatGravity README](FlatGravity/README.md) lists what is proved and what is assumed.
 
 **Bell correlations as a map carried along a path** (`BellCorrelations/Bell.lean`, 2026-12-17). The correlation of an
 entangled pair of spins is `−cos(a − b)`, which no local model gives (`no_local_cosine` in
@@ -297,6 +313,7 @@ the specification's settled choices, and without changing what the engine cites.
 | `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors, the Clifford relation and lattice gauge fields with an exact overlap index in 2D and 4D | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md) |
 | `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels, with the kernels beside it: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, its equality with the full state vector, the Walsh–Hadamard transform read off the tableau, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](CliffordMachine/README.md); [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md) |
 | `BellCorrelations` | the correlation of two entangled spins: what forces the cosine, what allows the violation, the singlet as a map carried along a path, paths that turn the halves, and how a record of one half weakens the violation with no threshold and gains exactly what the bond loses, and two bonds joined at a junction into one | [`BellCorrelations/README.md`](BellCorrelations/README.md); [working note](BellCorrelations/docs/bell-correlations.md) |
+| `FlatGravity` | gravity with space exactly flat, carried by slow clocks and boosts: where the second half of light bending comes from, why the two halves are equal, and the same turn round an orbit | [`FlatGravity/README.md`](FlatGravity/README.md); [working note](FlatGravity/docs/flat-gravity.md) |
 
 ## Building
 
