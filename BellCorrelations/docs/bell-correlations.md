@@ -71,6 +71,11 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 - The proofs take the turns g and h as given. Getting them from an actual gravitational field, including the turn caused by the particle's own motion, is the calculation of Terashima and Ueda (2004).
 - So the bond is not a force and not a kind of gravity. Gravity shapes the paths; the bond relates the spin directions at their ends.
 
+### 3.8 Entanglement swapping
+- Take two separate singlets and measure one half of each together. The two outer halves never met, yet each of the four possible outcomes leaves them fully entangled (`swapped_corr`, `swapped_chsh`).
+- The outcome says which correlation they have: -cos(a - b), cos(a - b), cos(a + b) or -cos(a + b). Someone told the outcome can change one setting to match and get the singlet's correlation back (`swapped_fix`).
+- Without the outcome, the outer halves look completely random together, not just one at a time (`swapped_unknown`). So the joint measurement can't be used to send a signal.
+
 ---
 
 ## 4. Key experiments
@@ -107,10 +112,10 @@ Bell correlations are **macro entanglement**: the correlation is a property of t
 
 ### Answered
 
-The answers to 1, 2, 4 and 5 are my interpretation. The mathematics behind 1, 3 and 4 is proved.
+The answers to 1, 2, 4 and 5 are my interpretation. The mathematics behind 1, 3 and 4 is proved, and so is the swapping in 2.
 
 1. **Timed segments.** *Bell violation survives when a photon is stored as a matter excitation (real proper time, microseconds or more). Does the pinch depend on zero interval?* No. A stored photon is an undisturbed bond, the same as one in flight. Zero interval couldn't be the reason in any case: any two events share an event at zero interval from both (`null_bridge`), so a link that held across every zero interval and composed would link everything to everything (`pinch_total`).
-2. **Matter experiments.** *In Delft and ETH each particle sits in its lab with nonzero proper time before measurement.* The same answer: the bond lasts until disturbed, whatever carries it. Delft adds something. Its two electrons never shared a source; they are linked by a joint measurement on their photons, and only when that measurement gives the right outcome. So a connected path isn't enough, and what happens at each junction is part of the bond.
+2. **Matter experiments.** *In Delft and ETH each particle sits in its lab with nonzero proper time before measurement.* The same answer: the bond lasts until disturbed, whatever carries it. Delft adds something. Its two electrons never shared a source; they are linked by a joint measurement on their photons. The path runs from one electron through both sources and the junction to the other, as the map ψ · J · ψ, where J is the junction's outcome (`swapped_eq`, `swapped_path`). In principle every outcome makes a full-strength bond, and the outcome says which one (`swapped_corr`). The 2015 Delft paper reports one of them, the singlet. A second run also used another, which its detectors could tell apart from the first, and found a violation with the two kinds combined (Hensen et al. 2016). Without knowing the outcome there is no correlation at all (`swapped_unknown_corr`). So a connected path isn't enough, and what happens at each junction is part of the bond.
 3. **Where the cosine comes from** (previously question 4). Treat the bond as a map ψ carried from one side, through the source, to the other:
    - Passing through the source flips the spin: ψᵀ · spin(a) · ψ = -spin(a) (`bond_flip`).
    - The correlation is half the trace of the closed path (`mean_path`), which is -cos(a - b) (`singlet_corr`).
@@ -168,6 +173,7 @@ The answers to 1, 2, 4 and 5 are my interpretation. The mathematics behind 1, 3 
 - J. G. Cramer, "The transactional interpretation of quantum mechanics," *Rev. Mod. Phys.* 58, 647 (1986).
 - C. Rovelli, "Relational quantum mechanics," *Int. J. Theor. Phys.* 35, 1637 (1996).
 - B. Hensen et al., *Nature* 526, 682 (2015). (Delft)
+- B. Hensen et al., second run of the Delft experiment, arXiv:1603.05705 (2016).
 - H. Terashima, M. Ueda, "Einstein-Podolsky-Rosen correlation in a gravitational field," *Phys. Rev. A* 69, 032113 (2004).
 - L. K. Shalm et al., *Phys. Rev. Lett.* 115, 250402 (2015). (NIST)
 - M. Giustina et al., *Phys. Rev. Lett.* 115, 250401 (2015). (Vienna)

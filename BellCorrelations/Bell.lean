@@ -33,6 +33,9 @@ interpretation of quantum mechanics is right.
 * **What the bond loses, the record gains** (`budget_split`, `budget_le`, `budget_reach`): the same test between one half
   and the record gives at most `S² = 4 sin² t`, so the two shares never pass `8` together and can always reach it. The
   record knows the far half as well as the near one (`record_corr_far`).
+* **Two bonds joined at a junction make one bond** (`swapped_path`, `swapped_corr`, `swapped_fix`, `swapped_chsh`): measure
+  one half of each of two singlets together, and every outcome leaves the two outer halves, which never met, with a bond at
+  full strength. Without the outcome they show nothing (`swapped_unknown`).
 * **No-signaling does not pick out the cosine** (`no_signal_left`, `no_signal_right`): with fair outcomes on each side every correlation
   is no-signaling, and one such box reaches `S = 4` (`box_nonneg`, `box_chsh`).
 * **Zero interval does not compose** (`back_to_back`, `null_bridge`): two detections, each at zero interval from the
@@ -549,6 +552,116 @@ theorem budget_split (t : ℝ) :
   refine ⟨⟨⟨_, _, _, _, (recorded_chsh_reach t).symm⟩, ?_⟩, ⟨⟨_, _, _, _, (record_chsh_reach t).symm⟩, ?_⟩⟩
   · rintro _ ⟨a, a', b, b', rfl⟩; exact recorded_chsh_le t a a' b b'
   · rintro _ ⟨a, a', c, c', rfl⟩; exact record_chsh_le t a a' c c'
+
+/-! ## Two bonds joined at a junction
+
+Two singlets, `1–2` and `3–4`. The inner halves `2` and `3` are measured together, and the outer halves `1` and `4` never
+meet. The junction has four outcomes, each a state of `2` and `3` written as a matrix. -/
+
+/-- Two separate singlets, indexed `((1, 2), (3, 4))`. -/
+def chain : (Fin 2 × Fin 2) × (Fin 2 × Fin 2) → ℝ := fun i => singlet i.1 * singlet i.2
+
+/-- The four outcomes of the junction, the Bell states: the singlet first, then the other three. -/
+def junction : Fin 4 → Matrix (Fin 2) (Fin 2) ℝ := ![bond, 1, !![1, 0; 0, -1], !![0, 1; 1, 0]]
+
+/-- **The four outcomes are a complete measurement**: perpendicular, each of squared length `2`. -/
+theorem junction_perp (m n : Fin 4) : ((junction m)ᵀ * junction n).trace = if m = n then 2 else 0 := by
+  fin_cases m <;> fin_cases n <;> simp [junction, bond, Matrix.trace_fin_two, Matrix.mul_apply] <;> norm_num
+
+/-- And nothing else can happen at the junction. -/
+theorem junction_complete (j k j' k' : Fin 2) :
+    ∑ n, junction n j k * junction n j' k' = if j = j' ∧ k = k' then 2 else 0 := by
+  fin_cases j <;> fin_cases k <;> fin_cases j' <;> fin_cases k' <;> simp [junction, bond, Fin.sum_univ_four] <;> norm_num
+
+/-- What the outcome `J` leaves of the outer halves `1` and `4`. -/
+def swapped (J : Matrix (Fin 2) (Fin 2) ℝ) : Fin 2 × Fin 2 → ℝ :=
+  fun i => ∑ j, ∑ k, J j k * chain ((i.1, j), (k, i.2))
+
+/-- The mean of an observable of the outer halves, given the outcome `J`. -/
+noncomputable def swappedMean (J : Matrix (Fin 2) (Fin 2) ℝ) (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ) : ℝ :=
+  swapped J ⬝ᵥ (M *ᵥ swapped J) / (swapped J ⬝ᵥ swapped J)
+
+/-- The chance of the outcome `J`. -/
+noncomputable def chance (J : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
+  swapped J ⬝ᵥ swapped J / ((Jᵀ * J).trace * (chain ⬝ᵥ chain))
+
+/-- **The path runs through both sources and the junction**: `bond · J · bond`, for any `J`. -/
+theorem swapped_eq (J : Matrix (Fin 2) (Fin 2) ℝ) (i : Fin 2 × Fin 2) : swapped J i = (bond * J * bond) i.1 i.2 := by
+  obtain ⟨i, l⟩ := i
+  fin_cases i <;> fin_cases l <;> simp [swapped, chain, singlet, bond, Matrix.mul_apply, vecMul, dotProduct]
+
+/-- **The mean is the trace of the closed path**, through both sources and the junction, over its value with nothing
+measured: `mean_path` for a longer path, and for any `J`. -/
+theorem swapped_path (J A B : Matrix (Fin 2) (Fin 2) ℝ) : swappedMean J (A ⊗ₖ B) =
+    ((bond * J * bond)ᵀ * A * (bond * J * bond) * Bᵀ).trace / (Jᵀ * J).trace := by
+  unfold swappedMean
+  congr 1
+  · simp only [dotProduct, mulVec, swapped_eq, Fintype.sum_prod_type, Fin.sum_univ_two, kroneckerMap_apply,
+      Matrix.trace_fin_two, Matrix.mul_apply, Matrix.transpose_apply]
+    ring
+  · simp [dotProduct, vecMul, swapped_eq, Fintype.sum_prod_type, bond, Matrix.trace_fin_two, Matrix.mul_apply]
+    ring
+
+theorem swapped_len (n : Fin 4) : swapped (junction n) ⬝ᵥ swapped (junction n) = 2 := by
+  fin_cases n <;> simp [dotProduct, swapped_eq, Fintype.sum_prod_type, junction, bond, Matrix.mul_apply] <;> norm_num
+
+theorem chain_len : chain ⬝ᵥ chain = 4 := by
+  simp [chain, singlet, dotProduct, Fintype.sum_prod_type]; norm_num
+
+/-- **The four outcomes are equally likely.** -/
+theorem chance_eq (n : Fin 4) : chance (junction n) = 1 / 4 := by
+  rw [chance, swapped_len, chain_len, junction_perp, if_pos rfl]; norm_num
+
+/-- **Each outcome leaves its own cosine** between two halves that never met. -/
+theorem swapped_corr (a b : ℝ) :
+    swappedMean (junction 0) (spin a ⊗ₖ spin b) = -cos (a - b) ∧
+      swappedMean (junction 1) (spin a ⊗ₖ spin b) = cos (a - b) ∧
+      swappedMean (junction 2) (spin a ⊗ₖ spin b) = cos (a + b) ∧
+      swappedMean (junction 3) (spin a ⊗ₖ spin b) = -cos (a + b) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [swapped_path, junction_perp, if_pos rfl] <;>
+    simp [junction, bond, spin, Matrix.trace_fin_two, Matrix.mul_apply, cos_sub, cos_add] <;> ring
+
+/-- How the right side's setting is changed once the outcome is known. -/
+noncomputable def fix : Fin 4 → ℝ → ℝ := ![fun b => b, fun b => b + π, fun b => π - b, fun b => -b]
+
+/-- **Told the outcome, one side can undo it**: with its setting changed by `fix`, the singlet's correlation is back. -/
+theorem swapped_fix (n : Fin 4) (a b : ℝ) :
+    swappedMean (junction n) (spin a ⊗ₖ spin (fix n b)) = mean (spin a ⊗ₖ spin b) := by
+  obtain ⟨h0, -, -, -⟩ := swapped_corr a (fix 0 b)
+  obtain ⟨-, h1, -, -⟩ := swapped_corr a (fix 1 b)
+  obtain ⟨-, -, h2, -⟩ := swapped_corr a (fix 2 b)
+  obtain ⟨-, -, -, h3⟩ := swapped_corr a (fix 3 b)
+  rw [singlet_corr]
+  fin_cases n
+  · exact h0
+  · refine h1.trans ?_
+    change cos (a - (b + π)) = _
+    rw [← sub_sub, cos_sub_pi]
+  · refine h2.trans ?_
+    change cos (a + (π - b)) = _
+    rw [show a + (π - b) = a - b + π by ring, cos_add_pi]
+  · refine h3.trans ?_
+    change -cos (a + -b) = _
+    rw [← sub_eq_add_neg]
+
+/-- **Every outcome leaves a bond at full strength**: each reaches `S = −2√2`. -/
+theorem swapped_chsh (n : Fin 4) : ∃ a a' b b',
+    swappedMean (junction n) (spin a ⊗ₖ spin b) + swappedMean (junction n) (spin a ⊗ₖ spin b')
+      + swappedMean (junction n) (spin a' ⊗ₖ spin b) - swappedMean (junction n) (spin a' ⊗ₖ spin b') = -(2 * √2) :=
+  ⟨0, π / 2, fix n (π / 4), fix n (-(π / 4)), by simp only [swapped_fix]; exact singlet_chsh⟩
+
+/-- **Without the outcome there is nothing**: averaged over the four outcomes, every observable of the outer halves has the
+mean it would have in a completely random pair. -/
+theorem swapped_unknown (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ) :
+    ∑ n, chance (junction n) * swappedMean (junction n) M = M.trace / 4 := by
+  simp only [chance_eq, swappedMean, swapped_len, Fin.sum_univ_four]
+  simp [dotProduct, mulVec, swapped_eq, Fintype.sum_prod_type, junction, bond, Matrix.trace, Matrix.mul_apply]
+  ring
+
+/-- So the two outer settings show no correlation at all until the junction's outcome is known. -/
+theorem swapped_unknown_corr (a b : ℝ) :
+    ∑ n, chance (junction n) * swappedMean (junction n) (spin a ⊗ₖ spin b) = 0 := by
+  rw [swapped_unknown, Matrix.trace_kronecker]; simp [spin, Matrix.trace_fin_two]
 
 /-! ## Zero interval -/
 

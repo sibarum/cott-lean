@@ -81,6 +81,9 @@ entangled pair of spins is `−cos(a − b)`, which no local model gives (`no_lo
   plane through the recorded direction. Noise in every direction at once does have a threshold (`noise_threshold`).
 - What the bond loses, the record gains: the largest `S²` between one half and the record is `4 sin² t`, so the two
   shares never pass `8` together and can always reach it (`budget_split`, `budget_le`, `budget_reach`).
+- Two bonds joined at a junction make one: measure one half of each of two singlets together, and every outcome leaves the
+  outer halves, which never met, with a full-strength bond. Without the outcome they show nothing (`swapped_path`,
+  `swapped_corr`, `swapped_chsh`, `swapped_unknown`).
 
 This is standard quantum mechanics, proved; the [BellCorrelations README](BellCorrelations/README.md) has every result,
 and the [working note](BellCorrelations/docs/bell-correlations.md) holds the interpretation, and marks it as such.
@@ -293,7 +296,7 @@ the specification's settled choices, and without changing what the engine cites.
 |---|---|---|
 | `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors, the Clifford relation and lattice gauge fields with an exact overlap index in 2D and 4D | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md) |
 | `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels, with the kernels beside it: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, its equality with the full state vector, the Walsh–Hadamard transform read off the tableau, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](CliffordMachine/README.md); [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md) |
-| `BellCorrelations` | the correlation of two entangled spins: what forces the cosine, what allows the violation, the singlet as a map carried along a path, paths that turn the halves, and how a record of one half weakens the violation with no threshold and gains exactly what the bond loses | [`BellCorrelations/README.md`](BellCorrelations/README.md); [working note](BellCorrelations/docs/bell-correlations.md) |
+| `BellCorrelations` | the correlation of two entangled spins: what forces the cosine, what allows the violation, the singlet as a map carried along a path, paths that turn the halves, and how a record of one half weakens the violation with no threshold and gains exactly what the bond loses, and two bonds joined at a junction into one | [`BellCorrelations/README.md`](BellCorrelations/README.md); [working note](BellCorrelations/docs/bell-correlations.md) |
 
 ## Building
 
