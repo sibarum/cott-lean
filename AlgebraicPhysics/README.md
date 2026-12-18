@@ -186,6 +186,21 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
 * **Input, not result:** the matter content, anomaly cancellation, and that the charge is exact on massive
   fermions.
 
+### Under space: ℤ[ζ₁₂] seen twice
+
+The working picture: a cellular automaton runs on the whole rank-4 lattice `ℤ[ζ₁₂]`, and physical space is its view
+through `ζ`, a dodecagonal quasicrystal cut from it by a window in the second view, through `ζ ↦ ζ⁵`.
+
+* **Proved (2026-12-17):** the second view (`Perp12.lean`). `σ₅ : ζ ↦ ζ⁵` is `a + b·ω ↦ a + b·ω²`, fixing the
+  Gaussian part; it is multiplicative and its own inverse. With `Axial12.lean`'s `σ₇ : ζ ↦ ζ⁷` it composes to complex
+  conjugation, so the axial charge reads one conjugation and space the other. The norm `N(x) = |x|²·|σ₅x|²` is a
+  multiplicative integer with `4·N = (2s − t − 2r)² + 3(t − 2r)²`, and `N(x) ≥ 1` for `x ≠ 0` (by descent, `√3`
+  irrational): no point is small in both views. `u = 2 + √3`, `√3 = ζ − ζ⁵`, is a unit that is no root of unity,
+  with `σ₅(u) = u⁻¹`; multiplying by it scales `|x|²` by `u²` and `|σ₅x|²` by `u⁻²` exactly, so it keeps a point in
+  the window and moves it far off: the candidate for a bond light makes.
+* **Open:** the window itself and the cut-and-project set, which need an order on `ℤ[√3]`; the automaton's rule;
+  showing the projection hides signalling, which vexelray-sim-quantum's `Audit` would test.
+
 ### Open
 
 * **Open:** leptons (charge −3) and the nonabelian and gravitational anomalies on
