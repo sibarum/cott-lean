@@ -17,8 +17,8 @@ quaternions (`CottLean/Nested/CliffordPairs.lean`, `CC.twistEquiv_twist`).
 
 ## Status
 
-Last change 2026-12-18. Everything below is proved in `Twisted.lean`, `Exact.lean`, `Orders.lean`, `Icosians.lean` and
-`IcosianRing.lean`.
+Last change 2026-12-18. Everything below is proved in `Twisted.lean`, `Exact.lean`, `Orders.lean`, `Icosians.lean`,
+`IcosianRing.lean` and `Charts.lean`.
 
 ### The family
 
@@ -161,6 +161,33 @@ icosians are:
   positive, so it is `φ²ᵏ`. With `ring_unit`, every unit of the ring is then `φᵏ` times one of the 120. That the
   ring is a maximal order is also established, not formalized.
 
+### The classical charts (`Charts.lean`)
+
+The pairs exclude only `0`. Each classical chart reads three numbers off a pair by a quotient that throws away a
+magnitude, and where that magnitude is `0` there is nothing to read. The rotation there is an ordinary one, and
+the pair holds it.
+
+* **The Rodrigues vector `g = v/w`.** In every member `c + N = 2w²` (`cosNum_add_nrm`), so its hole `w = 0` is
+  exactly the half turns (`hole_iff_half`). In Hamilton's integers `i` is one, with norm `1` (`hamilton_i_in_hole`).
+  Cross-multiplied, `|g|² = (N − c)/(c + N)` (`rodrigues_size`), which grows without bound near a half turn.
+  Along `1 + n·i`, `|g|² = n²` while `(c + N)/N = 2/(1 + n²)` (`rodrigues_approach`). Where `g` exists it fixes the
+  rotation up to scale (`rod_turn`).
+* **Composition leaves the chart.** The scalar part of a product is `w·w′ − v·v′` (`mul_w`), so a product falls in
+  the hole exactly when `g·g′ = 1` (`compose_hole_iff`). Two quarter turns `1 + i` compose to the half turn `2i`
+  (`compose_hole`).
+* **Euler angles `z`, `y`, `z`.** With `A = a + b·k`, `C = c + d·j` and `E = e + f·k`, the product is the pair
+  `P + Q·j` over `ℤ[k]`, with `P = c·(A·E)` and `Q = d·(A·Ē)` (`euler_eq`). The angles are read as arguments:
+  `arg P = (α + γ)/2`, `arg Q = (α − γ)/2`, and `β` from `|Q|/|P|`. The norm is the product of the three
+  (`nrm_euler`), so the rotation never degenerates.
+* **Gimbal lock.** Turn the first angle forward by `Z = s + t·k` and the third back by `Z`. The rotation is
+  unchanged, up to `|Z|²`, exactly when `d = 0`, the middle angle `0` (`gimbal_lock`). There `Q = 0` and
+  `α − γ` cannot be read (`lock_iff`). For example, `α = 90°` with `γ = 0` and `α = 0` with `γ = 90°` are both the
+  quarter turn `1 + k` (`gimbal_example`). Turning both the same way changes nothing exactly when `c = 0`, the
+  middle angle `180°`, where `P = 0` (`gimbal_lock_flip`, `flip_iff`).
+* Established, not formalized: every chart of three numbers has a singularity somewhere, because the rotations
+  form a compact 3-manifold, which is not an open subset of `ℝ³`. The pairs avoid it with a fourth number, the
+  kept scale.
+
 ### Open
 
 * **Are the definite members different, or Hamilton in other coordinates?** Over the reals every definite
@@ -179,8 +206,6 @@ icosians are:
   complete. Still open: the octahedral case over `ℤ[√2]`. The icosians are also where the golden ratio and the quasicrystal work meet orientation.
 * **Beyond the family.** Other four-dimensional products: non-associative ones, ones built by composing
   tessarine operations with `conjI` and `conjJ`, and ones where the turn is not a sandwich.
-* **The comparison with classical charts.** Euler angles and the Rodrigues vector `v/w` are quotients of
-  these pairs. The open task is to prove that each quotient adds its singularity: gimbal lock, and `w = 0`.
 * **Count and density.** How many turns of each member have scale `N ≤ n`, and how evenly they cover the
   orientations.
 
@@ -199,6 +224,7 @@ inverse is the conjugate and the scale `N(q)` is kept. The link to `CottLean`'s 
 | `Orders.lean` | the Hurwitz and Eisenstein maximal orders, doubled: their units listed, complete and closed under the product; when two units turn alike; 12 turns forming the tetrahedral group against 6 forming `D₃` |
 | `Icosians.lean` | `ℤ[φ]` as integer pairs; Hamilton's algebra over it; the 120 icosians, doubled, a group, closed under the product by two generators and associativity over `ℤ[φ]`; Hurwitz's 24 among them; opposite pairs; 1, 15, 20, 12 and 12 pairs of units of each kind, the icosahedral group |
 | `IcosianRing.lean` | the laws of `Twisted.lean` over `ℤ[φ]`, with `ℤ[φ]` free of zero divisors; no singular element, by the trace of the norm; only `±1` turn nothing, so 60 distinct turns; the icosian ring as the `ℤ[φ]`-span of four icosians, closed under the product; the norm of a unit is a unit; every element of norm 1 is one of the 120 |
+| `Charts.lean` | the Rodrigues vector `v/w`: its hole `w = 0` is exactly the half turns, `g` grows without bound near them, it determines the rotation up to scale, and composition leaves the chart when `g·g′ = 1`; Euler angles `z y z` as the pair `P + Q·j` over `ℤ[k]`; gimbal lock where `Q = 0` and the other lock where `P = 0`, each an exact condition on the middle angle; the rotation keeps its norm through both |
 
 ## Building
 

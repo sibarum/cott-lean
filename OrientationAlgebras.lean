@@ -3,3 +3,4 @@ import OrientationAlgebras.Exact
 import OrientationAlgebras.Orders
 import OrientationAlgebras.Icosians
 import OrientationAlgebras.IcosianRing
+import OrientationAlgebras.Charts
