@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum tamagotchi</title>
+<meta name="claude:search" content="A virtual pet game about quantum error correction. Look after a five-segment caterpillar that is secretly one protected qubit: sparks show which neighbouring segments disagree, you tap segments to put them right, and looking at the pet ends the game and reveals whether it is still yours. Drawn as a pink egg-shaped handheld toy with a pale green screen on yellow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd02b,#2a1238);--ink:light-dark(#2b1438,#ffeecb);--toy:light-dark(#ff5c93,#e8437f);--shade:light-dark(#d93a73,#a8265a);--panel:light-dark(#fff3c4,#3d1d50);--key:light-dark(#2b1438,#ffd02b);--keyink:light-dark(#fff3c4,#2a1238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:20px 16px 48px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+h1,h2,button,#msg,#hour{font-family:Grandstander,"Comic Sans MS",system-ui,sans-serif}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0}
+h2{font-size:21px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 10px;max-width:62ch}
+#toy{background:var(--toy);border-radius:48% 48% 46% 46%/34% 34% 42% 42%;padding:13% 8% 9%;max-width:560px;width:100%;margin:auto;box-shadow:inset -14px -18px 0 var(--shade),inset 10px 12px 0 #ffffff40}
+#lcd{background:#d3ebc3;color:#1e3326;border:10px solid #2b1438;border-radius:26px;overflow:hidden}
+#top{display:flex;justify-content:space-between;gap:10px;padding:8px 14px 0;font-weight:700;font-size:15px}
+#hour{font-size:17px;font-weight:800}
+#msg{min-height:3.9em;padding:2px 14px 10px;font-size:16px;line-height:1.3;font-weight:600;text-align:center;display:grid;place-items:center}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+#bar{height:6px;background:#a9c99a}#bar i{display:block;height:100%;width:0;background:#1e3326}
+.seg{cursor:pointer;outline:none}.seg:focus-visible .ring{stroke:#2b1438;stroke-width:5}.ring{fill:none;stroke:none}
+.over .seg{cursor:default}
+.keys{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{min-height:46px;padding:8px 18px;border:0;border-radius:24px;background:var(--key);color:var(--keyink);font-size:16px;font-weight:800;cursor:pointer}
+.keys button{background:#ffd02b;color:#2b1438;box-shadow:0 4px 0 #2b143866}
+.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #2b143866}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.keys button:focus-visible{outline-color:#fff}
+aside{display:grid;gap:22px;align-content:center}
+.card{background:var(--panel);border-radius:22px;padding:18px 20px}
+label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700}
+label small{font-weight:400;display:block;font-size:14px}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--toy)}
+input[type=range]{width:100%;height:32px;accent-color:var(--toy)}
+#hist{display:grid;grid-template-columns:auto repeat(14,minmax(0,1fr));gap:4px;align-items:center;font-size:14px}
+#hist i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+#hist i.on{background:var(--toy)}
+#hist span{padding-right:6px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}h1,#note{grid-column:1/-1}}
+#note{columns:2 320px;column-gap:40px}#note div{break-inside:avoid;margin-bottom:16px}
+@media(prefers-reduced-motion:no-preference){
+.spark{animation:zap .5s steps(2) infinite}@keyframes zap{50%{opacity:.35}}
+.happy .seg{animation:bob 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.2s)}@keyframes bob{50%{transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<main>
+<h1>Quantum tamagotchi</h1>
+<section id="toy" aria-label="The pet">
+  <div id="lcd">
+    <div id="top"><span id="hour"></span><span id="best"></span></div>
+    <svg id="pet" viewBox="0 0 500 220" role="group" aria-label="Caterpillar with five segments"></svg>
+    <div id="msg" role="status"></div>
+    <div id="bar"><i></i></div>
+  </div>
+  <div class="keys">
+    <button id="pause">Pause</button><button id="look">Look at it</button><button id="egg">New egg</button>
+  </div>
+</section>
+<aside>
+  <div class="card">
+    <h2>How to look after it</h2>
+    <p>Your pet is one qubit, spread over five segments. Every hour, some of them may secretly flip. You can't see which.</p>
+    <p>A joint <b>sparks</b> when the two segments beside it disagree. Work out who flipped and tap them (or press 1 to 5). Fewest flips is usually right, but not always.</p>
+    <p><b>Looking ends the game.</b> If three or more segments are wrong, it isn't your pet any more, however happy it seems.</p>
+  </div>
+  <div class="card">
+    <h2>What changed each hour</h2>
+    <div id="hist" role="img" aria-label="Which joints changed in the last 14 hours, newest on the right"></div>
+  </div>
+  <div class="card">
+    <h2>Its home</h2>
+    <label for="noise" id="noiseL"></label>
+    <input type="range" id="noise" min="2" max="25" step="1">
+    <label><input type="checkbox" id="fibs"><span>It fibs<small>Joints sometimes spark, or stay quiet, for no reason. A fib changes the same joint two hours running.</small></span></label>
+    <label><input type="checkbox" id="nanny"><span>Hire a nanny<small>Always makes the fewest flips. Believes every fib. Doesn't count towards your best.</small></span></label>
+    <label><input type="checkbox" id="fast"><span>Fast clock</span></label>
+  </div>
+</aside>
+<section id="note">
+  <div><h2>Why can't I just check it?</h2><p>Looking at a quantum state can destroy it. Asking only "do these two neighbours agree?" is safe, because the answer says nothing about what the pet is. That is how real quantum computers check for errors.</p></div>
+  <div><h2>What's real here?</h2><p>This is the five-qubit repetition code, and the flips follow its rules exactly. The simplification: real qubits also suffer a second kind of error, the phase flip, which this species is immune to. Its bigger cousin, the surface code, handles both.</p></div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),N=5,KEY='quantum-tamagotchi-best';
+const X=[70,160,250,340,430],Y=[128,108,124,106,118];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const checks=e=>e.slice(1).map((b,i)=>b^e[i]);
+// The smallest set of flips that explains the sparks.
+const fewest=c=>{const f=[0];c.forEach((b,i)=>f.push(f[i]^b));return sum(f)>2?f.map(b=>1-b):f};
+const chance=p=>Math.random()<p?1:0;
+window.petRules={checks,fewest};
+let S,best=0;
+try{best=+localStorage.getItem(KEY)||0}catch{}
+const fresh=o=>({e:[0,1,0,0,0],fib:[0,0,0,0],hist:[],hour:0,t:0,run:false,intro:true,over:false,swap:null,helped:false,cared:false,noise:10,fibs:false,nanny:false,fast:false,...o});
+const shown=()=>checks(S.e).map((b,i)=>b^S.fib[i]);
+const mark=()=>{const lost=sum(S.e)>2;S.swap=lost?(S.swap??S.hour):null};
+
+function flip(i){
+  if(S.over)return;
+  S.e[i]^=1;mark();
+  if(S.intro&&!sum(shown())){S.intro=false;S.run=true}
+  draw();
+}
+function tick(){
+  const before=shown();
+  S.hour++;S.t=0;S.cared=false;
+  S.e=S.e.map(b=>b^chance(S.noise/100));
+  S.fib=S.fib.map(()=>S.fibs?chance(S.noise/200):0);
+  mark();
+  const now=shown();
+  S.hist.push(now.map((b,i)=>b^before[i]));S.hist=S.hist.slice(-14);
+  draw();
+}
+function look(){
+  if(S.over)return;
+  S.over=true;S.run=false;S.intro=false;
+  if(sum(S.e)<3&&!S.helped&&S.hour>best){best=S.hour;try{localStorage.setItem(KEY,best)}catch{}}
+  draw();
+}
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const hrs=n=>n+(n===1?' hour':' hours');
+function message(){
+  if(S.over){
+    const bad=S.e.flatMap((b,i)=>b?[i+1]:[]),lost=bad.length>2;
+    const t=bad.length?`Flipped: ${list(bad)}.`:'Every segment was right.';
+    return lost?`It isn't yours. It changed at hour ${S.swap}. ${t}`:`Still yours after ${hrs(S.hour)}! ${t}`;
+  }
+  if(S.intro)return 'Both joints around segment 2 are sparking. Tap segment 2 to settle it.';
+  if(!S.run)return 'Paused. You can still tap segments.';
+  return ['All quiet. It seems happy.','Something itches.','Ow! Two joints hurt.','It is very upset.','Full tantrum!'][sum(shown())];
+}
+function draw(){
+  const c=shown(),n=sum(c),lost=S.over&&sum(S.e)>2;
+  const spark=(x,y)=>`<path class="spark" d="M${x} ${y-44}l-13 26h11l-8 24 24-33h-12l9-17z" fill="#ff3d7f" stroke="#1e3326" stroke-width="3" stroke-linejoin="round"/>`;
+  const seg=i=>{
+    const x=X[i],y=Y[i],bad=S.over&&S.e[i],f=bad?'#ff7fa8':i%2?'#58a85c':'#74c468',d=bad?'#d94a7c':i%2?'#3b8246':'#4f9e50';
+    const face=i<4?'':`<path d="M${x-12} ${y-40}q-8-26-22-30M${x+14} ${y-40}q4-26 18-30" fill="none" stroke="#1e3326" stroke-width="5" stroke-linecap="round"/><circle cx="${x-34}" cy="${y-70}" r="7" fill="#ff3d7f"/><circle cx="${x+32}" cy="${y-70}" r="7" fill="#ff3d7f"/>
+      <circle cx="${x-13}" cy="${y-8}" r="9" fill="#fff"/><circle cx="${x+17}" cy="${y-8}" r="9" fill="#fff"/><circle cx="${x-11}" cy="${y-7}" r="5" fill="#1e3326"/><circle cx="${x+19}" cy="${y-7}" r="5" fill="#1e3326"/>
+      <path d="${n&&!S.over?`M${x-9} ${y+21}q11-12 22 0`:`M${x-10} ${y+13}q12 14 24 0`}" fill="none" stroke="#1e3326" stroke-width="4" stroke-linecap="round"/>
+      ${lost?`<path d="M${x+2} ${y+7}q-12-9-24 4 12 6 24-1 12 7 24 1-12-13-24-4z" fill="#1e3326"/>`:''}`;
+    return `<g class="seg" style="--i:${i}" data-i="${i}" role="button" tabindex="${S.over?-1:0}" aria-label="Flip segment ${i+1}">
+      <path d="M${x-14} ${y+36}v22M${x+14} ${y+36}v22" stroke="#1e3326" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="${x}" cy="${y}" r="46" fill="${d}"/><circle cx="${x-4}" cy="${y-5}" r="39" fill="${f}"/><ellipse cx="${x-16}" cy="${y-25}" rx="12" ry="6" fill="#fff" opacity=".4"/>
+      <circle class="ring" cx="${x}" cy="${y}" r="48"/>${face}
+      <text x="${x}" y="${y+81}" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3326">${i+1}</text></g>`};
+  const focus=document.activeElement?.dataset?.i,svg=$('pet');
+  svg.setAttribute('class',S.over?'over':n?'':'happy');
+  svg.innerHTML=`<path d="M0 182q120-16 250-4t250-4v46H0z" fill="#b4d6a0"/>`+X.map((_,i)=>seg(i)).join('')+(S.over?'':c.map((b,i)=>b?spark((X[i]+X[i+1])/2,62):'').join(''));
+  if(focus!=null)svg.querySelector(`[data-i="${focus}"]`)?.focus();
+  $('hour').textContent='Hour '+S.hour;
+  $('best').textContent='Best '+best;
+  $('msg').textContent=message();
+  $('pause').textContent=S.run?'Pause':'Play';
+  $('pause').disabled=S.over||S.intro;$('pause').style.opacity=$('pause').disabled?.5:1;
+  $('look').disabled=S.over;$('look').style.opacity=S.over?.5:1;
+  const pad=Array(14-S.hist.length).fill([0,0,0,0]).concat(S.hist);
+  $('hist').innerHTML=[0,1,2,3].map(j=>`<span>${j+1}–${j+2}</span>`+pad.map(r=>`<i class="${r[j]?'on':''}"></i>`).join('')).join('');
+  $('noiseL').textContent=`Noise: each segment has a ${S.noise}% chance to flip every hour`;
+}
+let last=performance.now();
+function loop(){
+  const now=performance.now(),dt=Math.min(now-last,300);last=now;
+  if(S.run&&!document.hidden){
+    S.t+=dt/(S.fast?400:3500);
+    if(S.nanny&&!S.cared&&S.t>.4){S.cared=true;S.helped=true;const f=fewest(shown());if(sum(f)){S.e=S.e.map((b,i)=>b^f[i]);mark();draw()}}
+    if(S.t>=1)tick();
+  }
+  $('bar').firstChild.style.width=Math.min(100,S.t*100)+'%';
+}
+function start(d){
+  S=fresh(d?.S);
+  $('noise').value=S.noise;for(const k of['fibs','nanny','fast'])$(k).checked=S[k];
+  draw();setInterval(loop,50);
+}
+$('pet').addEventListener('click',e=>{const g=e.target.closest('.seg');if(g)flip(+g.dataset.i)});
+$('pet').addEventListener('keydown',e=>{const g=e.target.closest('.seg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(+g.dataset.i)}});
+addEventListener('keydown',e=>{if(/^[1-5]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)flip(e.key-1)});
+$('pause').onclick=()=>{S.run=!S.run;draw()};
+$('look').onclick=look;
+$('egg').onclick=()=>{const {noise,fibs,nanny,fast}=S;S=fresh({noise,fibs,nanny,fast,e:[0,0,0,0,0],intro:false,run:true});draw()};
+$('noise').oninput=e=>{S.noise=+e.target.value;draw()};
+for(const k of['fibs','nanny','fast'])$(k).onchange=e=>{S[k]=e.target.checked};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
