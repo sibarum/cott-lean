@@ -483,10 +483,37 @@ holds both halves and their coupling.
   proton (`+1` in each color) and an electron (`−3`) would sum to zero on one site and annihilate, and hydrogen is
   stable: that needs baryon and lepton number conserved separately. `T` was ruled out as a single occupancy value for
   the other reasons above: left halves read 0, the Higgs vacuum is full of it, and it is not conserved.
-- **Ternary sites** (hypothesis, after the automaton on ℤ[ζ₁₂]). If each component of a site's pair is a balanced
-  ternary value, a site cannot hold two of the same, a Pauli-like exclusion from the range alone, and two particles
-  meeting combine when the sums stay in range and reflect when they would not. Whether that rule survives the
-  Higgs's lending of `T` is open.
+- **Ternary sites** (hypothesis, after the automaton on ℤ[ζ₁₂]; refuted 2026-12-18 by the hydrogen test, see below).
+  If each component of a site's pair is a balanced ternary value, a site cannot hold two of the same, a Pauli-like
+  exclusion from the range alone, and two particles meeting combine when the sums stay in range and reflect when they
+  would not.
+
+**A site holds its fermions, not their sum** (checked against hydrogen, `Occupancy.lean`; particle-probes.md 6). Write
+a fermion's type in five components: three color slots summing to `3(B − L)` (probe 11), then `(T_L, T_R)`; an
+antiparticle is the negative, and `6Q = 3(B − L) − 3T_R` gives the table's charges (`charges`). Rule A, the ternary
+rule above: sum the values; zero annihilates, in range combines, out of range reflects.
+
+- **On `(T_L, T_R)` alone it fails at once.** The pair cannot tell an electron from a down quark or a neutrino from an
+  up quark, so an electron and an up quark sum to `(0, 0)` and annihilate though their charges `−1` and `2/3` do not
+  cancel (`electron_up_annihilate`, `electron_up_charge`), and an electron and a neutrino annihilate too.
+- **On the full type it passes every meeting of two elementary fermions.** They sum to zero exactly when they are
+  conjugates (`zero_iff_conj`), so `e⁺e⁻` annihilates. An electron reflects off a down quark, and combines with an up
+  quark into exactly the type of `d + ν` (`capture_type`): electron capture, `e⁻ p → n ν` (established; hydrogen
+  is below its energy threshold, so the label, not the type, has to forbid it). Two electrons reflect.
+- **It fails on hydrogen.** Combining builds a proton on one site (`proton_builds`), and hydrogen is zero in every
+  component (`hydrogen_neutral`), so the proton and electron annihilate (`hydrogen_annihilates`). No rule that sums
+  charges can avoid this. Hydrogen is neutral in `3(B − L)`, `T`, `Q` and color. Baryon and lepton number taken apart
+  would separate it from the vacuum, but they are not in the anomaly-free lattice: `B + L` is anomalous (established,
+  violated by electroweak sphalerons), so adding them would be unforced bits.
+- **Rule B: keep the constituents.** A site holds the list of its fermions. A meeting annihilates when the merged list
+  pairs off into conjugates and reflects when it would hold one type twice. Then `e⁺e⁻` and `p p̄` annihilate,
+  hydrogen does not though its sum is zero, and two electrons reflect (`positroniumB`, `proton_antiprotonB`,
+  `hydrogen_stableB`, `electronsB`). This is the project's rule for quotients: rule A's sum is rule B's reading, and
+  taking it at the meeting is what killed hydrogen.
+- **Open in rule B.** Its exclusion counts types, and spin is not in the type, so two electrons of opposite spin
+  cannot share a site; whether they should depends on what a site is (the halves of §3c may be the place for spin).
+  A partial match, such as `p` meeting `ū`, leaves what is not paired off; what that remainder does is not settled.
+  Whether the rule survives the Higgs's lending of `T` is still open.
 
 ## 5. Spin and size
 
@@ -543,5 +570,6 @@ The working list of what to probe next, with what each needs and when it is done
   directions. Whether that is enough for the bound of about 10⁻¹⁷ on direction-dependent light speed is to check.
 - **Why the values are ±1.** The bit is the lattice charge `T` (§4), but its values come from the matter content.
   The weak interaction that flips its sign, and why only left halves are doublets, are not in the sketch.
-- **Reflect or combine on ternary sites.** Whether the pair `(T_L, T_R)` with ternary components decides it (§4).
+- **What a site holds.** Not the sum of its types: that annihilates hydrogen (§4, `Occupancy.lean`). Rule B keeps the
+  constituents; spin in its exclusion, and what a partial match leaves, are open.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

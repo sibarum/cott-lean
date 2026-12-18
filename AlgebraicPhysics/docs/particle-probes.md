@@ -60,7 +60,13 @@ These need no further decisions.
 
 ## Needs a model decision first
 
-6. **The ternary site rule, tested against hydrogen.** *Model, then proof.*
+6. **The ternary site rule, tested against hydrogen.** *Model, then proof. Done 2026-12-18: the rule fails;
+   `Occupancy.lean`, particles.md §4. On `(T_L, T_R)` alone an electron annihilates with an up quark or a neutrino. On
+   the full type (color slots of 11 plus the pair) the elementary meetings are right, `e⁺e⁻` included, but combining
+   builds the proton on one site and hydrogen is zero in every component, so it annihilates. Any rule that sums
+   charges does: `B` and `L` apart are not in the anomaly-free lattice. What survives is rule B: a site keeps its
+   fermions as a list, annihilates when they pair off into conjugates, and reflects on a repeated type. Open there:
+   spin in the exclusion, and what a partial match leaves.*
    particles.md §4 proposes a type pair `(T_L, T_R)` per site with balanced ternary components, empty as `(0, 0)`, and
    combine-or-reflect decided by whether sums stay in range. Write the rule down exactly, then check the first case
    that could kill it: a proton (u, u, d) and an electron meeting must not annihilate, because hydrogen is stable.
@@ -94,7 +100,9 @@ These need no further decisions.
     complex off-diagonal (in ℤ[ζ₁₂]). Find the lattice these steps generate, and whether it is discrete in the sense
     `Window12.lean` proves. Time is ticks, not a lattice coordinate.
 
-11. **Full color: three slots.** *Model.*
+11. **Full color: three slots.** *Model. Partly done 2026-12-18: `Occupancy.lean` uses the slots, and they give the
+    table's charges with `6Q = 3(B − L) − 3T_R` (`charges`); on hydrogen they do not help, since the proton fills
+    the three slots with `+1` and the electron with `−1` (entry 6).*
     A hypothesis from the conversation, not yet in particles.md: give each site three color slots, each ternary, with
     `3(B − L)` their sum. A quark fills one slot (which is its color); a lepton fills all three equally, which makes it
     colorless; triality is the sum mod 3. It echoes Pati–Salam's "lepton as fourth color". Check it reproduces the

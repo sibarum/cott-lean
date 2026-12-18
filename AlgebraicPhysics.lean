@@ -29,4 +29,5 @@ import AlgebraicPhysics.Index4D
 import AlgebraicPhysics.Index4DIndex
 import AlgebraicPhysics.Conservation
 import AlgebraicPhysics.Particles
+import AlgebraicPhysics.Occupancy
 import AlgebraicPhysics.Reading
