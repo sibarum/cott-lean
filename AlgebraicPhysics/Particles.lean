@@ -414,7 +414,8 @@ theorem cone_discriminant (Rm P : Matrix (Fin 2) (Fin 2) R) :
   ring
 
 /-- **On the light cone the root is rational**: with `det R = 0`, `−det T = (tr (R · adj P))²`, so the field
-`q · det P · T / (−det T)^(3/2)` is `q · det P · T / (± tr (R · adj P))³`, the sign telling retarded from advanced. -/
+`4q · det P · T / (−det T)^(3/2)` is `4q · det P · T / (± tr (R · adj P))³`, the sign telling retarded from
+advanced. -/
 theorem null_root_free (Rm P : Matrix (Fin 2) (Fin 2) R) (h : Rm.det = 0) :
     -(tl2 (Rm * P.adjugate)).det = (Rm * P.adjugate).trace ^ 2 := by
   rw [← cone_discriminant, h]; ring
@@ -439,6 +440,83 @@ theorem coulomb (T X Y Z m : ℤ) :
   refine Matrix.ext fun a b => ?_
   fin_cases a <;> fin_cases b <;>
     simp [tl2, event, Matrix.trace_fin_two] <;> ring
+
+
+/-! ## Signs: the field's action is the Lorentz force
+
+The separation `R` runs from the source to the particle. The field matrix is `(e + i·b)·σ` (`fieldOf`): its Hermitian
+part is electric, its anti-Hermitian part magnetic. One tick acts on the spinors by `W = n + G`, a step `1 + X` kept as
+a pair; the label goes to `W·P·W†`.
+
+* `lorentz_force`: to first order the label moves by `X·P + P·X†`, which is `2(e·p)` in energy and `2(E·e + p × b)` in
+  momentum: `q(E + v × B)` and `q E·v`, with the signs of the Lorentz force.
+* `moving_source`: a source with label `(E, p)` seen across `R = (t, r)` has electric part `2(E·r − t·p)` and magnetic
+  part `2(p × r)`; at `t = 0` that is `B = v × E`, Biot–Savart's sense.
+* `electric_push`: exactly, a particle at rest in an electric step gains momentum `2mna·r` along the field. With the
+  Coulomb shape (`coulomb`), `a` has the sign of `q_p·q_s`: like charges repel, unlike attract.
+* `magnetic_turn`: exactly, a magnetic step along `z` turns `x + i·y` by `(n − i·a)²`: clockwise seen from `+z` for
+  `n, a > 0`, as `q v × B` turns a positive charge.
+* `parallel_currents`: two charges moving along `x`, one at `+y` from the other, push apart by `4y(E_p E_s − p_p p_s)`:
+  the magnetic attraction takes the momentum product off the electric repulsion.
+-/
+
+/-- The field matrix `(e + i·b)·σ`: electric `e`, magnetic `b`. -/
+def fieldOf (e₁ e₂ e₃ b₁ b₂ b₃ : ℤ) : TwoAxes.M2 := event 0 e₁ e₂ e₃ + gi • event 0 b₁ b₂ b₃
+
+/-- **The field's first-order action is the Lorentz force**: energy changes by `2 e·p`, momentum by
+`2(E·e + p × b)`. -/
+theorem lorentz_force (e₁ e₂ e₃ b₁ b₂ b₃ E p₁ p₂ p₃ : ℤ) :
+    fieldOf e₁ e₂ e₃ b₁ b₂ b₃ * event E p₁ p₂ p₃ + event E p₁ p₂ p₃ * (fieldOf e₁ e₂ e₃ b₁ b₂ b₃)ᴴ =
+      event (2 * (e₁ * p₁ + e₂ * p₂ + e₃ * p₃))
+        (2 * (E * e₁ + (p₂ * b₃ - p₃ * b₂)))
+        (2 * (E * e₂ + (p₃ * b₁ - p₁ * b₃)))
+        (2 * (E * e₃ + (p₁ * b₂ - p₂ * b₁))) := by
+  refine Matrix.ext fun a c => ?_
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+  fin_cases a <;> fin_cases c <;> simp [fieldOf, event] <;> refine Zsqrtd.ext ?_ ?_ <;> simp [gi] <;> ring
+
+/-- **Electric and magnetic parts of a moving source**: `T = (2(E·r − t·p) + 2i(p × r))·σ`. -/
+theorem moving_source (t x y z E p₁ p₂ p₃ : ℤ) :
+    tl2 (event t x y z * (event E p₁ p₂ p₃).adjugate) =
+      fieldOf (2 * (E * x - t * p₁)) (2 * (E * y - t * p₂)) (2 * (E * z - t * p₃))
+        (2 * (p₂ * z - p₃ * y)) (2 * (p₃ * x - p₁ * z)) (2 * (p₁ * y - p₂ * x)) := by
+  refine Matrix.ext fun a c => ?_
+  fin_cases a <;> fin_cases c <;>
+    simp [tl2, fieldOf, event, Matrix.adjugate_fin_two, Matrix.trace_fin_two] <;>
+    refine Zsqrtd.ext ?_ ?_ <;> simp [gi] <;> ring
+
+/-- **Like charges repel**: an electric step `n + a·(r·σ)` on a particle at rest gives it momentum `2mna·r`, along
+the field, and only a positive energy factor otherwise. -/
+theorem electric_push (n a m x y z : ℤ) :
+    ((n : GaussianInt) • 1 + (a : GaussianInt) • event 0 x y z) * event m 0 0 0 *
+        ((n : GaussianInt) • 1 + (a : GaussianInt) • event 0 x y z)ᴴ =
+      event (m * (n ^ 2 + a ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2))) (2 * m * n * a * x) (2 * m * n * a * y)
+        (2 * m * n * a * z) := by
+  refine Matrix.ext fun i j => ?_
+  fin_cases i <;> fin_cases j <;>
+    simp [event, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
+    refine Zsqrtd.ext ?_ ?_ <;> simp [gi, sq] <;> ring
+
+/-- **The cyclotron sense**: a magnetic step `n + a·(iσ_z)` turns the momentum's `x + i·y` by `(n − i·a)²`, so
+`x̂` goes to `(n² − a², −2na)`: clockwise seen from `+z` for `n, a > 0`. -/
+theorem magnetic_turn (n a T x y z : ℤ) :
+    ((n : GaussianInt) • 1 + (a : GaussianInt) • gi • event 0 0 0 1) * event T x y z *
+        ((n : GaussianInt) • 1 + (a : GaussianInt) • gi • event 0 0 0 1)ᴴ =
+      event ((n ^ 2 + a ^ 2) * T) ((n ^ 2 - a ^ 2) * x + 2 * n * a * y) ((n ^ 2 - a ^ 2) * y - 2 * n * a * x)
+        ((n ^ 2 + a ^ 2) * z) := by
+  refine Matrix.ext fun i j => ?_
+  fin_cases i <;> fin_cases j <;>
+    simp [event, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
+    refine Zsqrtd.ext ?_ ?_ <;> simp [gi, sq] <;> ring
+
+/-- **Parallel currents attract**: a source moving along `x` and a particle moving along `x` at `+y` from it. The
+electric push `4y·E_p·E_s` is reduced by the magnetic pull `4y·p_p·p_s`. -/
+theorem parallel_currents (Es vs Ep vp y : ℤ) :
+    tl2 (event 0 0 y 0 * (event Es vs 0 0).adjugate) * event Ep vp 0 0 +
+        event Ep vp 0 0 * (tl2 (event 0 0 y 0 * (event Es vs 0 0).adjugate))ᴴ =
+      event 0 0 (4 * y * (Ep * Es - vp * vs)) 0 := by
+  rw [moving_source, lorentz_force]
+  congr 1 <;> ring
 
 
 /-! ## Electric charge from the type

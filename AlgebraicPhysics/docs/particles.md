@@ -187,17 +187,39 @@ take the matrix `R · adj P`, where `adj P` is the adjugate (for a Hermitian `P`
 
 **The field.** Dividing by the cube of the distance gives
 
-  `F = q_s · det P · T / (−det T)^(3/2)`,
+  `F = 4 q_s · det P · T / (−det T)^(3/2)`,
 
-which at rest is `q_s · r⃗·σ / r³`: the Coulomb field (derived). For a uniformly moving source it is the
+which at rest is `q_s · r⃗·σ / r³`: the Coulomb field (derived). The 4 is there because `T` is doubled (`tl2`); the
+first draft of this formula left it out. `R` runs from the source to the particle. For a uniformly moving source it is the
 Liénard–Wiechert velocity field, which is exactly this shape (established). The first draft's 1+1 kernel was the
 inverse of the separation, `1/(x − x_q)`. Here it is again the inverse of the separation as the source sees it,
 `T⁻¹ = T / (−det T)`, with one more power of distance for one more dimension: `F ∝ T⁻¹ / |T|`.
 
 **Its action.** A particle `p` with charge `q_p` and label `P_p` feels the sum over sources, and one tick `Δt` acts
-on its spinors with `X = (q_p · Δt / 2E_p) · Σ F`, where `E_p` is half the trace of `P_p`: its energy, a ring value
-(derived from the spinor form of the Lorentz force, `dψ/dτ = (q/2m)·F·ψ`, with `dτ = (m/E)·dt`; signs and the
-electric-versus-magnetic convention not yet checked).
+on its spinors with `X = (q_p · Δt / 4E_p) · Σ F`, where `E_p` is the energy, read from `P_p = E_p + p·σ`, a ring
+value. The first draft had `2E_p` here, from the spinor form of the Lorentz force, `dψ/dτ = (q/2m)·F·ψ`, but that
+missed the factor 2 in the Cayley step, which is `1 + 2X` to first order.
+
+**The signs are right** (proved, checked 2026-12-18). Write `F = (e + i·b)·σ` (`fieldOf`).
+
+- **It is the Lorentz force.** To first order a tick moves the label by `2(X·P + P·X†)`, and `X·P + P·X†` has energy
+  `2 e·p` and momentum `2(E_p·e + p × b)` (proved, `lorentz_force`). With the `X` above that is
+  `Δp = q_p Δt (e + v × b)` and `ΔE = q_p Δt e·v`: the Lorentz force and its work, sign for sign (established).
+- **Electric is Hermitian, magnetic anti-Hermitian.** A source with label `(E_s, p_s)` across `R = (t, r)` has
+  `T = (2(E_s r − t p_s) + 2i (p_s × r))·σ` (proved, `moving_source`). At `t = 0` the electric part is along `r` and
+  the magnetic part is `B = v_s × E`, the field of a moving charge in Biot–Savart's sense (established).
+- **Like charges repel.** Exactly, not to first order: an electric step `n + a·(r·σ)` on a particle at rest gives it
+  momentum `2mna·r`, along the field, and changes its energy only by a positive factor (proved, `electric_push`). With
+  the Coulomb shape, `a` has the sign of `q_p q_s`, since `Δt`, `E_p`, `det P_s` and the distance are all positive:
+  like charges move apart, unlike charges together.
+- **A charge circles the right way.** Exactly: a magnetic step `n + a·(iσ_z)` multiplies the momentum's `p_x + i·p_y`
+  by `(n − i·a)²`, keeping `p_z` and scaling energy by `n² + a²` (proved, `magnetic_turn`). So `x̂` goes towards `−ŷ`:
+  a positive charge in a field along `+z` turns clockwise seen from `+z`, which is what `q v × B` does. The Cayley
+  step is this with `n² − a²` and `2na` in place of `n` and `a`, so its sense is the same while `a < n`: a tick of less
+  than a quarter turn of the generator. A coarser tick overshoots the half turn.
+- **Parallel currents attract.** Two charges moving along `x`, one at `+y` from the other, are pushed apart by
+  `4y(E_p E_s − p_p p_s)` (proved, `parallel_currents`): the magnetic pull takes the momentum product off the electric
+  push, as it does between currents (established).
 
 **What is not in the ring yet.**
 
@@ -209,7 +231,7 @@ electric-versus-magnetic convention not yet checked).
   for the shape `T`, not for the size. Evaluated on the light cone, `det R = 0`, the size is a square,
   `−det T = (tr (R · adj P))²` (proved, `null_root_free`), and the field is rational:
 
-    `F = q · det P · T / (± tr (R · adj P))³`,
+    `F = 4q · det P · T / (± tr (R · adj P))³`,
 
   with the sign telling retarded from advanced. A time-symmetric field is half of each. This is the retarded form of
   Liénard–Wiechert, which has no roots (established). On the lattice it means only null-separated events interact,

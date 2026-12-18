@@ -74,7 +74,12 @@ These need no further decisions.
    which lattice events are null-separated, so that the field acts along light rays, and how a time-symmetric sum
    over retarded and advanced points is made from them.
 
-8. **Signs and conventions in the field's action.** *Proof once fixed.*
+8. **Signs and conventions in the field's action.** *Proof. Done 2026-12-18: `fieldOf`, `lorentz_force`,
+   `moving_source`, `electric_push`, `magnetic_turn`, `parallel_currents` in `Particles.lean`; particles.md §3b.
+   Convention: `R` runs from the source to the particle; `T`'s Hermitian part is electric, its anti-Hermitian part
+   magnetic, `B = v_s × E`. Two factors were wrong and are fixed: `F` needs a 4 because `T` is doubled, and `X` has
+   `4E_p`, not `2E_p`, because the Cayley step is `1 + 2X` to first order. The exact magnetic sense holds while the
+   tick is less than a quarter turn of its generator (`a < n`).*
    §3a–§3b give `X = (q_p Δt / 2E_p) · Σ F` from the spinor Lorentz force. The sign, and which part of `T` is electric
    and which magnetic, are unchecked. Check that like charges repel and that a charge circles in a magnetic field in
    the right sense, from the Cayley step.
