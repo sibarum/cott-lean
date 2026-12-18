@@ -626,4 +626,108 @@ theorem field_keeps_spin_angle (n : ℤ) (G : TwoAxes.M2) (ha : Gᴴ = -G) (ht :
     mink_transform, tick_det n G ht, hs]
   ring
 
+
+/-! ## Magic is an odd prime in the scale
+
+Read as qubit gates, the sketch's exact turns are scaled unitaries `W·W† = s`. The scale sorts them.
+
+* `unit_scale_entries`: at scale 1 every entry is `0`, `±1` or `±i`. There are finitely many such `W`: the
+  lattice's own symmetries, Pauli and phase gates and swaps.
+* `hadamard_clifford`: at scale 2, `[1, 1; 1, −1]` is the Hadamard gate, and it takes `X` to `Z` and `Z` to `X`
+  (times 2). It is Clifford.
+* `tick5_not_clifford`: at scale 5, the tick `2 + G` of the internal clock takes `X` to `[−4, 3; 3, 4]`, which is no
+  multiple of a Pauli. It is not Clifford: it is magic. As a gate it is `(2 − iY)/√5 = −i·Y·V`, a Pauli times the V
+  gate `V = (1 + 2iY)/√5`.
+* `tick5_never_closes`: no power of it is a scalar. Its eigenvalues are `2 ± i`, two Gaussian primes that are not
+  associates, so `(2 + i)ᵏ = (2 − i)ᵏ` would have to hold, and in `ZMod 5`, where `i ↦ 2`, that reads `4ᵏ = 0`.
+-/
+
+/-- The Pauli matrices over the Gaussian integers. -/
+def pauliX : TwoAxes.M2 := !![0, 1; 1, 0]
+def pauliY : TwoAxes.M2 := !![0, -⟨0, 1⟩; ⟨0, 1⟩, 0]
+def pauliZ : TwoAxes.M2 := !![1, 0; 0, -1]
+
+/-- The Hadamard gate, kept as a pair with scale 2. -/
+def hadamard : TwoAxes.M2 := !![1, 1; 1, -1]
+
+/-- **Hadamard is Clifford**: scale 2, and it swaps `X` and `Z`. -/
+theorem hadamard_clifford :
+    hadamard * hadamardᴴ = (2 : GaussianInt) • 1 ∧
+    hadamard * pauliX * hadamardᴴ = (2 : GaussianInt) • pauliZ ∧
+    hadamard * pauliZ * hadamardᴴ = (2 : GaussianInt) • pauliX := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+  · refine Matrix.ext fun a b => ?_
+    fin_cases a <;> fin_cases b <;> decide
+
+theorem tick5_conj_X : tick5 * pauliX * tick5ᴴ = !![-4, 3; 3, 4] := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;> decide
+
+/-- **The scale-5 tick is not Clifford**: it takes `X` to no multiple of a Pauli. -/
+theorem tick5_not_clifford (c : GaussianInt) :
+    ∀ P ∈ [1, pauliX, pauliY, pauliZ], tick5 * pauliX * tick5ᴴ ≠ c • P := by
+  intro P hP h
+  rw [tick5_conj_X] at h
+  have h00 := congrFun (congrFun h 0) 0
+  have h01 := congrFun (congrFun h 0) 1
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hP
+  rcases hP with rfl | rfl | rfl | rfl <;>
+    simp [pauliX, pauliY, pauliZ] at h00 h01
+
+theorem eigen_pow (A : TwoAxes.M2) (v : Fin 2 → GaussianInt) (l : GaussianInt) (h : A *ᵥ v = l • v) (k : ℕ) :
+    A ^ k *ᵥ v = l ^ k • v := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [pow_succ, ← Matrix.mulVec_mulVec, h, Matrix.mulVec_smul, ih, smul_smul, pow_succ, mul_comm]
+
+/-- The map ℤ[i] → ZMod 5 with `i ↦ 2`, which sends `2 − i` to 0. -/
+def toZMod5 : GaussianInt →+* ZMod 5 := Zsqrtd.lift ⟨2, by decide⟩
+
+theorem toZMod5_plus : toZMod5 ⟨2, 1⟩ = 4 := by decide
+
+theorem toZMod5_minus : toZMod5 ⟨2, -1⟩ = 0 := by decide
+
+/-- **The scale-5 tick never closes**: no power of it is a scalar. -/
+theorem tick5_never_closes (k : ℕ) (hk : k ≠ 0) (c : GaussianInt) : tick5 ^ k ≠ c • 1 := by
+  intro h
+  have hv : tick5 *ᵥ ![1, -⟨0, 1⟩] = (⟨2, 1⟩ : GaussianInt) • ![1, -⟨0, 1⟩] := by
+    funext a; fin_cases a <;> decide
+  have hw : tick5 *ᵥ ![1, ⟨0, 1⟩] = (⟨2, -1⟩ : GaussianInt) • ![1, ⟨0, 1⟩] := by
+    funext a; fin_cases a <;> decide
+  have e1 : c = (⟨2, 1⟩ : GaussianInt) ^ k := by
+    simpa [h, Matrix.smul_mulVec] using congrFun (eigen_pow _ _ _ hv k) 0
+  have e2 : c = (⟨2, -1⟩ : GaussianInt) ^ k := by
+    simpa [h, Matrix.smul_mulVec] using congrFun (eigen_pow _ _ _ hw k) 0
+  have heq : (⟨2, 1⟩ : GaussianInt) ^ k = (⟨2, -1⟩ : GaussianInt) ^ k := e1.symm.trans e2
+  have := congrArg toZMod5 heq
+  rw [map_pow, map_pow, toZMod5_plus, toZMod5_minus, zero_pow hk] at this
+  have one : (4 : ZMod 5) ^ k * 4 ^ k = 1 := by rw [← mul_pow]; exact (show (4 * 4 : ZMod 5) = 1 by decide) ▸ one_pow k
+  rw [this, zero_mul] at one
+  exact absurd one (by decide)
+
+/-- A Gaussian integer of norm at most 1 is `0` or a unit. -/
+theorem norm_le_one (x : GaussianInt) (h : x.norm ≤ 1) :
+    x = 0 ∨ x = 1 ∨ x = -1 ∨ x = ⟨0, 1⟩ ∨ x = ⟨0, -1⟩ := by
+  obtain ⟨r, i⟩ := x
+  rw [Zsqrtd.norm_def] at h
+  simp only at h
+  have hr : -1 ≤ r ∧ r ≤ 1 := by constructor <;> nlinarith [mul_self_nonneg i, mul_self_nonneg (r - 1)]
+  have hi : -1 ≤ i ∧ i ≤ 1 := by constructor <;> nlinarith [mul_self_nonneg r, mul_self_nonneg (i - 1)]
+  obtain ⟨hr1, hr2⟩ := hr
+  obtain ⟨hi1, hi2⟩ := hi
+  interval_cases r <;> interval_cases i <;> simp [Zsqrtd.ext_iff] at h ⊢
+
+/-- **At scale 1 every entry is `0` or a unit**: the lattice's own symmetries, finitely many. -/
+theorem unit_scale_entries (W : TwoAxes.M2) (h : W * Wᴴ = 1) (a b : Fin 2) :
+    W a b = 0 ∨ W a b = 1 ∨ W a b = -1 ∨ W a b = ⟨0, 1⟩ ∨ W a b = ⟨0, -1⟩ := by
+  apply norm_le_one
+  have hrow := congrFun (congrFun h a) a
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Matrix.one_apply_eq] at hrow
+  rw [← Zsqrtd.norm_eq_mul_conj, ← Zsqrtd.norm_eq_mul_conj] at hrow
+  have hre := congrArg Zsqrtd.re hrow
+  simp at hre
+  have n0 := Zsqrtd.norm_nonneg (by norm_num) (W a 0)
+  have n1 := Zsqrtd.norm_nonneg (by norm_num) (W a 1)
+  fin_cases b <;> simp <;> omega
+
 end AlgebraicPhysics.Particles

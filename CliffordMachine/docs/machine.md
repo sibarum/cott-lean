@@ -471,6 +471,9 @@ transform above, and the costs and depths above.
 * **`T` and the quarter-turn lattice.** `T` falls off the lattice (`t_not_pauli`). What does the architecture do with
   a phase between lattice points? Cost grows with the `T` count rather than stopping: the stabilizer rank of `t`
   magic states is about `2^(0.23t)` (Bravyi–Gosset), polynomial in `n`. Even that exponential is conjectured.
+  The particle sketch proposes an answer: a phase between lattice points is a pair `w/w̄` with `w` a Gaussian prime,
+  exact but never closing, and its scale-5 tick is a Pauli times the V gate (AlgebraicPhysics `docs/particles.md` §3d,
+  `tick5_not_clifford`, `tick5_never_closes`).
 * **The `ZMod (2^n)` QFT, if it is ever wanted.** It needs no new kernel either: `T` by magic-state injection is
   prepare, `CNOT`, measure, conditional `S`, and an adaptive conditional Clifford correction is already proved
   end to end (`born_eq_machine`). Coppersmith truncation leaves the bulk of the rotation ladder at `CZ` and `S`,

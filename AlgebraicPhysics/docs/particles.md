@@ -247,10 +247,53 @@ for a free particle, its clock advancing.
 - **What moves the axial phase.** A free particle keeps `β`. The Higgs coupling of §4 is the candidate for what turns
   it, and with it the trading of `T` between halves. Nothing here proves that.
 - **Periodicity of the clock.** A vector phase `(w/w̄, w̄/w)` per tick is exact at any angle the ring allows. Over
-  ℤ[ζ₁₂] a 30° tick closes in 12. Whether the clock's period is the tick of §6 is open.
+  ℤ[ζ₁₂] a 30° tick closes in 12. Whether the clock's period is the tick of §6 is open. A clock
+  that closes is Clifford-like, and one that never closes is magic (§3d).
 - **The group's shape.** U(2) is the shape of the electroweak group, but this one does not survive as a match: for a
   charged particle only its diagonal torus, vector times axial, is allowed, and the SU(2) part is particle–conjugate
   mixing. The electroweak SU(2) acts on doublets of one chirality, which the sketch does not yet have.
+
+## 3d. Clifford and magic: the scale of a turn
+
+Read as gates on one qubit, the sketch's exact turns are scaled unitaries, `W·W† = s`, kept as pairs. Quantum
+computing sorts gates into Clifford gates, which a classical machine simulates efficiently (Gottesman–Knill,
+established), and the rest, whose resource is called magic. In the sketch the scale does the sorting.
+
+- **Scale 1 is the lattice's own symmetries.** Every entry of a `W` with `W·W† = 1` is `0`, `±1` or `±i` (proved,
+  `unit_scale_entries`). There are finitely many: the Pauli and phase gates and swaps, which carry the lattice to
+  itself with no remainder.
+- **Scale 2 is Hadamard.** `[1, 1; 1, −1]` has scale 2 and swaps `X` and `Z` (proved, `hadamard_clifford`). It is
+  Clifford: a power of 2 in the scale stays inside.
+- **Scale 5 is magic.** The internal clock's tick `2 + G` (§3c) takes `X` to `[−4, 3; 3, 4]`, which is no multiple
+  of any Pauli (proved, `tick5_not_clifford`), so it is not Clifford. As a gate it is `(2 − iY)/√5 = −i·Y·V`, a
+  Pauli times the V gate `V = (1 + 2iY)/√5`. The V gates together with the Clifford gates are universal
+  (established: Bocharov, Gurevich and Svore's V basis), so this tick plays the role the `T` gate plays in the
+  usual Clifford + T, with 5 where `T` has `√2`.
+- **And it never closes.** No power of the scale-5 tick is a scalar (proved, `tick5_never_closes`). Its eigenvalues
+  are `2 ± i`, Gaussian primes that are not associates. In `ZMod 5`, with `i ↦ 2`, `2 − i` becomes 0 and `2 + i`
+  becomes 4, so `(2 + i)ᵏ = (2 − i)ᵏ` would read `4ᵏ = 0`.
+
+**Where magic comes from** (hypothesis, from these cases). A turn is magic when its scale has an odd prime in it.
+Such a turn is exact as a pair, but it never lands on the lattice again: the remainder is carried forever. Clifford
+turns are the ones whose remainder closes. That answers, for the sketch, the question CliffordMachine left open about
+`T`, a phase between lattice points (`t_not_pauli`): the phase between lattice points is a pair `w/w̄` with `w` a
+Gaussian prime.
+
+- **The field is generically magic.** The field's Cayley step `(1 + X)²` (§3a) has scale `|1 + det X|²`, which in
+  general has odd primes in it. Clifford dynamics is the special case of a field that turns by lattice angles.
+- **The clock's periodicity is the same question** (§3c). A clock that closes on the lattice is Clifford-like; one
+  that turns by `2·arctan(1/2)` per tick never closes, and is magic.
+- **The ring holds a second kind.** ℤ[ζ₁₂] was chosen to hold both `i` and `ζ₃` (§1). Powers of `i` are qubit
+  Clifford phases and powers of `ω = ζ₃` are qutrit Clifford phases, but `diag(1, ζ₁₂)` is not a qubit Clifford gate:
+  a finite-order magic where the 2-structure and the 3-structure meet. A quark's type phase `ζ` sits there. That is
+  suggestive and nothing more.
+
+**Why it matters for the reading of quantum mechanics** (hypothesis). In the substrate, magic is cheap: one
+particle turned by `(2 + i)/(2 − i)` is plain Gaussian arithmetic, exact and deterministic. The cost quantum
+computing attaches to magic, a stabilizer rank growing exponentially in the number of non-Clifford gates
+(established, Bravyi–Gosset), is a cost of tracking superpositions. So the hardness belongs to the reading, not to
+the process, and where it enters is the question of interference: whether particles that meet add spinors, which
+keeps every branch's clock, or labels, which drops them.
 
 ## 4. The type is a phase
 
