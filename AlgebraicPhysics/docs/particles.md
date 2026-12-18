@@ -159,6 +159,62 @@ electric-versus-magnetic convention not yet checked).
   particles emitted when a label changes, not part of the computed field.
 - **Which charge**: electric charge `Q`, which the type gives with one more bit (§4, "Electric charge").
 
+## 3c. The internal clock
+
+Rule 3 says matter "interacts with itself every tick". Until now nothing gave that a form: a free particle kept its
+label and nothing moved. What moves is the part the label forgets.
+
+**The label does not fix its halves.** Write the halves as the columns of one matrix, `H = [ψ χ]`. The label is
+`P = H·H†` and the coupling is `c = det H` (proved, `momentum_eq`, `coupling_eq`). Mixing the halves from the right,
+`H ↦ H·W`, gives `P ↦ H·(W·W†)·H†` and `c ↦ c · det W`.
+
+- **Every scaled unitary keeps the label.** If `W·W† = s`, the label becomes `s·P`, the same label kept as a pair
+  (proved, `mix_keeps_label`, `mix_coupling`).
+- **Only those keep it.** For a massive label, if mixing keeps `P` up to `s`, then `W·W† = s` (proved,
+  `label_fixes_halves`). So the label is the halves taken up to exactly U(2), kept as pairs. That U(2) is the residual
+  the quotient `H ↦ H·H†` drops, as the phase of §4 is the residual of `ψ ↦ ψψ†`.
+- **It is internal.** A Lorentz `A` acts on the halves from the left and the mixing from the right, so the two commute
+  (proved, `lorentz_commutes`). Every observer sees the same mixing.
+
+**One tick of self-interaction is a mixing.** It is the same Cayley-style step as the field's (§3a), on the
+which-half index in place of spacetime: `W = n + G` with `G` traceless and anti-Hermitian. Then
+`W·W† = det W = n² + det G`, a real scale (proved, `tick_unitary`, `tick_det`), and the step is exact over the ring.
+The general `W` splits in two, the U(1) and the SU(2) of U(2):
+
+- **The traceless part moves the halves and not the clock.** It keeps the coupling's phase. Each half stays null, a
+  light-speed velocity, and turns. In the example, the tick `2 + [0, −1; 1, 0]` on the halves `(1, 0)`, `(0, 1)` of a
+  particle at rest keeps the label `5·P` and the coupling `5·c`, while the first half's reading leaves `5·ψψ†` for
+  another null matrix (proved, `one_half_moves`). That is zitterbewegung (established: the Dirac velocity is
+  always ±c, and its direction jitters), and here it is deterministic and exact.
+- **The common phase moves the clock and not the halves.** A phase `u` on both halves scales each half's reading by
+  the real `u·ū` and turns the coupling by `u²` (proved, `clock`). No reading of either half sees it. It is de Broglie's
+  clock (§5, §6), a phase that only the coupling carries.
+
+**The readings of quantum mechanics are readings of one half** (§4, a working rule), and this gives the rule its
+first exact case. Across ticks the whole label is constant, and a reading of one half moves at light speed and
+turns. Asking "where is the electron going?" of one half gets ±c in a direction that jitters. Asked of the label, the
+same question gets the steady `(p, E)`.
+
+**Where the mixing meets the charge** (derived from §4, not proved). The halves carry different `T`: 0 on the left,
+±1 on the right. A mixing with diagonal `G` only rephases each half and never trades between them. The off-diagonal
+part of `G` is what moves one half's reading, and it trades left for right, so it has to carry `ΔT = ±1`. That is
+the Higgs's role in §4: the part of the tick that makes the halves blink is the mass coupling, and it is the part
+that lends and absorbs `T`.
+
+**Still open.**
+
+- **The rate.** The algebra allows any `G`. The hypothesis is that the size of the off-diagonal part is set by the
+  coupling `|c|`, the mass, so that the blinking has the Compton rate `2mc²/ℏ`. Nothing proves that yet. If it holds,
+  mass ratios (§7) become ratios of mixing rates.
+- **Periodicity.** The tick `2 + G` turns by `arctan(1/2)`, which never closes a cycle. Over ℤ[ζ₁₂] a tick could turn
+  by 30° and close exactly in 12. Which the clock is, and whether its period is the tick of §6, is open.
+- **The chiralities.** In Dirac's theory the left half transforms by `A` and the right half by `(A†)⁻¹`. Here both
+  transform by `A`, which is what lets them mix freely. Whether the sketch can keep that, or whether the mixing must
+  instead go through the parity mirror, `adj`, of §3b, is the next thing to settle.
+- **The group's shape.** The residual is U(2) = (U(1) × SU(2))/ℤ₂, the shape of the electroweak group (a
+  hypothesis to test, not a claim). Its U(1) is the clock and its SU(2) mixes the halves, whereas the electroweak
+  SU(2) acts on doublets of one chirality.
+
 ## 4. The type is a phase
 
 A particle's type is an integer `q`, acting on its spinors as `ζ^q` (proved, `Charge12.lean`). On the Standard Model

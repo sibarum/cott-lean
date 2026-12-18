@@ -314,4 +314,144 @@ theorem t_is_bit : diracFermions.all (fun x =>
     | _, _ => false) = true := by
   decide
 
+
+/-! ## The internal clock: mixing the halves
+
+The label `ψψ† + χχ†` does not fix its halves. Write them as the columns of one matrix `H = [ψ χ]` (`halves`): then
+the label is `H·H†` and the coupling is `det H`. Mixing the halves by a matrix `W` from the right, `H ↦ H·W` (`mix`),
+turns the label into `H·(W·W†)·H†`. So every `W` with `W·W† = s` (a unitary, kept as a pair with its scale `s`)
+leaves the label as it was, up to that scale, and moves the halves. This is the freedom a free particle can turn in
+every tick without its energy-momentum changing.
+
+* `momentum_eq`, `coupling_eq`: the label is `H·H†`, the coupling is `det H`.
+* `mix_keeps_label`: if `W·W† = s`, mixing multiplies the label by `s` and changes nothing else.
+* `label_fixes_halves`: for a massive label the converse holds: if mixing keeps the label up to `s`, then
+  `W·W† = s`. The halves are fixed by the label up to exactly the scaled unitaries, and that is the residual.
+* `mix_coupling`: mixing multiplies the coupling by `det W`.
+* `lorentz_commutes`: a Lorentz `A` acts from the left and the mixing from the right, so they commute: the mixing is
+  internal.
+* `tick_unitary`, `tick_det`: for a traceless anti-Hermitian `G` and an integer `n`, the tick `W = n + G` has
+  `W·W† = n² + det G` and `det W = n² + det G`, a real scale: it moves the halves and keeps the coupling's phase.
+* `clock`: a common phase `u` on both halves scales each half's reading by the real `u·ū` and turns the coupling by
+  `u²`: it moves the coupling's phase and no reading of a half.
+* `one_half_moves`: the tick `2 + G` with `G = [0, −1; 1, 0]`, on the halves `(1, 0)`, `(0, 1)` of a particle at
+  rest: the label is kept, `5·P`, and the first half's reading moves from `5·ψψ†` to another null matrix.
+-/
+
+/-- The halves as the columns of one matrix, `[ψ χ]`. -/
+def halves (ψ χ : Fin 2 → GaussianInt) : TwoAxes.M2 := !![ψ 0, χ 0; ψ 1, χ 1]
+
+/-- Mixing the halves by `W` from the right: the columns of `[ψ χ]·W`. -/
+def mix (W : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) : (Fin 2 → GaussianInt) × (Fin 2 → GaussianInt) :=
+  (fun a => (halves ψ χ * W) a 0, fun a => (halves ψ χ * W) a 1)
+
+theorem halves_mix (W : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) :
+    halves (mix W ψ χ).1 (mix W ψ χ).2 = halves ψ χ * W := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;> rfl
+
+theorem momentum_eq (ψ χ : Fin 2 → GaussianInt) : momentum ψ χ = halves ψ χ * (halves ψ χ)ᴴ := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;>
+    simp [momentum, null, halves, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+
+theorem coupling_eq (ψ χ : Fin 2 → GaussianInt) : coupling ψ χ = (halves ψ χ).det := by
+  rw [Matrix.det_fin_two]; simp [halves, coupling]; ring
+
+theorem mix_momentum (W : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) :
+    momentum (mix W ψ χ).1 (mix W ψ χ).2 = halves ψ χ * (W * Wᴴ) * (halves ψ χ)ᴴ := by
+  rw [momentum_eq, halves_mix, Matrix.conjTranspose_mul]; simp only [Matrix.mul_assoc]
+
+/-- **Mixing by a scaled unitary keeps the label.** -/
+theorem mix_keeps_label (W : TwoAxes.M2) (s : GaussianInt) (h : W * Wᴴ = s • 1) (ψ χ : Fin 2 → GaussianInt) :
+    momentum (mix W ψ χ).1 (mix W ψ χ).2 = s • momentum ψ χ := by
+  rw [mix_momentum, h, momentum_eq, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul]
+
+/-- **Mixing multiplies the coupling by `det W`.** -/
+theorem mix_coupling (W : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) :
+    coupling (mix W ψ χ).1 (mix W ψ χ).2 = coupling ψ χ * W.det := by
+  rw [coupling_eq, coupling_eq, halves_mix, Matrix.det_mul]
+
+/-- **A massive label fixes its halves up to exactly the scaled unitaries.** -/
+theorem label_fixes_halves (W : TwoAxes.M2) (s : GaussianInt) (ψ χ : Fin 2 → GaussianInt)
+    (hc : coupling ψ χ ≠ 0) (h : momentum (mix W ψ χ).1 (mix W ψ χ).2 = s • momentum ψ χ) :
+    W * Wᴴ = s • 1 := by
+  set H := halves ψ χ
+  have hH : H.det ≠ 0 := by rw [← coupling_eq]; exact hc
+  have hd : H.det * star H.det ≠ 0 := mul_ne_zero hH (star_ne_zero.mpr hH)
+  have key : ∀ M : TwoAxes.M2, H.adjugate * (H * M * Hᴴ) * (Hᴴ).adjugate = (H.det * star H.det) • M := by
+    intro M
+    have e : H.adjugate * (H * M * Hᴴ) * (Hᴴ).adjugate = (H.adjugate * H) * M * (Hᴴ * (Hᴴ).adjugate) := by
+      simp only [Matrix.mul_assoc]
+    rw [e, Matrix.adjugate_mul, Matrix.mul_adjugate, Matrix.det_conjTranspose, Matrix.smul_mul, Matrix.one_mul,
+      Matrix.mul_smul, Matrix.mul_one, smul_smul, mul_comm (star H.det)]
+  rw [mix_momentum, momentum_eq] at h
+  have h2 : H * (W * Wᴴ) * Hᴴ = H * (s • 1) * Hᴴ := by
+    rw [h, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul]
+  have h3 := congrArg (fun M => H.adjugate * M * (Hᴴ).adjugate) h2
+  simp only [key] at h3
+  refine Matrix.ext fun i j => ?_
+  have := congrFun (congrFun h3 i) j
+  simp only [Matrix.smul_apply, smul_eq_mul] at this
+  exact mul_left_cancel₀ hd this
+
+/-- A Lorentz `A` turns each half: `[Aψ Aχ] = A·[ψ χ]`. -/
+theorem halves_mulVec (A : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) :
+    halves (A *ᵥ ψ) (A *ᵥ χ) = A * halves ψ χ := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;>
+    simp [halves, Matrix.mulVec, dotProduct, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **The mixing is internal**: it acts from the right, a Lorentz transformation from the left. -/
+theorem lorentz_commutes (A W : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) :
+    halves (A *ᵥ ψ) (A *ᵥ χ) * W = A * (halves ψ χ * W) := by
+  rw [halves_mulVec, Matrix.mul_assoc]
+
+/-- **The tick is a scaled unitary**: `(n + G)(n + G)† = n² + det G` for traceless anti-Hermitian `G`. -/
+theorem tick_unitary (n : ℤ) (G : TwoAxes.M2) (ha : Gᴴ = -G) (ht : G.trace = 0) :
+    ((n : GaussianInt) • 1 + G) * ((n : GaussianInt) • 1 + G)ᴴ = ((n : GaussianInt) ^ 2 + G.det) • 1 := by
+  set c : GaussianInt := (n : GaussianInt)
+  have hc : star c = c := by simp [c]
+  rw [Matrix.conjTranspose_add, Matrix.conjTranspose_smul, Matrix.conjTranspose_one, hc, ha]
+  have e : (c • (1 : TwoAxes.M2) + G) * (c • 1 + -G) = (c * c) • 1 - G * G := by
+    simp only [add_mul, mul_add, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, smul_smul,
+      Matrix.mul_neg]
+    abel
+  rw [e, traceless_sq G ht, sub_eq_add_neg, ← neg_smul, neg_neg, ← add_smul, sq]
+
+/-- The tick's determinant is the same real scale: it keeps the coupling's phase. -/
+theorem tick_det (n : ℤ) (G : TwoAxes.M2) (ht : G.trace = 0) :
+    ((n : GaussianInt) • 1 + G).det = (n : GaussianInt) ^ 2 + G.det := by
+  rw [Matrix.trace_fin_two] at ht
+  rw [Matrix.det_fin_two, Matrix.det_fin_two]
+  simp
+  linear_combination (n : GaussianInt) * ht
+
+/-- **The clock**: a common phase scales each half's reading by `u·ū` and turns the coupling by `u²`. -/
+theorem clock (u : GaussianInt) (ψ χ : Fin 2 → GaussianInt) :
+    null (u • ψ) = (u * star u) • null ψ ∧ coupling (u • ψ) (u • χ) = u ^ 2 * coupling ψ χ := by
+  refine ⟨Matrix.ext fun a b => ?_, ?_⟩
+  · fin_cases a <;> fin_cases b <;> simp [null, star_mul'] <;> ring
+  · simp [coupling]; ring
+
+/-- The tick `2 + G`, `G = [0, −1; 1, 0]`: a scaled unitary of scale 5. -/
+def tick5 : TwoAxes.M2 := !![2, -1; 1, 2]
+
+/-- **One half moves, the label does not.** On the halves `(1, 0)`, `(0, 1)` of a particle at rest, the tick keeps
+the label (times 5) and the coupling (times 5), while the first half's reading leaves `5·ψψ†` for another null
+matrix. -/
+theorem one_half_moves :
+    momentum (mix tick5 ![1, 0] ![0, 1]).1 (mix tick5 ![1, 0] ![0, 1]).2 = (5 : GaussianInt) • momentum ![1, 0] ![0, 1] ∧
+    coupling (mix tick5 ![1, 0] ![0, 1]).1 (mix tick5 ![1, 0] ![0, 1]).2 = 5 * coupling ![1, 0] ![0, 1] ∧
+    null (mix tick5 ![1, 0] ![0, 1]).1 ≠ (5 : GaussianInt) • null ![1, 0] ∧
+    (null (mix tick5 ![1, 0] ![0, 1]).1).det = 0 := by
+  have hu : tick5 * tick5ᴴ = (5 : GaussianInt) • 1 := by
+    refine Matrix.ext fun a b => ?_
+    fin_cases a <;> fin_cases b <;> decide
+  refine ⟨mix_keeps_label _ _ hu _ _, ?_, ?_, null_det _⟩
+  · rw [mix_coupling]; decide
+  · intro h
+    have := congrFun (congrFun h 0) 1
+    revert this; decide
+
 end AlgebraicPhysics.Particles
