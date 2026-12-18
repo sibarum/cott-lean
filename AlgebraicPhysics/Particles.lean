@@ -258,7 +258,8 @@ Over the Gaussian integers `phase_invisible` covers four phases, `1, i, −1, �
 * `zeta_unit`: `ζ·ζ̄ = 1`, so `phase_invisible12`: every `ζ^q` leaves `ψψ†` unchanged.
 * `zeta_not_gaussian`: `ζ` is not a Gaussian integer, so these phases are new: the Gaussian ones are `ζ^(3k)`.
 * `mass_eq_coupling12`, `momentum_transform12`: mass is the coupling and the label transforms as an event, over
-  `ℤ[ζ₁₂]` too (instances of the general lemmas).
+  `ℤ[ζ₁₂]` too (instances of the general lemmas); `massless_iff12`: massless exactly when the halves are parallel,
+  since `ℤ[ζ₁₂]` has no zero divisors.
 * `null_gauss`: a Gaussian spinor's light ray is the same over `ℤ[ζ₁₂]`, so the Gaussian labels sit inside.
 -/
 
@@ -287,6 +288,11 @@ theorem mass_eq_coupling12 (ψ χ : Fin 2 → Z12) :
 theorem momentum_transform12 (A : Matrix (Fin 2) (Fin 2) Z12) (ψ χ : Fin 2 → Z12) :
     momentumR (A *ᵥ ψ) (A *ᵥ χ) = A * momentumR ψ χ * Aᴴ :=
   momentumR_transform A ψ χ
+
+/-- Massless exactly when the halves are parallel, over `ℤ[ζ₁₂]` too: it has no zero divisors
+(`Lattice12.gnorm_eq_zero`). -/
+theorem massless_iff12 (ψ χ : Fin 2 → Z12) : (momentumR ψ χ).det = 0 ↔ couplingR ψ χ = 0 :=
+  massless_iffR ψ χ
 
 /-- A Gaussian spinor's light ray, read in `ℤ[ζ₁₂]`. -/
 theorem null_gauss (ψ : Fin 2 → GaussianInt) : nullR (fun a => gauss (ψ a)) = (null ψ).map gauss := by

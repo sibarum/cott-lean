@@ -92,6 +92,112 @@ instance : StarRing Z12 where
   star_mul x y := by rw [star_mul12, mul_comm]
   star_add x y := by ext <;> simp [star_def, add_def] <;> ring
 
+/-! ## ℤ[ζ₁₂] is an integral domain
+
+The norm down to the Gaussian integers, `gnorm (a + b·ω) = (a + b·ω)(a + b·ω²) = a² − ab + b²`, is multiplicative
+(`gnorm_mul`). It vanishes only at zero (`gnorm_eq_zero`): `4(a² − ab + b²) = (2a − b)² + 3b²`, so a zero would make
+`−3` a Gaussian square, and taking norms once more gives `x² + y² = 3(z² + w²)` in integers, which has only the zero
+solution, by descent on 3 (`sq_add_sq_ne_three`). So a product is zero only when a factor is.
+-/
+
+/-- `x² + y² ≡ 0 (mod 3)` only when both are. -/
+theorem three_dvd_of_sq_add_sq (x y : ℤ) (h : (3 : ℤ) ∣ x ^ 2 + y ^ 2) : 3 ∣ x ∧ 3 ∣ y := by
+  have h3 : ((x ^ 2 + y ^ 2 : ℤ) : ZMod 3) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mpr (by exact_mod_cast h)
+  push_cast at h3
+  have key : ∀ a b : ZMod 3, a ^ 2 + b ^ 2 = 0 → a = 0 ∧ b = 0 := by decide
+  obtain ⟨h1, h2⟩ := key _ _ h3
+  exact ⟨by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd x 3).mp h1,
+    by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd y 3).mp h2⟩
+
+theorem sq_add_sq_eq_zero (z w : ℤ) (h : z ^ 2 + w ^ 2 = 0) : z = 0 ∧ w = 0 := by
+  have hz : z ^ 2 = 0 := by nlinarith [sq_nonneg z, sq_nonneg w]
+  have hw : w ^ 2 = 0 := by nlinarith [sq_nonneg z, sq_nonneg w]
+  exact ⟨pow_eq_zero_iff (two_ne_zero) |>.mp hz, pow_eq_zero_iff (two_ne_zero) |>.mp hw⟩
+
+/-- Descent: `x² + y² = 3(z² + w²)` has only the zero solution, by induction on the size. -/
+theorem descent3 (n : ℕ) : ∀ x y z w : ℤ, x.natAbs + y.natAbs + z.natAbs + w.natAbs ≤ n →
+    x ^ 2 + y ^ 2 = 3 * (z ^ 2 + w ^ 2) → x = 0 ∧ y = 0 ∧ z = 0 ∧ w = 0 := by
+  induction n with
+  | zero =>
+    intro x y z w hn _
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> apply Int.natAbs_eq_zero.mp <;> omega
+  | succ n ih =>
+    intro x y z w hn h
+    by_cases hxy : x = 0 ∧ y = 0
+    · obtain ⟨rfl, rfl⟩ := hxy
+      have hzw : z ^ 2 + w ^ 2 = 0 := by linarith
+      obtain ⟨hz, hw⟩ := sq_add_sq_eq_zero z w hzw
+      exact ⟨rfl, rfl, hz, hw⟩
+    · exfalso
+      obtain ⟨⟨x', rfl⟩, ⟨y', rfl⟩⟩ := three_dvd_of_sq_add_sq x y ⟨_, h⟩
+      have h' : 3 * (z ^ 2 + w ^ 2) = 3 * (3 * (x' ^ 2 + y' ^ 2)) := by linear_combination -h
+      have h'' := mul_left_cancel₀ (by norm_num : (3 : ℤ) ≠ 0) h'
+      have hx3 : (3 * x').natAbs = 3 * x'.natAbs := by rw [Int.natAbs_mul]; rfl
+      have hy3 : (3 * y').natAbs = 3 * y'.natAbs := by rw [Int.natAbs_mul]; rfl
+      have hpos : 0 < x'.natAbs + y'.natAbs := by
+        rcases Nat.eq_zero_or_pos (x'.natAbs + y'.natAbs) with h0 | h0
+        · exfalso; apply hxy
+          have a : x' = 0 := Int.natAbs_eq_zero.mp (by omega)
+          have b : y' = 0 := Int.natAbs_eq_zero.mp (by omega)
+          subst a; subst b; simp
+        · exact h0
+      obtain ⟨_, _, hx', hy'⟩ := ih z w x' y' (by omega) h''
+      subst hx'; subst hy'
+      simp at hpos
+
+/-- `x² + y² = 3(z² + w²)` only at zero. -/
+theorem sq_add_sq_ne_three (x y z w : ℤ) (h : x ^ 2 + y ^ 2 = 3 * (z ^ 2 + w ^ 2)) :
+    x = 0 ∧ y = 0 ∧ z = 0 ∧ w = 0 :=
+  descent3 _ x y z w le_rfl h
+
+/-- The norm down to the Gaussian integers, `(a + b·ω)(a + b·ω²) = a² − ab + b²`. -/
+def gnorm (x : Z12) : GaussianInt := x.a ^ 2 - x.a * x.b + x.b ^ 2
+
+theorem gnorm_mul (x y : Z12) : gnorm (x * y) = gnorm x * gnorm y := by
+  simp only [gnorm, mul_def]; ring
+
+/-- The norm vanishes only at zero: `4(a² − ab + b²) = (2a − b)² + 3b²`, and `√−3` is not Gaussian. -/
+theorem gnorm_eq_zero (x : Z12) (h : gnorm x = 0) : x = 0 := by
+  have hre := congrArg Zsqrtd.re h
+  have him := congrArg Zsqrtd.im h
+  simp [gnorm, pow_two, Zsqrtd.re_mul, Zsqrtd.im_mul] at hre him
+  set P := 2 * x.a.re - x.b.re
+  set Q := 2 * x.a.im - x.b.im
+  set R := x.b.re
+  set S := x.b.im
+  have e1 : P ^ 2 - Q ^ 2 + 3 * (R ^ 2 - S ^ 2) = 0 := by linear_combination 4 * hre
+  have e2 : 2 * P * Q + 6 * R * S = 0 := by linear_combination 4 * him
+  have hsq : (P ^ 2 + Q ^ 2) ^ 2 = (3 * (R ^ 2 + S ^ 2)) ^ 2 := by
+    linear_combination (P ^ 2 - Q ^ 2 - 3 * (R ^ 2 - S ^ 2)) * e1 + (2 * P * Q - 6 * R * S) * e2
+  have hA : 0 ≤ P ^ 2 + Q ^ 2 := by positivity
+  have hB : 0 ≤ 3 * (R ^ 2 + S ^ 2) := by positivity
+  have hAB : P ^ 2 + Q ^ 2 = 3 * (R ^ 2 + S ^ 2) := by
+    have hm : (P ^ 2 + Q ^ 2 - 3 * (R ^ 2 + S ^ 2)) * (P ^ 2 + Q ^ 2 + 3 * (R ^ 2 + S ^ 2)) = 0 := by
+      linear_combination hsq
+    rcases mul_eq_zero.mp hm with h0 | h0
+    · linarith
+    · linarith
+  obtain ⟨hP, hQ, hR, hS⟩ := sq_add_sq_ne_three P Q R S hAB
+  have ha1 : x.a.re = 0 := by omega
+  have ha2 : x.a.im = 0 := by omega
+  ext <;> simp only [zero_def, Zsqrtd.re_zero, Zsqrtd.im_zero] <;> first | exact ha1 | exact ha2 | exact hR | exact hS
+
+theorem gnorm_zero : gnorm 0 = 0 := by simp [gnorm, zero_def]
+
+/-- **`ℤ[ζ₁₂]` has no zero divisors.** -/
+instance : NoZeroDivisors Z12 where
+  eq_zero_or_eq_zero_of_mul_eq_zero {x y} h := by
+    have hn := gnorm_mul x y
+    rw [h, gnorm_zero] at hn
+    rcases mul_eq_zero.mp hn.symm with h0 | h0
+    · exact Or.inl (gnorm_eq_zero x h0)
+    · exact Or.inr (gnorm_eq_zero y h0)
+
+instance : Nontrivial Z12 := ⟨⟨0, 1, by decide⟩⟩
+
+/-- **`ℤ[ζ₁₂]` is an integral domain.** -/
+instance : IsDomain Z12 := NoZeroDivisors.to_isDomain _
+
 theorem star_pow12 (x : Z12) (n : ℕ) : star (x ^ n) = star x ^ n := by
   induction n with
   | zero => simp [star_one12]
