@@ -363,6 +363,11 @@ ring, `tl2 M = 2M − tr M`.
 * `source_covariant`: under a Lorentz `A` with `det A = 1`, `T ↦ A·T·A⁻¹`, the way a field transforms.
 * `coulomb`: a source at rest, `P = m`, gives `T` the spatial separation `(X, Y, Z)·σ` times `2m`: purely electric
   and radial.
+* `cone_quadratic`, `cone_discriminant`: the source crosses the light cone where `det (R + λP) = 0`, and that
+  quadratic's discriminant is `−det T`. The square root in the field's size is the one that locates the retarded and
+  advanced points: drift invariance moved the retardation choice into the root.
+* `null_root_free`: on the light cone, `det R = 0`, `−det T = (tr (R · adj P))²` is a square and the field is
+  rational.
 -/
 
 section Source
@@ -392,6 +397,27 @@ theorem tl2_conj (A M : Matrix (Fin 2) (Fin 2) R) (h : A.det = 1) :
   have ht : (A * M * A.adjugate).trace = M.trace := by
     rw [Matrix.trace_mul_cycle, h2, Matrix.one_mul]
   simp only [tl2, ht, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, h1]
+
+/-- The source's worldline crosses the light cone where `det (R + λP) = 0`, a quadratic in `λ` with middle
+coefficient `tr (R · adj P)`, twice the Minkowski product. -/
+theorem cone_quadratic (Rm P : Matrix (Fin 2) (Fin 2) R) (l : R) :
+    (Rm + l • P).det = Rm.det + l * (Rm * P.adjugate).trace + l ^ 2 * P.det := by
+  simp [Matrix.det_fin_two, Matrix.adjugate_fin_two, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  ring
+
+/-- **The root is the retardation**: the discriminant of `cone_quadratic` is `−det T`. Finding where the source
+crosses the light cone takes exactly the square root the field's size takes. -/
+theorem cone_discriminant (Rm P : Matrix (Fin 2) (Fin 2) R) :
+    (Rm * P.adjugate).trace ^ 2 - 4 * Rm.det * P.det = -(tl2 (Rm * P.adjugate)).det := by
+  rw [det_tl2, Matrix.det_mul, Matrix.det_adjugate]
+  simp
+  ring
+
+/-- **On the light cone the root is rational**: with `det R = 0`, `−det T = (tr (R · adj P))²`, so the field
+`q · det P · T / (−det T)^(3/2)` is `q · det P · T / (± tr (R · adj P))³`, the sign telling retarded from advanced. -/
+theorem null_root_free (Rm P : Matrix (Fin 2) (Fin 2) R) (h : Rm.det = 0) :
+    -(tl2 (Rm * P.adjugate)).det = (Rm * P.adjugate).trace ^ 2 := by
+  rw [← cone_discriminant, h]; ring
 
 end Source
 

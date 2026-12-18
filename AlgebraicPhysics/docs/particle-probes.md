@@ -66,10 +66,13 @@ These need no further decisions.
    that could kill it: a proton (u, u, d) and an electron meeting must not annihilate, because hydrogen is stable.
    Also check `e⁺e⁻` does annihilate. This is the most informative test of the occupancy idea.
 
-7. **The square root in the field.** *Model.*
-   The 3+1 Coulomb field `F = q · det P · T / (−det T)^(3/2)` (§3b) has one `√` per source. Options: keep `√D` as an
-   unevaluated power per source (as the theory keeps its units), or find a kernel without the root. Decide, then the
-   Cayley step of §3a can be made exact with it.
+7. **The square root in the field.** *Model. Decided 2026-12-18: avoid the root. Proved: `cone_quadratic`,
+   `cone_discriminant`, `null_root_free` in `Particles.lean`; particles.md §3b.*
+   The 3+1 Coulomb field `F = q · det P · T / (−det T)^(3/2)` (§3b) has one `√` per source. The root is the
+   retardation: `−det T` is the discriminant of the light-cone crossing `det (R + λP) = 0`. On the light cone,
+   `det R = 0`, it is the square `(tr (R · adj P))²` and the field is rational. Left open, and moved to 9 and 10:
+   which lattice events are null-separated, so that the field acts along light rays, and how a time-symmetric sum
+   over retarded and advanced points is made from them.
 
 8. **Signs and conventions in the field's action.** *Proof once fixed.*
    §3a–§3b give `X = (q_p Δt / 2E_p) · Σ F` from the spinor Lorentz force. The sign, and which part of `T` is electric

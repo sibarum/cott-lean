@@ -172,7 +172,8 @@ take the matrix `R · adj P`, where `adj P` is the adjugate (for a Hermitian `P`
 - Its scalar part is the Minkowski product `R·P`. Its traceless part `T` is the bivector `R ∧ P` (established, the
   standard 2×2 form of the wedge). `T` is the field's shape: its Hermitian part is electric, its anti-Hermitian part
   magnetic.
-- **No retardation choice is needed** (proved, `drift_invariant`). Moving the source along its own worldline,
+- **No retardation choice is needed for the shape** (proved, `drift_invariant`; the size is another matter, see
+  "The square root" below). Moving the source along its own worldline,
   `R ↦ R + λP`, leaves `T` unchanged, because `P · adj P = det P`, a scalar. So for a source moving uniformly, the
   field does not depend on which of its worldline points is used: past, future or simultaneous. It is
   time-symmetric by construction. That is the same answer the first draft reached in 1+1, now in 3+1.
@@ -200,10 +201,21 @@ electric-versus-magnetic convention not yet checked).
 
 **What is not in the ring yet.**
 
-- **The square root.** `(−det T)^(3/2)` has one square root per source. In 1+1 the kernel was rational; in 3D, the
-  inverse square needs `√`. It can be kept as an unevaluated power, `√D` for each source, as the rest of the theory
-  keeps its units. Then `X` and the Cayley step of §3a live in the ring extended by those symbols, still exact. Which
-  to choose, this or a kernel without the root, is open.
+- **The square root, and how to avoid it** (decided 2026-12-18: avoid it). `(−det T)^(3/2)` has one square root per
+  source: in 3D the field goes as `r⃗/r³`, an odd power of the distance. The root is the retardation. The source's
+  worldline crosses the light cone where `det (R + λP) = 0` (`cone_quadratic`), and that quadratic's discriminant is
+  `−det T` (proved, `cone_discriminant`). Drift invariance lets the field be computed from any point of the worldline,
+  and the price is the root that locates the retarded and advanced points. So the "no retardation choice" above holds
+  for the shape `T`, not for the size. Evaluated on the light cone, `det R = 0`, the size is a square,
+  `−det T = (tr (R · adj P))²` (proved, `null_root_free`), and the field is rational:
+
+    `F = q · det P · T / (± tr (R · adj P))³`,
+
+  with the sign telling retarded from advanced. A time-symmetric field is half of each. This is the retarded form of
+  Liénard–Wiechert, which has no roots (established). On the lattice it means only null-separated events interact,
+  separations that are Pythagorean quadruples like `lightRay`'s `T² = X² + Y² + Z²`, so the field acts along light
+  rays (rule 2). Which event pairs those are is the open question; it belongs to the position lattice and radiation
+  (particle-probes.md 9 and 10).
 - **The radiation field.** Liénard–Wiechert has a second term, from the source's acceleration, falling off as `1/r`.
   `F` here is only the velocity field. The hypothesis that fits the rules: radiation is photons (rule 2), real
   particles emitted when a label changes, not part of the computed field.
