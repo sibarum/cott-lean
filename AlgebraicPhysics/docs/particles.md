@@ -510,13 +510,15 @@ rule above: sum the values; zero annihilates, in range combines, out of range re
   hydrogen does not though its sum is zero, and two electrons reflect (`positroniumB`, `proton_antiprotonB`,
   `hydrogen_stableB`, `electronsB`). This is the project's rule for quotients: rule A's sum is rule B's reading, and
   taking it at the meeting is what killed hydrogen.
-- **Open in rule B.** Its exclusion compares types only. Spin is already in each fermion's state, as the difference of
-  its halves `S = ψψ† − χχ†` (§2), but `Occupancy.lean` does not carry the labels, so as written it would keep two
-  electrons of opposite spin off one site. The exclusion should compare type and spin, and §5 says how: the clock
-  turns about `S`, and opposite spins are clocks turning opposite ways (`clock_opposite`), a sign. Two of one type
-  with opposite clocks combine, their spins cancel, and a third reflects: two per type per site. Not yet in
-  `Occupancy.lean`.
-  A partial match, such as `p` meeting `ū`, leaves what is not paired off; what that remainder does is not settled.
+- **Rule B with spin** (checked, `Occupancy.lean`). Spin is in each fermion's state, as the difference of its halves
+  `S = ψψ† − χχ†` (§2), and the clock turns about it, so opposite spins are clocks turning opposite ways
+  (`clock_opposite`, §5): a sign. Each fermion carries that sign; the exclusion compares type and sign, and
+  annihilation pairs off types alone, since a particle and its antiparticle annihilate with either relative spin
+  (para- and ortho-positronium, established). Two electrons with opposite clocks share a site
+  (`opposite_combineS`), and their spins cancel; a third always reflects (`third_reflectsS`): two per type per site,
+  the occupancy behind shell filling (established). `e⁺e⁻` annihilates with either relative spin (`positroniumS`), and
+  hydrogen is stable with every spin assignment (`hydrogen_stableS`).
+- **Open in rule B.** A partial match, such as `p` meeting `ū`, leaves what is not paired off; what that remainder does is not settled.
   Whether the rule survives the Higgs's lending of `T` is still open.
 
 ## 5. Spin and size
@@ -587,5 +589,5 @@ The working list of what to probe next, with what each needs and when it is done
 - **Why the values are ±1.** The bit is the lattice charge `T` (§4), but its values come from the matter content.
   The weak interaction that flips its sign, and why only left halves are doublets, are not in the sketch.
 - **What a site holds.** Not the sum of its types: that annihilates hydrogen (§4, `Occupancy.lean`). Rule B keeps the
-  constituents; spin in its exclusion (opposite clocks, §5) is not yet in the code, and what a partial match leaves is open.
+  constituents and compares type and the clock's sense; what a partial match leaves is open.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

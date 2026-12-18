@@ -65,8 +65,8 @@ These need no further decisions.
    the full type (color slots of 11 plus the pair) the elementary meetings are right, `e⁺e⁻` included, but combining
    builds the proton on one site and hydrogen is zero in every component, so it annihilates. Any rule that sums
    charges does: `B` and `L` apart are not in the anomaly-free lattice. What survives is rule B: a site keeps its
-   fermions as a list, annihilates when they pair off into conjugates, and reflects on a repeated type. Open there:
-   putting spin in the exclusion as the clock's sense (`clock_opposite`, particles.md §5), and what a partial match leaves.*
+   fermions as a list, annihilates when they pair off into conjugates, and reflects on a repeated type and clock sense.
+   Two per type per site follows (`third_reflectsS`). Open there: what a partial match leaves.*
    particles.md §4 proposes a type pair `(T_L, T_R)` per site with balanced ternary components, empty as `(0, 0)`, and
    combine-or-reflect decided by whether sums stay in range. Write the rule down exactly, then check the first case
    that could kill it: a proton (u, u, d) and an electron meeting must not annihilate, because hydrogen is stable.

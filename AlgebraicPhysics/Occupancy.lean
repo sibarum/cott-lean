@@ -31,6 +31,11 @@ Then `6Q = 3(B − L) − 3T_R` (`q6`).
   type twice (`reflectsB`). Then `e⁺e⁻` and `p p̄` annihilate (`positroniumB`, `proton_antiprotonB`), hydrogen does
   not (`hydrogen_stableB`) and may share a site (`hydrogen_combinesB`), and two electrons reflect (`electronsB`).
   The sum is the quotient: what rule A read.
+* **Rule B with spin**: each fermion carries its clock's sense, a sign (opposite spins are opposite clocks,
+  `Particles.clock_opposite`). The exclusion compares type and sense (`reflectsS`); annihilation pairs off types
+  alone (`annihilatesS`). Two electrons with opposite clocks share a site (`opposite_combineS`), a third always
+  reflects (`third_reflectsS`), `e⁺e⁻` annihilates with either relative spin (`positroniumS`), and hydrogen is stable
+  with every spin assignment (`hydrogen_stableS`).
 -/
 
 namespace AlgebraicPhysics.Occupancy
@@ -171,5 +176,43 @@ theorem hydrogen_stableB : annihilatesB (protonB ++ [.e false]) = false ∧ sumB
 theorem hydrogen_combinesB : reflectsB (protonB ++ [.e false]) = false := by decide
 
 theorem electronsB : reflectsB [.e false, .e false] = true := by decide
+
+/-! ## Rule B with spin: the clock's sense
+
+Each fermion carries its clock's sense about its spin axis, a sign (`Particles.clock_opposite`: opposite spins are
+opposite clocks). The exclusion compares type and sense; annihilation pairs off types alone, since a particle meets
+its antiparticle with either relative spin (both para- and ortho-positronium annihilate, established).
+-/
+
+/-- A fermion with its clock's sense (`true`: `u`, `false`: `ū`). -/
+abbrev Spun := Fermion × Bool
+
+/-- A merged site annihilates when its fermions pair off into conjugates, whatever their spins. -/
+def annihilatesS (l : List Spun) : Bool := annihilatesB (l.map Prod.fst)
+
+/-- A merged site reflects when it would hold one type with one sense twice. -/
+def reflectsS (l : List Spun) : Bool := !decide l.Nodup
+
+/-- **Two electrons with opposite clocks share a site.** -/
+theorem opposite_combineS : reflectsS [(.e false, true), (.e false, false)] = false := by decide
+
+/-- Two electrons with the same clock reflect. -/
+theorem same_reflectS (s : Bool) : reflectsS [(.e false, s), (.e false, s)] = true := by cases s <;> decide
+
+/-- **A third electron always reflects**: whatever the senses, two of three match. Two per type per site. -/
+theorem third_reflectsS : ∀ s₁ s₂ s₃ : Bool, reflectsS [(.e false, s₁), (.e false, s₂), (.e false, s₃)] = true := by
+  decide
+
+/-- **`e⁺e⁻` annihilates with either relative spin.** -/
+theorem positroniumS : ∀ s₁ s₂ : Bool, annihilatesS [(.e false, s₁), (.e true, s₂)] = true := by decide
+
+/-- **Hydrogen is stable with every spin assignment**, and its fermions always share a site. -/
+theorem hydrogen_stableS : ∀ s₁ s₂ s₃ s₄ : Bool,
+    annihilatesS [(.u 0 false, s₁), (.d 1 false, s₂), (.u 2 false, s₃), (.e false, s₄)] = false ∧
+      reflectsS [(.u 0 false, s₁), (.d 1 false, s₂), (.u 2 false, s₃), (.e false, s₄)] = false := by decide
+
+/-- The same holds for quarks: two up quarks of one color share a site only with opposite clocks. -/
+theorem same_color_quarksS : reflectsS [(.u 0 false, true), (.u 0 false, false)] = false ∧
+    reflectsS [(.u 0 false, true), (.u 0 false, true)] = true := by decide
 
 end AlgebraicPhysics.Occupancy
