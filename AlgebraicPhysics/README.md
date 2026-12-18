@@ -27,7 +27,7 @@ with the Lean statuses and decisions recorded here.
 
 ## Status
 
-Last change 2026-12-16.
+Last change 2026-12-17.
 
 ### Space and spacetime: the tessarine as a spinor
 
@@ -157,6 +157,20 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
   produces a second, independent `ε`, and higher derivatives come from higher orders of the one `ε`.
   A quarter turn changes direction, not order.
 
+### The derivative layer
+
+* **Proved (2026-12-17):** the `ε` coefficient is the derivative (`Derivative.lean`), for polynomials over `ℚ` with `ε`
+  free, so nothing is truncated. `f(x + ε)` is Taylor's expansion in `ε`, whose coefficients its value determines
+  (`taylor_ε`, `taylor_unique`), and `n!` times the one at `εⁿ` is the `n`th derivative (`coeff_factorial`).
+* **Proved (2026-12-17):** an orbit carries its own tangent map. `n` steps of `f` from `x + ε` move at the product of the
+  slopes passed (`orbit_near`). For the kicked step `p′ = p + f(θ)`, `θ′ = θ + p′`, they move by the product of the
+  steps' Jacobians (`kick_orbit_near`), whose determinant is `1` after any number of steps (`tangent_det`).
+* **Proved (2026-12-17):** the held zero is not a derivative. It always moves at rate `+1`, so `a·(1 − x)` at `x = 1`
+  becomes `+aε` where the derivative is `−a` (`held_wrong_rate`). The shift `x + ε` has to be written. Once it is, no
+  polynomial but `0` is an exact zero there, so nothing is held and the product is the field's (`value_ne_zero`,
+  `mul_eq`).
+* **Open:** quotients of polynomials, and kicks that are not polynomials, the pendulum's sine among them.
+
 ### The charge side: hypothesis H1′
 
 * **Proved:** all three steps of hypothesis H1′ as consistency checks, not derivations. On the Standard
@@ -242,6 +256,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `FullTurn.lean` | H1′ Steps 1 and 2: a full turn under the spinor law `x ↦ r ⊗ x` gives `−x`, and under the vector law `v ↦ (r ⊗ r) ⊗ v` gives `v`, and on points both are the identity; four quarter turns give `−4·x` and `16·v`; `−1` is one map in every product channel, so `1³` is the spinor full turn on pairs |
 | `MotionClass.lean` | `(trace², det)` kept as a pair, whose class (hole, null cone, elliptic, parabolic, hyperbolic, loxodromic) does not change under any nonzero scaling and matches the ranges of `t` on real matrices; the tessarines on complex pairs form one commuting family fixing `±1`; every square root of a nonzero multiple of `j` is a quarter turn on points (`t = 2`); `2 + i + k` is loxodromic |
 | `Zero.lean` | the zero layer: values are rational functions in a free `ε`, `ω = 1/ε`; addition is exact, and multiplication and division hold an exact zero as `ε`; the document's table, `(a·0)/0 = a`, `0·0 = ε²`, `1/(1/0) = ε`, every value invertible, `(a·0)/(b·0) = a/b`; distributivity when no exact zero is multiplied, and not with an exact-zero summand; a cancellation between residuals forgets its order; orders (powers of `ε`) add under multiplication and the lower wins in a sum, so `ε² + ε³` has order 2 |
+| `Derivative.lean` | the `ε` coefficient as the derivative, for polynomials over `ℚ` with `ε` free: `taylor_ε`, `taylor_unique`, `coeff_one`, `coeff_factorial`; `Near z a b`, a value and its rate, with `Near.unique` and the sum, product and chain rules; `derivative_rule`; orbits, `orbit_near` on a line and `kick_orbit_near` in the plane, `tangent_det`, `kickJ_cat`; `value_ne_zero`, `mul_eq`, `held_wrong_rate`; under `ε² = 0`, `sq_root_no_ε`, `sq_root_near`, `tess_root` |
 | `Spinor.lean` | the tessarine as a 2-spinor: the split `(x₊, x₋)` is multiplicative and injective; multiplying by `x` scales the direction by `x₊/x₋`; for every tessarine the class on points is the class of that multiplier (`classify_mat`); Gaussian scalars (`i`) move no direction, `j` and `k` are half turns, `a + c·k` (`c ≠ 0`) is elliptic, `a + c·j` is hyperbolic for `0 < |c| < |a|` and loxodromic for `0 < |a| < |c|`, and a rotation times a boost is loxodromic |
 | `TwoAxes.lean` | a second axis: tessarines act on spinors as `diag(x₊, x₋)`, one axis through `0` and `∞`, so their round trip `A·B·adj A·adj B` is a scalar; across the axis through `±1` (`[1 i; i 1]`, `[2 1; 1 2]`) two quarter turns leave a turn by 120° (`t = 1`), two boosts leave the Thomas–Wigner rotation (`t = 196/81`), and a rotation and a boost leave a boost (`t = 64/9`) |
 | `Spacetime.lean` | events `[T + Z, X − iY; X + iY, T − Z]` (doubled coordinates) with `det = T² − X² − Y² − Z²`; `A·H·A†` keeps them Hermitian and multiplies `det` by `|det A|²`; `ψψ†` is Hermitian, null and equivariant, with `T² = X² + Y² + Z²`; real spinors give the 2D squaring map; the three tessarine conjugations, and `ψψ†` from `x · conjI x` and `x · conjIJ x`; `1 + k` and `2 + j` on events |
