@@ -512,8 +512,10 @@ rule above: sum the values; zero annihilates, in range combines, out of range re
   taking it at the meeting is what killed hydrogen.
 - **Open in rule B.** Its exclusion compares types only. Spin is already in each fermion's state, as the difference of
   its halves `S = ψψ† − χχ†` (§2), but `Occupancy.lean` does not carry the labels, so as written it would keep two
-  electrons of opposite spin off one site. The exclusion should compare type and spin: what is open is only when two
-  spins count as opposite, since labels vary continuously and exact `S₂ = −S₁` would almost never hold.
+  electrons of opposite spin off one site. The exclusion should compare type and spin, and §5 says how: the clock
+  turns about `S`, and opposite spins are clocks turning opposite ways (`clock_opposite`), a sign. Two of one type
+  with opposite clocks combine, their spins cancel, and a third reflects: two per type per site. Not yet in
+  `Occupancy.lean`.
   A partial match, such as `p` meeting `ū`, leaves what is not paired off; what that remainder does is not settled.
   Whether the rule survives the Higgs's lending of `T` is still open.
 
@@ -524,6 +526,18 @@ rule above: sum the values; zero annihilates, in range combines, out of range re
   circulation on a radius `ℏ/2mc`, it has angular momentum exactly `ℏ/2`. Per Compton wavelength of light travel,
   the circulation turns `4π` and the spinor's half-angle turns `2π`: one cycle of de Broglie's clock. The 720° of
   spin ½ is the clock's tick.
+- **The clock turns about the spin** (proved 2026-12-18). The self-interaction of §3c, the vector phase `(u, ū)` on
+  the halves `H = [ψ χ]`, and the spin `S = ψψ† − χχ†` of §2 are one thing:
+  `2·H·diag(u, ū)·H† = (u + ū)·P + (u − ū)·S` (`clock_spin`). Acting on the halves from the right, the clock is the
+  turn `R = ((u + ū)·P + (u − ū)·S)·adj P` acting from the left, scaled by `2 det P` (`clock_turn`). `R` keeps each
+  half's direction, turning `ψ` by `u` and `χ` by `ū` (`clock_eigen`), so it turns the plane between the two null
+  halves: at rest, `R = m((u + ū)·m + (u − ū)·S)`, a rotation about the spin axis by twice the angle of `u`. `S` is
+  the axis and the clock is the turning, which is Hestenes's reading of the Dirac spinor's phase as a rotation in the
+  spin plane (established). The label cannot see it, as §3c found, and that is what lets the clock tell two
+  particles with one label apart.
+- **Opposite spins are opposite clocks** (proved). Swapping the halves keeps `P`, reverses `S`, and the clock `u` of
+  `(χ, ψ)` is the clock `ū` of `(ψ, χ)` (`clock_opposite`). Which way a clock turns about its axis is a sign, so
+  "opposite" is discrete, not a matter of labels being exactly negatives.
 - **A particle's size is the reach of its field**, not a path it traces. An elementary particle sits on a lattice
   site. Its field is a pattern whose wavelength is how far light gets in one of its internal cycles. A slowly turning
   particle has a large field and a small mass. Larger objects are composites, held together by the alignment of
@@ -573,5 +587,5 @@ The working list of what to probe next, with what each needs and when it is done
 - **Why the values are ±1.** The bit is the lattice charge `T` (§4), but its values come from the matter content.
   The weak interaction that flips its sign, and why only left halves are doublets, are not in the sketch.
 - **What a site holds.** Not the sum of its types: that annihilates hydrogen (§4, `Occupancy.lean`). Rule B keeps the
-  constituents; when two spins count as opposite in its exclusion, and what a partial match leaves, are open.
+  constituents; spin in its exclusion (opposite clocks, §5) is not yet in the code, and what a partial match leaves is open.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.
