@@ -35,6 +35,36 @@ These are the commitments. Everything after them is read off the algebra.
   boosts are both such `A`, with entries in the ring or kept as pairs. Examples: `1 + k` is a quarter turn and `2 + j`
   the boost with `γ = 5/3` (proved, `rotZ_event`, `boostZ_event`).
 
+### Why the tessarines: a reading is a quotient
+
+If what limits physics is observability, the thing to look for is a hidden quotient: a reading that keeps part of a
+state and hides the rest. The tessarines are chosen for that, with every basis unit justified. `i² = −1` is there for
+totality. `j² = +1` was chosen for reversibility, and it also brings zero divisors, without which nothing can be
+hidden. `ε` is a scalar, an order of magnitude, not a basis unit. Non-commutativity would be a tuning, and nothing is
+tuned, so `ij = ji` and `k² = i²j² = −1`. That makes the tessarines the natural algebra for these principles.
+`Reading.lean` proves the pieces:
+
+- **The reading of one half is a ring map.** The tessarines are a commutative ring (`instCommRing`), and
+  `x ↦ x₊` and `x ↦ x₋` are ring maps to the Gaussian integers (proved, `readPlus`, `readMinus`).
+- **What it forgets is the other half.** `x₊ = 0` exactly when `x` is a multiple of `1 − j` (proved,
+  `readPlus_eq_zero_iff`). A tessarine both readings miss is zero (proved, `hidden_half`), and the hidden part is
+  not empty: `1 − j` reads `0` on one half and `2` on the other (proved, `one_sub_j_hidden`). The zero divisors
+  `(1 + j)(1 − j) = 0` are what the quotient uses (proved, `zero_divisors`).
+- **Why `j`: a field hides nothing.** Every reading of a field into a nonzero ring is injective (proved,
+  `field_hides_nothing`). ℂ alone, the algebra of totality, has no hidden quotient. `j`'s zero divisors are what
+  make one possible, so the hidden quotient justifies `j` as well as reversibility does.
+- **Why commuting: readings can't see non-commutativity.** Every reading into a commutative ring kills every
+  commutator `ab − ba` (proved, `reading_kills_commutators`), so non-commutativity in the numbers would be invisible:
+  unforced bits. Anticommuting units are worse. If `ji = −ij` for two units, as in the quaternions and the
+  split-quaternions, every commutative ring that reads them has `2 = 0` (proved, `anticommuting_unreadable`). Those
+  algebras have no reading into ℂ or the Gaussian integers at all.
+- **Non-commutativity lives in the maps.** The Lorentz matrices, the Paulis and the magic tick (§3d) act on pairs
+  and do not commute. The values commute and the transformations don't, which is quantum mechanics' own split:
+  commutative scalars, non-commutative operators.
+
+This is §4's working rule made algebraic: a value read in quantum mechanics is the image of a state under a ring map
+that keeps one half and quotients out the other.
+
 ## 2. The label is energy-momentum
 
 A particle's label is its energy-momentum, a Hermitian matrix
