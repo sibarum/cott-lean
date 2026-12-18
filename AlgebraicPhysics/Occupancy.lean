@@ -26,16 +26,16 @@ Then `6Q = 3(B − L) − 3T_R` (`q6`).
   full type sums to zero over hydrogen (`hydrogen_neutral`), so the proton and the electron annihilate
   (`hydrogen_annihilates`). No rule that sums additive charges can avoid this: hydrogen is neutral in `3(B − L)`, in
   `T`, in `Q` and in color, and baryon and lepton number apart are not in the anomaly-free lattice.
-* **Rule B keeps the constituents unquotiented**: a site holds the list of its fermions, not their sum. A meeting
-  annihilates when the merged list pairs off into conjugates (`annihilatesB`), and reflects when it would hold one
-  type twice (`reflectsB`). Then `e⁺e⁻` and `p p̄` annihilate (`positroniumB`, `proton_antiprotonB`), hydrogen does
-  not (`hydrogen_stableB`) and may share a site (`hydrogen_combinesB`), and two electrons reflect (`electronsB`).
-  The sum is the quotient: what rule A read.
-* **Rule B with spin**: each fermion carries its clock's sense, a sign (opposite spins are opposite clocks,
-  `Particles.clock_opposite`). The exclusion compares type and sense (`reflectsS`); annihilation pairs off types
-  alone (`annihilatesS`). Two electrons with opposite clocks share a site (`opposite_combineS`), a third always
-  reflects (`third_reflectsS`), `e⁺e⁻` annihilates with either relative spin (`positroniumS`), and hydrogen is stable
-  with every spin assignment (`hydrogen_stableS`).
+* **The rule: one elementary fermion per site** (`meetOne`). What failed in rule A was its combine step, which put
+  several fermions on one site. Without it, two fermions that meet annihilate when their types sum to zero and
+  reflect otherwise: rule 4, with the type sum deciding. A composite is a pattern of sites held by fields
+  (`particles.md` §5), not a site.
+* `annihilate_iff_conj`: a meeting annihilates exactly when the two are particle and antiparticle; `never_combine`.
+* `hydrogen_stable`: the electron meets the proton only quark by quark, and reflects off each.
+* `pion_capture`: in `π⁻ p`, the only meeting that annihilates is the pion's `ū_r` with the proton's `u_r`
+  (`channels`), and what is left, on its own sites, is the neutron's content (`leftover`). Nothing says "the rest
+  stays": the rest was never on the annihilating sites. A pion of the other color has no channel
+  (`pion_other_color`), and which channel acts is set by which sites meet.
 -/
 
 namespace AlgebraicPhysics.Occupancy
@@ -151,68 +151,42 @@ theorem hydrogen_neutral : proton + val (.e false) = 0 := by decide
 /-- **So rule A annihilates hydrogen.** -/
 theorem hydrogen_annihilates : meet proton (val (.e false)) = .annihilate := by decide
 
-/-! ## Rule B: the constituents, unquotiented -/
+/-! ## The rule: one elementary fermion per site -/
 
-/-- A merged site annihilates when its fermions pair off into conjugates. -/
-def annihilatesB (l : List Fermion) : Bool := l.isPerm (l.map conj)
+/-- Two elementary fermions meeting: annihilate when the types sum to zero, reflect otherwise. -/
+def meetOne (f g : Fermion) : Outcome := if val f + val g = 0 then .annihilate else .reflect
 
-/-- A merged site reflects when it would hold one type twice. -/
-def reflectsB (l : List Fermion) : Bool := !decide l.Nodup
+/-- **A meeting annihilates exactly when the two are particle and antiparticle.** -/
+theorem annihilate_iff_conj : ∀ f g : Fermion, meetOne f g = .annihilate ↔ g = conj f := by decide +kernel
 
-/-- The proton's constituents. -/
-def protonB : List Fermion := [.u 0 false, .d 1 false, .u 2 false]
+/-- No meeting combines: a site never holds two fermions. -/
+theorem never_combine : ∀ f g : Fermion, meetOne f g ≠ .combine := by decide +kernel
 
-/-- What rule A read is this rule's quotient: the sum of the values. -/
-def sumB (l : List Fermion) : Val := (l.map val).sum
+theorem positronium_one : meetOne (.e false) (.e true) = .annihilate := by decide
 
-theorem positroniumB : annihilatesB [.e false, .e true] = true := by decide
+/-- The proton's quarks, each on its own site: `u` red, `d` green, `u` blue. -/
+def protonQuarks : List Fermion := [.u 0 false, .d 1 false, .u 2 false]
 
-theorem proton_antiprotonB : annihilatesB (protonB ++ protonB.map conj) = true := by decide
+/-- **Hydrogen is stable**: the electron reflects off each of the proton's quarks. -/
+theorem hydrogen_stable : protonQuarks.all (fun q => meetOne (.e false) q == .reflect) = true := by decide
 
-/-- **Hydrogen is stable**, though its sum is zero. -/
-theorem hydrogen_stableB : annihilatesB (protonB ++ [.e false]) = false ∧ sumB (protonB ++ [.e false]) = 0 := by
+/-- The meetings between two patterns that annihilate. -/
+def channels (a b : List Fermion) : List (Fermion × Fermion) :=
+  (a.flatMap fun f => b.map fun g => (f, g)).filter fun p => meetOne p.1 p.2 == .annihilate
+
+/-- A `π⁻` of red-antired color: `d_r ū_r`. -/
+def pionMinus (c : Fin 3) : List Fermion := [.d c false, .u c true]
+
+/-- **Pion capture**: in `π⁻ p` the only annihilating meeting is `u_r ū_r`. -/
+theorem pion_capture : channels protonQuarks (pionMinus 0) = [(.u 0 false, .u 0 true)] := by decide
+
+/-- What the channel leaves, each on its own site, is a neutron's content: `d_r`, `d_g`, `u_b`, one of each color. -/
+theorem leftover :
+    ((protonQuarks.erase (.u 0 false)) ++ (pionMinus 0).erase (.u 0 true)).isPerm [.d 0 false, .d 1 false, .u 2 false]
+      = true ∧ (((protonQuarks.erase (.u 0 false)) ++ (pionMinus 0).erase (.u 0 true)).map val).sum = (1, 1, 1, 0, 1) := by
   decide
 
-theorem hydrogen_combinesB : reflectsB (protonB ++ [.e false]) = false := by decide
-
-theorem electronsB : reflectsB [.e false, .e false] = true := by decide
-
-/-! ## Rule B with spin: the clock's sense
-
-Each fermion carries its clock's sense about its spin axis, a sign (`Particles.clock_opposite`: opposite spins are
-opposite clocks). The exclusion compares type and sense; annihilation pairs off types alone, since a particle meets
-its antiparticle with either relative spin (both para- and ortho-positronium annihilate, established).
--/
-
-/-- A fermion with its clock's sense (`true`: `u`, `false`: `ū`). -/
-abbrev Spun := Fermion × Bool
-
-/-- A merged site annihilates when its fermions pair off into conjugates, whatever their spins. -/
-def annihilatesS (l : List Spun) : Bool := annihilatesB (l.map Prod.fst)
-
-/-- A merged site reflects when it would hold one type with one sense twice. -/
-def reflectsS (l : List Spun) : Bool := !decide l.Nodup
-
-/-- **Two electrons with opposite clocks share a site.** -/
-theorem opposite_combineS : reflectsS [(.e false, true), (.e false, false)] = false := by decide
-
-/-- Two electrons with the same clock reflect. -/
-theorem same_reflectS (s : Bool) : reflectsS [(.e false, s), (.e false, s)] = true := by cases s <;> decide
-
-/-- **A third electron always reflects**: whatever the senses, two of three match. Two per type per site. -/
-theorem third_reflectsS : ∀ s₁ s₂ s₃ : Bool, reflectsS [(.e false, s₁), (.e false, s₂), (.e false, s₃)] = true := by
-  decide
-
-/-- **`e⁺e⁻` annihilates with either relative spin.** -/
-theorem positroniumS : ∀ s₁ s₂ : Bool, annihilatesS [(.e false, s₁), (.e true, s₂)] = true := by decide
-
-/-- **Hydrogen is stable with every spin assignment**, and its fermions always share a site. -/
-theorem hydrogen_stableS : ∀ s₁ s₂ s₃ s₄ : Bool,
-    annihilatesS [(.u 0 false, s₁), (.d 1 false, s₂), (.u 2 false, s₃), (.e false, s₄)] = false ∧
-      reflectsS [(.u 0 false, s₁), (.d 1 false, s₂), (.u 2 false, s₃), (.e false, s₄)] = false := by decide
-
-/-- The same holds for quarks: two up quarks of one color share a site only with opposite clocks. -/
-theorem same_color_quarksS : reflectsS [(.u 0 false, true), (.u 0 false, false)] = false ∧
-    reflectsS [(.u 0 false, true), (.u 0 false, true)] = true := by decide
+/-- A `π⁻` whose color the proton has no `u` of (green) has no channel: every meeting reflects. -/
+theorem pion_other_color : channels protonQuarks (pionMinus 1) = [] := by decide
 
 end AlgebraicPhysics.Occupancy

@@ -250,6 +250,27 @@ theorem phase_invisible (u : GaussianInt) (hu : u * star u = 1) (ψ : Fin 2 → 
     null (fun a => u * ψ a) = null ψ :=
   phase_invisibleR u hu ψ
 
+/-- The interference of two spinors: `ψχ† + χψ†`. -/
+def cross (ψ χ : Fin 2 → GaussianInt) : TwoAxes.M2 :=
+  !![ψ 0 * star (χ 0) + χ 0 * star (ψ 0), ψ 0 * star (χ 1) + χ 0 * star (ψ 1);
+    ψ 1 * star (χ 0) + χ 1 * star (ψ 0), ψ 1 * star (χ 1) + χ 1 * star (ψ 1)]
+
+/-- **Photons on one site interfere**: they add as spinors, not as labels, and the label of the sum carries the
+cross term `ψχ† + χψ†` beside the two labels. -/
+theorem photons_interfere (ψ χ : Fin 2 → GaussianInt) :
+    null (fun a => ψ a + χ a) = null ψ + null χ + cross ψ χ := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;> simp [null, cross] <;> ring
+
+/-- **Interference sees the phase each label forgets**: turning one photon's phase by `−1`, which leaves its own
+label unchanged (`phase_invisible`), reverses the cross term. -/
+theorem interference_sees_phase (ψ χ : Fin 2 → GaussianInt) :
+    null (fun a => ψ a + -1 * χ a) = null ψ + null χ - cross ψ χ ∧
+      null (fun a => -1 * χ a) = null χ := by
+  refine ⟨?_, phase_invisible (-1) (by decide) χ⟩
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;> simp [null, cross] <;> ring
+
 /-! ### The label over ℤ[ζ₁₂]
 
 Over the Gaussian integers `phase_invisible` covers four phases, `1, i, −1, −i`. Over `ℤ[ζ₁₂]` (`Lattice12.lean`'s

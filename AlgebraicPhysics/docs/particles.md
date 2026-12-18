@@ -14,7 +14,7 @@ These are the commitments. Everything after them is read off the algebra.
 1. **Space is a lattice; time is ticks.** Positions are lattice points. Time is not a lattice coordinate: it is the
    count of ticks.
 2. **Light moves at c, always.** A photon advances along its own null direction every tick, and never changes speed.
-   When it meets something it is reflected or absorbed.
+   When it meets matter it is reflected or absorbed. Photons meeting photons do neither: they interfere (§4).
 3. **Matter is loosely Newtonian.** It has a position and an energy-momentum. The field it sits in changes the
    energy-momentum; the energy-momentum moves the position. Every tick, matter interacts with itself or with
    something adjacent.
@@ -488,38 +488,53 @@ holds both halves and their coupling.
   exclusion from the range alone, and two particles meeting combine when the sums stay in range and reflect when they
   would not.
 
-**A site holds its fermions, not their sum** (checked against hydrogen, `Occupancy.lean`; particle-probes.md 6). Write
-a fermion's type in five components: three color slots summing to `3(B − L)` (probe 11), then `(T_L, T_R)`; an
-antiparticle is the negative, and `6Q = 3(B − L) − 3T_R` gives the table's charges (`charges`). Rule A, the ternary
-rule above: sum the values; zero annihilates, in range combines, out of range reflects.
+**A site holds one fermion** (checked against hydrogen, `Occupancy.lean`; particle-probes.md 6). Write a fermion's type
+in five components: three color slots summing to `3(B − L)` (probe 11), then `(T_L, T_R)`; an antiparticle is the
+negative, and `6Q = 3(B − L) − 3T_R` gives the table's charges (`charges`). Rule A, the ternary rule above: sum the
+values; zero annihilates, in range combines, out of range reflects.
 
 - **On `(T_L, T_R)` alone it fails at once.** The pair cannot tell an electron from a down quark or a neutrino from an
   up quark, so an electron and an up quark sum to `(0, 0)` and annihilate though their charges `−1` and `2/3` do not
   cancel (`electron_up_annihilate`, `electron_up_charge`), and an electron and a neutrino annihilate too.
 - **On the full type it passes every meeting of two elementary fermions.** They sum to zero exactly when they are
-  conjugates (`zero_iff_conj`), so `e⁺e⁻` annihilates. An electron reflects off a down quark, and combines with an up
-  quark into exactly the type of `d + ν` (`capture_type`): electron capture, `e⁻ p → n ν` (established; hydrogen
-  is below its energy threshold, so the label, not the type, has to forbid it). Two electrons reflect.
+  conjugates (`zero_iff_conj`), so `e⁺e⁻` annihilates.
 - **It fails on hydrogen.** Combining builds a proton on one site (`proton_builds`), and hydrogen is zero in every
   component (`hydrogen_neutral`), so the proton and electron annihilate (`hydrogen_annihilates`). No rule that sums
-  charges can avoid this. Hydrogen is neutral in `3(B − L)`, `T`, `Q` and color. Baryon and lepton number taken apart
-  would separate it from the vacuum, but they are not in the anomaly-free lattice: `B + L` is anomalous (established,
-  violated by electroweak sphalerons), so adding them would be unforced bits.
-- **Rule B: keep the constituents.** A site holds the list of its fermions. A meeting annihilates when the merged list
-  pairs off into conjugates and reflects when it would hold one type twice. Then `e⁺e⁻` and `p p̄` annihilate,
-  hydrogen does not though its sum is zero, and two electrons reflect (`positroniumB`, `proton_antiprotonB`,
-  `hydrogen_stableB`, `electronsB`). This is the project's rule for quotients: rule A's sum is rule B's reading, and
-  taking it at the meeting is what killed hydrogen.
-- **Rule B with spin** (checked, `Occupancy.lean`). Spin is in each fermion's state, as the difference of its halves
-  `S = ψψ† − χχ†` (§2), and the clock turns about it, so opposite spins are clocks turning opposite ways
-  (`clock_opposite`, §5): a sign. Each fermion carries that sign; the exclusion compares type and sign, and
-  annihilation pairs off types alone, since a particle and its antiparticle annihilate with either relative spin
-  (para- and ortho-positronium, established). Two electrons with opposite clocks share a site
-  (`opposite_combineS`), and their spins cancel; a third always reflects (`third_reflectsS`): two per type per site,
-  the occupancy behind shell filling (established). `e⁺e⁻` annihilates with either relative spin (`positroniumS`), and
-  hydrogen is stable with every spin assignment (`hydrogen_stableS`).
-- **Open in rule B.** A partial match, such as `p` meeting `ū`, leaves what is not paired off; what that remainder does is not settled.
-  Whether the rule survives the Higgs's lending of `T` is still open.
+  charges on one site can avoid this. Hydrogen is neutral in `3(B − L)`, `T`, `Q` and color. Baryon and lepton number
+  taken apart would separate it from the vacuum, but they are not in the anomaly-free lattice: `B + L` is anomalous
+  (established, violated by electroweak sphalerons), so adding them would be unforced bits.
+
+**What failed was combining, so drop it.** One elementary fermion sits on a site (§5: an elementary particle sits on a
+site, and larger objects are composites held together by their parts' fields). Two fermions that meet annihilate when
+their types sum to zero and reflect otherwise (`meetOne`): rule 4, with the type sum deciding. A first draft kept
+combining and made a site hold a list of fermions, which raised one question per case (which pair cancels, what a
+leftover does, how energy divides). Those are not decisions to make: with one fermion per site each is settled by the
+dynamics.
+
+- **Annihilation is exactly particle with antiparticle** (`annihilate_iff_conj`), and nothing combines
+  (`never_combine`).
+- **Hydrogen is stable.** The electron never meets the proton as a whole, only its quarks, and reflects off each
+  (`hydrogen_stable`).
+- **Partial annihilation emerges.** In `π⁻ p`, the only meeting that annihilates is the pion's `ū` with the proton's
+  `u` of the same color (`pion_capture`), and what is left, each on its own site, is a neutron's content, one quark of
+  each color (`leftover`): radiative pion capture, `π⁻ p → n γ` (established). Nothing says "the rest stays": the
+  rest was never on the annihilating sites. Which pair meets is set by positions and motion. Each constituent has its
+  own label, so an annihilating pair's labels split into photons by §3's rule.
+- **Color is met, not chosen.** A pion whose `ū` has a color the proton has no `u` of has no channel
+  (`pion_other_color`). Whether capture always finds its channel depends on how the quarks move inside the hadrons.
+- **Exclusion is per site, so two per orbital must emerge.** An orbital is a pattern over many sites, and two
+  electrons with opposite spins share one. Spin is the clock's sense about `S` (§5, `clock_opposite`), so the clocks
+  are where that has to come from.
+- **Electron capture is a label question.** `e⁻ + u` has exactly the type of `d + ν` (`capture_type`), electron
+  capture, `e⁻ p → n ν` (established). Hydrogen is below its threshold, so if the sketch has it, it is in the
+  dynamics, not in the meeting rule.
+- **Photons are not fermions.** They do not occupy sites one at a time: photons on one site add as spinors, and the
+  label of the sum has the cross term `ψχ† + χψ†` (proved, `photons_interfere`). That is interference. It sees the
+  relative phase each label forgets: turning one photon by `−1` leaves its label alone and reverses the cross term
+  (proved, `interference_sees_phase`). The phase of §4 and the clock of §3c are invisible to one label and visible to
+  two, as §3c said.
+- **Open.** Whether the rule survives the Higgs's lending of `T`. When a photon meeting matter is absorbed or
+  reflected, which the type sum does not decide.
 
 ## 5. Spin and size
 
@@ -588,6 +603,6 @@ The working list of what to probe next, with what each needs and when it is done
   directions. Whether that is enough for the bound of about 10⁻¹⁷ on direction-dependent light speed is to check.
 - **Why the values are ±1.** The bit is the lattice charge `T` (§4), but its values come from the matter content.
   The weak interaction that flips its sign, and why only left halves are doublets, are not in the sketch.
-- **What a site holds.** Not the sum of its types: that annihilates hydrogen (§4, `Occupancy.lean`). Rule B keeps the
-  constituents and compares type and the clock's sense; what a partial match leaves is open.
+- **Two per orbital.** A site holds one fermion (§4), so an orbital is a pattern of sites, and two electrons of
+  opposite spin sharing one has to come from the dynamics, plausibly their clocks (§5).
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

@@ -64,9 +64,10 @@ These need no further decisions.
    `Occupancy.lean`, particles.md §4. On `(T_L, T_R)` alone an electron annihilates with an up quark or a neutrino. On
    the full type (color slots of 11 plus the pair) the elementary meetings are right, `e⁺e⁻` included, but combining
    builds the proton on one site and hydrogen is zero in every component, so it annihilates. Any rule that sums
-   charges does: `B` and `L` apart are not in the anomaly-free lattice. What survives is rule B: a site keeps its
-   fermions as a list, annihilates when they pair off into conjugates, and reflects on a repeated type and clock sense.
-   Two per type per site follows (`third_reflectsS`). Open there: what a partial match leaves.*
+   charges on one site does: `B` and `L` apart are not in the anomaly-free lattice. What survives: one fermion per
+   site, annihilating when the types sum to zero (exactly particle with antiparticle) and reflecting otherwise.
+   Hydrogen is stable, and partial annihilation (`π⁻ p → n γ`) emerges with nothing decided per case. Open: two per
+   orbital, which must come from the dynamics.*
    particles.md §4 proposes a type pair `(T_L, T_R)` per site with balanced ternary components, empty as `(0, 0)`, and
    combine-or-reflect decided by whether sums stay in range. Write the rule down exactly, then check the first case
    that could kill it: a proton (u, u, d) and an electron meeting must not annihilate, because hydrogen is stable.
