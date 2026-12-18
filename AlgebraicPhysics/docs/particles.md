@@ -309,6 +309,9 @@ Two numerical results from it carry over (`HistoryTest` in vexelray-sim-quantum,
 
 ## 7. Open
 
+The working list of what to probe next, with what each needs and when it is done, is
+[particle-probes.md](particle-probes.md).
+
 - **The position lattice in 3+1.** Positions are Hermitian matrices too. Over ℤ[ζ₁₂] spinors, a photon's step has a
   real diagonal (in ℤ[√3]) and a complex off-diagonal (in ℤ[ζ₁₂]). The lattice should be the one those steps generate;
   which it is, and whether it is discrete in the sense `Window12.lean` proves, is open. `Particles.lean` works over the

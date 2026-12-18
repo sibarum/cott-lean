@@ -1,0 +1,113 @@
+# Particle sketch: what to probe next
+
+A working list for the [particle sketch](particles.md). Each entry says what to establish, why it matters, how to
+check it, and what kind of work it is: **proof** (Lean, exact), **model** (a decision to make before anything can be
+proved), or **numeric** (a run). Take an entry, mark it *in progress* with your session or name, and update it when
+done. Started 2026-12-18.
+
+The structure so far, in one line: a particle's label is the sum of two null spinor halves (energy-momentum), their
+coupling is the mass, the field turns both halves by an exact Cayley pair, a source's field is the traceless part of
+`R · adj P`, and the type is a point of the anomaly lattice, `(3(B − L), T)`. Proofs are in `Particles.lean`.
+
+**Read first.** "Rational" in this project means an unquotiented pair, never ℚ. Nothing physical is imposed: a rule
+added by hand counts as unforced bits. Values from quantum mechanics are read as quotients (one half's reading) of a
+state that holds both halves.
+
+## Ready to prove
+
+These need no further decisions.
+
+1. **Spin is the difference of the halves.** *Proof. Recommended first.*
+   With `P = ψψ† + χχ†`, take `S = ψψ† − χχ†`. Since both halves are null, `S·P = 0` and `S·S = −P·P`: spin is
+   orthogonal to momentum, spacelike, with length the mass. The field step acts on `ψ` and `χ` alike, so `P` and `S`
+   transform by the same `A·(·)·A†`; in a pure rotation (a magnetic field), helicity is kept. That is the `g = 2`
+   signature that particles.md §3a marks "derived, to be checked". Minkowski product of Hermitian matrices:
+   `⟨A, B⟩ = (tr A · tr B − tr (A·B))/2`, or `det (A + B) − det A − det B` doubled; pick one and prove the polarization.
+   Done when: `spin_orthogonal`, `spin_length`, `spin_transform`, and helicity kept under a rotation step, in
+   `Particles.lean`; particles.md §2 and §3a updated (sum = momentum, difference = spin, coupling = mass).
+
+2. **The mass of two photons.** *Proof.*
+   `det (ψψ† + χχ†) = |ψ ∧ χ|²` should equal `2E₁E₂(1 − cos θ)` in the photons' energies and angle: largest back to
+   back, zero when parallel. The exact form, in the doubled integer coordinates of `lightRay`: four times the
+   determinant equals `T₁T₂ − X₁X₂ − Y₁Y₂ − Z₁Z₂` doubled, the Minkowski product of the two light rays.
+   Done when: proved over Gaussian integers, and stated in particles.md §2.
+
+3. **Charge conservation through the mass coupling.** *Proof, table check.*
+   On each Dirac fermion, left half `T` plus the Higgs's `T` (`H` for down-type, its conjugate for up-type) equals
+   the right half's `T`; the same for `6Y`; and `Q` is the same on both halves (already in `charge_from_type`).
+   Done when: a `decide` check over `diracFermions` in `Particles.lean`.
+
+4. **Port the label proofs to ℤ[ζ₁₂].** *Proof.*
+   `Particles.lean` works over Gaussian integers, so `phase_invisible` covers the four Gaussian phases, not the twelve.
+   Redo `null`, `mass_eq_coupling`, `phase_invisible` for spinors over ℤ[ζ₁₂] (see `Lattice12.lean` for spinors as
+   pairs `ψ₀ + ψ₁·ω`, and `Charge12.lean` for the ring). Generalising the lemmas to any commutative star ring may do
+   most of it at once.
+   Done when: `phase_invisible` holds for every `ζ^q`.
+
+5. **Wire `Particles.lean` into the library.** *Housekeeping.*
+   It is not imported in `AlgebraicPhysics.lean` and has no row in the README's file table, so the library build and
+   the axiom check do not cover it. Check with the user first: `AlgebraicPhysics.lean` may have their uncommitted
+   edits.
+
+## Needs a model decision first
+
+6. **The ternary site rule, tested against hydrogen.** *Model, then proof.*
+   particles.md §4 proposes a type pair `(T_L, T_R)` per site with balanced ternary components, empty as `(0, 0)`, and
+   combine-or-reflect decided by whether sums stay in range. Write the rule down exactly, then check the first case
+   that could kill it: a proton (u, u, d) and an electron meeting must not annihilate, because hydrogen is stable.
+   Also check `e⁺e⁻` does annihilate. This is the most informative test of the occupancy idea.
+
+7. **The square root in the field.** *Model.*
+   The 3+1 Coulomb field `F = q · det P · T / (−det T)^(3/2)` (§3b) has one `√` per source. Options: keep `√D` as an
+   unevaluated power per source (as the theory keeps its units), or find a kernel without the root. Decide, then the
+   Cayley step of §3a can be made exact with it.
+
+8. **Signs and conventions in the field's action.** *Proof once fixed.*
+   §3a–§3b give `X = (q_p Δt / 2E_p) · Σ F` from the spinor Lorentz force. The sign, and which part of `T` is electric
+   and which magnetic, are unchecked. Check that like charges repel and that a charge circles in a magnetic field in
+   the right sense, from the Cayley step.
+
+9. **Radiation as photons.** *Model.*
+   §3b's field is the Liénard–Wiechert velocity field only. Hypothesis: radiation is real photons, emitted when a label
+   changes, not part of the computed field. State when a particle emits (on contact events only, or whenever its
+   label is turned), and check energy-momentum is conserved by labels alone.
+
+10. **The position lattice in 3+1.** *Model, then proof.*
+    Positions are Hermitian matrices. A photon's step over ℤ[ζ₁₂] spinors has a real diagonal (in ℤ[√3]) and a
+    complex off-diagonal (in ℤ[ζ₁₂]). Find the lattice these steps generate, and whether it is discrete in the sense
+    `Window12.lean` proves. Time is ticks, not a lattice coordinate.
+
+11. **Full color: three slots.** *Model.*
+    A hypothesis from the conversation, not yet in particles.md: give each site three color slots, each ternary, with
+    `3(B − L)` their sum. A quark fills one slot (which is its color); a lepton fills all three equally, which makes it
+    colorless; triality is the sum mod 3. It echoes Pati–Salam's "lepton as fourth color". Check it reproduces the
+    table's charges and see what it says about hydrogen (entry 6).
+
+## Numeric
+
+12. **A solver for strong-coupling histories.** *Numeric.*
+    `HistoryTest` (vexelray-sim-quantum) finds time-symmetric two-particle histories by iteration only while coupling ×
+    duration is below about 10⁻³. Try Newton on the whole history, or continuation in the coupling. If several
+    histories exist, that is where "which one is realised" becomes concrete.
+
+13. **An exact run on the lattice.** *Numeric, after 7 and 10.*
+    Replace the floating-point 1+1 run with an exact 3+1 run: lattice positions, labels as spinor pairs over ℤ[ζ₁₂],
+    the Cayley field step, contact events. Start with two particles.
+
+14. **Hand a run to the audit.** *Numeric, after 13.*
+    A detector made of particles; map arrivals to readings and give them to vexelray-sim-quantum's `Audit` and
+    `Observed`, with the joint χ² and lag checks of `LiftTest`. This is where the sketch meets the deterministic
+    quantum experiment.
+
+15. **Isotropy.** *Numeric or proof.*
+    Photon directions from lattice spinors are dense on the sphere. Check how close straight light gets to an arbitrary
+    direction within a given spinor size, against the bound of about 10⁻¹⁷ on direction-dependent light speed.
+
+## Longer range
+
+16. **Mass ratios.** Masses are turning rates (§5) or couplings of halves (§2). The rule has to produce ratios such
+    as 206.77 (muon/electron) and 1836.15 (proton/electron); a species given its own rate by hand is unforced bits.
+17. **Why ±1.** `T`'s values come from the matter content (one generation, `ν_R`), which is input. Why left halves are
+    doublets is not in the sketch.
+18. **Anomaly cancellation from the lattice.** Open in [charges.md](charges.md): the index is exact for abelian
+    backgrounds only.
