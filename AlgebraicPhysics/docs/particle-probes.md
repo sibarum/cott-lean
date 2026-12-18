@@ -17,7 +17,8 @@ state that holds both halves.
 
 These need no further decisions.
 
-1. **Spin is the difference of the halves.** *Proof. Recommended first.*
+1. **Spin is the difference of the halves.** *Proof. Done 2026-12-18: `spin_orthogonal`, `spin_length`,
+   `spin_transform`, `mink_transform`, `field_keeps_spin_angle` in `Particles.lean`; particles.md §2 and §3a.*
    With `P = ψψ† + χχ†`, take `S = ψψ† − χχ†`. Since both halves are null, `S·P = 0` and `S·S = −P·P`: spin is
    orthogonal to momentum, spacelike, with length the mass. The field step acts on `ψ` and `χ` alike, so `P` and `S`
    transform by the same `A·(·)·A†`; in a pure rotation (a magnetic field), helicity is kept. That is the `g = 2`

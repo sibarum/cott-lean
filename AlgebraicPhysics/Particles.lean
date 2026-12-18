@@ -537,4 +537,93 @@ theorem charge_forbids_mixing (W : TwoAxes.M2) (u : GaussianInt) (hu : u ≠ sta
   · have e : (u - star u) * W 1 0 = 0 := by linear_combination h10
     exact (mul_eq_zero.mp e).resolve_left hd
 
+
+/-! ## Spin is the difference of the halves
+
+The label is the sum of the halves' null matrices, `P = ψψ† + χχ†`: the left current plus the right, Dirac's vector
+current. Their difference `S = ψψ† − χχ†` (`spin`) is the axial current, Dirac's spin vector. Products are taken with
+`mink X Y = tr X · tr Y − tr (X·Y)`, twice the Minkowski product (`mink_self`: `mink X X = 2 det X`).
+
+* `spin_orthogonal`: `S·P = 0`. Spin is orthogonal to momentum.
+* `spin_length`: `det S = −det P`. Spin is spacelike, as long as the mass.
+* `spin_transform`: `S` turns by the same `A·S·A†` as `P`, and `mink_transform`: every product of two turned
+  events is multiplied by `|det A|²`.
+* `tick_unitary'`, `mink_time`: a tick `W = n + G` with `G` traceless anti-Hermitian (a magnetic step) keeps the
+  time axis: each time component is multiplied by the real `s = n² + det G` (`det_real`).
+* `field_keeps_spin_angle`: so every spatial dot product among the turned events is multiplied by `s²`. The angle
+  between the spin's and the momentum's 3-vectors is kept exactly. Helicity constant in a magnetic field is `g = 2`.
+-/
+
+/-- The spin of a two-spinor particle: `ψψ† − χχ†`. -/
+def spin (ψ χ : Fin 2 → GaussianInt) : TwoAxes.M2 := null ψ - null χ
+
+/-- Twice the Minkowski product of two events. -/
+def mink (X Y : TwoAxes.M2) : GaussianInt := X.trace * Y.trace - (X * Y).trace
+
+theorem mink_eq_det (X Y : TwoAxes.M2) : mink X Y = (X + Y).det - X.det - Y.det := by
+  simp [mink, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.mul_apply, Fin.sum_univ_two]; ring
+
+theorem mink_self (X : TwoAxes.M2) : mink X X = 2 * X.det := by
+  rw [mink_eq_det, ← two_smul GaussianInt X, Matrix.det_smul]; simp; ring
+
+/-- **Spin is orthogonal to momentum.** -/
+theorem spin_orthogonal (ψ χ : Fin 2 → GaussianInt) : mink (spin ψ χ) (momentum ψ χ) = 0 := by
+  simp [mink, spin, momentum, null, Matrix.trace_fin_two]; ring
+
+/-- **Spin is as long as the mass**, and spacelike. -/
+theorem spin_length (ψ χ : Fin 2 → GaussianInt) : (spin ψ χ).det = -(momentum ψ χ).det := by
+  simp [spin, momentum, null, Matrix.det_fin_two]; ring
+
+/-- **Spin turns with the momentum.** -/
+theorem spin_transform (A : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) :
+    spin (A *ᵥ ψ) (A *ᵥ χ) = A * spin ψ χ * Aᴴ := by
+  rw [spin, spin, null_mulVec, null_mulVec, Matrix.mul_sub, Matrix.sub_mul]
+
+/-- Every product of two turned events is multiplied by `|det A|²`. -/
+theorem mink_transform (A X Y : TwoAxes.M2) :
+    mink (A * X * Aᴴ) (A * Y * Aᴴ) = A.det * star A.det * mink X Y := by
+  rw [mink_eq_det, mink_eq_det, ← Matrix.add_mul, ← Matrix.mul_add, det_transform, det_transform,
+    det_transform]
+  ring
+
+/-- The tick is a scaled unitary from the other side too. -/
+theorem tick_unitary' (n : ℤ) (G : TwoAxes.M2) (ha : Gᴴ = -G) (ht : G.trace = 0) :
+    ((n : GaussianInt) • 1 + G)ᴴ * ((n : GaussianInt) • 1 + G) = ((n : GaussianInt) ^ 2 + G.det) • 1 := by
+  set c : GaussianInt := (n : GaussianInt)
+  have hc : star c = c := by simp [c]
+  rw [Matrix.conjTranspose_add, Matrix.conjTranspose_smul, Matrix.conjTranspose_one, hc, ha]
+  have e : (c • (1 : TwoAxes.M2) + -G) * (c • 1 + G) = (c * c) • 1 - G * G := by
+    simp only [add_mul, mul_add, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, smul_smul,
+      Matrix.neg_mul, smul_neg]
+    abel
+  rw [e, traceless_sq G ht, sub_eq_add_neg, ← neg_smul, neg_neg, ← add_smul, sq]
+
+/-- The determinant of a traceless anti-Hermitian `G` is real. -/
+theorem det_real (G : TwoAxes.M2) (ha : Gᴴ = -G) : star G.det = G.det := by
+  rw [← Matrix.det_conjTranspose, ha, Matrix.det_neg]; simp
+
+theorem mink_one (X : TwoAxes.M2) : mink X 1 = X.trace := by
+  simp [mink, Matrix.trace_fin_two]; ring
+
+/-- **A magnetic tick keeps the time axis**: the time component is multiplied by `s`. -/
+theorem mink_time (W X : TwoAxes.M2) (s : GaussianInt) (h : Wᴴ * W = s • 1) :
+    mink (W * X * Wᴴ) 1 = s * mink X 1 := by
+  rw [mink_one, mink_one, Matrix.trace_mul_cycle, h, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul,
+    smul_eq_mul]
+
+/-- Four times the spatial dot product of two events. -/
+def spatialDot (X Y : TwoAxes.M2) : GaussianInt := mink X 1 * mink Y 1 - 2 * mink X Y
+
+/-- **A magnetic tick keeps the angle between spin and momentum**: every spatial dot product among turned events
+is multiplied by the same `s²`, `s = n² + det G`. -/
+theorem field_keeps_spin_angle (n : ℤ) (G : TwoAxes.M2) (ha : Gᴴ = -G) (ht : G.trace = 0) (X Y : TwoAxes.M2) :
+    spatialDot (((n : GaussianInt) • 1 + G) * X * ((n : GaussianInt) • 1 + G)ᴴ)
+        (((n : GaussianInt) • 1 + G) * Y * ((n : GaussianInt) • 1 + G)ᴴ) =
+      ((n : GaussianInt) ^ 2 + G.det) ^ 2 * spatialDot X Y := by
+  have hs : star ((n : GaussianInt) ^ 2 + G.det) = (n : GaussianInt) ^ 2 + G.det := by
+    rw [star_add, det_real G ha, star_pow]; simp
+  rw [spatialDot, spatialDot, mink_time _ _ _ (tick_unitary' n G ha ht), mink_time _ _ _ (tick_unitary' n G ha ht),
+    mink_transform, tick_det n G ht, hs]
+  ring
+
 end AlgebraicPhysics.Particles

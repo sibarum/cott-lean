@@ -59,6 +59,11 @@ A particle's label is its energy-momentum, a Hermitian matrix
   kept by every `A` with `det A = 1`.
 - **Velocity comes from the label.** The velocity is the unquotiented pair `(p, E)`: `E` is half the trace of `P`, and
   `p` its other three components. It is never above c, because `E² ≥ |p|²` (derived).
+- **Spin is the difference of the halves.** The sum of the halves' null matrices is the momentum; their difference,
+  `S = ψψ† − χχ†`, is the spin. With the halves read as left and right (§3c), `P` is Dirac's vector current and `S`
+  its axial current, which is the spin vector (established). Spin is orthogonal to momentum, `S·P = 0`, and as long
+  as the mass, `det S = −det P` (proved, `spin_orthogonal`, `spin_length`; Fierz identities, established). So the
+  two halves give all three: sum = momentum, difference = spin, coupling = mass.
 
 ## 3. What follows
 
@@ -93,10 +98,16 @@ There are two channels, and they divide the work cleanly: the field turns a labe
 - That is the Lorentz force (established: the electromagnetic force changes energy-momentum but never rest mass). It
   is read off the algebra here: a traceless field and its Cayley pair, nothing added. To first order the step is
   `1 + 2X`, so `X` is half the tick's generator, scaled by the particle's charge.
-- **g = 2** (derived, to be checked). The field turns the spinors `ψ` and `χ` themselves, not just the label. So a
-  particle's spin, which is built from the same spinors, turns with its momentum at the same rate. Spin and momentum
-  precessing together in a magnetic field is the signature of `g = 2`, the Dirac value. Here it would come from the
-  field acting on spinors, not from a magnetic moment put in.
+- **g = 2** (proved, in the form below). The field turns the spinors `ψ` and `χ` themselves, not just the label. So a
+  particle's spin `S` (§2), built from the same spinors, turns by the same `A·S·A†` as its momentum (proved,
+  `spin_transform`), and every product among turned events is multiplied by the one factor `|det A|²` (proved,
+  `mink_transform`). Spin and momentum turned by one Lorentz transformation is the Bargmann–Michel–Telegdi equation
+  at `g = 2` (established: at `g = 2`, `dS/dτ = (q/m)·F·S`, the same law as the momentum's; the spin's precession
+  relative to the momentum goes as `g − 2`). In a magnetic step `n + G`, with `G` traceless and anti-Hermitian,
+  the time axis is kept and every spatial dot product among turned events is multiplied by the same `s²`,
+  `s = n² + det G` (proved, `mink_time`, `field_keeps_spin_angle`). So the angle between the spin and the momentum
+  is kept exactly: helicity is constant, as at `g = 2`. It comes from the field acting on spinors, not from a
+  magnetic moment put in. The anomaly, `g − 2 ≈ α/π`, is a radiative correction and is not in the sketch.
 
 **Contact changes the label, and changes the mass.**
 
