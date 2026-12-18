@@ -17,7 +17,8 @@ quaternions (`CottLean/Nested/CliffordPairs.lean`, `CC.twistEquiv_twist`).
 
 ## Status
 
-Last change 2026-12-18. Everything below is proved in `Twisted.lean`, `Exact.lean`, `Orders.lean` and `Icosians.lean`.
+Last change 2026-12-18. Everything below is proved in `Twisted.lean`, `Exact.lean`, `Orders.lean`, `Icosians.lean` and
+`IcosianRing.lean`.
 
 ### The family
 
@@ -134,6 +135,32 @@ icosians are:
 | group | `V₄` | `A₄` | `D₃` | `A₅` |
 | orders | 2 | 2, 3 | 2, 3 | 2, 3, 5 |
 
+### The icosian ring and all its units (`IcosianRing.lean`)
+
+* **The laws hold over `ℤ[φ]`.** `ℤ[φ]` has no zero divisors: its field norm `p² + p·q − q²` is multiplicative
+  and vanishes only at `0`, because `√5` is irrational (`Gold.mul_eq_zero'`). The conjugate reverses the
+  product, `Q·Q̄ = N(Q)`, and `N` is multiplicative (`star_mul`, `mul_star`, `nrm_mul`). The turn keeps vectors
+  vectors, multiplies norms by `N(Q)²`, composes as the product does, and is undone by `Q̄` with the scale kept
+  (`turn_w`, `nrm_turn`, `turn_mul`, `turn_star_turn`).
+* **Still no singularity.** Only `0` has norm `0` (`nrm_eq_zero`), so every nonzero element turns space and
+  loses nothing (`turn_injective'`). The proof takes the trace `2p + q` of the norm. It is the positive definite
+  form `Σ (2p² + 2p·q + 3q²)` on the eight integers, so it vanishes only at `0`.
+* **Only `±1` turn nothing.** An element of nonzero norm that fixes `i` and `j` commutes with them, so it has no
+  vector part (`turn_trivial`). Among the icosians that leaves `±1` (`icosian_turn_trivial`). So two icosians
+  turn alike exactly when they are equal or opposite (`icosian_turn_iff`), and the 120 give **60 distinct
+  turns**.
+* **The ring.** It is the `ℤ[φ]`-combinations of four icosians: `1`, `i`, `½(1 + i + j + k)` and
+  `½(φ + (φ − 1)i + j)` (`comb`). Every icosian is one (`icosian_in_ring`), so it is the `ℤ[φ]`-span of the 120.
+  It is closed under the product, with explicit structure constants (`ring_mul`). Every element's norm lies
+  in `ℤ[φ]` (`nrm_comb`), and the norm of a unit is a unit of `ℤ[φ]` (`unit_nq`).
+* **The 120 are all the elements of norm 1** (`ring_norm_one`). The trace of the norm is `2` (doubled, `8`), which
+  bounds every coordinate to `|p|, |q| ≤ 2`. A search over those, pruned by the partial sums, finds only the 120
+  (`search`). An element of norm `u²`, for a unit `u` of `ℤ[φ]` such as `φᵏ`, is `u` times an icosian
+  (`ring_unit`).
+* Established, not formalized: the units of `ℤ[φ]` are `±φⁿ`, and the norm of a unit of the ring is totally
+  positive, so it is `φ²ᵏ`. With `ring_unit`, every unit of the ring is then `φᵏ` times one of the 120. That the
+  ring is a maximal order is also established, not formalized.
+
 ### Open
 
 * **Are the definite members different, or Hamilton in other coordinates?** Over the reals every definite
@@ -141,16 +168,15 @@ icosians are:
   formalized), Hamilton's algebra is ramified at 2 and ∞, and `(−3, −1)` at 3 and ∞. The axis table shows what
   that does to the exact turns. Still open: a frame-free comparison (each member's whole set of axes for each
   order, not only the coordinate axes), and other members such as `(−1, −3)`, `(−2, −1)` and `(−1, −7)`.
-* **The icosians: all their units, and their laws over `ℤ[φ]`.** `Icosians.lean` lists 120 units and
-  proves they form a group. That they are *all* the units of the icosian ring is established, not proved.
-  Associativity over `ℤ[φ]` is proved. The other laws of `Twisted.lean` (the norm, the turn) are not, nor that
-  only `±1` turn nothing, which is what makes the 60 pairs 60 distinct turns.
+* **The units of `ℤ[φ]`.** `IcosianRing.lean` shows every unit of the icosian ring has a unit of `ℤ[φ]` as its
+  norm, and that a unit whose norm is a square `u²` is `u` times an icosian. What is left is to prove that the
+  units of `ℤ[φ]` are `±φⁿ` and that the norm of a unit is `φ²ᵏ`. Then every unit is `φᵏ` times one of the 120.
 * **Turns with a scale.** How many exact turns each maximal order has at each scale `N ≤ n`, and how evenly
   they cover the orientations.
 * **Bigger unit groups need a bigger number field.** Over ℚ no definite quaternion algebra does better than
   Hurwitz's 24 units (established, not formalized). The octahedral group (48 units) needs `ℚ(√2)`. The
-  icosahedral group (120 units, the icosians) needs `ℚ(√5)`, with coordinates in `ℤ[φ]`. The icosians are the
-  next candidate. They are also where the golden ratio and the quasicrystal work meet orientation.
+  icosahedral group (120 units, the icosians) needs `ℚ(√5)`, with coordinates in `ℤ[φ]`. The icosians are now
+  complete. Still open: the octahedral case over `ℤ[√2]`. The icosians are also where the golden ratio and the quasicrystal work meet orientation.
 * **Beyond the family.** Other four-dimensional products: non-associative ones, ones built by composing
   tessarine operations with `conjI` and `conjJ`, and ones where the turn is not a sandwich.
 * **The comparison with classical charts.** Euler angles and the Rodrigues vector `v/w` are quotients of
@@ -172,6 +198,7 @@ inverse is the conjugate and the scale `N(q)` is kept. The link to `CottLean`'s 
 | `Exact.lean` | the turn's axis and its cosine `c/N` from the trace; half, third, quarter and sixth turns as integer conditions; which of them each coordinate axis holds in Hamilton's integers and in the Eisenstein member; Hamilton's thirds and sixths on the diagonal |
 | `Orders.lean` | the Hurwitz and Eisenstein maximal orders, doubled: their units listed, complete and closed under the product; when two units turn alike; 12 turns forming the tetrahedral group against 6 forming `D₃` |
 | `Icosians.lean` | `ℤ[φ]` as integer pairs; Hamilton's algebra over it; the 120 icosians, doubled, a group, closed under the product by two generators and associativity over `ℤ[φ]`; Hurwitz's 24 among them; opposite pairs; 1, 15, 20, 12 and 12 pairs of units of each kind, the icosahedral group |
+| `IcosianRing.lean` | the laws of `Twisted.lean` over `ℤ[φ]`, with `ℤ[φ]` free of zero divisors; no singular element, by the trace of the norm; only `±1` turn nothing, so 60 distinct turns; the icosian ring as the `ℤ[φ]`-span of four icosians, closed under the product; the norm of a unit is a unit; every element of norm 1 is one of the 120 |
 
 ## Building
 

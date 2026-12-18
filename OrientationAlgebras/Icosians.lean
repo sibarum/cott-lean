@@ -32,9 +32,9 @@ The first 24 are Hurwitz's units.
 so no algebra over ℚ makes them exact (Niven). In `ℤ[φ]` they are exact, unquotiented as `c = 2φ − 2` and
 `c = −2φ` against `N = 4`.
 
-Not proved here: that these 120 are *all* the units of the icosian ring (established); the laws of
-`Twisted.lean` other than associativity, with coordinates in `ℤ[φ]`; and that only `±1` turn nothing, which would
-make the 60 pairs 60 distinct turns. The facts about the 120 are checked by computation.
+`IcosianRing.lean` finishes them: the laws of `Twisted.lean` over `ℤ[φ]`, that only `±1` turn nothing (so the 60
+pairs are 60 distinct turns), and that these 120 are all the elements of norm 1 in the icosian ring. The facts
+about the 120 are checked by computation.
 -/
 
 namespace OrientationAlgebras
