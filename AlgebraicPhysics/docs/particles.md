@@ -51,7 +51,8 @@ A particle's label is its energy-momentum, a Hermitian matrix
 
   (proved, `mass_eq_coupling`). Mass squared is how far apart the two halves point. Parallel halves, `c = 0`, give no
   mass: that is light again (proved, `massless_iff`). This is the Dirac mass term, which couples a left-handed and a
-  right-handed Weyl spinor (established).
+  right-handed Weyl spinor (established). The second half `χ` is the right-handed one, conjugated, and every label
+  satisfies the Dirac equation with `c` as its mass (§3c, "Chirality").
 - **Two photons make mass.** `(1, 0)` and `(0, 1)` are each massless, and together they have `det = 1` (proved,
   `two_photons_mass`). Mass is not additive: it is a coupling.
 - **The label transforms as an event.** `(Aψ)(Aψ)† + (Aχ)(Aχ)† = A·P·A†` (proved, `momentum_transform`), so the mass is
@@ -179,41 +180,66 @@ label and nothing moved. What moves is the part the label forgets.
 **One tick of self-interaction is a mixing.** It is the same Cayley-style step as the field's (§3a), on the
 which-half index in place of spacetime: `W = n + G` with `G` traceless and anti-Hermitian. Then
 `W·W† = det W = n² + det G`, a real scale (proved, `tick_unitary`, `tick_det`), and the step is exact over the ring.
-The general `W` splits in two, the U(1) and the SU(2) of U(2):
+The algebra allows the whole U(2). What a particle may use of it is settled by chirality, next.
 
-- **The traceless part moves the halves and not the clock.** It keeps the coupling's phase. Each half stays null, a
-  light-speed velocity, and turns. In the example, the tick `2 + [0, −1; 1, 0]` on the halves `(1, 0)`, `(0, 1)` of a
-  particle at rest keeps the label `5·P` and the coupling `5·c`, while the first half's reading leaves `5·ψψ†` for
-  another null matrix (proved, `one_half_moves`). That is zitterbewegung (established: the Dirac velocity is
-  always ±c, and its direction jitters), and here it is deterministic and exact.
-- **The common phase moves the clock and not the halves.** A phase `u` on both halves scales each half's reading by
-  the real `u·ū` and turns the coupling by `u²` (proved, `clock`). No reading of either half sees it. It is de Broglie's
-  clock (§5, §6), a phase that only the coupling carries.
+### Chirality: the second half is the right half, conjugated
 
-**The readings of quantum mechanics are readings of one half** (§4, a working rule), and this gives the rule its
-first exact case. Across ticks the whole label is constant, and a reading of one half moves at light speed and
-turns. Asking "where is the electron going?" of one half gets ±c in a direction that jitters. Asked of the label, the
-same question gets the steady `(p, E)`.
+In Dirac's theory the left half turns by `A` and the right half by `(A†)⁻¹`. The sketch turns both by `A`. The two
+agree, with nothing added:
 
-**Where the mixing meets the charge** (derived from §4, not proved). The halves carry different `T`: 0 on the left,
-±1 on the right. A mixing with diagonal `G` only rephases each half and never trades between them. The off-diagonal
-part of `G` is what moves one half's reading, and it trades left for right, so it has to carry `ΔT = ±1`. That is
-the Higgs's role in §4: the part of the tick that makes the halves blink is the mass coupling, and it is the part
-that lends and absorbs `T`.
+- **The sketch's second half is the right half conjugated**, `χ = ε·ψ̄_R` (`ε` the quarter turn `[0, 1; −1, 0]`). For
+  every `A`, `A·(ε v̄) = ε·(adj(A†)·v)` (proved, `right_half`), and `adj(A†) = (A†)⁻¹` when `det A = 1` (proved,
+  `right_law`). So a right half turned by `(A†)⁻¹` is, conjugated, a half turned by `A`. This is the standard
+  two-component form of a Dirac fermion (established): every Weyl half written as left-handed.
+- **Its reading is the mirror.** `(ε v̄)(ε v̄)† = adj(v v†)` (proved, `null_conjSpinor`): the conjugated half's null
+  matrix is the right half's own, seen through the parity mirror `adj` of §3b. The mirror is already inside the
+  sketch, so the mixing needs no extra `adj`.
+- **The Dirac equation is an identity of the label.** With `ψ_R = ε χ̄`, every label satisfies
+  `P·ψ_R = c̄·ψ_L` and `adj P·ψ_L = c·ψ_R` (proved, `dirac_right`, `dirac_left`). That is the momentum-space Dirac
+  equation, `p·σ ψ_R = m ψ_L` and `p·σ̄ ψ_L = m ψ_R`, with the coupling as the mass. It is not imposed: any two
+  halves satisfy it for the label they make. (It is a Fierz identity of Dirac spinors, established. With
+  `mass_eq_coupling` it is the pair `J² = σ² + ω²` and `J̸ψ = (σ + iγ⁵ω)ψ`, where `c = σ + iω` up to a phase
+  convention.)
+
+**What the residual U(2) is, half by half.**
+
+- **A vector phase is `(u, ū)`.** A phase `u` on both of Dirac's halves acts on the sketch's halves as `(u, ū)`, and
+  keeps the coupling (proved, `vector_phase`). Every charge acts this way: electric charge, `3(B − L)`, the type
+  phase `ζ^q` of §4. So does a free particle's time evolution: a positive-energy state at rest goes `e^(−imt)` on both
+  of Dirac's halves (established). **De Broglie's clock is the vector phase.** It is invisible to the label, to the
+  coupling and to each half's reading, and only a second state, compared with it, can see it.
+- **A common phase `(u, u)` is the axial rotation.** It turns the coupling by `u²` (proved, `axial_phase`). The coupling's
+  phase is the Yvon–Takabayasi angle `β` (established, in Hestenes's reading of the Dirac spinor), and a free plane
+  wave keeps it: `β = 0` for a particle, `π` for the negative-energy solution. So the first draft's "clock" is
+  the axial phase, not the clock.
+- **The off-diagonal part turns a particle toward its conjugate.** It mixes `ψ_L` with `ε ψ̄_R`, the conjugate's left
+  half, which carries every charge with the opposite sign. A mixing that commutes with a charge phase `(u, ū)`,
+  `u ≠ ū`, is diagonal (proved, `charge_forbids_mixing`). So for any fermion with a conserved complex phase, the
+  halves cannot mix. `one_half_moves` is exact, but it is a particle–antiparticle mixing, not zitterbewegung.
+- **Only real phases allow it.** Mixing needs every conserved phase real. On the table, every fermion carries
+  `3(B − L) ≠ 0`, so it needs `B − L` broken by 2, which is a Majorana mass (established: a Majorana neutrino mass
+  breaks lepton number by 2). The sketch puts the Majorana question in one place: the off-diagonal part of the tick.
+
+**What this does to the earlier reading.** The first draft of this section read the traceless part of the tick as
+zitterbewegung, and the common phase as de Broglie's clock. Both were wrong, and chirality corrects them. For a
+charged fermion the tick is diagonal: the vector clock, which nothing reads, and the axial phase, which a free
+particle keeps. A free charged particle's halves do not move. That agrees with §4: nothing blinks, and the quantum
+picture of `T` jumping at the mass rate is a reading, not a motion. Rule 3's "interacts with itself every tick" is,
+for a free particle, its clock advancing.
 
 **Still open.**
 
-- **The rate.** The algebra allows any `G`. The hypothesis is that the size of the off-diagonal part is set by the
-  coupling `|c|`, the mass, so that the blinking has the Compton rate `2mc²/ℏ`. Nothing proves that yet. If it holds,
-  mass ratios (§7) become ratios of mixing rates.
-- **Periodicity.** The tick `2 + G` turns by `arctan(1/2)`, which never closes a cycle. Over ℤ[ζ₁₂] a tick could turn
-  by 30° and close exactly in 12. Which the clock is, and whether its period is the tick of §6, is open.
-- **The chiralities.** In Dirac's theory the left half transforms by `A` and the right half by `(A†)⁻¹`. Here both
-  transform by `A`, which is what lets them mix freely. Whether the sketch can keep that, or whether the mixing must
-  instead go through the parity mirror, `adj`, of §3b, is the next thing to settle.
-- **The group's shape.** The residual is U(2) = (U(1) × SU(2))/ℤ₂, the shape of the electroweak group (a
-  hypothesis to test, not a claim). Its U(1) is the clock and its SU(2) mixes the halves, whereas the electroweak
-  SU(2) acts on doublets of one chirality.
+- **Zitterbewegung.** In Dirac's theory it is interference between the positive-energy and negative-energy
+  solutions, which here are two labels, with coupling `c` and `−c`, not one. A single label has none. Free-electron
+  zitterbewegung has never been observed directly (established; it has been seen only in simulators). Whether the
+  sketch has it at all, as a pair of labels, is open.
+- **What moves the axial phase.** A free particle keeps `β`. The Higgs coupling of §4 is the candidate for what turns
+  it, and with it the trading of `T` between halves. Nothing here proves that.
+- **Periodicity of the clock.** A vector phase `(w/w̄, w̄/w)` per tick is exact at any angle the ring allows. Over
+  ℤ[ζ₁₂] a 30° tick closes in 12. Whether the clock's period is the tick of §6 is open.
+- **The group's shape.** U(2) is the shape of the electroweak group, but this one does not survive as a match: for a
+  charged particle only its diagonal torus, vector times axial, is allowed, and the SU(2) part is particle–conjugate
+  mixing. The electroweak SU(2) acts on doublets of one chirality, which the sketch does not yet have.
 
 ## 4. The type is a phase
 
@@ -235,7 +261,8 @@ fermions, `q = 3(B − L)`: quarks 1, leptons −3.
   holds energy-momentum, and the residual holds the type.
 - **Mass and charge are linked.** With a mass present, only phases acting the same on both halves keep the
   dynamics (proved, `VectorLike.lean`). A massive particle couples its halves, so its charge has to act on them
-  alike.
+  alike. "Alike" is on Dirac's halves; on the sketch's halves, whose second is conjugated, it is `(u, ū)`, which
+  keeps the coupling (§3c, `vector_phase`).
 - **The field couples through the same power.** On the lattice, a particle of type `q` hops with `U^q` on one
   ℤ[ζ₁₂] link field (proved, `Lattice12.lean`). A quark sees a flux of `ζ` per square, and a lepton `ζ⁹ = −i`.
 

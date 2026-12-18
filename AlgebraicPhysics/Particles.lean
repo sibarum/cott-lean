@@ -332,10 +332,12 @@ every tick without its energy-momentum changing.
   internal.
 * `tick_unitary`, `tick_det`: for a traceless anti-Hermitian `G` and an integer `n`, the tick `W = n + G` has
   `W·W† = n² + det G` and `det W = n² + det G`, a real scale: it moves the halves and keeps the coupling's phase.
-* `clock`: a common phase `u` on both halves scales each half's reading by the real `u·ū` and turns the coupling by
-  `u²`: it moves the coupling's phase and no reading of a half.
+* `axial_phase`: a common phase `u` on both halves scales each half's reading by the real `u·ū` and turns the coupling by
+  `u²`: it moves the coupling's phase and no reading of a half. The next section shows it is the axial rotation.
 * `one_half_moves`: the tick `2 + G` with `G = [0, −1; 1, 0]`, on the halves `(1, 0)`, `(0, 1)` of a particle at
-  rest: the label is kept, `5·P`, and the first half's reading moves from `5·ψψ†` to another null matrix.
+  rest: the label is kept, `5·P`, and the first half's reading moves from `5·ψψ†` to another null matrix. The next
+  section shows that such an off-diagonal mixing turns a particle toward its conjugate, so a charge forbids it
+  (`charge_forbids_mixing`).
 -/
 
 /-- The halves as the columns of one matrix, `[ψ χ]`. -/
@@ -427,8 +429,8 @@ theorem tick_det (n : ℤ) (G : TwoAxes.M2) (ht : G.trace = 0) :
   simp
   linear_combination (n : GaussianInt) * ht
 
-/-- **The clock**: a common phase scales each half's reading by `u·ū` and turns the coupling by `u²`. -/
-theorem clock (u : GaussianInt) (ψ χ : Fin 2 → GaussianInt) :
+/-- **The axial phase**: a common phase scales each half's reading by `u·ū` and turns the coupling by `u²`. -/
+theorem axial_phase (u : GaussianInt) (ψ χ : Fin 2 → GaussianInt) :
     null (u • ψ) = (u * star u) • null ψ ∧ coupling (u • ψ) (u • χ) = u ^ 2 * coupling ψ χ := by
   refine ⟨Matrix.ext fun a b => ?_, ?_⟩
   · fin_cases a <;> fin_cases b <;> simp [null, star_mul'] <;> ring
@@ -453,5 +455,86 @@ theorem one_half_moves :
   · intro h
     have := congrFun (congrFun h 0) 1
     revert this; decide
+
+
+/-! ## Chirality: the second half is the right half, conjugated
+
+In Dirac's theory the left half turns by `A` and the right half by `(A†)⁻¹`. The sketch turns both by `A`. The two
+agree: the sketch's second half is the right half conjugated, `ε·ψ̄_R` (`conjSpinor`), which is the standard
+two-component form of a Dirac fermion. Nothing is lost and no new structure is needed.
+
+* `right_half`: `A·(ε v̄) = ε·(adj(A†)·v)`, and `right_law`: `adj(A†) = (A†)⁻¹` when `det A = 1`. So a right half
+  turned by `(A†)⁻¹` is, conjugated, a sketch half turned by `A`.
+* `null_conjSpinor`: the reading of a conjugated half is the parity mirror `adj` of the right half's own null
+  matrix, the mirror of §3b.
+* `dirac_right`, `dirac_left`: every two-spinor label satisfies the momentum-space Dirac equation, `P·ψ_R = c̄·ψ_L`
+  and `adj P·ψ_L = c·ψ_R`, with `ψ_R = ε χ̄` and the coupling `c` as the mass. It is an identity, not a law imposed.
+* `vector_phase`: a phase `u` on both of Dirac's halves is `(u, ū)` on the sketch's halves, and keeps the coupling.
+  A common phase `(u, u)` on the sketch's halves is the axial rotation: it turns the coupling by `u²`.
+* `charge_forbids_mixing`: a mixing that commutes with a charge phase `(u, ū)`, `u ≠ ū`, is diagonal. For a charged
+  fermion the halves cannot mix: the off-diagonal part of a tick turns a particle toward its conjugate.
+-/
+
+/-- The conjugate spinor `ε·v̄ = (v̄₁, −v̄₀)`. -/
+def conjSpinor (v : Fin 2 → GaussianInt) : Fin 2 → GaussianInt := ![star (v 1), -star (v 0)]
+
+theorem conjSpinor_conjSpinor (v : Fin 2 → GaussianInt) : conjSpinor (conjSpinor v) = -v := by
+  funext a; fin_cases a <;> simp [conjSpinor]
+
+/-- **The right-handed law**: conjugating turns `adj(A†)` into `A`. -/
+theorem right_half (A : TwoAxes.M2) (v : Fin 2 → GaussianInt) :
+    A *ᵥ conjSpinor v = conjSpinor ((Aᴴ).adjugate *ᵥ v) := by
+  funext a
+  fin_cases a <;>
+    simp [conjSpinor, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.adjugate_fin_two,
+      Matrix.conjTranspose_apply, star_add, star_mul', star_neg] <;> ring
+
+/-- `adj(A†)` is `(A†)⁻¹` for a Lorentz `A`. -/
+theorem right_law (A : TwoAxes.M2) (h : A.det = 1) : (Aᴴ).adjugate * Aᴴ = 1 := by
+  rw [Matrix.adjugate_mul, Matrix.det_conjTranspose, h, star_one, one_smul]
+
+/-- **The conjugated half reads as the mirror** of the right half's null matrix. -/
+theorem null_conjSpinor (v : Fin 2 → GaussianInt) : null (conjSpinor v) = (null v).adjugate := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;>
+    simp [null, conjSpinor, Matrix.adjugate_fin_two, star_neg] <;> ring
+
+/-- **The Dirac equation is an identity of the label**, right half: `P·ψ_R = c̄·ψ_L`. -/
+theorem dirac_right (ψ χ : Fin 2 → GaussianInt) :
+    momentum ψ χ *ᵥ conjSpinor χ = star (coupling ψ χ) • ψ := by
+  funext a
+  fin_cases a <;>
+    simp [momentum, null, coupling, conjSpinor, Matrix.mulVec, dotProduct, Fin.sum_univ_two, star_sub,
+      star_mul'] <;> ring
+
+/-- **The Dirac equation is an identity of the label**, left half: `adj P·ψ_L = c·ψ_R`. -/
+theorem dirac_left (ψ χ : Fin 2 → GaussianInt) :
+    (momentum ψ χ).adjugate *ᵥ ψ = coupling ψ χ • conjSpinor χ := by
+  funext a
+  fin_cases a <;>
+    simp [momentum, null, coupling, conjSpinor, Matrix.adjugate_fin_two, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_two] <;> ring
+
+/-- **A vector phase is `(u, ū)` on the sketch's halves**: it is `u` on the right half and keeps the coupling. -/
+theorem vector_phase (u : GaussianInt) (hu : u * star u = 1) (ψ χ : Fin 2 → GaussianInt) :
+    conjSpinor (star u • χ) = u • conjSpinor χ ∧ coupling (u • ψ) (star u • χ) = coupling ψ χ := by
+  refine ⟨?_, ?_⟩
+  · funext a; fin_cases a <;> simp [conjSpinor, star_mul']
+  · simp only [coupling, Pi.smul_apply, smul_eq_mul]
+    linear_combination (ψ 0 * χ 1 - ψ 1 * χ 0) * hu
+
+/-- **A charge forbids mixing the halves**: a mixing that commutes with `(u, ū)`, `u ≠ ū`, is diagonal. -/
+theorem charge_forbids_mixing (W : TwoAxes.M2) (u : GaussianInt) (hu : u ≠ star u)
+    (h : W * Matrix.diagonal ![u, star u] = Matrix.diagonal ![u, star u] * W) : W 0 1 = 0 ∧ W 1 0 = 0 := by
+  have h01 : W 0 1 * star u = u * W 0 1 := by
+    simpa [Matrix.mul_diagonal, Matrix.diagonal_mul] using congrFun (congrFun h 0) 1
+  have h10 : W 1 0 * u = star u * W 1 0 := by
+    simpa [Matrix.mul_diagonal, Matrix.diagonal_mul] using congrFun (congrFun h 1) 0
+  have hd : u - star u ≠ 0 := sub_ne_zero.mpr hu
+  refine ⟨?_, ?_⟩
+  · have e : (u - star u) * W 0 1 = 0 := by linear_combination (-1 : GaussianInt) * h01
+    exact (mul_eq_zero.mp e).resolve_left hd
+  · have e : (u - star u) * W 1 0 = 0 := by linear_combination h10
+    exact (mul_eq_zero.mp e).resolve_left hd
 
 end AlgebraicPhysics.Particles
