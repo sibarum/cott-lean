@@ -540,6 +540,112 @@ theorem parallel_currents (Es vs Ep vp y : ℤ) :
   congr 1 <;> ring
 
 
+/-! ## A meeting is a mirror
+
+§3 had a particle absorb a photon by adding `φφ†` to its label. That always raises the mass: a free electron cannot
+absorb a photon (established), so on one fermion per site absorption by an elementary fermion is out.
+
+* `det_add_two`: `det (P + K) = det P + det K + tr (adj P · K)`.
+* `absorb_raises_mass`: for a massive future label and a nonzero future light ray, the mass strictly rises.
+
+What a two-body meeting can do without a choice: with `Q = P + K` the total, the mirror `X ↦ Q·adj X·Q`, over the
+pair's scale `det Q` (`mirror`). In the frame where `Q` is at rest it is the parity mirror `adj`, which reverses every
+momentum (`mirror_rest`): backscatter.
+
+* `mirror_sum`: the two mirrored labels sum to `Q`, over the scale: energy-momentum is conserved.
+* `mirror_det`: each label's determinant is kept: the masses are kept, a photon stays a photon (`mirror_null`).
+* `mirror_twice`: mirroring twice gives back the labels: the meeting is reversible.
+* `compton_backscatter`: an electron at rest, mass `m`, and a photon of energy `k` along `z` leave the photon with
+  energy `k·m/(m + 2k)` going back: Compton's formula at 180°, `k′ = k / (1 + (k/m)(1 − cos θ))`.
+-/
+
+section Mirror
+
+variable {R : Type*} [CommRing R]
+
+theorem det_add_two (P K : Matrix (Fin 2) (Fin 2) R) :
+    (P + K).det = P.det + K.det + (P.adjugate * K).trace := by
+  rw [Matrix.det_fin_two, Matrix.det_fin_two, Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.adjugate_fin_two]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ring
+
+theorem adjugate_add_two (P K : Matrix (Fin 2) (Fin 2) R) : (P + K).adjugate = P.adjugate + K.adjugate := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;> simp [Matrix.adjugate_fin_two] <;> ring
+
+/-- The mirror through `Q`: `Q·adj X·Q`, a label over the scale `det Q`. -/
+def mirror (Q X : Matrix (Fin 2) (Fin 2) R) : Matrix (Fin 2) (Fin 2) R := Q * X.adjugate * Q
+
+/-- **Energy-momentum is conserved**: the mirrored labels sum to `Q`, over `det Q`. -/
+theorem mirror_sum (P K : Matrix (Fin 2) (Fin 2) R) :
+    mirror (P + K) P + mirror (P + K) K = (P + K).det • (P + K) := by
+  rw [mirror, mirror, ← Matrix.add_mul, ← Matrix.mul_add, ← adjugate_add_two, Matrix.mul_adjugate, Matrix.smul_mul,
+    Matrix.one_mul]
+
+/-- **Masses are kept**: `det (Q·adj X·Q) = (det Q)² · det X`. -/
+theorem mirror_det (Q X : Matrix (Fin 2) (Fin 2) R) : (mirror Q X).det = Q.det ^ 2 * X.det := by
+  rw [mirror, Matrix.det_mul, Matrix.det_mul, Matrix.det_adjugate]
+  simp; ring
+
+theorem mirror_null (Q X : Matrix (Fin 2) (Fin 2) R) (h : X.det = 0) : (mirror Q X).det = 0 := by
+  rw [mirror_det, h, mul_zero]
+
+/-- **In the rest frame of `Q` the mirror is parity**: every momentum reverses. -/
+theorem mirror_rest (M : R) (X : Matrix (Fin 2) (Fin 2) R) :
+    mirror (M • (1 : Matrix (Fin 2) (Fin 2) R)) X = (M * M) • X.adjugate := by
+  rw [mirror, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul, Matrix.mul_one, smul_smul]
+
+/-- **The meeting is reversible**: mirroring twice gives back `X`, scaled by `(det Q)²`. -/
+theorem mirror_twice (Q X : Matrix (Fin 2) (Fin 2) R) : mirror Q (mirror Q X) = Q.det ^ 2 • X := by
+  have hadj : X.adjugate.adjugate = X := by
+    refine Matrix.ext fun a b => ?_
+    fin_cases a <;> fin_cases b <;> simp [Matrix.adjugate_fin_two]
+  rw [mirror, mirror, Matrix.adjugate_mul_distrib, Matrix.adjugate_mul_distrib, hadj]
+  have h1 : Q * Q.adjugate = Q.det • 1 := Matrix.mul_adjugate Q
+  have h2 : Q.adjugate * Q = Q.det • 1 := Matrix.adjugate_mul Q
+  calc Q * (Q.adjugate * (X * Q.adjugate)) * Q = (Q * Q.adjugate) * X * (Q.adjugate * Q) := by
+        simp only [Matrix.mul_assoc]
+    _ = Q.det ^ 2 • X := by
+        rw [h1, h2]; simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, smul_smul, sq]
+
+end Mirror
+
+/-- **Absorbing a photon raises the mass.** For a massive future label `(E, p)` and a nonzero future light ray
+`(T, k)`, `(E + T)² − |p + k|² > E² − |p|²`: the difference is `2(E·T − p·k)`, positive. -/
+theorem absorb_raises_mass (E p₁ p₂ p₃ T x y z : ℤ) (hE : 0 ≤ E) (hm : p₁ ^ 2 + p₂ ^ 2 + p₃ ^ 2 < E ^ 2)
+    (hT : 0 < T) (hk : T ^ 2 = x ^ 2 + y ^ 2 + z ^ 2) :
+    E ^ 2 - (p₁ ^ 2 + p₂ ^ 2 + p₃ ^ 2) < (E + T) ^ 2 - ((p₁ + x) ^ 2 + (p₂ + y) ^ 2 + (p₃ + z) ^ 2) := by
+  have lag : (p₁ * x + p₂ * y + p₃ * z) ^ 2 ≤ (p₁ ^ 2 + p₂ ^ 2 + p₃ ^ 2) * (x ^ 2 + y ^ 2 + z ^ 2) := by
+    nlinarith [sq_nonneg (p₁ * y - p₂ * x), sq_nonneg (p₂ * z - p₃ * y), sq_nonneg (p₁ * z - p₃ * x)]
+  have hE' : 0 < E := by
+    rcases hE.lt_or_eq with h | h
+    · exact h
+    · subst h; nlinarith [sq_nonneg p₁, sq_nonneg p₂, sq_nonneg p₃]
+  have hT2 : 0 < T ^ 2 := by positivity
+  have hlt : (p₁ * x + p₂ * y + p₃ * z) ^ 2 < (E * T) ^ 2 := by
+    rw [← hk] at lag
+    calc (p₁ * x + p₂ * y + p₃ * z) ^ 2 ≤ (p₁ ^ 2 + p₂ ^ 2 + p₃ ^ 2) * T ^ 2 := lag
+      _ < E ^ 2 * T ^ 2 := by exact mul_lt_mul_of_pos_right hm hT2
+      _ = (E * T) ^ 2 := by ring
+  have hET : 0 < E * T := mul_pos hE' hT
+  have hdot : p₁ * x + p₂ * y + p₃ * z < E * T := by
+    by_contra hc
+    replace hc := not_lt.mp hc
+    nlinarith
+  nlinarith
+
+/-- **Compton at 180°**: an electron at rest (mass `m`) and a photon of energy `k` along `z`. The total has
+`det Q = m(m + 2k)`, and the mirrored photon is `m²·(k, 0, 0, −k)` over it: energy `k·m/(m + 2k)`, going back. -/
+theorem compton_backscatter (m k : ℤ) :
+    mirror (event m 0 0 0 + event k 0 0 k) (event k 0 0 k) = ((m * m : ℤ) : GaussianInt) • event k 0 0 (-k) ∧
+      (event m 0 0 0 + event k 0 0 k).det = ((m * (m + 2 * k) : ℤ) : GaussianInt) := by
+  constructor
+  · refine Matrix.ext fun a b => ?_
+    simp only [mirror, Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two, Matrix.smul_apply]
+    fin_cases a <;> fin_cases b <;> simp [event] <;> ring
+  · simp [event, Matrix.det_fin_two]; ring
+
+
 /-! ## Electric charge from the type
 
 The type phase is `3(B − L)`, one integer per field. Electric charge `Q = T₃ + Y` cannot be one: it differs between

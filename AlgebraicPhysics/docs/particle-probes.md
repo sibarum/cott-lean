@@ -124,6 +124,22 @@ These need no further decisions.
     discrete rays at any distance we can measure) and says whether any light, the CMB in particular (entry 20), can
     have coarse directions.
 
+21. **Can a free electron absorb a photon?** *Model, then proof. Done 2026-12-18: no, it is mirrored;
+    `absorb_raises_mass`, `mirror`, `mirror_sum`, `mirror_det`, `mirror_null`, `mirror_rest`, `mirror_twice`,
+    `compton_backscatter` in `Particles.lean`; particles.md §3 and §3a. Absorption always raises the mass. The
+    meeting's outcome is the mirror through the total `Q`, `X ↦ Q·adj X·Q / det Q`: conserving, mass-keeping,
+    reversible, parity in the centre-of-momentum frame, and Compton's formula at 180°. If the outcome depends on the
+    labels alone it is forced (pass-through being forbidden). Open, and the next test: atoms do absorb light, and
+    two-body mirrors cannot; a past-pointing photon from the advanced half of the field could (Wheeler–Feynman), as
+    an idea only. Also open: the Klein–Nishina spread of angles (from spin, the clock, or photons as interfering
+    patterns), what the mirror does to spin, and annihilation's split into two photons.*
+    §3 says absorbing adds `φφ†` to the label and raises the mass. A free electron cannot absorb a real photon:
+    energy and momentum cannot both be conserved at fixed mass; it Compton-scatters instead (established). One
+    fermion per site (entry 6) makes every meeting two-body. Either an elementary fermion's mass changes, and
+    electrons would come in a spread of masses, or something in the meeting rule keeps it.
+    Done when: the meeting of an elementary fermion and a photon has a rule that adds no choice, its consequences are
+    checked against Compton scattering, and what it says about absorption by atoms is stated.
+
 ## Numeric
 
 12. **A solver for strong-coupling histories.** *Numeric.*

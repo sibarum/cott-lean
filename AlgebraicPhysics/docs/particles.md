@@ -112,8 +112,11 @@ A particle's label is its energy-momentum, a Hermitian matrix
   about 99% of the proton's mass is binding, not its quarks' masses.
 - **Annihilation splits a label into its null halves** (derived). Any massive label is two photon labels. At rest,
   the halves are back to back, as when an electron and a positron annihilate.
-- **Absorbing a photon raises the mass** (derived). Adding `ψψ†` to a massive label changes the determinant by a
-  coupling term, so absorbed energy appears as mass: `E = mc²` without imposing it.
+- **Absorbing a photon raises the mass** (proved, `absorb_raises_mass`). Adding `φφ†` to a massive label raises the
+  determinant by `2(E·T − p·k) > 0`, so absorbed energy appears as mass: `E = mc²` without imposing it. That holds
+  for a composite, whose mass includes its parts' energy. For an elementary fermion it would give electrons a spread
+  of masses, and a free electron cannot absorb a photon (established), so an elementary fermion meeting a photon
+  does not absorb it: it is mirrored (§3a).
 - **Motion** (rule 3, a hypothesis to be made exact). Each tick, a particle's position moves by its velocity pair,
   and the part of a step not yet taken is carried exactly to the next tick, so position stays on the lattice and
   nothing is lost. The field turns `P`, and contact changes it (§3a).
@@ -147,13 +150,48 @@ There are two channels, and they divide the work cleanly: the field turns a labe
   is kept exactly: helicity is constant, as at `g = 2`. It comes from the field acting on spinors, not from a
   magnetic moment put in. The anomaly, `g − 2 ≈ α/π`, is a radiative correction and is not in the sketch.
 
-**Contact changes the label, and changes the mass.**
+**Contact is a mirror, and keeps the mass** (particle-probes.md 21, 2026-12-18; this replaces "contact changes
+the mass").
 
-- When a particle meets a photon at an adjacent site, it absorbs it, adding `ψψ†` to its label, or reflects it. When
-  it meets another particle, they combine, adding labels, or reflect. These are rule 4's events, and mass changes only
-  here (§3).
+- **Absorption is out for an elementary fermion.** It always raises the mass (`absorb_raises_mass`, §3), and one
+  fermion per site (§4) makes every meeting two-body. Fermions meeting antifermions annihilate (§4); every other
+  meeting has to keep both masses.
+- **The mirror.** With `Q = P + K` the total, each label goes to `Q·adj X·Q` over the scale `det Q` (`mirror`). The
+  labels still sum to `Q` (proved, `mirror_sum`), each keeps its determinant, so masses are kept and a photon stays
+  a photon (proved, `mirror_det`, `mirror_null`), and mirroring twice gives the labels back: the meeting is
+  reversible (proved, `mirror_twice`). In the frame where `Q` is at rest it is the parity mirror `adj` of §3b, which
+  reverses every momentum (proved, `mirror_rest`): backscatter in the centre-of-momentum frame. It is exact, with no
+  root, and the same lemmas cover two fermions reflecting.
+- **It is Compton scattering at 180°.** An electron of mass `m` at rest and a photon of energy `k` leave the photon
+  with energy `k·m/(m + 2k)`, going back (proved, `compton_backscatter`): Compton's `k′ = k/(1 + (k/m)(1 − cos θ))`
+  at `θ = 180°` (established).
+- **It is forced, given one assumption.** If the outcome depends on the two labels alone, the outgoing labels lie in
+  the span of `P` and `K` (a vector built covariantly from two vectors has nowhere else to point). Within it,
+  conserving `Q`, keeping `det P` and keeping the photon null leave exactly two solutions: passing through, which
+  rule 4 forbids, and the mirror (derived, not yet in Lean). So nothing is chosen. The assumption is that spin and
+  phase play no part, and it is the one to watch: the spin `S` (§2) is a third vector, and with it other angles become
+  possible.
+- **Every channel now keeps an elementary mass.** The field step keeps it (`field_keeps_mass`), and so does the
+  mirror. A fixed electron mass is then a consequence, given its initial value. Why every electron has the same value
+  is not touched (mass ratios, §7).
+- **What it does not give, and where it is at risk.**
+  - **Only one angle.** Compton scattering has a spread of angles (Klein–Nishina, established); the mirror gives
+    backscatter only. A spread would have to come from what the labels leave out: the electron's spin and clock, or the
+    photon arriving as a pattern of spinors that interfere (§4), not one spinor.
+  - **Spin is not fixed.** On labels, the CM mirror and a half turn about any axis across the line of motion agree.
+    On spinors they differ: the mirror `adj` maps a half to its conjugate (`null_conjSpinor`), keeping spin and
+    reversing helicity, while a half turn reverses the transverse spin.
+  - **Atoms absorb light** (spectral lines, the photoelectric effect; established), and two-body mirrors never remove
+    a photon. A third body in the same meeting does not help with real photons: for future-pointing labels,
+    `det (P + K₁ + K₂) − det P` is a sum of nonnegative Minkowski products, positive (derived, as in
+    `absorb_raises_mass`). In quantum electrodynamics the third body is the nucleus, through a virtual photon. One
+    idea (speculative): if the field is carried by photons (particle-probes.md 19) and is time-symmetric (§3b), the
+    advanced half is past-pointing, and a past-pointing photon makes the sum able to vanish, so a bound electron could
+    absorb. That is Wheeler and Feynman's absorber theory (established as a formulation of classical
+    electrodynamics). Absorption by atoms is the next test, as hydrogen was for occupancy.
+  - **Annihilation's two photons** are not fixed by the mirror: splitting `Q` into two null labels is still a choice.
 - So "matter interacts every tick with itself or something adjacent" has two readings: every tick, the field turns it;
-  sometimes, contact changes it. A free particle in no field keeps its label exactly.
+  sometimes, contact mirrors it. A free particle in no field keeps its label exactly.
 
 **Still open in this channel.**
 
@@ -533,8 +571,8 @@ dynamics.
   relative phase each label forgets: turning one photon by `−1` leaves its label alone and reverses the cross term
   (proved, `interference_sees_phase`). The phase of §4 and the clock of §3c are invisible to one label and visible to
   two, as §3c said.
-- **Open.** Whether the rule survives the Higgs's lending of `T`. When a photon meeting matter is absorbed or
-  reflected, which the type sum does not decide.
+- **Open.** Whether the rule survives the Higgs's lending of `T`. A photon meeting an elementary fermion is mirrored
+  (§3a); how atoms absorb light is open there.
 
 ## 5. Spin and size
 
@@ -605,4 +643,7 @@ The working list of what to probe next, with what each needs and when it is done
   The weak interaction that flips its sign, and why only left halves are doublets, are not in the sketch.
 - **Two per orbital.** A site holds one fermion (§4), so an orbital is a pattern of sites, and two electrons of
   opposite spin sharing one has to come from the dynamics, plausibly their clocks (§5).
+- **How atoms absorb light.** Meetings are mirrors and keep every elementary mass (§3a), so a photon is never removed
+  by a two-body meeting, and a third future-pointing photon does not help. The advanced half of a time-symmetric
+  field is the one candidate so far (Wheeler–Feynman). Spectral lines and the photoelectric effect are the test.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.
