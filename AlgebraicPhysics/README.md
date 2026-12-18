@@ -198,8 +198,14 @@ through `ζ`, a dodecagonal quasicrystal cut from it by a window in the second v
   irrational): no point is small in both views. `u = 2 + √3`, `√3 = ζ − ζ⁵`, is a unit that is no root of unity,
   with `σ₅(u) = u⁻¹`; multiplying by it scales `|x|²` by `u²` and `|σ₅x|²` by `u⁻²` exactly, so it keeps a point in
   the window and moves it far off: the candidate for a bond light makes.
-* **Open:** the window itself and the cut-and-project set, which need an order on `ℤ[√3]`; the automaton's rule;
-  showing the projection hides signalling, which vexelray-sim-quantum's `Audit` would test.
+* **Proved (2026-12-17):** the window (`Window12.lean`). Every size squared is a pair of integers `m + n·√3`, the
+  second view having `m − n·√3`, and inflation is `(m, n) ↦ (7m + 12n, 4m + 7n)`, all in the integers. The order
+  takes `√3` as a number in one named place. Both sizes are positive off `0` with product `N`; `u` multiplies the
+  physical one by `7 + 4√3` and the perpendicular one by `7 − 4√3`, so every power of `u` keeps the window
+  `|σ₅x|² ≤ c` while `|uᵏx|² ≥ (1 + 12k)·|x|²`. Within any physical size the window holds finitely many points:
+  the view is discrete, a quasicrystal and not a smear.
+* **Open:** that the view is also relatively dense (no arbitrarily large holes) and its 12-fold symmetry; the
+  automaton's rule; showing the projection hides signalling, which vexelray-sim-quantum's `Audit` would test.
 
 ### Open
 
