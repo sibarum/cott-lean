@@ -510,8 +510,10 @@ rule above: sum the values; zero annihilates, in range combines, out of range re
   hydrogen does not though its sum is zero, and two electrons reflect (`positroniumB`, `proton_antiprotonB`,
   `hydrogen_stableB`, `electronsB`). This is the project's rule for quotients: rule A's sum is rule B's reading, and
   taking it at the meeting is what killed hydrogen.
-- **Open in rule B.** Its exclusion counts types, and spin is not in the type, so two electrons of opposite spin
-  cannot share a site; whether they should depends on what a site is (the halves of §3c may be the place for spin).
+- **Open in rule B.** Its exclusion compares types only. Spin is already in each fermion's state, as the difference of
+  its halves `S = ψψ† − χχ†` (§2), but `Occupancy.lean` does not carry the labels, so as written it would keep two
+  electrons of opposite spin off one site. The exclusion should compare type and spin: what is open is only when two
+  spins count as opposite, since labels vary continuously and exact `S₂ = −S₁` would almost never hold.
   A partial match, such as `p` meeting `ū`, leaves what is not paired off; what that remainder does is not settled.
   Whether the rule survives the Higgs's lending of `T` is still open.
 
@@ -571,5 +573,5 @@ The working list of what to probe next, with what each needs and when it is done
 - **Why the values are ±1.** The bit is the lattice charge `T` (§4), but its values come from the matter content.
   The weak interaction that flips its sign, and why only left halves are doublets, are not in the sketch.
 - **What a site holds.** Not the sum of its types: that annihilates hydrogen (§4, `Occupancy.lean`). Rule B keeps the
-  constituents; spin in its exclusion, and what a partial match leaves, are open.
+  constituents; when two spins count as opposite in its exclusion, and what a partial match leaves, are open.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.
