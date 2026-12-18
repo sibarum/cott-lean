@@ -292,4 +292,26 @@ def chargeCheck (x : String × String × ℤ) : Bool :=
 /-- **Electric charge is `3(B − L)` and one bit**, the same on both halves, and always even in sixths. -/
 theorem charge_from_type : diracFermions.all chargeCheck = true := by decide
 
+
+/-! ## The bit is a charge: `T`
+
+`T = (3(B − L) − 6Y)/3` is the anomaly lattice's second generator (`Anomaly.lean`).
+
+* `t_ternary`: on every field of the table, `3` divides `3(B − L) − 6Y` and `T ∈ {−1, 0, 1}`.
+* `t_is_bit`: on every Dirac fermion, `T = 0` on the left half (a doublet) and `T = −s` on the right half (a
+  singlet), so the bit of `charge_from_type` is the right half's `T`.
+-/
+
+/-- `T` of a field. -/
+def tOf (f : FieldBL) : ℤ := (f.bl3 - f.y6) / 3
+
+theorem t_ternary : smBL.all (fun f => (f.bl3 - f.y6) % 3 = 0 && -1 ≤ tOf f && tOf f ≤ 1) = true := by decide
+
+/-- **The bit is the right half's `T`.** -/
+theorem t_is_bit : diracFermions.all (fun x =>
+    match smBL.find? (·.name = x.1), smBL.find? (·.name = x.2.1) with
+    | some l, some r => tOf l = 0 && tOf r = -x.2.2
+    | _, _ => false) = true := by
+  decide
+
 end AlgebraicPhysics.Particles

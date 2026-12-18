@@ -208,8 +208,68 @@ on both halves (proved, `charge_from_type`, on `SpinSign.lean`'s table): the lef
   phase by `ζ⁶ = −1` (derived).
 - **Fermions only.** The Higgs breaks the formula: with `B − L = 0`, `3s = ±3` but its members have `6Q = 6` and `0`.
 
-So a particle's type is `(3(B − L), s)`: an integer and a bit. The field of §3b couples through `Q`, which these two
-give; triality and fermion parity come from the first alone.
+So a particle's type is `(3(B − L), s)`: an integer and a bit, and the bit is itself a charge, `T` (next).
+The field of §3b couples through `Q`, which these two give; triality and fermion parity come from the first alone.
+
+### The bit is a charge, and its values are a quotient
+
+The bit `s` is not an extra input. It is `T = (3(B − L) − 6Y)/3`, the second generator of the anomaly-free lattice
+([charges.md](charges.md), `Anomaly.lean`). On every field of the table, `T ∈ {−1, 0, +1}` (proved, `t_ternary`):
+
+| field | `T` |
+|---|---|
+| `u_R`, `ν_R` | −1 |
+| `d_R`, `e_R` | +1 |
+| `Q_L`, `L_L` (left doublets) | 0 |
+| `H` (Higgs) | −1 (its conjugate +1) |
+| gauge bosons | 0 |
+
+On every Dirac fermion, `T = 0` on the left half and `T = −s` on the right half (proved, `t_is_bit`). So
+`6Q = 3(B − L) − 3T_R`, and on the right half that is its hypercharge. In the left–right reading `T = −2T₃R`
+(established).
+
+**How the bit reaches the left half.** The left halves are doublets with `T = 0`, so the bit cannot be their own
+charge. It comes through the mass coupling, which in the Standard Model is the Higgs (established): down-type fermions
+(`d`, `e`) get mass through `H`, with `T = −1`, cancelling the right half's `+1`; up-type (`u`, `ν`) through its
+conjugate, with `T = +1`. The bit is the sign of the `T` that the coupling of the halves carries.
+
+**When `T` changes, in the quantum reading.**
+
+- **Between 0 and ±1, at every chirality flip.** A massive fermion turns between its left and right halves at the
+  mass rate, `2mc²/ℏ` (zitterbewegung, established), and its `T` goes `0, ±1, 0, ±1, …`, with the Higgs vacuum
+  lending and absorbing the difference. That is why the Higgs breaks `T`. A massless fermion never flips, and its `T`
+  is constant. This is rule 3's "interacts with itself every tick": the particle trading `T` with the vacuum.
+- **In sign, only through the weak interaction.** The `W` couples only to left halves, where `T = 0`, so `+1 → −1`
+  takes three steps: `d_R (+1) → d_L (0)` through `H`, `d_L → u_L` through the `W` (the doublet member changes), and
+  `u_L → u_R (−1)` through the conjugate Higgs. The sign of `T` records flavor; its size records which half.
+- **Under charge conjugation**, to `−T`.
+
+**That blinking is a quotient.** Asking a particle for its `T` means projecting it onto one half, with the idempotents
+`e± = (1 ± j)/2` (`γ⁵` in Dirac's terms), and reading that half's charge. In the unquotiented state of §2, a massive
+particle is `ψψ† + χχ†`, both halves present at once, all the time. Nothing blinks. The quantum picture of `T` jumping
+at the mass rate is that two-half state read one half at a time, and the rate is the coupling between the halves,
+the mass, turned into an oscillation by the reading. The definition of `T` holds a second, plainer quotient: the
+division by 3, whose unquotiented form `3T` the table keeps.
+
+So **values imported from quantum mechanics are readings of one half** (hypothesis, as a working rule). The state
+holds both halves and their coupling.
+
+**The unquotiented type is a pair.** A fermion carries `(T_L, T_R) = (0, −s)`, both components at once.
+
+- **Empty is `(0, 0)`** (hypothesis). Every fermion's right half carries ±1, so a fermion's pair is never `(0, 0)`,
+  and a particle is a site whose pair is not zero. The single value `T` cannot mark occupancy, because a left-handed
+  electron and an empty site both read `T = 0`; the pair can.
+- **It predicts right-handed neutrinos.** A fermion with only a left half would read as empty. With `ν_R` in the
+  table, as here, every fermion has a right half. Right-handed neutrinos are allowed and suggested by neutrino masses,
+  not established.
+- **Why not `3(B − L)` instead.** It is also nonzero on every fermion and zero on every boson, and conserved. But a
+  proton (`+1` in each color) and an electron (`−3`) would sum to zero on one site and annihilate, and hydrogen is
+  stable: that needs baryon and lepton number conserved separately. `T` was ruled out as a single occupancy value for
+  the other reasons above: left halves read 0, the Higgs vacuum is full of it, and it is not conserved.
+- **Ternary sites** (hypothesis, after the automaton on ℤ[ζ₁₂]). If each component of a site's pair is a balanced
+  ternary value, a site cannot hold two of the same, a Pauli-like exclusion from the range alone, and two particles
+  meeting combine when the sums stay in range and reflect when they would not. Whether that rule survives the
+  Higgs's lending of `T` is open.
 
 ## 5. Spin and size
 
@@ -253,8 +313,6 @@ Two numerical results from it carry over (`HistoryTest` in vexelray-sim-quantum,
   real diagonal (in ℤ[√3]) and a complex off-diagonal (in ℤ[ζ₁₂]). The lattice should be the one those steps generate;
   which it is, and whether it is discrete in the sense `Window12.lean` proves, is open. `Particles.lean` works over the
   Gaussian integers, where photon steps are integer Pythagorean quadruples, and does not yet reach ℤ[ζ₁₂].
-- **Reflect or combine.** Nothing yet decides whether two meeting particles bounce or merge. The obvious candidate is
-  the alignment of their spinors, read from their coupling.
 - **The field itself.** Derived in §3b for uniformly moving sources. Open there: the square root, the radiation
   field, and which charge couples.
 - **Full color.** `ζ^q` gives triality, the center of SU(3). Which of three colors a quark has, and gluons mixing them,
@@ -263,6 +321,7 @@ Two numerical results from it carry over (`HistoryTest` in vexelray-sim-quantum,
   `k`-circle ([hypothesis.md](hypothesis.md), Section 11).
 - **Isotropy.** Photon directions from lattice spinors are dense on the sphere, so straight light is exact in many
   directions. Whether that is enough for the bound of about 10⁻¹⁷ on direction-dependent light speed is to check.
-- **Where the bit `s` lives.** It is the weak-isospin member, given per particle, not yet read off the algebra.
-  The weak interaction that flips it, and why only left halves are doublets, are not in the sketch.
+- **Why the values are ±1.** The bit is the lattice charge `T` (§4), but its values come from the matter content.
+  The weak interaction that flips its sign, and why only left halves are doublets, are not in the sketch.
+- **Reflect or combine on ternary sites.** Whether the pair `(T_L, T_R)` with ternary components decides it (§4).
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.
