@@ -86,6 +86,12 @@ theorem star_star12 (x : Z12) : star (star x) = x := by
 
 theorem star_one12 : star (1 : Z12) = 1 := by ext <;> simp [star_def, one_def]
 
+/-- Conjugation makes `ℤ[ζ₁₂]` a star ring. -/
+instance : StarRing Z12 where
+  star_involutive := star_star12
+  star_mul x y := by rw [star_mul12, mul_comm]
+  star_add x y := by ext <;> simp [star_def, add_def] <;> ring
+
 theorem star_pow12 (x : Z12) (n : ℕ) : star (x ^ n) = star x ^ n := by
   induction n with
   | zero => simp [star_one12]

@@ -41,7 +41,12 @@ These need no further decisions.
    `charge_from_type`). The first draft of this entry had left and right swapped.
    Done when: a `decide` check over `diracFermions` in `Particles.lean`.
 
-4. **Port the label proofs to ℤ[ζ₁₂].** *Proof.*
+4. **Port the label proofs to ℤ[ζ₁₂].** *Proof. Done 2026-12-18: the general section of `Particles.lean`
+   (`nullR`, `mass_eq_couplingR`, `massless_iffR`, `nullR_mulVec`, `momentumR_transform`, `phase_invisibleR`, over
+   any commutative star ring) and its `ℤ[ζ₁₂]` instances (`phase_invisible12`, `mass_eq_coupling12`,
+   `momentum_transform12`, `null_gauss`); `Z12` is now a `StarRing` in `Lattice12.lean`; particles.md §4. The spinor
+   is `Fin 2 → Z12`, two Weyl components each `a + b·ω`, not `Lattice12`'s Dirac `ES`. Not done: `massless_iff`
+   over ℤ[ζ₁₂], which needs `Z12` shown to have no zero divisors.*
    `Particles.lean` works over Gaussian integers, so `phase_invisible` covers the four Gaussian phases, not the twelve.
    Redo `null`, `mass_eq_coupling`, `phase_invisible` for spinors over ℤ[ζ₁₂] (see `Lattice12.lean` for spinors as
    pairs `ψ₀ + ψ₁·ω`, and `Charge12.lean` for the ring). Generalising the lemmas to any commutative star ring may do

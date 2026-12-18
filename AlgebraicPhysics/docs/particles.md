@@ -350,7 +350,11 @@ fermions, `q = 3(B − L)`: quarks 1, leptons −3.
   triality, mod 2 fermion parity, and the 3 is the number of colors.
 - **The energy-momentum forgets the type.** For any phase `u` with `u·ū = 1`, `(uψ)(uψ)† = ψψ†` (proved,
   `phase_invisible`). The charge sits in exactly the part of the spinor that the quotient `ψ ↦ ψψ†` drops: the label
-  holds energy-momentum, and the residual holds the type.
+  holds energy-momentum, and the residual holds the type. Over the Gaussian integers that covers four phases; with
+  spinors over `ℤ[ζ₁₂]` it covers all twelve `ζ^q` (proved, `phase_invisible12`), and the mass is still the coupling
+  and the label still an event (`mass_eq_coupling12`, `momentum_transform12`). Each lemma is proved once for every
+  commutative ring with a conjugation (`nullR`, `mass_eq_couplingR`, `phase_invisibleR`); the Gaussian ones are
+  instances of it.
 - **Mass and charge are linked.** With a mass present, only phases acting the same on both halves keep the
   dynamics (proved, `VectorLike.lean`). A massive particle couples its halves, so its charge has to act on them
   alike. "Alike" is on Dirac's halves; on the sketch's halves, whose second is conjugated, it is `(u, ū)`, which

@@ -1,5 +1,6 @@
 import AlgebraicPhysics.Spacetime
 import AlgebraicPhysics.SpinSign
+import AlgebraicPhysics.Lattice12
 
 /-!
 # Particles on the tessarines: the algebra the sketch relies on
@@ -108,6 +109,68 @@ two, `ψψ† + χχ†` (`momentum`), and its mass is the coupling of the two.
 
 open Matrix
 
+/-! ### Over any commutative ring with conjugation
+
+The label needs only a commutative ring with a conjugation: the Gaussian integers here, `ℤ[ζ₁₂]` below. Each lemma
+is proved once for every such ring `R`, and the Gaussian ones are its instances.
+-/
+
+section General
+
+variable {R : Type*} [CommRing R] [StarRing R]
+
+/-- `ψψ†` over `R`. -/
+def nullR (ψ : Fin 2 → R) : Matrix (Fin 2) (Fin 2) R :=
+  !![ψ 0 * star (ψ 0), ψ 0 * star (ψ 1); ψ 1 * star (ψ 0), ψ 1 * star (ψ 1)]
+
+/-- `ψψ† + χχ†` over `R`. -/
+def momentumR (ψ χ : Fin 2 → R) : Matrix (Fin 2) (Fin 2) R := nullR ψ + nullR χ
+
+/-- `det [ψ χ]` over `R`. -/
+def couplingR (ψ χ : Fin 2 → R) : R := ψ 0 * χ 1 - ψ 1 * χ 0
+
+theorem nullR_det (ψ : Fin 2 → R) : (nullR ψ).det = 0 := by
+  rw [Matrix.det_fin_two]
+  simp only [nullR, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
+  ring
+
+/-- Mass is the coupling of the halves, over any `R`. -/
+theorem mass_eq_couplingR (ψ χ : Fin 2 → R) :
+    (momentumR ψ χ).det = couplingR ψ χ * star (couplingR ψ χ) := by
+  rw [Matrix.det_fin_two]
+  simp only [momentumR, nullR, couplingR, Matrix.add_apply, of_apply, cons_val', cons_val_zero, cons_val_one,
+    empty_val', cons_val_fin_one, star_sub, star_mul']
+  ring
+
+/-- Massless exactly when the halves are parallel, over any `R` without zero divisors. -/
+theorem massless_iffR [NoZeroDivisors R] (ψ χ : Fin 2 → R) :
+    (momentumR ψ χ).det = 0 ↔ couplingR ψ χ = 0 := by
+  rw [mass_eq_couplingR, mul_eq_zero, star_eq_zero, or_self]
+
+/-- A spinor's light ray transforms as an event, over any `R`. -/
+theorem nullR_mulVec (A : Matrix (Fin 2) (Fin 2) R) (ψ : Fin 2 → R) : nullR (A *ᵥ ψ) = A * nullR ψ * Aᴴ := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;>
+    simp [nullR, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply,
+      Matrix.conjTranspose_apply, star_add, star_mul'] <;> ring
+
+theorem momentumR_transform (A : Matrix (Fin 2) (Fin 2) R) (ψ χ : Fin 2 → R) :
+    momentumR (A *ᵥ ψ) (A *ᵥ χ) = A * momentumR ψ χ * Aᴴ := by
+  rw [momentumR, momentumR, nullR_mulVec, nullR_mulVec, Matrix.mul_add, Matrix.add_mul]
+
+/-- A phase `u` with `u·ū = 1` leaves `ψψ†` unchanged, over any `R`. -/
+theorem phase_invisibleR (u : R) (hu : u * star u = 1) (ψ : Fin 2 → R) :
+    nullR (fun a => u * ψ a) = nullR ψ := by
+  have key : ∀ x y : R, u * x * star (u * y) = x * star y := by
+    intro x y; rw [star_mul']; linear_combination (x * star y) * hu
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;> exact key _ _
+
+end General
+
+/-- The Gaussian light ray is the general one. -/
+theorem null_eq_nullR (ψ : Fin 2 → GaussianInt) : null ψ = nullR ψ := rfl
+
 /-- The label of a particle with spinor halves `ψ`, `χ`: `ψψ† + χχ†`. -/
 def momentum (ψ χ : Fin 2 → GaussianInt) : TwoAxes.M2 := null ψ + null χ
 
@@ -116,11 +179,8 @@ def coupling (ψ χ : Fin 2 → GaussianInt) : GaussianInt := ψ 0 * χ 1 - ψ 1
 
 /-- **Mass is the coupling of the halves**: `det (ψψ† + χχ†) = c · c̄`. -/
 theorem mass_eq_coupling (ψ χ : Fin 2 → GaussianInt) :
-    (momentum ψ χ).det = coupling ψ χ * star (coupling ψ χ) := by
-  rw [Matrix.det_fin_two]
-  simp only [momentum, null, coupling, Matrix.add_apply, of_apply, cons_val', cons_val_zero, cons_val_one,
-    empty_val', cons_val_fin_one, star_sub, star_mul']
-  ring
+    (momentum ψ χ).det = coupling ψ χ * star (coupling ψ χ) :=
+  mass_eq_couplingR ψ χ
 
 /-- Massless exactly when the halves are parallel. -/
 theorem massless_iff (ψ χ : Fin 2 → GaussianInt) : (momentum ψ χ).det = 0 ↔ coupling ψ χ = 0 := by
@@ -187,11 +247,53 @@ theorem momentum_transform (A : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) :
 
 /-- **The label forgets the type**: a phase `u` with `u·ū = 1` leaves `ψψ†` unchanged. -/
 theorem phase_invisible (u : GaussianInt) (hu : u * star u = 1) (ψ : Fin 2 → GaussianInt) :
-    null (fun a => u * ψ a) = null ψ := by
-  have key : ∀ x y : GaussianInt, u * x * star (u * y) = x * star y := by
-    intro x y; rw [star_mul']; linear_combination (x * star y) * hu
+    null (fun a => u * ψ a) = null ψ :=
+  phase_invisibleR u hu ψ
+
+/-! ### The label over ℤ[ζ₁₂]
+
+Over the Gaussian integers `phase_invisible` covers four phases, `1, i, −1, −i`. Over `ℤ[ζ₁₂]` (`Lattice12.lean`'s
+`Z12`, `a + b·ω` with Gaussian `a`, `b`) a spinor has twelve phases `ζ^q`, and the label forgets every one of them.
+
+* `zeta_unit`: `ζ·ζ̄ = 1`, so `phase_invisible12`: every `ζ^q` leaves `ψψ†` unchanged.
+* `zeta_not_gaussian`: `ζ` is not a Gaussian integer, so these phases are new: the Gaussian ones are `ζ^(3k)`.
+* `mass_eq_coupling12`, `momentum_transform12`: mass is the coupling and the label transforms as an event, over
+  `ℤ[ζ₁₂]` too (instances of the general lemmas).
+* `null_gauss`: a Gaussian spinor's light ray is the same over `ℤ[ζ₁₂]`, so the Gaussian labels sit inside.
+-/
+
+section Z12
+
+open Charge12
+
+/-- `ζ` has norm 1. -/
+theorem zeta_unit : zeta * star zeta = 1 := by decide
+
+/-- **The label forgets all twelve phases.** -/
+theorem phase_invisible12 (q : ℕ) (ψ : Fin 2 → Z12) : nullR (fun a => zeta ^ q * ψ a) = nullR ψ :=
+  phase_invisibleR _ (by rw [star_pow, ← mul_pow, zeta_unit, one_pow]) ψ
+
+/-- `ζ` is not Gaussian. -/
+theorem zeta_not_gaussian (c : GaussianInt) : gauss c ≠ zeta := by
+  intro h
+  have hb := congrArg Z12.b h
+  simp only [gauss, zeta] at hb
+  exact absurd hb (by decide)
+
+theorem mass_eq_coupling12 (ψ χ : Fin 2 → Z12) :
+    (momentumR ψ χ).det = couplingR ψ χ * star (couplingR ψ χ) :=
+  mass_eq_couplingR ψ χ
+
+theorem momentum_transform12 (A : Matrix (Fin 2) (Fin 2) Z12) (ψ χ : Fin 2 → Z12) :
+    momentumR (A *ᵥ ψ) (A *ᵥ χ) = A * momentumR ψ χ * Aᴴ :=
+  momentumR_transform A ψ χ
+
+/-- A Gaussian spinor's light ray, read in `ℤ[ζ₁₂]`. -/
+theorem null_gauss (ψ : Fin 2 → GaussianInt) : nullR (fun a => gauss (ψ a)) = (null ψ).map gauss := by
   refine Matrix.ext fun a b => ?_
-  fin_cases a <;> fin_cases b <;> exact key _ _
+  fin_cases a <;> fin_cases b <;> simp [nullR, null, Lattice12.star_gauss, gauss_mul]
+
+end Z12
 
 
 /-! ## The field acts by a Lorentz transformation
