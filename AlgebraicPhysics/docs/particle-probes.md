@@ -95,6 +95,21 @@ These need no further decisions.
     colorless; triality is the sum mod 3. It echoes Pati–Salam's "lepton as fourth color". Check it reproduces the
     table's charges and see what it says about hydrogen (entry 6).
 
+19. **What sets a photon's direction height.** *Model.* Added 2026-12-18.
+    Context, from the conversation and not yet in particles.md: the field is carried by real photons, not computed,
+    which keeps it local (an automaton rule) and root-free (entry 7: every emission–absorption pair is null). A photon
+    with spinor `ψ` moves at exactly 1 lattice unit per tick along `(X, Y, Z)/T`, `T² = X² + Y² + Z²`, and lands on a
+    lattice point every `T` ticks (`T` after dividing out common factors). Landing every tick allows only the six axis
+    directions, over ℤ and over ℤ[√3] alike, so `T` must vary. Its directions are rational points on the sphere, which
+    leave holes of angular radius about `1/(T₀ · N)` around each direction of height `T₀`, for heights up to `N`.
+    The height is fixed at emission and kept in free flight. What fixes it is open: the spinor's size, which is the
+    photon's energy (`tr ψψ†`), or a primitive direction times a multiplicity that carries the energy separately (a
+    Gaussian scalar scales the label by `|a|²` and keeps the direction). Also open: whether redshift acts on the
+    direction's height or only on the multiplicity.
+    Done when: a rule is chosen that passes the lamp test (a point source of ordinary light shows no pattern of
+    discrete rays at any distance we can measure) and says whether any light, the CMB in particular (entry 20), can
+    have coarse directions.
+
 ## Numeric
 
 12. **A solver for strong-coupling histories.** *Numeric.*
@@ -114,6 +129,18 @@ These need no further decisions.
 15. **Isotropy.** *Numeric or proof.*
     Photon directions from lattice spinors are dense on the sphere. Check how close straight light gets to an arbitrary
     direction within a given spinor size, against the bound of about 10⁻¹⁷ on direction-dependent light speed.
+
+20. **The direction holes as a sky map, against the CMB.** *Numeric, after 19 and 10.* Added 2026-12-18.
+    Hypothesis (the user's): the CMB is the only light still visibly aligned with the lattice, since it is the only
+    light that has streamed freely since one emission epoch and arrives from the whole sky alike, so a pattern in which
+    directions are available can show only there. Map the holes of entry 19 on the sphere for directions up to height
+    `T`, for the cubic lattice and for the ℤ[ζ₁₂] view (12-fold, not cubic), and expand the map in spherical harmonics.
+    Cubic holes put power in `ℓ = 4, 6, …` aligned to one frame. Compare with the CMB's large-angle anomalies (the Cold
+    Spot, the quadrupole–octupole alignment, the hemispherical asymmetry; established, significance debated) and with
+    Planck's null result for matched circles from a symmetric topology (established). Also check the same rule at
+    short range, where holes are largest: near a source the field would be anisotropic around the axes.
+    Done when: the hole map's low multipoles are computed for both lattices, as a function of `T`, and set beside the
+    CMB's, with the `T` a degree-sized hole needs.
 
 ## Longer range
 
