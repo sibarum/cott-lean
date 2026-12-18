@@ -1,175 +1,268 @@
-# Particles on the tessarines: a formal sketch
+# Particles on the lattice: a formal sketch
 
 Part of the [`AlgebraicPhysics`](../README.md) experiment. A back-of-the-envelope formal definition, not an
-implementation guide. *Status: drafted 2026-12-17. The algebra marked **proved** is in `Particles.lean`. The rest is
-derived on paper or a hypothesis, as each item says.*
+implementation guide. *Status: redrafted 2026-12-18 in 3+1. Claims are marked **established** (known physics),
+**derived** (follows on paper), **proved** (in `Particles.lean` or the file named), or **hypothesis**.*
 
-The idea, in the user's words: a lattice whose points carry field values that are Clifford numbers; particles that
-are values of the same kind with a moving coordinate; each particle couples to some fields, changes them near it, and
-is pulled along their gradients. Two decisions shape it here.
+"Rational" here means an unquotiented pair over the ring at hand, never an element of ℚ. A quotient is taken late, by
+name, and lands in its own type.
 
-- **The field is not a state.** It is computed from the particles' positions, and only ever read at a particle. The
-  state is the particles.
-- **Nothing physical is imposed.** Relativity is not added as a rule. The values are tessarines, the rational algebra
-  that already carries it, and what follows is read off the algebra.
+## 0. The rules
+
+These are the commitments. Everything after them is read off the algebra.
+
+1. **Space is a lattice; time is ticks.** Positions are lattice points. Time is not a lattice coordinate: it is the
+   count of ticks.
+2. **Light moves at c, always.** A photon advances along its own null direction every tick, and never changes speed.
+   When it meets something it is reflected or absorbed.
+3. **Matter is loosely Newtonian.** It has a position and an energy-momentum. The field it sits in changes the
+   energy-momentum; the energy-momentum moves the position. Every tick, matter interacts with itself or with
+   something adjacent.
+4. **Particles never pass through each other.** On meeting they are reflected, or they combine, annihilation
+   included.
+5. **Nothing physical is imposed.** Relativity, mass and charge are not rules. They are read off the algebra, and a
+   rule that has to be added by hand is counted as unforced bits.
 
 ## 1. The algebra
 
-`T = ℚ[i, j]`, with `i² = −1`, `j² = +1`, `k = ij`, all commuting (`MotionClass.lean`, `Tess`). Over the integers
-for proofs, over ℚ where a quotient is finally taken.
+- **Ring: ℤ[ζ₁₂]**, one Gaussian and one Eisenstein integer together: the smallest ring holding both `i` and `ζ₃`
+  (established; `Charge12.lean`). Its 12 roots of unity are the charge phases (§4). Quotients of it are kept as pairs.
+- **Spinors: pairs `ψ = (a, b)`** over the ring. A tessarine's own spinor is one (`Spinor.lean`).
+- **Events and labels: Hermitian 2×2 matrices**, `[T + Z, X − iY; X + iY, T − Z]`, with `det = T² − X² − Y² − Z²`,
+  the Minkowski interval (proved, `Spacetime.lean`, `det_event`).
+- **Lorentz transformations:** `H ↦ A·H·A†` with `det A = 1`; spinors go `ψ ↦ Aψ`. In general the determinant is
+  multiplied by `|det A|²` (proved, `det_transform`), so `det A = 1` keeps every interval and every mass. Rotations and
+  boosts are both such `A`, with entries in the ring or kept as pairs. Examples: `1 + k` is a quarter turn and `2 + j`
+  the boost with `γ = 5/3` (proved, `rotZ_event`, `boostZ_event`).
 
-- **The split** (established, `Spinor.lean`). `e± = (1 ± j)/2` are idempotents, and `x = x₊e₊ + x₋e₋` with
-  `x± ∈ ℚ[i]`. Multiplication is componentwise on the halves.
-- **The norm** `N(x) = x₊·x₋ ∈ ℚ[i]`, multiplicative. `x · conjJ(x) = N(x)`, where `conjJ` (`j ↦ −j`) swaps the
-  halves (**proved**, `mul_conjJ`). So `x⁻¹ = conjJ(x) / N(x)`, a deferred quotient: the pair `(conjJ x, N x)`.
-- **The zero divisors** are `x₊ = 0` or `x₋ = 0`: the only places the inverse fails.
-- **The real slice** `t + s·j` (no `i`, `k`) has `N = t² − s²` (**proved**, `real_norm`). There the zero divisors are
-  `t = ±s`: the light cone of 1+1. Nobody put it there. It is where the algebra cannot divide.
+## 2. The label is energy-momentum
 
-## 2. The state
+A particle's label is its energy-momentum, a Hermitian matrix
 
-A finite set of particles. Particle `p` has
+  `P = [E + p_z, p_x − i·p_y; p_x + i·p_y, E − p_z]`, with `det P = E² − |p|²`.
 
-| part | value | meaning |
+- **A photon is one spinor.** A massless label has `det P = 0`, so it has rank one: `P = ψψ†` (proved, `null_det`).
+  Its coordinates `(|a|² + |b|², 2·a·b̄, |a|² − |b|²)` are exactly null for every spinor (proved, `lightRay_null`).
+  Over the Gaussian integers they form a Pythagorean quadruple.
+- **Matter is two spinors, and mass is their coupling.** A massive label splits into two null halves,
+  `P = ψψ† + χχ†`, and
+
+    `det P = c · c̄`, where `c = det[ψ χ] = ψ₀χ₁ − ψ₁χ₀`
+
+  (proved, `mass_eq_coupling`). Mass squared is how far apart the two halves point. Parallel halves, `c = 0`, give no
+  mass: that is light again (proved, `massless_iff`). This is the Dirac mass term, which couples a left-handed and a
+  right-handed Weyl spinor (established).
+- **Two photons make mass.** `(1, 0)` and `(0, 1)` are each massless, and together they have `det = 1` (proved,
+  `two_photons_mass`). Mass is not additive: it is a coupling.
+- **The label transforms as an event.** `(Aψ)(Aψ)† + (Aχ)(Aχ)† = A·P·A†` (proved, `momentum_transform`), so the mass is
+  kept by every `A` with `det A = 1`.
+- **Velocity comes from the label.** The velocity is the unquotiented pair `(p, E)`: `E` is half the trace of `P`, and
+  `p` its other three components. It is never above c, because `E² ≥ |p|²` (derived).
+
+## 3. What follows
+
+- **Mass is emergent** (derived). No particle type carries a mass. It is the coupling `det[ψ χ]` of a particle's two
+  halves, so anything that changes the halves changes it.
+- **Combining adds labels** (derived). Adding conserves energy and momentum together. The new mass is the
+  determinant of the sum, not the sum of the masses, so kinetic and binding energy become mass. The established case:
+  about 99% of the proton's mass is binding, not its quarks' masses.
+- **Annihilation splits a label into its null halves** (derived). Any massive label is two photon labels. At rest,
+  the halves are back to back, as when an electron and a positron annihilate.
+- **Absorbing a photon raises the mass** (derived). Adding `ψψ†` to a massive label changes the determinant by a
+  coupling term, so absorbed energy appears as mass: `E = mc²` without imposing it.
+- **Motion** (rule 3, a hypothesis to be made exact). Each tick, a particle's position moves by its velocity pair,
+  and the part of a step not yet taken is carried exactly to the next tick, so position stays on the lattice and
+  nothing is lost. The field turns `P`, and contact changes it (§3a).
+
+## 3a. How the field acts
+
+There are two channels, and they divide the work cleanly: the field turns a label, and contact changes it.
+
+**The field turns the label, and keeps the mass.**
+
+- At a particle, the field is a traceless 2×2 matrix `X`. In electromagnetism it is `(E + iB)·σ` (established: the
+  Riemann–Silberstein form). Its Hermitian part, from `E`, is a boost; its anti-Hermitian part, from `B`, is a
+  rotation. Its six real components are the generators of the Lorentz group.
+- One tick acts on both halves by the Cayley transform `(1 + X)(1 − X)⁻¹`. For a traceless `X`,
+  `(1 + X)(1 − X) = 1 + det X` (proved, `cayley_pair`, from `X² = −det X`, `traceless_sq`). So the inverse is never
+  needed: the step is the pair `((1 + X)², 1 + det X)`, exact over the ring.
+- `det (1 + X) = 1 + det X` (proved, `det_one_add`). So acting on a label by `(1 + X)²` multiplies its determinant by
+  `|1 + det X|⁴` and by nothing else. Divided by the pair's denominator, the new label is
+  `A·P·A† / |1 + det X|²`, and its determinant is exactly `det P`: the mass is kept (proved, `field_keeps_mass`).
+- That is the Lorentz force (established: the electromagnetic force changes energy-momentum but never rest mass). It
+  is read off the algebra here: a traceless field and its Cayley pair, nothing added. To first order the step is
+  `1 + 2X`, so `X` is half the tick's generator, scaled by the particle's charge.
+- **g = 2** (derived, to be checked). The field turns the spinors `ψ` and `χ` themselves, not just the label. So a
+  particle's spin, which is built from the same spinors, turns with its momentum at the same rate. Spin and momentum
+  precessing together in a magnetic field is the signature of `g = 2`, the Dirac value. Here it would come from the
+  field acting on spinors, not from a magnetic moment put in.
+
+**Contact changes the label, and changes the mass.**
+
+- When a particle meets a photon at an adjacent site, it absorbs it, adding `ψψ†` to its label, or reflects it. When
+  it meets another particle, they combine, adding labels, or reflect. These are rule 4's events, and mass changes only
+  here (§3).
+- So "matter interacts every tick with itself or something adjacent" has two readings: every tick, the field turns it;
+  sometimes, contact changes it. A free particle in no field keeps its label exactly.
+
+**Still open in this channel.**
+
+- **Where `X` comes from**: §3b.
+- **Charges and the phase.** `X` scales with the charge. How that matches the type acting as `ζ^q` on the spinors
+  (§4) is to be worked out: the phase is the gauge side of the same charge.
+
+## 3b. The field of a source
+
+The field at a particle is computed from the other particles: their labels and their separations from it.
+
+**The shape is the separation as the source sees it.** For a source with label `P` across a separation event `R`,
+take the matrix `R · adj P`, where `adj P` is the adjugate (for a Hermitian `P`, its parity mirror
+`E − p·σ`).
+
+- Its scalar part is the Minkowski product `R·P`. Its traceless part `T` is the bivector `R ∧ P` (established, the
+  standard 2×2 form of the wedge). `T` is the field's shape: its Hermitian part is electric, its anti-Hermitian part
+  magnetic.
+- **No retardation choice is needed** (proved, `drift_invariant`). Moving the source along its own worldline,
+  `R ↦ R + λP`, leaves `T` unchanged, because `P · adj P = det P`, a scalar. So for a source moving uniformly, the
+  field does not depend on which of its worldline points is used: past, future or simultaneous. It is
+  time-symmetric by construction. That is the same answer the first draft reached in 1+1, now in 3+1.
+- **It is a field** (proved, `source_covariant`). Under a Lorentz `A` with `det A = 1`, `T ↦ A·T·A⁻¹`, the way the
+  field matrix `X` of §3a transforms.
+- **Its size is the rest-frame distance** (proved, `det_tl2`). `−det T = (R·P)² − det R · det P`, which is the
+  squared distance from the source, in its rest frame, times its mass squared. It does not depend on the worldline
+  point either.
+- **At rest it is Coulomb's** (proved, `coulomb`). A source at rest, `P = m`, gives `T = m·(X, Y, Z)·σ`: purely
+  electric, along the separation.
+
+**The field.** Dividing by the cube of the distance gives
+
+  `F = q_s · det P · T / (−det T)^(3/2)`,
+
+which at rest is `q_s · r⃗·σ / r³`: the Coulomb field (derived). For a uniformly moving source it is the
+Liénard–Wiechert velocity field, which is exactly this shape (established). The first draft's 1+1 kernel was the
+inverse of the separation, `1/(x − x_q)`. Here it is again the inverse of the separation as the source sees it,
+`T⁻¹ = T / (−det T)`, with one more power of distance for one more dimension: `F ∝ T⁻¹ / |T|`.
+
+**Its action.** A particle `p` with charge `q_p` and label `P_p` feels the sum over sources, and one tick `Δt` acts
+on its spinors with `X = (q_p · Δt / 2E_p) · Σ F`, where `E_p` is half the trace of `P_p`: its energy, a ring value
+(derived from the spinor form of the Lorentz force, `dψ/dτ = (q/2m)·F·ψ`, with `dτ = (m/E)·dt`; signs and the
+electric-versus-magnetic convention not yet checked).
+
+**What is not in the ring yet.**
+
+- **The square root.** `(−det T)^(3/2)` has one square root per source. In 1+1 the kernel was rational; in 3D, the
+  inverse square needs `√`. It can be kept as an unevaluated power, `√D` for each source, as the rest of the theory
+  keeps its units. Then `X` and the Cayley step of §3a live in the ring extended by those symbols, still exact. Which
+  to choose, this or a kernel without the root, is open.
+- **The radiation field.** Liénard–Wiechert has a second term, from the source's acceleration, falling off as `1/r`.
+  `F` here is only the velocity field. The hypothesis that fits the rules: radiation is photons (rule 2), real
+  particles emitted when a label changes, not part of the computed field.
+- **Which charge**: electric charge `Q`, which the type gives with one more bit (§4, "Electric charge").
+
+## 4. The type is a phase
+
+A particle's type is an integer `q`, acting on its spinors as `ζ^q` (proved, `Charge12.lean`). On the Standard Model
+fermions, `q = 3(B − L)`: quarks 1, leptons −3.
+
+| power | value | meaning |
 |---|---|---|
-| label `c_p` | an element of `T`, fixed by its type | which fields it couples, and how: `c_p = c_i·i + c_j·j` couples `i` with `j` |
-| position `x_p` | an element of `T` | an event; its real slice is a point of 1+1 spacetime |
-| velocity `u_p` | an element of `T` with `N(u_p) = 1` | a unit: a direction in spacetime, on its shell |
+| `ζ²` | `1 + ζ₃` | the H1′ unit |
+| `ζ³` | `i` | the vector phase the lattice gauges |
+| `ζ⁴` | `ω` | color's center: triality |
+| `ζ⁶` | `−1` | the spinor sign: fermion parity |
 
-There is no field array and no global time. Each particle has its own step count, its proper time.
+- **Derived, not assigned** ([charges.md](charges.md)). Anomaly cancellation on one generation leaves a lattice of
+  charges. Asking that the charge survive the fermion masses leaves the multiples of `3(B − L)`. Mod 3 that is
+  triality, mod 2 fermion parity, and the 3 is the number of colors.
+- **The energy-momentum forgets the type.** For any phase `u` with `u·ū = 1`, `(uψ)(uψ)† = ψψ†` (proved,
+  `phase_invisible`). The charge sits in exactly the part of the spinor that the quotient `ψ ↦ ψψ†` drops: the label
+  holds energy-momentum, and the residual holds the type.
+- **Mass and charge are linked.** With a mass present, only phases acting the same on both halves keep the
+  dynamics (proved, `VectorLike.lean`). A massive particle couples its halves, so its charge has to act on them
+  alike.
+- **The field couples through the same power.** On the lattice, a particle of type `q` hops with `U^q` on one
+  ℤ[ζ₁₂] link field (proved, `Lattice12.lean`). A quark sees a flux of `ζ` per square, and a lepton `ζ⁹ = −i`.
 
-## 3. The field, computed
+### Electric charge: the type and one bit
 
-The field at a point `x`, read only where a particle is:
+The type phase `3(B − L)` is one integer per field, and electric charge `Q = T₃ + Y` cannot be: it differs between
+the two members of a doublet. That is why the anomaly lattice of [charges.md](charges.md), which gives one charge per
+field, contains `B − L` and hypercharge but not `Q`.
 
-  `F(x) = Σ_q c_q · (x − x_q)⁻¹`, summed over the other particles' worldline points.
+Adding one bit is enough. Let `s = ±1` say which member a fermion is, up (`u`, `ν`) or down (`d`, `e`). Then on
+every Dirac fermion of a generation
 
-The kernel is the algebra's own inverse, the least structure there is. What it does depends only on the algebra.
+  `6Q = 3(B − L) + 3s`
 
-- **In ℂ** (the `i` slice) it is the 2D Coulomb or point-vortex field `Σ c/(z − z_q)` (established).
-- **In the split-complex slice** it is singular exactly on the light cone of each source, past and future alike,
-  because `N(Δ) = N(−Δ)`. So the field is dominated by sources at null separation, and it is time-symmetric
-  (derived). That is the shape of Wheeler–Feynman action at a distance, half retarded and half advanced. It comes
-  out of choosing the inverse; it is not put in.
-- **At exactly null separation** the quotient is not taken. The term is kept as the pair `(conjJ Δ, 0)`, a value of
-  the zero layer, `ω` times larger than any non-null term (hypothesis: that the zero layer's orders are the right way
-  to rank them, so that null sources decide the field and the rest is a correction of lower order).
+on both halves (proved, `charge_from_type`, on `SpinSign.lean`'s table): the left half as a doublet member,
+`6Y + 3s`, and the right half as a singlet, `6Y`, agree.
 
-## 4. The coupling
+- **The charge is vector-like.** Both halves carry the same `s` and the same `Q`, so the mass coupling of §2, which
+  binds the halves, conserves it, as `VectorLike.lean` requires of a charge massive fermions keep. This is the
+  left–right symmetric reading `Q = T₃L + T₃R + (B − L)/2` (established), in which a right-handed singlet's `s` is
+  its `T₃R`.
+- **Its phase is an Eisenstein unit.** `6Q` is always even on fermions (proved, same check), and
+  `ζ^(6Q) = ζ^(3(B − L)) · i^s`: the type phase times the Gaussian unit `±i`. Gaussian and Eisenstein meet here, as
+  they did in choosing the ring.
+- **The weak interaction flips the bit.** A `W` turns up into down and changes `6Q` by `±6`, multiplying the charge
+  phase by `ζ⁶ = −1` (derived).
+- **Fermions only.** The Higgs breaks the formula: with `B − L = 0`, `3s = ±3` but its members have `6Q = 6` and `0`.
 
-A particle feels the product `c_p · F(x_p)`. On the halves it is `(c₊F₊, c₋F₋)`, so each chirality couples on its
-own. In the basis, for `c = c_i·i + c_j·j` (**proved**, `coupling_parts`):
+So a particle's type is `(3(B − L), s)`: an integer and a bit. The field of §3b couples through `Q`, which these two
+give; triality and fermion parity come from the first alone.
 
-- **scalar part** `−c_i F_i + c_j F_j`: the `i` field and the `j` field enter with opposite signs, because
-  `i² = −1` and `j² = +1`. The signature is the algebra's.
-- **`k` part** `c_i F_j + c_j F_i`: the cross term, since `i·j = k`. This is the "gradient between `i` and `j`" the
-  particle is pulled along. It is a part of the same product, not a second rule.
+## 5. Spin and size
 
-## 5. The step
+- **Spin is the circulation of the halves** (hypothesis, after Hestenes). In the Dirac theory, a particle's
+  instantaneous velocity is always ±c, jittering at `2mc²/ℏ` (zitterbewegung, established). Read as light-speed
+  circulation on a radius `ℏ/2mc`, it has angular momentum exactly `ℏ/2`. Per Compton wavelength of light travel,
+  the circulation turns `4π` and the spinor's half-angle turns `2π`: one cycle of de Broglie's clock. The 720° of
+  spin ½ is the clock's tick.
+- **A particle's size is the reach of its field**, not a path it traces. An elementary particle sits on a lattice
+  site. Its field is a pattern whose wavelength is how far light gets in one of its internal cycles. A slowly turning
+  particle has a large field and a small mass. Larger objects are composites, held together by the alignment of
+  their parts' fields.
+- **Small turns are exact.** A lattice element `w` set against its conjugate gives the pair `(w, w̄)`, a rotation by
+  `2·arg w` that is exact at any angle the ring allows. These angles are dense, so a particle can turn by a tiny angle
+  every tick and stay exact.
+- **What the lattice step is not fixed by.** A field's reach can be any number of steps, so the Compton wavelength
+  does not calibrate the step. Mass ratios become ratios of turning rates, and the rule has to produce them.
 
-One step of particle `p`, with `Δτ` a rational step of proper time:
+## 6. Earlier draft (1+1, positions as tessarines)
 
-1. **Turn the velocity.** Let `a` be the pure part of `Δτ · g · c_p · F(x_p)`, its `j` and `k` components, `g` a
-   coupling strength. `F` itself is the force, not its derivative: `(x − x_q)⁻¹` is already the gradient of the
-   algebra's potential `log N(x − x_q)`, as `1/z` is in 2D electrostatics. (A first trial with `F′`, which goes as
-   `Δ⁻²`, blew up at every near-null crossing.) Then `u_p ← u_p · (1 + a)(1 − a)⁻¹`, the Cayley transform.
-2. **Move.** `x_p ← x_p + Δτ · u_p`.
+The first draft took positions to be tessarines, with the field at a particle `Σ c_q · (x − x_q)⁻¹` and velocity
+turned by a Cayley transform. Its algebra is proved and still stands (`Particles.lean`, first part): the inverse
+fails only on zero divisors, which on the real slice is the 1+1 light cone, and the Cayley transform keeps the
+velocity's norm exactly when its argument is pure. It was replaced because the 1+1 slice of ℤ[ζ₁₂] has no null
+points (light could not move on it), and because velocity is a projective point, not a unit.
 
-Read off the algebra:
+Two numerical results from it carry over (`HistoryTest` in vexelray-sim-quantum, floating point, 1+1):
 
-- **The shell is kept exactly.** For any integer or Gaussian `m ≠ 0`, `N(m + a) = N(m − a)` exactly when `a` has no
-  `1` or `i` part (**proved**, `cayley_balanced_iff`). So `(m + a)/(m − a)` has norm 1, and the velocity stays on its
-  shell with no rescaling (**proved**, `turn_keeps_norm`). A `j` turn is a rational boost
-  (`(1 + j/2)/(1 − j/2) = (5 + 4j)/3`, velocity `4/5`), a `k` turn a rational rotation, and nothing can push a
-  velocity past the light cone. That is the relativistic velocity rule, and it falls out of keeping `N`.
-- **The `1` and `i` parts do not turn.** They would change the norm: `i` is the overall phase (`Spinor.lean`), and
-  `1` a rescaling. So only the `j` and `k` parts of the coupling turn a particle, the cross term among them. What the
-  scalar part means, perhaps an energy, is open.
-- **The step is reversible by construction.** Each part is a shear: the velocity turned by something that depends
-  only on positions, then the positions moved by something that depends only on the velocity. Each is undone
-  exactly, by `(1 − a)(1 + a)⁻¹` and by subtracting `Δτ · u_p` (derived; the bijection is immediate).
+- **A ticking particle makes two null waves.** The kernel summed over a particle's ticks is a cotangent in each
+  light-cone coordinate, with the Doppler-shifted period of the tick. The dispersion is `ω² − k² = (4π/Δτ)²`: the de
+  Broglie form, the tick playing the Compton period (checked numerically; that it is the matter wave is a
+  hypothesis).
+- **Time-symmetric histories exist where weak.** Two particles each solved in the other's whole field, past and
+  future: for coupling × duration below about 10⁻³, iteration finds a history and the same one from different first
+  guesses. Above it, iteration fails, which says the near-null terms make the problem hard, not that no history
+  exists.
 
-## 6. One history, not a stepper
+## 7. Open
 
-Because the field at `x_p` sums over other worldlines at null separation, past and future, a particle's step needs
-points of other particles' worldlines that are not yet computed. A **history** is a set of worldlines in which every
-step is consistent with the field the others give it: a fixed point, not an initial-value run (derived). This is the
-"bond made whole" of `vexelray-sim-quantum/docs/bonds.md`: the two ends of a null bond are fixed together.
-
-Two readings, both from the algebra, neither chosen yet:
-
-- **Time-symmetric**, as the kernel is. Histories are solved globally. Settings and outcomes are both parts of one
-  consistent history, which is where the conjecture puts them.
-- **Retarded only**, as a restriction. Then it is a stepper, which is easy to run, and Bell is out of reach for any
-  local reading.
-
-## 7. What the audit would read
-
-A detector is made of particles too. A particle whose label has `i` and `j` parts passing a detector whose field has
-a gradient is pulled to one side or the other (§4, §5), and its side is its outcome: a Stern–Gerlach reading, with
-the outcome fixed by the exact positions and labels, which no ledger holds. Run a small world, map the arrivals to
-readings, and hand them to vexelray-sim-quantum's `Audit` and `Observed` with the joint and lag checks.
-
-## 8. The inventory
-
-| element | reason | unforced bits |
-|---|---|---|
-| tessarines | the algebra already carrying spinors, chirality and 1+1 | 0 |
-| field = Σ label × inverse of separation | the algebra's own kernel; the least there is | 0 |
-| coupling = the product `c · F` | the algebra's product | 0 |
-| turning by Cayley | the rational map from pure elements to units; keeps the shell exactly | ≈ 0 (the factor 1/2 inside it is a convention) |
-| `Δτ` | the scale of a step; compared at a stated scale, as the audit requires | a scale, not a rule |
-| the labels present | which particle types exist | the model's content, to be counted per world |
-
-## 9. Open
-
-- **3+1.** Tessarine positions give 1+1 on the real slice and complex null planes off it, not the 3+1 cone. In
-  `Spacetime.lean`, 3+1 events are Hermitian matrices `ψψ†` built from tessarine spinors. Whether positions should be
-  those is open.
-- **Existence of a history.** Whether a consistent history exists for a given set of particles, and whether it is
-  unique, is open. If not unique, which one is realised is a further question, and possibly where chance lives.
-- **The lattice.** Where positions live: ℚ-tessarines, or a lattice such as ℤ[ζ₁₂] with its window. On a lattice with
-  exact null points, the zero layer's ranking (§3) is needed; on ℤ[√3]-type lattices there are no null points at all.
-- **Non-commutativity.** Tessarines commute, so a label never precesses. Precession, and the second axis of
-  `TwoAxes.lean`, would need 2×2 matrices over ℤ[i] as labels.
-
-## 10. First runs (2026-12-17)
-
-`HistoryTest` in vexelray-sim-quantum explores this numerically, in floating point, on the real slice in light-cone
-coordinates `x± = t ± s`. It is an exploration, not an exact candidate.
-
-**A ticking particle makes two null waves** (derived, then checked numerically). On the halves the kernel is
-`1/(x₊ − x_q₊)` and `1/(x₋ − x_q₋)`, so each half depends on one null coordinate only. A particle moving uniformly
-and ticking every `Δτ` puts a lattice of poles on each half, spaced `δ± = u±Δτ`, and the sum is
-`(π/δ) cot(π y/δ)`: one wave running left, one running right, each with the Doppler-shifted period of the tick. The
-sum agrees with the cotangent to 10⁻⁴ at 200,000 ticks (`aTickingSourceMakesTwoNullWaves`). Since `u₊u₋ = 1`,
-`δ₊δ₋ = Δτ²`, and the phase `2π(x₊/δ₊ + x₋/δ₋)` has `ω² − k² = (4π/Δτ)²`: a dispersion of the de Broglie form, the
-tick playing the Compton period (derived; that this is the matter wave is a hypothesis). Nobody put a wave in: it is
-the field of a clock.
-
-**A time-symmetric history of two particles** (`dampedAndShorter`). One particle labelled `1`, one labelled `j`, at
-rest, 10.37 apart; each worldline is recomputed in the other's whole field, past and future, until nothing changes.
-
-| ticks `T` | `g = 10⁻⁶` | `g = 10⁻⁵` | `g = 10⁻⁴` |
-|---|---|---|---|
-| 25 | found, unique | found, unique | found, unique |
-| 100 | found, unique | found, unique | not found |
-| 400 | found, unique | not found | not found |
-
-"Found, unique" means that plain iteration settles to a residual below 10⁻¹⁰ within a few passes, and that two
-different first guesses land on the same history, with end separations agreeing to 10⁻⁸. "Not found" means no
-setting found it: plain iteration or damped (mixing 0.3 or 0.05 of each pass), 400 passes. The line falls roughly
-at `g·T ≈ 10⁻³`.
-
-What this shows and what it doesn't:
-
-- For weak coupling over a short span a consistent time-symmetric history exists, and it is unique and reached
-  from either guess. The two-way dependence is not an obstacle in itself.
-- Beyond that, the history is not found by iteration. That is not evidence that none exists. It is evidence that
-  the near-null terms, which §3 says dominate, make the map from guess to answer far from a contraction: a small
-  change in one worldline moves the other's near-null crossings, and through them everything. A solver suited to
-  this, Newton on the whole history or a continuation in `g`, is the next step. And if several histories exist
-  there, then §9's question of which one, and whether that is where chance comes in, becomes concrete.
-- The kernel is integrable only because ticks are discrete. Each tick lands near, but not on, the other's null
-  lines, and how near depends on the separation in units of the tick (not yet explored). On an
-  exact lattice that offset is algebraic, and the zero layer of §3 decides what an exact hit means.
+- **The position lattice in 3+1.** Positions are Hermitian matrices too. Over ℤ[ζ₁₂] spinors, a photon's step has a
+  real diagonal (in ℤ[√3]) and a complex off-diagonal (in ℤ[ζ₁₂]). The lattice should be the one those steps generate;
+  which it is, and whether it is discrete in the sense `Window12.lean` proves, is open. `Particles.lean` works over the
+  Gaussian integers, where photon steps are integer Pythagorean quadruples, and does not yet reach ℤ[ζ₁₂].
+- **Reflect or combine.** Nothing yet decides whether two meeting particles bounce or merge. The obvious candidate is
+  the alignment of their spinors, read from their coupling.
+- **The field itself.** Derived in §3b for uniformly moving sources. Open there: the square root, the radiation
+  field, and which charge couples.
+- **Full color.** `ζ^q` gives triality, the center of SU(3). Which of three colors a quark has, and gluons mixing them,
+  needs a three-component state that nothing here has. Color also cannot share spatial rotation's unit, or rotating a
+  proton would change its quarks' colors; the ways out are a separate product channel or `ζ₃` in the tessarines'
+  `k`-circle ([hypothesis.md](hypothesis.md), Section 11).
+- **Isotropy.** Photon directions from lattice spinors are dense on the sphere, so straight light is exact in many
+  directions. Whether that is enough for the bound of about 10⁻¹⁷ on direction-dependent light speed is to check.
+- **Where the bit `s` lives.** It is the weak-isospin member, given per particle, not yet read off the algebra.
+  The weak interaction that flips it, and why only left halves are doublets, are not in the sketch.
+- **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.
