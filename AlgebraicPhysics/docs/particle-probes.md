@@ -27,15 +27,18 @@ These need no further decisions.
    Done when: `spin_orthogonal`, `spin_length`, `spin_transform`, and helicity kept under a rotation step, in
    `Particles.lean`; particles.md §2 and §3a updated (sum = momentum, difference = spin, coupling = mass).
 
-2. **The mass of two photons.** *Proof.*
+2. **The mass of two photons.** *Proof. Done 2026-12-18: `two_photon_mass`, `two_photon_mass_range`,
+   `back_to_back` in `Particles.lean`; particles.md §2.*
    `det (ψψ† + χχ†) = |ψ ∧ χ|²` should equal `2E₁E₂(1 − cos θ)` in the photons' energies and angle: largest back to
    back, zero when parallel. The exact form, in the doubled integer coordinates of `lightRay`: four times the
    determinant equals `T₁T₂ − X₁X₂ − Y₁Y₂ − Z₁Z₂` doubled, the Minkowski product of the two light rays.
    Done when: proved over Gaussian integers, and stated in particles.md §2.
 
-3. **Charge conservation through the mass coupling.** *Proof, table check.*
-   On each Dirac fermion, left half `T` plus the Higgs's `T` (`H` for down-type, its conjugate for up-type) equals
-   the right half's `T`; the same for `6Y`; and `Q` is the same on both halves (already in `charge_from_type`).
+3. **Charge conservation through the mass coupling.** *Proof, table check. Done 2026-12-18: `mass_keeps_charge` in
+   `Particles.lean`; particles.md §4.*
+   On each Dirac fermion, right half `T` plus the Higgs's `T` (`H` for down-type, its conjugate for up-type) equals
+   the left half's `T`; the same for `6Y` and `3(B − L)`; and `Q` is the same on both halves (already in
+   `charge_from_type`). The first draft of this entry had left and right swapped.
    Done when: a `decide` check over `diracFermions` in `Particles.lean`.
 
 4. **Port the label proofs to ℤ[ζ₁₂].** *Proof.*
@@ -45,7 +48,7 @@ These need no further decisions.
    most of it at once.
    Done when: `phase_invisible` holds for every `ζ^q`.
 
-5. **Wire `Particles.lean` into the library.** *Housekeeping.*
+5. **Wire `Particles.lean` into the library.** *Housekeeping. Done 2026-12-18 (commit 23a96d8).*
    It is not imported in `AlgebraicPhysics.lean` and has no row in the README's file table, so the library build and
    the axiom check do not cover it. Check with the user first: `AlgebraicPhysics.lean` may have their uncommitted
    edits.

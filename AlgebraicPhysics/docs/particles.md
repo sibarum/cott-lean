@@ -84,7 +84,15 @@ A particle's label is its energy-momentum, a Hermitian matrix
   right-handed Weyl spinor (established). The second half `χ` is the right-handed one, conjugated, and every label
   satisfies the Dirac equation with `c` as its mass (§3c, "Chirality").
 - **Two photons make mass.** `(1, 0)` and `(0, 1)` are each massless, and together they have `det = 1` (proved,
-  `two_photons_mass`). Mass is not additive: it is a coupling.
+  `two_photons_mass`). Mass is not additive: it is a coupling. In general the mass of two photons is the product of
+  their light rays: in `lightRay`'s integer coordinates,
+
+    `2 det (ψψ† + χχ†) = T₁T₂ − X₁X₂ − Y₁Y₂ − Z₁Z₂`
+
+  (proved, `two_photon_mass`), which reads `E₁E₂(1 − cos θ)` with `θ` the angle between them (the invariant mass of a
+  photon pair, established). It lies between `0` and `2T₁T₂` (proved, `two_photon_mass_range`, from the Lagrange
+  identity `(T₁T₂)² − (v₁·v₂)² = |v₁ × v₂|²`): zero when the photons are parallel (`massless_iff`), largest back to
+  back (`back_to_back`). The cosine is never taken: the pair `(v₁·v₂, T₁T₂)` is kept.
 - **The label transforms as an event.** `(Aψ)(Aψ)† + (Aχ)(Aχ)† = A·P·A†` (proved, `momentum_transform`), so the mass is
   kept by every `A` with `det A = 1`.
 - **Velocity comes from the label.** The velocity is the unquotiented pair `(p, E)`: `E` is half the trace of `P`, and
@@ -398,7 +406,10 @@ On every Dirac fermion, `T = 0` on the left half and `T = −s` on the right hal
 **How the bit reaches the left half.** The left halves are doublets with `T = 0`, so the bit cannot be their own
 charge. It comes through the mass coupling, which in the Standard Model is the Higgs (established): down-type fermions
 (`d`, `e`) get mass through `H`, with `T = −1`, cancelling the right half's `+1`; up-type (`u`, `ν`) through its
-conjugate, with `T = +1`. The bit is the sign of the `T` that the coupling of the halves carries.
+conjugate, with `T = +1`. The bit is the sign of the `T` that the coupling of the halves carries. The balance holds
+in every charge at once: on every Dirac fermion, `6Y`, `T` and `3(B − L)` of the left half are the right half's plus
+the Higgs's (or its conjugate's), and the Higgs member the coupling uses is neutral, `6Q = 0`, so electric charge
+passes through unchanged (proved, `mass_keeps_charge`).
 
 **When `T` changes, in the quantum reading.**
 

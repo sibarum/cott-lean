@@ -100,6 +100,8 @@ two, `ψψ† + χχ†` (`momentum`), and its mass is the coupling of the two.
 * `mass_eq_coupling`: `det (ψψ† + χχ†) = c · c̄` with `c = det [ψ χ]`.
 * `massless_iff`: the label is massless exactly when the halves are parallel, `c = 0`.
 * `two_photons_mass`: two massless spinors, `(1, 0)` and `(0, 1)`, make a label of mass 1.
+* `two_photon_mass`: in general `2 det (ψψ† + χχ†) = T₁T₂ − X₁X₂ − Y₁Y₂ − Z₁Z₂`, the product of the two light rays,
+  `E₁E₂(1 − cos θ)`; `two_photon_mass_range`: it lies between 0 and `2T₁T₂`.
 * `momentum_transform`: the two-spinor label transforms as an event, `A·P·A†`.
 * `phase_invisible`: a phase `u` with `u·ū = 1` leaves `ψψ†` unchanged: the label forgets the type.
 -/
@@ -135,6 +137,47 @@ theorem two_photons_mass :
     (null ![1, 0]).det = 0 ∧ (null ![0, 1]).det = 0 ∧ (momentum ![1, 0] ![0, 1]).det = 1 := by
   refine ⟨null_det _, null_det _, ?_⟩
   rw [mass_eq_coupling]
+  decide
+
+/-- Twice the Minkowski product of two light rays in `lightRay`'s coordinates: `T₁T₂ − X₁X₂ − Y₁Y₂ − Z₁Z₂`. -/
+def rayDot (a b : ℤ × ℤ × ℤ × ℤ) : ℤ := a.1 * b.1 - a.2.1 * b.2.1 - a.2.2.1 * b.2.2.1 - a.2.2.2 * b.2.2.2
+
+/-- **The mass of two photons** is the product of their light rays: `2 det (ψψ† + χχ†) = T₁T₂ − X₁X₂ − Y₁Y₂ −
+Z₁Z₂`, which reads `E₁E₂(1 − cos θ)`. -/
+theorem two_photon_mass (ψ χ : Fin 2 → GaussianInt) :
+    2 * (momentum ψ χ).det = ((rayDot (lightRay ψ) (lightRay χ) : ℤ) : GaussianInt) := by
+  rw [Matrix.det_fin_two]
+  refine Zsqrtd.ext ?_ ?_ <;>
+    simp [momentum, null, rayDot, lightRay, nrm, wre, wim, pow_two, Zsqrtd.re_mul, Zsqrtd.im_mul,
+      Zsqrtd.re_intCast, Zsqrtd.im_intCast] <;> ring
+
+/-- Two light rays: `|X₁X₂ + Y₁Y₂ + Z₁Z₂| ≤ T₁T₂`, from `(T₁T₂)² − (v₁·v₂)² = |v₁ × v₂|²`. -/
+theorem null_dot_bound (T₁ X₁ Y₁ Z₁ T₂ X₂ Y₂ Z₂ : ℤ) (h₁ : T₁ ^ 2 = X₁ ^ 2 + Y₁ ^ 2 + Z₁ ^ 2)
+    (h₂ : T₂ ^ 2 = X₂ ^ 2 + Y₂ ^ 2 + Z₂ ^ 2) (hT : 0 ≤ T₁ * T₂) :
+    -(T₁ * T₂) ≤ X₁ * X₂ + Y₁ * Y₂ + Z₁ * Z₂ ∧ X₁ * X₂ + Y₁ * Y₂ + Z₁ * Z₂ ≤ T₁ * T₂ := by
+  refine abs_le_of_sq_le_sq' ?_ hT
+  have lagrange : (T₁ * T₂) ^ 2 - (X₁ * X₂ + Y₁ * Y₂ + Z₁ * Z₂) ^ 2 =
+      (Y₁ * Z₂ - Z₁ * Y₂) ^ 2 + (Z₁ * X₂ - X₁ * Z₂) ^ 2 + (X₁ * Y₂ - Y₁ * X₂) ^ 2 := by
+    rw [mul_pow, h₁, h₂]; ring
+  nlinarith [sq_nonneg (Y₁ * Z₂ - Z₁ * Y₂), sq_nonneg (Z₁ * X₂ - X₁ * Z₂), sq_nonneg (X₁ * Y₂ - Y₁ * X₂)]
+
+theorem lightRay_time_nonneg (ψ : Fin 2 → GaussianInt) : 0 ≤ (lightRay ψ).1 := by
+  simp only [lightRay, nrm]; positivity
+
+/-- **Two photons' mass lies between 0 and `2E₁E₂`**: `0 ≤ T₁T₂ − v₁·v₂ ≤ 2T₁T₂`, the range of `1 − cos θ`. It is
+0 exactly when the photons are parallel (`massless_iff`), and `2T₁T₂` when back to back. -/
+theorem two_photon_mass_range (ψ χ : Fin 2 → GaussianInt) :
+    0 ≤ rayDot (lightRay ψ) (lightRay χ) ∧
+      rayDot (lightRay ψ) (lightRay χ) ≤ 2 * ((lightRay ψ).1 * (lightRay χ).1) := by
+  have h := null_dot_bound _ _ _ _ _ _ _ _ (lightRay_null ψ) (lightRay_null χ)
+    (mul_nonneg (lightRay_time_nonneg ψ) (lightRay_time_nonneg χ))
+  simp only [rayDot]
+  constructor <;> linarith [h.1, h.2]
+
+/-- Back to back: `(1, 0)` and `(0, 1)` are the rays `(1, 0, 0, 1)` and `(1, 0, 0, −1)`, whose product is `2T₁T₂`. -/
+theorem back_to_back :
+    lightRay ![1, 0] = (1, 0, 0, 1) ∧ lightRay ![0, 1] = (1, 0, 0, -1) ∧
+      rayDot (lightRay ![1, 0]) (lightRay ![0, 1]) = 2 := by
   decide
 
 /-- The two-spinor label transforms as an event. -/
@@ -313,6 +356,29 @@ theorem t_is_bit : diracFermions.all (fun x =>
     | some l, some r => tOf l = 0 && tOf r = -x.2.2
     | _, _ => false) = true := by
   decide
+
+/-! ## The mass coupling keeps every charge
+
+The coupling joins a left half to a right half through the Higgs. The left half is the right half plus the Higgs
+the coupling carries: `H` for down-type (`s = −1`), its conjugate `H̄` for up-type (`s = 1`). With the bit, that is
+right = left + `s · H`. These are the Yukawa terms `Q̄_L H d_R` and `Q̄_L H̃ u_R` read as a balance of charges.
+
+* `mass_keeps_charge`: on every Dirac fermion, `6Y`, `T` and `3(B − L)` of the right half are the left half's plus
+  `s` times the Higgs's, and the Higgs's down member (the one the coupling uses) has `6Q = 6Y − 3 = 0`. So electric
+  charge passes through the coupling unchanged.
+-/
+
+/-- The right half is the left half plus `s · H`, in each of `6Y`, `T`, `3(B − L)`, and the Higgs's down member is
+neutral. -/
+def yukawaCheck (x : String × String × ℤ) : Bool :=
+  match smBL.find? (·.name = x.1), smBL.find? (·.name = x.2.1), smBL.find? (·.name = "H") with
+  | some l, some r, some h =>
+    r.y6 = l.y6 + x.2.2 * h.y6 && tOf r = tOf l + x.2.2 * tOf h && r.bl3 = l.bl3 + x.2.2 * h.bl3 &&
+      h.y6 - 3 = 0
+  | _, _, _ => false
+
+/-- **The mass coupling keeps every charge.** -/
+theorem mass_keeps_charge : diracFermions.all yukawaCheck = true := by decide
 
 
 /-! ## The internal clock: mixing the halves
