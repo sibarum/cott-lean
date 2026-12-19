@@ -605,11 +605,42 @@ meeting or a field (particle-probes.md 26).
   one way for one circular polarization and the other way for the other (the Riemann–Silberstein form,
   established). This settles which spinor carries a photon's helicity; how its phase turns tick by tick is part of
   the next item.
-- **What is not here: quanta.** The rule gives a classical amplitude. Counting it as photons of energy `ħω` needs a
-  photon's energy tied to how fast its phase turns, and the sketch has no such tie: a photon's energy is its label
-  over its scale (§3f), and its phase rate is not defined (particle-probes.md 27). Until then the infrared count of
-  soft photons, the frequencies of what a pattern radiates, and the inelastic integral of particle-probes.md 25
-  cannot be computed.
+- **Quanta.** The rule gives a classical amplitude. Counted as photons of energy `ħω`, which §3h derives, it gives
+  the soft-photon count, the frequencies a pattern radiates, and the inelastic integral of particle-probes.md 25;
+  none of these is computed yet.
+
+## 3h. A photon's energy and its frequency: one constant, forced
+
+`E = ħω` (and `p = ħk`) is not added here; it follows from two conservation laws the sketch already has, given one
+property of each particle's phase (particle-probes.md 27, 2026-12-18).
+
+- **Two things are kept in every meeting.** Labels, by rule (§3). And phase gradients: the rule is the same at every
+  lattice site, so a pattern's phases match across a meeting for every shift of it, and the wave vectors add up
+  (Noether's theorem on a lattice: crystal momentum, kept modulo the reciprocal lattice; established).
+- **For each particle the two are parallel.** A photon's spinor is fixed in free flight, so its phase is constant
+  along its own ray: its wave vector `k` is orthogonal to its label `K`. Its phase pattern moves at the speed of
+  light, so `k` is null too. Two light rays are orthogonal only when parallel: their product is `|det[ψ φ]|²`
+  (proved, `null_mink`). So `k = μ·K`. For a fermion at rest nothing picks a direction, so its phase gradient is
+  along the time axis, parallel to its label; a boost carries both alike.
+- **One ratio for all.** In a meeting where both are kept and the photon is turned, the photon's ratio equals the
+  electron's, before and after (proved, `one_ratio`). Every species that meets light is tied the same way. So one
+  constant `μ = 1/ħ` runs through everything, and `E = ħω`. Its value is the unit that turns labels into phases, a
+  convention once it is universal.
+- **What it says about the clock.** A fermion at rest must turn its phase at `m c²/ħ` per unit time: the de Broglie
+  rate, which neutron and atom interferometry confirm (established). That is the halves' common phase, the one
+  interference sees (`interference_sees_phase`), turning the coupling `c` by twice that. The clock of §5, `(u, ū)`,
+  turns the halves oppositely, about the spin; whether its rate is tied to the mass too is not settled here. On the
+  lattice the turn per tick is an exact rational rotation, a Cayley turn like the field step's, with no root.
+- **Where it must fail.** Labels are integers without bound; phase gradients on a lattice are only defined modulo
+  the reciprocal lattice, so they are bounded by `π/a`. So `p = ħk` cannot hold to the lattice scale: near
+  `ħcπ/a` a photon's speed must depend on its energy. Gamma-ray bursts bound any such dependence (established),
+  which bounds `a`, alongside the isotropy bound (particle-probes.md 15). A prediction, with its size set by `a`.
+- **Quiet assumptions.** That a photon's phase pattern moves at the speed of light, which is what free flight at one
+  site per tick suggests for each ray but which a pattern of many rays has to show. And that the meetings which tie
+  species together exist for every species: a neutrino, which does not meet light (§3a), is tied only through the
+  weak meetings, which the sketch does not have yet.
+- **What it unblocks.** The emission amplitude of §3g can now be counted in photons of energy `ħω`: the soft count,
+  the frequencies a pattern radiates, and the inelastic integral of particle-probes.md 25.
 
 ## 4. The type is a phase
 
@@ -857,8 +888,8 @@ The working list of what to probe next, with what each needs and when it is done
   about 289 μb for the electron (§3a, particle-probes.md 25). The elastic part must integrate to zero, so the
   anomaly needs an emission rule and a photon helicity (particle-probes.md 26). The Lamb shift and spontaneous
   emission are not checked.
-- **Quanta.** Emission is a classical amplitude (§3g); counting photons needs `E = ħω`, a photon's energy tied to
-  how fast its phase turns, which the sketch does not yet define (particle-probes.md 27).
+- **Where `E = ħω` fails.** Forced by the two conservation laws (§3h), it must break near the lattice scale, where
+  phase gradients wrap; how a pattern of rays keeps its phase moving at the speed of light is assumed.
 - **How the shared part moves.** The cross term holds the pair energy (`cross_det`); how it rides on the lattice
   is not said.
 - **Photon heights in practice.** That lamp light's heights are large enough is argued from its history, not

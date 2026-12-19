@@ -1376,4 +1376,32 @@ theorem field_square (e₁ e₂ e₃ b₁ b₂ b₃ : ℤ) :
   fin_cases a <;> fin_cases b <;>
     simp [fieldOf, event, gi] <;> refine Zsqrtd.ext ?_ ?_ <;> simp [sq] <;> ring
 
+/-! ## A photon's energy and its frequency: one constant
+
+Two things add up in every meeting: labels, by rule (§3), and phase gradients, because the rule is the same at every
+lattice site (translation invariance; on a lattice, modulo the reciprocal lattice). If each particle's phase gradient
+is parallel to its label, `k = μ·P`, the two laws together force one `μ` for all, `1/ħ` (particles.md §3h).
+
+* `null_mink`: two light rays have Minkowski product `c·c̄`, `c = det[ψ φ]`, so they are orthogonal only when
+  parallel. A photon's phase, constant along its own ray, has a null gradient orthogonal to the ray, hence parallel.
+* `one_ratio`: a meeting that keeps both laws and turns the photon (`K' ∦ K`) gives the photon the electron's ratio.
+-/
+
+/-- **Two light rays are orthogonal only when parallel**: `mink (ψψ†) (φφ†) = |det[ψ φ]|²`. -/
+theorem null_mink (ψ φ : Fin 2 → GaussianInt) :
+    mink (null ψ) (null φ) = coupling ψ φ * star (coupling ψ φ) := by
+  rw [mink_eq_det, ← mass_eq_coupling, momentum, null_eq_nullR, null_eq_nullR, nullR_det, nullR_det]
+  ring
+
+/-- **One ratio for all**: if labels are kept, `P + K = P' + K'`, and phase gradients are kept with the electron's
+ratio `e` on both sides and the photon's `a` before and `b` after, `(a − e)·K = (b − e)·K'`; a photon that is
+turned, `K ∦ K'`, then has `a = b = e`. -/
+theorem one_ratio {F : Type*} [_root_.Field F] {ι : Type*} (a b e : F) (K K' : ι → F)
+    (h : ∀ n, (a - e) * K n = (b - e) * K' n) (i j : ι) (hind : K i * K' j - K j * K' i ≠ 0) :
+    a = e ∧ b = e := by
+  have h1 : (a - e) * (K i * K' j - K j * K' i) = 0 := by linear_combination K' j * h i - K' i * h j
+  have h2 : (b - e) * (K i * K' j - K j * K' i) = 0 := by linear_combination K j * h i - K i * h j
+  exact ⟨sub_eq_zero.mp ((mul_eq_zero.mp h1).resolve_right hind),
+    sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_right hind)⟩
+
 end AlgebraicPhysics.Particles

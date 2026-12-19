@@ -208,8 +208,8 @@ These need no further decisions.
 25. **g − 2 from meetings.** *Model, then numeric. Worked 2026-12-18 (particles.md §3a), waits on 26: the target is
     `3α/16π` of the Thomson cross section, so the elastic meeting must integrate to zero however it sees spin (else
     `a ≈ 0.06`), and the anomaly sits in inelastic meetings, a photon emitted or a pair made, one power of `α` down.
-    A free charge cannot emit (`no_free_emission`). Emission and helicity are now stated (26); the integral waits on
-    quanta (27).*
+    A free charge cannot emit (`no_free_emission`). Emission and helicity are now stated (26), and `E = ħω`
+    is derived (27): the inelastic integral can now be set up.*
     Added 2026-12-18.
     The sketch gives `a = 0` exactly: the field step turns spin with momentum (`field_keeps_spin_angle`, `g = 2`), and
     the mirror is blind to spin. Measured `a_e = 1.15965218 × 10⁻³`, universal (positron equal, muon's leading part
@@ -237,7 +237,13 @@ These need no further decisions.
     Done when: emission is a rule that gives Low's soft spectrum for a mirror kick and Larmor's power for a charge in a
     field, with the photon's helicity defined.
 
-27. **A photon's energy and its frequency.** *Model.* Added 2026-12-18, from entry 26.
+27. **A photon's energy and its frequency.** *Model, then proof. Done 2026-12-18: forced, not added. particles.md
+    §3h; `null_mink`, `one_ratio` in `Particles.lean`. Labels are kept by rule and phase gradients by translation
+    invariance; each particle's two are parallel (a photon's phase gradient is null and orthogonal to its ray, and
+    two light rays are orthogonal only when parallel); a meeting that turns a photon then forces one ratio, `1/ħ`.
+    A fermion at rest turns its common phase at `mc²/ħ`. It must fail near the lattice scale, where phase gradients
+    wrap: an energy-dependent speed of light, bounded by gamma-ray bursts. Assumed: a photon's phase pattern moves at
+    the speed of light; neutrinos are tied only once weak meetings exist.* Added 2026-12-18, from entry 26.
     The emission rule gives a classical amplitude. Counting it as photons needs `E = ħω`: a photon's energy tied to how
     fast its phase turns. In the sketch a photon's energy is its label over its scale (entry 19) and its phase rate is
     not defined. A fermion's clock turns about its spin (particles.md §5), which may be where a rate comes from.
