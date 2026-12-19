@@ -22,6 +22,10 @@ import java.util.*;
  * the sum over the free two-particle eigenvalues e^{−iθ_e} at K with weights w_e = |⟨e|φ⟩|². A root in a gap of the
  * free continuum is a bound state. Each one found is checked by running the real-space tick on it.
  *
+ * Part 3, against the continuum on the empty state: two Dirac particles of mass m whose moving components take the
+ * phase e^{iχ} when they cross have one bound state, at −sgn(χ)·√(M² + K²) with M = 2m|sin(χ/2)|, decaying at
+ * m·cos(χ/2) (derived in baseline.md). The walk at m = μ → 0, K = κμ, is compared on energy and rms distance.
+ *
  *   java tools/ThirringWalkBench.java [N] [ticks]          (defaults 4 and 4)
  */
 public class ThirringWalkBench {
@@ -373,6 +377,57 @@ public class ThirringWalkBench {
     return roots;
   }
 
+  /** The bound state in momentum space: ψ(p₁) = (W₂(p₁) − λ)^{-1} φ, then S₁ on each particle, for p₁ = 2πa/L. */
+  static C[][] momState(double K, double om, int L) {
+    C lam = C.exp(-om);
+    double r2 = Math.sqrt(0.5);
+    C[][] mom = new C[L][4];
+    for (int a = 0; a < L; a++) {
+      double p1 = 2 * Math.PI * a / L, p2 = K - p1;
+      C[][] A = wOne(p1), B = wOne(p2);
+      double[] ta = eigPhases(A), tb = eigPhases(B);
+      C[] v = new C[4];
+      Arrays.fill(v, C.ZERO);
+      for (int s = 0; s < 2; s++) for (int r = 0; r < 2; r++) {
+        C[] u = eigVec(A, ta[s]), w = eigVec(B, tb[r]);
+        C amp = u[0].conj().mul(w[1].conj()).sub(u[1].conj().mul(w[0].conj())).mul(r2);
+        C den = C.exp(-(ta[s] + tb[r])).sub(lam);
+        C coef = amp.mul(den.conj()).mul(1 / den.abs2());
+        for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) v[2 * i + j] = v[2 * i + j].add(u[i].mul(w[j]).mul(coef));
+      }
+      for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) {
+        C f = C.ONE;
+        if (i == 1) f = f.mul(C.exp(-p1));
+        if (j == 1) f = f.mul(C.exp(-p2));
+        v[2 * i + j] = v[2 * i + j].mul(f);
+      }
+      mom[a] = v;
+    }
+    return mom;
+  }
+
+  /** The rms distance between the two particles, from the relative wave function f(d) = Σ_p₁ ψ(p₁) e^{ip₁d}. */
+  static double rmsRel(double K, double om, int L) {
+    C[][] mom = momState(K, om, L);
+    double rms = 0, nrm = 0;
+    for (int d = 0; d < L; d++) {
+      double wd = 0;
+      for (int ij = 0; ij < 4; ij++) {
+        double re = 0, im = 0;
+        for (int a = 0; a < L; a++) {
+          double ph = 2 * Math.PI * (long) a * d / L, cr = Math.cos(ph), sn = Math.sin(ph);
+          re += mom[a][ij].re() * cr - mom[a][ij].im() * sn;
+          im += mom[a][ij].re() * sn + mom[a][ij].im() * cr;
+        }
+        wd += re * re + im * im;
+      }
+      int dd = Math.min(d, L - d);
+      rms += (double) dd * dd * wd;
+      nrm += wd;
+    }
+    return Math.sqrt(rms / nrm);
+  }
+
   /** Builds the eigenvector in real space and runs one tick of the real-space walk on it. */
   static double[] check(double K, double chi, double om, int L) {
     C lam = C.exp(-om);
@@ -486,6 +541,35 @@ public class ThirringWalkBench {
                 + "(residual %.1e)%n", mu, K, chi, om, Math.min(wrap(om + chi), 2 * Math.PI - wrap(om + chi)), ck[3], ck[0]);
           }
         }
+      }
+    }
+    System.out.println();
+
+    System.out.println("Part 3. Against the continuum: two Dirac particles of mass m on the empty line, whose two moving");
+    System.out.println("  components take the phase e^{i chi} when they cross. Solved by hand (baseline.md): one bound state,");
+    System.out.println("  at energy -sgn(chi) sqrt(M^2 + K^2) with M = 2m|sin(chi/2)|, relative decay rate m cos(chi/2), so an rms");
+    System.out.println("  distance 1/(sqrt 2 m cos(chi/2)) at K = 0. Lattice: m = mu, K = kappa * mu, mu -> 0 at fixed chi.");
+    double[] chis = {-2.5, -Math.PI / 2, -0.5, 0.5, Math.PI / 2, 2.5};
+    for (double chi : chis) {
+      System.out.printf("  chi = %+.3f: M/2m = %.5f%n", chi, Math.abs(Math.sin(chi / 2)));
+      for (double m : new double[]{0.2, 0.1, 0.05, 0.025}) {
+        mu = m;
+        StringBuilder sb = new StringBuilder();
+        for (double kap : new double[]{0, 1, 3}) {
+          double K = kap * mu;
+          List<Double> roots = boundStates(K, chi, L);
+          double pred = -Math.signum(chi) * mu * Math.sqrt(4 * Math.pow(Math.sin(chi / 2), 2) + kap * kap);
+          String cell = String.format("  kappa %.0f: %d state(s)", kap, roots.size());
+          for (double om : roots) {
+            double o = om > Math.PI ? om - 2 * Math.PI : om;
+            cell += String.format(", omega/mu = %+.5f vs %+.5f (rel. err %.1e)", o / mu, pred / mu, Math.abs(o - pred) / Math.abs(pred));
+          }
+          sb.append(cell);
+        }
+        List<Double> r0 = boundStates(0, chi, L);
+        double rms = r0.size() == 1 ? rmsRel(0, r0.get(0), L) : Double.NaN;
+        double rmsPred = 1 / (Math.sqrt(2) * mu * Math.cos(chi / 2));
+        System.out.printf("    mu = %.3f:%s; rms distance at K = 0: %.2f vs %.2f%n", mu, sb, rms, rmsPred);
       }
     }
   }

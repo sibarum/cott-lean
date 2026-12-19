@@ -46,7 +46,7 @@ Each rung is worked the same way.
 | rung | content | reference checks | status |
 |---|---|---|---|
 | 0 | free Dirac walk, 1 + 1D, one particle | dispersion `cos ω = cos μ · cos k`, light cone, continuum Dirac at small `k` and `μ` | **done**, below |
-| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction; its continuum comparison open |
+| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction, its two-particle bound states converging to the continuum; the filled-sea comparison open |
 | 2 | U(1) gauge field in 1 + 1D: the Schwinger model | pair production, string breaking, chiral condensate; exact diagonalization at small `N` (run on trapped ions: Martinez et al. 2016) | |
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
@@ -342,21 +342,55 @@ sites and run through the walk's own tick.
 * At `μ = 0.3` and `0.8`, `χ ∈ {0.05, 0.5, π/2, 2.5, −1}` and `K ∈ {0, 0.4, 1.0, 1.6, 2.4, 3.0}`, every one of the
   60 cases has two gaps and exactly one bound state.
 * Every state is an eigenvector of the real-space tick to a residual of at most `5.6·10⁻¹⁴`.
-* Weak coupling binds loosely but still binds. At `μ = 0.3`, `χ = 0.05`, the rms distance between the particles grows
-  from 2.4 sites at `K = 0` to 49 at `K = 3`.
+* Weak coupling still binds. At `μ = 0.3`, `χ = 0.05`, the rms distance between the particles grows
+  from 2.4 sites at `K = 0`, the continuum's 2.36 (below), to 49 at `K = 3`, far from the continuum.
 * At `K = 0` the state stays close, because the `(+, −)` band is flat there. That flat band is the free walk's own
   degenerate eigenvalue `1`, which Bisio et al. describe as bound states at zero coupling. Those were not checked
   here.
 * **The molecule.** At `χ = ∓K` the bound state sits at `ω = ±K`, to `10⁻¹⁵`, with weight `10⁻²⁷` beyond one site.
   This holds at both masses and at three momenta. In our convention, where `K` is the whole total momentum, this is
   their `e^{iχ} = e^{±2ip}`.
-* Both signs of `χ` bind. In the continuum massive Thirring model only one sign of the coupling has bound states, the
-  breathers (established: Coleman 1975). Here the quasi-energy lives on a circle, so each gap lies both above one band
-  and below another. This agrees with Bisio et al.'s point that the automaton has bound states that Hamiltonian models
-  do not.
+* Both signs of `χ` bind, one in each gap: `χ < 0` above the `(+, −)` band, `χ > 0` below it. This is **not** a
+  disagreement with the continuum, as an earlier draft said. Coleman's result that only one sign of the coupling
+  binds (the breathers, Coleman 1975) is about the theory with a filled Dirac sea. The walk's two-particle sector
+  sits on the empty state, and its continuum is the two-body problem below, which binds at both signs too.
 
-Not compared yet: bound-state energies against the continuum breather masses at small `μ`, `χ` and `K`, the same-scale
-comparison this rung still owes.
+**Against the continuum, on the empty state.** The continuum the walk should approach is two Dirac particles of
+mass `m` on the line, `H = Σ (v_a·(−i∂) + m σ_x)` with mode 0 moving left and mode 1 right, whose two moving
+components take the phase `e^{iχ}` when they cross. That is the meeting read at the lattice scale: in relative
+coordinates only the components `(0, 1)` and `(1, 0)` move, at speed 2, and the walk gives them `z/z̄ = e^{iχ}` each
+time they meet. Solved by hand, at total momentum 0 with `x = x₁ − x₂`:
+
+* `f₀₀ = f₁₁ = m·S/E`, with `S = f₀₁ + f₁₀` and `D = f₀₁ − f₁₀`; then `E·D = 2i·S'` and
+  `S'' = −((E² − 4m²)/4)·S`.
+* Antisymmetry, `f_ab(x) = −f_ba(−x)`, makes `S` odd and `D` even, so a bound state is `S = sgn(x)·e^{−κ|x|}` with
+  `κ = √(4m² − E²)/2`.
+* The crossing phase `f₀₁(0⁻) = e^{iχ} f₀₁(0⁺)` becomes `(1 + it)/(1 − it) = −e^{iχ}` with `t = 2κ/E`.
+* So there is exactly one bound state, at `E = −sgn(χ)·M` with `M = 2m·|sin(χ/2)|`, decaying as `e^{−κ|x|}` with
+  `κ = m·cos(χ/2)`. At total momentum `K`, Lorentz invariance gives `E = −sgn(χ)·√(M² + K²)`.
+* At `χ → 0` the state does not come loose. It shrinks to contact at `E = 0`, the flat `(+, −)` band. At `χ → ±π` it
+  comes loose at the edge `±2m`.
+
+The coupling needs no matching. The crossing phase is `χ` on both sides, with no renormalization at this order.
+The lattice mass is `m = μ` and the speed of light is 1, from `cos ω = cos μ·cos k`.
+
+The run (Part 3 of the bench) takes `μ ∈ {0.2, 0.1, 0.05, 0.025}`, `χ ∈ {±0.5, ±π/2, ±2.5}` and `K = κ·μ` with
+`κ ∈ {0, 1, 3}`, on rings of 4000 sites. It compares the quasi-energy and the rms distance at `K = 0`:
+
+* Every case has exactly one bound state, on the predicted side.
+* The relative error in `ω` falls by a factor of 4 each time `μ` halves, so it is second order. At `μ = 0.025` it is
+  `1·10⁻⁵` to `3·10⁻⁴`, largest at weak coupling and high `κ`.
+* The two signs of `χ` give mirror images, `ω(−χ) = −ω(χ)`, to every printed digit.
+* The rms distance matches `1/(√2·m·cos(χ/2))`. At `μ = 0.025` it is 29.19 against 29.19 at `χ = 0.5`, 40.00
+  against 40.00 at `π/2`, and 89.68 against 89.70 at 2.5.
+
+So the walk's two-particle sector converges to its continuum, at second order, with `χ` taken over unchanged.
+
+Not compared yet: the massive Thirring model proper, with the Dirac sea filled. There the bound states are the
+breathers, and their masses are Coleman's. On the walk this needs the filled lower band as the vacuum, a
+many-particle state, so it is a many-body comparison, done by Bergknoff and Thacker (1979) for the continuum model by
+Bethe ansatz.
+
 
 ### Next
 
@@ -366,9 +400,9 @@ comparison this rung still owes.
 3. ~~The walk in 3 + 1D~~: done above, one particle, the Dirac pair, and many fermions in Jordan–Wigner order. Open:
    a local encoding with auxiliary fermions, and a Lean statement on `2N` modes, which the Majorana argument also
    needs.
-4. ~~A first interaction that leaves the matchgate class~~: the Thirring walk, done above. Open: its bound states
-   against the continuum massive Thirring model, where the lattice coupling `χ` must first be matched to the
-   continuum one, and the Thirring meeting in 3 + 1D.
+4. ~~A first interaction that leaves the matchgate class~~: the Thirring walk, done above, with its two-particle
+   bound states converging to the continuum on the empty state at second order. Open: the massive Thirring model
+   proper, with the lower band filled as the vacuum (its breathers), and the Thirring meeting in 3 + 1D.
 
 ## References
 
@@ -395,3 +429,4 @@ comparison this rung still owes.
   (2018), arXiv:1711.03920; A. Bisio, G. M. D'Ariano, N. Mosco, P. Perinotti, A. Tosini, *Solutions of a two-particle
   interacting quantum walk*, arXiv:1804.08508 (2018).
 * S. Coleman, *Quantum sine-Gordon equation as the massive Thirring model*, Phys. Rev. D 11 (1975).
+* H. Bergknoff, H. B. Thacker, *Structure and solution of the massive Thirring model*, Phys. Rev. D 19 (1979).

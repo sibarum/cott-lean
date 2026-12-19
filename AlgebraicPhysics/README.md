@@ -251,7 +251,9 @@ Thirring meeting `exp(iχ n₀ n₁)` between the two half-shifts, a scaled unit
 at `χ = 0` and Clifford only at `χ ∈ {0, π}`; the two-particle tick keeps antisymmetry and total momentum and scales
 the total by `|z|²(n² + m²)²`. `tools/ThirringWalkBench.java` checks the qubit circuit exactly and finds exactly one
 two-particle bound state at every total momentum tested, for both signs of `χ`, with the one-site molecule at `χ = ∓K`, as
-Bisio et al. find. Next: those bound states against the continuum massive Thirring model.
+Bisio et al. find; at small mass they converge at second order to the continuum two-body problem on the empty state,
+one bound state of mass `2m·|sin(χ/2)|` with the crossing phase `χ` taken over unchanged. Next: the massive Thirring
+model with the lower band filled, its breathers.
 
 ### Open
 
