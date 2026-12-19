@@ -46,7 +46,7 @@ Each rung is worked the same way.
 | rung | content | reference checks | status |
 |---|---|---|---|
 | 0 | free Dirac walk, 1 + 1D, one particle | dispersion `cos ω = cos μ · cos k`, light cone, continuum Dirac at small `k` and `μ` | **done**, below |
-| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **in progress**: many fermions in 1 + 1D and 3 + 1D done, below; a first interaction left |
+| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction; its continuum comparison open |
 | 2 | U(1) gauge field in 1 + 1D: the Schwinger model | pair production, string breaking, chiral condensate; exact diagonalization at small `N` (run on trapped ions: Martinez et al. 2016) | |
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
@@ -126,7 +126,7 @@ differently.
 
 ## Rung 1: many fermions
 
-In progress. Done so far: steps 1 to 3 below; step 4, a first interaction, is left. For 1 + 1D see
+Done: steps 1 to 4 below, with the open items listed under Next. For 1 + 1D see
 [`FermionWalk.lean`](../FermionWalk.lean); the runs are [`tools/FermionWalkBench.java`](../../tools/FermionWalkBench.java).
 
 **The encoding.** One qubit per fermion mode, in Jordan–Wigner order: mode `2x + a` is site `x`, component `a`. A
@@ -283,6 +283,81 @@ local walk, eight neighbours per site, costs about `L⁵` adjacent gates per tic
 is Jordan–Wigner's nonlocality, measured. Encodings with auxiliary fermions make each hop a bounded number of local
 gates at the price of more qubits (established: Verstraete and Cirac 2005; Bravyi and Kitaev 2002).
 
+### A first interaction: the Thirring walk
+
+[`ThirringWalk.lean`](../ThirringWalk.lean); the runs are
+[`tools/ThirringWalkBench.java`](../../tools/ThirringWalkBench.java).
+
+**The interaction.** The simplest that leaves the matchgate class is the Thirring model's on-site one,
+`exp(iχ n₀ n₁)`: a phase when a site holds a particle in both modes. On qubits it is a controlled phase on a site's two
+adjacent qubits, so it needs no Jordan–Wigner string. Its two-particle sector is solved exactly by Bisio, D'Ariano,
+Perinotti and Tosini (arXiv:1711.03920; arXiv:1804.08508), which makes it a reference. As in their automaton, the
+meeting sits between the two half-shifts. One tick is the coin, mode 0's shift, the meeting, then mode 1's shift.
+Without the meeting the two half-shifts make rung 0's shift, so the free walk is unchanged.
+
+Over `ℤ[i]` the phase is deferred like the coin's scale. For `z = a + ib`, the gate is `z̄` on a site with fewer than
+two particles and `z` on a full one. It is a scaled unitary of scale `|z|²`, and its relative phase is
+`z / z̄ = e^{iχ}`, so `χ = 2·arg z`.
+
+| statement | Lean |
+|---|---|
+| the gate is a scaled unitary, `T·T† = |z|²` | `thirring_scale` |
+| it commutes with every coin `fock C` on its site | `thirring_comm_fock` |
+| the matchgate identity fails by `z̄·(z − z̄)`, so the gate is a matchgate only at `χ = 0` | `thirring_matchgate`, `thirring_matchgate_iff` |
+| when `a·b ≠ 0` it takes `X ⊗ 1` to no multiple of a Pauli string: magic unless `χ ∈ {0, π}` | `thirring_not_clifford` |
+| without the meeting, the two-particle tick is rung 1's free tick | `tick2_free` |
+| a two-fermion field stays antisymmetric | `tick2_antisymm` |
+| the two-particle total is multiplied by exactly `|z|²·(n² + m²)²` per tick | `total2_tick2` |
+| moving both particles together commutes with the tick, so total momentum is kept | `tick2_translate` |
+
+At `χ = π` the gate is `CZ` up to a phase: Clifford, but not a matchgate. Every other angle except 0 is outside both
+classes. With the magic coin of rung 0, the circuit is then outside both classically simulable families at once.
+
+**Measured, exactly.** On 8 and 10 qubits for 4 and 3 ticks, five pairs of coin and `z`, sectors up to three
+particles:
+
+* The qubit circuit agrees with the same tick built from one-particle matrices: each stage's minors, with the meeting
+  as `z^p z̄^(N−p)` for `p` doubly occupied sites.
+* The two-particle sector equals `tick2` run directly, times `z̄^(N−1)`.
+* Each sector's total is multiplied by exactly `s^k |z|^(2N)` per tick.
+* Without the fermionic swap's sign, the circuit disagrees with both.
+
+Per tick the circuit has `N` coin gates, `N` meeting gates and the fermionic swaps of two half-shifts: 18 at `N = 4`
+and 24 at `N = 5`, against 16 and 22 for rung 0's single shift.
+
+**Bound states, against Bisio et al.** Bisio et al. find exactly one bound state of two particles at every total
+momentum, for every coupling. They also find a "molecule" localized on one site when `e^{iχ} = e^{±2ip}`, with `p`
+their half total momentum. The bench finds bound states from a secular equation, which is derived here and is not
+from their paper. Conjugated by mode 1's shift, the tick is `V·W`, with `W` free and `V = 1 + (e^{iχ} − 1)·P`, where
+`P` projects onto the pair on one site. At total momentum `K`, `e^{−iω}` is an eigenvalue on the antisymmetric pair
+`φ`'s cyclic space exactly when
+
+    Σ_e |⟨e|φ⟩|² · cot((ω − θ_e)/2) = −cot(χ/2),
+
+summed over the free two-particle eigenvalues `e^{−iθ_e}` at `K`. Within a gap the left side decreases, so a gap holds
+at most one root. A root in a gap of the free continuum is a bound state. The gap edges are found as the bands'
+exact extrema, and the sum runs over 4000 momenta. Each state found is then built in real space on a ring of 192
+sites and run through the walk's own tick.
+
+* At `μ = 0.3` and `0.8`, `χ ∈ {0.05, 0.5, π/2, 2.5, −1}` and `K ∈ {0, 0.4, 1.0, 1.6, 2.4, 3.0}`, every one of the
+  60 cases has two gaps and exactly one bound state.
+* Every state is an eigenvector of the real-space tick to a residual of at most `5.6·10⁻¹⁴`.
+* Weak coupling binds loosely but still binds. At `μ = 0.3`, `χ = 0.05`, the rms distance between the particles grows
+  from 2.4 sites at `K = 0` to 49 at `K = 3`.
+* At `K = 0` the state stays close, because the `(+, −)` band is flat there. That flat band is the free walk's own
+  degenerate eigenvalue `1`, which Bisio et al. describe as bound states at zero coupling. Those were not checked
+  here.
+* **The molecule.** At `χ = ∓K` the bound state sits at `ω = ±K`, to `10⁻¹⁵`, with weight `10⁻²⁷` beyond one site.
+  This holds at both masses and at three momenta. In our convention, where `K` is the whole total momentum, this is
+  their `e^{iχ} = e^{±2ip}`.
+* Both signs of `χ` bind. In the continuum massive Thirring model only one sign of the coupling has bound states, the
+  breathers (established: Coleman 1975). Here the quasi-energy lives on a circle, so each gap lies both above one band
+  and below another. This agrees with Bisio et al.'s point that the automaton has bound states that Hamiltonian models
+  do not.
+
+Not compared yet: bound-state energies against the continuum breather masses at small `μ`, `χ` and `K`, the same-scale
+comparison this rung still owes.
+
 ### Next
 
 1. ~~The many-fermion 1 + 1D walk as a qubit circuit~~: done above, measured. A Lean statement on `2N` qubits is
@@ -291,8 +366,9 @@ gates at the price of more qubits (established: Verstraete and Cirac 2005; Bravy
 3. ~~The walk in 3 + 1D~~: done above, one particle, the Dirac pair, and many fermions in Jordan–Wigner order. Open:
    a local encoding with auxiliary fermions, and a Lean statement on `2N` modes, which the Majorana argument also
    needs.
-4. A first interaction, the simplest that leaves the matchgate class, so the ledger has a cost a classical simulator
-   cannot match.
+4. ~~A first interaction that leaves the matchgate class~~: the Thirring walk, done above. Open: its bound states
+   against the continuum massive Thirring model, where the lattice coupling `χ` must first be matched to the
+   continuum one, and the Thirring meeting in 3 + 1D.
 
 ## References
 
@@ -315,3 +391,7 @@ gates at the price of more qubits (established: Verstraete and Cirac 2005; Bravy
   (2008).
 * S. B. Bravyi, A. Yu. Kitaev, *Fermionic quantum computation*, Ann. Phys. 298 (2002); F. Verstraete, J. I. Cirac,
   *Mapping local Hamiltonians of fermions to local Hamiltonians of spins*, J. Stat. Mech. (2005).
+* A. Bisio, G. M. D'Ariano, P. Perinotti, A. Tosini, *The Thirring quantum cellular automaton*, Phys. Rev. A 97
+  (2018), arXiv:1711.03920; A. Bisio, G. M. D'Ariano, N. Mosco, P. Perinotti, A. Tosini, *Solutions of a two-particle
+  interacting quantum walk*, arXiv:1804.08508 (2018).
+* S. Coleman, *Quantum sine-Gordon equation as the massive Thirring model*, Phys. Rev. D 11 (1975).
