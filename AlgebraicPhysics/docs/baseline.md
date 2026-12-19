@@ -46,7 +46,7 @@ Each rung is worked the same way.
 | rung | content | reference checks | status |
 |---|---|---|---|
 | 0 | free Dirac walk, 1 + 1D, one particle | dispersion `cos ω = cos μ · cos k`, light cone, continuum Dirac at small `k` and `μ` | **done**, below |
-| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction, its two-particle bound states converging to the continuum, and the filled sea matching the breathers at weak coupling; strong coupling open |
+| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction, its two-particle bound states converging to the continuum, and the filled sea's first breather matching sine-Gordon at every coupling by Bethe ansatz; higher breathers open |
 | 2 | U(1) gauge field in 1 + 1D: the Schwinger model | pair production, string breaking, chiral condensate; exact diagonalization at small `N` (run on trapped ions: Martinez et al. 2016) | |
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
@@ -458,18 +458,72 @@ the band edge `E = π`.
   `N = 10` and 1.716 at `N = 14`, at `μ = 0.2`.
 * **`χ = −1` is within 1.4%** (1.4725 against 1.4517 at `μ = 0.2`, `N = 14`). It lies between a lattice error that
   pushes up at large `μ` and a finite-size error that pushes down at small `μ`.
-* **Strong coupling does not agree yet.** At `χ = −π/2` and `−2` the first breather is 15% and 31% high. The
+* **Strong coupling does not agree at these sizes.** At `χ = −π/2` and `−2` the first breather is 15% and 31% high. The
   measured `M₂/M₁` (1.76 at `χ = −2`) fits a sine-Gordon spectrum with `p ≈ 0.30`, not the predicted 0.22. Neither
   smaller `μ` nor `N = 14` against `N = 10` closes the gap. The renormalized mass also grows with the attraction, to
   `M ≈ 1.2` per two ticks at `μ = 0.2`, `χ = −2`, so these points are close to the lattice scale.
-* So three explanations remain open, and these sizes cannot tell them apart:
+* So three explanations were open, and these sizes cannot tell them apart (the Bethe ansatz below settles it: the
+  first):
   * lattice and finite-size errors;
   * the identification `γ(χ)` holding only near `χ = 0`;
   * a misread branch.
 
-Next for this item: Aleiner's Bethe equations, first checked against these exact spectra level by level, then solved
-at large `N` and small `μ` with the sea filled. That settles the strong-coupling points and gives the continuum
-breather masses directly.
+### The filled sea by Bethe ansatz
+
+[`tools/BetheBench.java`](../../tools/BetheBench.java), which reuses the exact runs of `FilledSeaBench`. Measured,
+not in Lean.
+
+**The equations, matched to the walk.** Our gate is Aleiner's with `α = μ − π/2` and `ϕ = χ/2`, and `U = (−1)^n U_A`
+on `n` particles, so `E = −E_A − nπ`. The fermion ring adds a twist `(−1)^{n−1}`. A root `v` lies on one of two lines:
+
+* `Im v = π/2` carries the lower band, with `q` in `(−2η, 2η)`;
+* `Im v = 0` carries the upper band, with `q` in `(2η, 4π − 2η)`.
+
+The two lines meet at `Re v = ±∞`, where `q = ±2η`.
+
+Part 1 solves every one- and two-particle state with real parts on the two lines, on a ring of 10 qubits, at four
+masses and couplings. Every solution lies on an exact level to `2·10⁻¹³`: all 10 one-particle states, and 40 to 44 of
+the 45 two-particle states. The rest are strings.
+
+**The sea, the fermion and the first breather.** Part 2 builds three states at `χ = 0`, where the roots are free:
+
+* the vacuum: `N/2` roots on the lower line;
+* the hole: the vacuum with the root at `q = 0` removed;
+* the particle–hole pair at rest: that root moved to the upper line.
+
+It follows each to the target `χ`. Then `M = E_hole − E_vac − χ` and `M₁ = E_ph − E_vac`. On the rings of 10 and 14
+qubits these equal the exact diagonalization to every printed digit, at the eleven points where both have a value,
+including `χ = −π/2` and `−2`. The twelfth, `μ = 0.5`, `χ = −2`, has `M ≈ 2.1` per two ticks, at the lattice scale, and
+the continuation loses it there.
+
+The roots are followed on fixed lines. At strong coupling, two of the hole's outermost roots run off to `±∞` and come
+back on the upper line. There they are carried through the meeting point in the coordinate `q` itself. That crossing
+is the only line change any of these states makes.
+
+**Large rings.** Part 3 sizes the rings to `L·M = 30, 45, 68` and `100`, with `L = N/2` roots, up to `N = 2146`
+qubits. At fixed `μ`, `M₁/M` drifts as `1/L` rather than exponentially. A polynomial in `1/L` through the last three
+sizes takes it to `L → ∞`, and a polynomial in `μ` through `μ = 0.1, 0.05, 0.025` takes it to `μ → 0`:
+
+| `χ` | `μ = 0.1` | `μ = 0.05` | `μ = 0.025` | `μ → 0` | sine-Gordon `2 sin(πp/2)` | `p` implied | `p` predicted |
+|---|---|---|---|---|---|---|---|
+| −0.5 | 1.81777 | 1.81718 | 1.81694 | 1.81674 | 1.81681 | 0.72534 | 0.72539 |
+| −1.0 | 1.45927 | 1.45474 | 1.45285 | 1.45121 | 1.45167 | 0.51688 | 0.51709 |
+| −π/2 | 1.02207 | 1.00976 | 1.00414 | 0.99887 | 1.00000 | 0.33292 | 0.33333 |
+| −2.0 | 0.71829 | 0.69990 | 0.69093 | 0.68210 | 0.68348 | 0.22157 | 0.22203 |
+
+* **Strong coupling agrees.** The exact rings' 15% and 31% excesses at `χ = −π/2` and `−2` were lattice and
+  finite-size error. In the continuum, the first breather sits at sine-Gordon's mass to 0.1% and 0.2%.
+* **The remaining gaps shrink with `μ`.** Extrapolating from `μ = 0.2, 0.1, 0.05` gave −0.01%, −0.09%, −0.26% and
+  −0.43%; adding `μ = 0.025` gives −0.00%, −0.03%, −0.11% and −0.20%. So what is left reads as extrapolation error, not
+  as a shift in `p`.
+* **The identification holds at every coupling run.** That is `γ = π/2 + |χ|/2`, so `p = (π − |χ|)/(π + |χ|)`, with no
+  fitted constant. The two other explanations, an identification valid only near `χ = 0` and a misread branch, are
+  ruled out.
+* **The `1/L` drift.** A massive theory would converge exponentially in `L·M`. So the lattice keeps a gapless mode
+  somewhere, which these runs do not identify.
+
+Open: the higher breathers (`M₂ = √3·M` at `χ = −π/2`, and three more at `χ = −2`), which are other root
+configurations, likely strings across the two lines.
 
 ### Next
 
@@ -482,8 +536,9 @@ breather masses directly.
 4. ~~A first interaction that leaves the matchgate class~~: the Thirring walk, done above, with its two-particle
    bound states converging to the continuum on the empty state at second order, and the filled sea started: with the
    meeting on the coin's pair the walk is two copies of the fSim / light-cone circuit, breathers on the side `χ < 0`
-   only, matching at weak coupling. Open: the strong-coupling breathers by Bethe ansatz at large `N`, a Lean
-   statement of the brickwork mapping, and the Thirring meeting in 3 + 1D.
+   only, and by Bethe ansatz on rings up to 2146 qubits the first breather converging to sine-Gordon's mass at
+   every coupling run, to 0.2% at `χ = −2`. Open: the higher breathers as root configurations, a Lean statement of
+   the brickwork mapping, and the Thirring meeting in 3 + 1D.
 
 ## References
 
