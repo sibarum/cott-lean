@@ -252,8 +252,12 @@ at `χ = 0` and Clifford only at `χ ∈ {0, π}`; the two-particle tick keeps a
 the total by `|z|²(n² + m²)²`. `tools/ThirringWalkBench.java` checks the qubit circuit exactly and finds exactly one
 two-particle bound state at every total momentum tested, for both signs of `χ`, with the one-site molecule at `χ = ∓K`, as
 Bisio et al. find; at small mass they converge at second order to the continuum two-body problem on the empty state,
-one bound state of mass `2m·|sin(χ/2)|` with the crossing phase `χ` taken over unchanged. Next: the massive Thirring
-model with the lower band filled, its breathers.
+one bound state of mass `2m·|sin(χ/2)|` with the crossing phase `χ` taken over unchanged. With the lower band filled
+(`tools/FilledSeaBench.java`): Bisio et al.'s meeting couples the walk's two doubled flavours to each other; with the
+meeting on the coin's own pair, each flavour is exactly a brickwork of one fSim gate, Aleiner's Bethe-solvable circuit
+and the Destri–de Vega light-cone lattice of the massive Thirring model. Exact spectra on 10 and 14 qubits find
+breathers only for `χ < 0`, at `1.8161 M` against sine-Gordon's `1.8168 M` at `χ = −0.5`, but 15–31% high at strong
+coupling. Next: Aleiner's Bethe equations at large `N` to settle those.
 
 ### Open
 

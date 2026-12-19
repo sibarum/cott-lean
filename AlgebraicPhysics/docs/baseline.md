@@ -46,7 +46,7 @@ Each rung is worked the same way.
 | rung | content | reference checks | status |
 |---|---|---|---|
 | 0 | free Dirac walk, 1 + 1D, one particle | dispersion `cos ω = cos μ · cos k`, light cone, continuum Dirac at small `k` and `μ` | **done**, below |
-| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction, its two-particle bound states converging to the continuum; the filled-sea comparison open |
+| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction, its two-particle bound states converging to the continuum, and the filled sea matching the breathers at weak coupling; strong coupling open |
 | 2 | U(1) gauge field in 1 + 1D: the Schwinger model | pair production, string breaking, chiral condensate; exact diagonalization at small `N` (run on trapped ions: Martinez et al. 2016) | |
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
@@ -386,11 +386,90 @@ The run (Part 3 of the bench) takes `μ ∈ {0.2, 0.1, 0.05, 0.025}`, `χ ∈ {�
 
 So the walk's two-particle sector converges to its continuum, at second order, with `χ` taken over unchanged.
 
-Not compared yet: the massive Thirring model proper, with the Dirac sea filled. There the bound states are the
-breathers, and their masses are Coleman's. On the walk this needs the filled lower band as the vacuum, a
-many-particle state, so it is a many-body comparison, done by Bergknoff and Thacker (1979) for the continuum model by
-Bethe ansatz.
+### The filled sea: toward the massive Thirring model
 
+[`tools/FilledSeaBench.java`](../../tools/FilledSeaBench.java). Measured, not in Lean.
+
+**Two flavours, found on the way.** Without the meeting, the walk splits into two sublattices, `x + t` even and
+`x + t` odd, that never touch. This is rung 0's doubling: each sublattice is a Dirac fermion of its own.
+
+Bisio et al.'s meeting sits between the half-shifts. It pairs mode 0 from site `x + 1` with mode 1 at `x`. Those are
+the outputs of the coins at `x + 1` and `x`, which lie on different sublattices. So that meeting couples only one
+flavour's left-mover to the other flavour's right-mover. This is why, in the two-body runs above, pairs at one parity
+of relative distance never interact. In the continuum, that walk is a two-flavour model with only an inter-flavour
+current–current coupling, not the one-flavour massive Thirring model. This is argued from the tick's wiring, not run.
+
+**The one-flavour walk.** Put the meeting on the coin's own pair instead. The two commute
+(`thirring_comm_fock`), so each tick is `fock(C)·thirring(z)` on every site, then both shifts. Now the sublattices
+stay apart, and each is the massive Thirring model on its own.
+
+One sublattice is a ring of `N` qubits: mode 1 at site `x` is qubit `x`, and mode 0 at site `x` is qubit `x + 1`. A
+tick is one layer of a brickwork on the bonds `(x, x + 1)` with `x + t` even. The gate on each bond is
+`g = fSWAP·fock(C)·thirring(z)`. In the basis `|00⟩, |01⟩, |10⟩, |11⟩`, and up to `e^{−iχ/2}`, it is
+
+```
+1,   [i·sin μ, cos μ; cos μ, i·sin μ],   −e^{iχ}
+```
+
+Part 1 of the bench runs two particles through the first-quantized walk and through this brickwork. They agree to
+`2·10⁻¹⁵` for 6 ticks at three masses and couplings, with no weight leaking off the sublattice.
+
+After a per-particle phase rotation and a parity flip, `g` is Aleiner's gate with `α = π/2 − μ` and `2ϕ = −χ`
+(arXiv:2107.05715). That is the fSim circuit, which he solves by Bethe ansatz. It is also, near `α = π/2`, the
+light-cone lattice of Destri and de Vega, whose continuum is the massive Thirring / sine-Gordon model.
+
+**The reference.** Aleiner's relation at `α = π/2` is `tan ϕ = cot η`. Read as the six-vertex anisotropy, with
+`γ = π − η` for our sign of the quasi-energy, it gives `γ = π/2 + |χ|/2` on the attractive side. Hegedűs's
+dictionary (arXiv:1705.00319) then gives:
+
+* `β²/8π = 1 − γ/π`, so `β² = 4π` at `χ = 0`, the free-fermion point, as it must be;
+* `p = π/γ − 1 = (π − |χ|)/(π + |χ|)`;
+* the standard sine-Gordon breathers, of mass `M_n = 2M·sin(nπp/2)` for `n < 1/p` (not taken from that paper).
+
+That is the prediction, with no fitted constant. The identification of `γ` with `χ` is ours, assembled from the two
+papers, not quoted.
+
+**The run.** It is exact diagonalization of two ticks, `U = U_o U_e`, per particle number and momentum of the
+translation by two qubits. The quasi-energy is `E = 2ω`. A Floquet spectrum fills the whole circle, so no level is read
+by its place on it. Instead, these states are built as Slater determinants at `χ = 0` and followed by eigenvector
+overlap, each to its own eigenspace, with `E` unwrapped:
+
+* the free vacuum, the lower band filled;
+* one particle and one hole at the band edges;
+* the lowest particle–hole pairs at rest.
+
+The fermion mass is `M = (particle + hole)/2`. The split between them is exactly the chemical potential `−χ` that the
+gate's `|11⟩` phase adds per particle. Rings of 10 and 14 qubits have an odd number of momenta, so no level sits on
+the band edge `E = π`.
+
+| `χ` | prediction `M₁/M` (`M₂`…) | `N = 14`, `μ = 0.5` | `N = 14`, `μ = 0.3` | `N = 14`, `μ = 0.2` | `N = 10`, `μ = 0.2` |
+|---|---|---|---|---|---|
+| −0.5 | 1.8168 | 1.8161 | 1.7765 | 1.7159 | 1.6311 |
+| −1.0 | 1.4517 | 1.5247 | 1.5115 | 1.4725 | 1.3879 |
+| −π/2 | 1.0000, 1.7321 | 1.1652, 1.7900 | 1.1563, 1.8883 | 1.1501, 1.9807 | 1.1323, 2.1547 |
+| −2.0 | 0.6835, 1.2847, 1.7311, 1.9692 | 0.9089, 1.4808 | 0.8991, 1.5489 | 0.8967, 1.5773 | 0.9226, 1.6469 |
+| +0.5 | none | 2.15 (above 2M) | 2.31 | 2.54 | 2.82 |
+
+* **The attractive side is `χ < 0`.** At `χ = +0.5` the lowest pair stays above `2M` at every size and mass: no
+  bound state on the repulsive side, as for the breathers. This is unlike the empty state, where both signs bind.
+* **Weak coupling agrees.** At `χ = −0.5` the bound state sits at `1.8161 M` against `1.8168 M` (`μ = 0.5`,
+  `N = 14`). There the correlation length is short against the ring: `M = 1.2502` per two ticks, against 1.2490 at
+  `N = 10`. At smaller `μ` the ring is too short, and the value climbs toward the prediction with `N`: 1.631 at
+  `N = 10` and 1.716 at `N = 14`, at `μ = 0.2`.
+* **`χ = −1` is within 1.4%** (1.4725 against 1.4517 at `μ = 0.2`, `N = 14`). It lies between a lattice error that
+  pushes up at large `μ` and a finite-size error that pushes down at small `μ`.
+* **Strong coupling does not agree yet.** At `χ = −π/2` and `−2` the first breather is 15% and 31% high. The
+  measured `M₂/M₁` (1.76 at `χ = −2`) fits a sine-Gordon spectrum with `p ≈ 0.30`, not the predicted 0.22. Neither
+  smaller `μ` nor `N = 14` against `N = 10` closes the gap. The renormalized mass also grows with the attraction, to
+  `M ≈ 1.2` per two ticks at `μ = 0.2`, `χ = −2`, so these points are close to the lattice scale.
+* So three explanations remain open, and these sizes cannot tell them apart:
+  * lattice and finite-size errors;
+  * the identification `γ(χ)` holding only near `χ = 0`;
+  * a misread branch.
+
+Next for this item: Aleiner's Bethe equations, first checked against these exact spectra level by level, then solved
+at large `N` and small `μ` with the sea filled. That settles the strong-coupling points and gives the continuum
+breather masses directly.
 
 ### Next
 
@@ -401,8 +480,10 @@ Bethe ansatz.
    a local encoding with auxiliary fermions, and a Lean statement on `2N` modes, which the Majorana argument also
    needs.
 4. ~~A first interaction that leaves the matchgate class~~: the Thirring walk, done above, with its two-particle
-   bound states converging to the continuum on the empty state at second order. Open: the massive Thirring model
-   proper, with the lower band filled as the vacuum (its breathers), and the Thirring meeting in 3 + 1D.
+   bound states converging to the continuum on the empty state at second order, and the filled sea started: with the
+   meeting on the coin's pair the walk is two copies of the fSim / light-cone circuit, breathers on the side `χ < 0`
+   only, matching at weak coupling. Open: the strong-coupling breathers by Bethe ansatz at large `N`, a Lean
+   statement of the brickwork mapping, and the Thirring meeting in 3 + 1D.
 
 ## References
 
@@ -428,5 +509,10 @@ Bethe ansatz.
 * A. Bisio, G. M. D'Ariano, P. Perinotti, A. Tosini, *The Thirring quantum cellular automaton*, Phys. Rev. A 97
   (2018), arXiv:1711.03920; A. Bisio, G. M. D'Ariano, N. Mosco, P. Perinotti, A. Tosini, *Solutions of a two-particle
   interacting quantum walk*, arXiv:1804.08508 (2018).
+* I. L. Aleiner, *Bethe ansatz solutions for certain periodic quantum circuits*, arXiv:2107.05715 (2021).
+* C. Destri, H. J. de Vega, *Light-cone lattice approach to fermionic theories in 2D: the massive Thirring model*,
+  Nucl. Phys. B 290 (1987).
+* Á. Hegedűs, *Lattice approach to finite volume form-factors of the massive Thirring (sine-Gordon) model*,
+  arXiv:1705.00319 (2017).
 * S. Coleman, *Quantum sine-Gordon equation as the massive Thirring model*, Phys. Rev. D 11 (1975).
 * H. Bergknoff, H. B. Thacker, *Structure and solution of the massive Thirring model*, Phys. Rev. D 19 (1979).
