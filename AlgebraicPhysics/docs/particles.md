@@ -188,7 +188,10 @@ the mass").
     idea (speculative): if the field is carried by photons (particle-probes.md 19) and is time-symmetric (§3b), the
     advanced half is past-pointing, and a past-pointing photon makes the sum able to vanish, so a bound electron could
     absorb. That is Wheeler and Feynman's absorber theory (established as a formulation of classical
-    electrodynamics). Absorption by atoms is the next test, as hydrogen was for occupancy.
+    electrodynamics). Set aside for now: absorption by matter is a property of patterns, not of one meeting, and it
+    waits on how optical phonons work (particle-probes.md 22). There opposite charges in a pattern are driven against
+    each other by light (established); here that drive would be the field step, which keeps every elementary mass, so
+    the energy would go into the pattern's motion and its mass (`absorb_raises_mass` holds for a composite).
   - **Annihilation's two photons** are not fixed by the mirror: splitting `Q` into two null labels is still a choice.
 - So "matter interacts every tick with itself or something adjacent" has two readings: every tick, the field turns it;
   sometimes, contact mirrors it. A free particle in no field keeps its label exactly.
@@ -572,7 +575,7 @@ dynamics.
   (proved, `interference_sees_phase`). The phase of §4 and the clock of §3c are invisible to one label and visible to
   two, as §3c said.
 - **Open.** Whether the rule survives the Higgs's lending of `T`. A photon meeting an elementary fermion is mirrored
-  (§3a); how atoms absorb light is open there.
+  (§3a); absorption by matter waits on optical phonons (particle-probes.md 22).
 
 ## 5. Spin and size
 
@@ -643,7 +646,7 @@ The working list of what to probe next, with what each needs and when it is done
   The weak interaction that flips its sign, and why only left halves are doublets, are not in the sketch.
 - **Two per orbital.** A site holds one fermion (§4), so an orbital is a pattern of sites, and two electrons of
   opposite spin sharing one has to come from the dynamics, plausibly their clocks (§5).
-- **How atoms absorb light.** Meetings are mirrors and keep every elementary mass (§3a), so a photon is never removed
-  by a two-body meeting, and a third future-pointing photon does not help. The advanced half of a time-symmetric
-  field is the one candidate so far (Wheeler–Feynman). Spectral lines and the photoelectric effect are the test.
+- **How matter absorbs light.** Meetings are mirrors and keep every elementary mass (§3a), so a photon is never removed
+  by a two-body meeting. Absorption is a property of patterns, and it waits on optical phonons (particle-probes.md
+  22). Spectral lines and the photoelectric effect come after.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

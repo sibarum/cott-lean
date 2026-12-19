@@ -129,9 +129,9 @@ These need no further decisions.
     `compton_backscatter` in `Particles.lean`; particles.md §3 and §3a. Absorption always raises the mass. The
     meeting's outcome is the mirror through the total `Q`, `X ↦ Q·adj X·Q / det Q`: conserving, mass-keeping,
     reversible, parity in the centre-of-momentum frame, and Compton's formula at 180°. If the outcome depends on the
-    labels alone it is forced (pass-through being forbidden). Open, and the next test: atoms do absorb light, and
-    two-body mirrors cannot; a past-pointing photon from the advanced half of the field could (Wheeler–Feynman), as
-    an idea only. Also open: the Klein–Nishina spread of angles (from spin, the clock, or photons as interfering
+    labels alone it is forced (pass-through being forbidden). Open: atoms do absorb light, and
+    two-body mirrors cannot; that is a property of patterns and waits on optical phonons (entry 22).
+    Also open: the Klein–Nishina spread of angles (from spin, the clock, or photons as interfering
     patterns), what the mirror does to spin, and annihilation's split into two photons.*
     §3 says absorbing adds `φφ†` to the label and raises the mass. A free electron cannot absorb a real photon:
     energy and momentum cannot both be conserved at fixed mass; it Compton-scatters instead (established). One
@@ -139,6 +139,19 @@ These need no further decisions.
     electrons would come in a spread of masses, or something in the meeting rule keeps it.
     Done when: the meeting of an elementary fermion and a photon has a rule that adds no choice, its consequences are
     checked against Compton scattering, and what it says about absorption by atoms is stated.
+
+22. **Optical phonons: how a pattern takes up light.** *Model.* Added 2026-12-18.
+    Absorption by matter waits on this (entry 21; the user's call). An optical phonon is a vibration in which
+    neighbouring opposite charges of a pattern move against each other; it carries a dipole, so light drives it, and
+    an ionic crystal reflects or absorbs strongly near its frequency (the reststrahlen band, phonon-polaritons;
+    established). In the sketch every elementary fermion keeps its mass in every channel (field step, mirror), so a
+    pattern can take up energy only as motion of its parts, which raises its own mass (`absorb_raises_mass` holds
+    for a composite). Questions, none decided: what a pattern of opposite charges is on the lattice and what holds it
+    (the field of §3b, or photons carrying it, entry 19); whether its antiphase mode comes out of the field step
+    alone; how a photon drives it, through the field it carries or through mirrors off the charges; where the photon's
+    label ends up; and whether the mode's energy is discrete, which would be where quanta come from.
+    Done when: a two-charge pattern's antiphase mode is derived from the existing rules, and how light couples to it
+    is stated, before spectral lines or the photoelectric effect are attempted.
 
 ## Numeric
 
