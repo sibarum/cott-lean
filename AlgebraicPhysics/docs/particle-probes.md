@@ -141,7 +141,8 @@ These need no further decisions.
     Also open: the Klein–Nishina spread of angles (from spin, the clock, or photons as interfering
     patterns), what the mirror does to spin, and annihilation's split into two photons. A quiet
     assumption found later: the mirror is blind to charge, but neutrinos do not scatter light, so whether a photon and
-    a fermion meet must depend on charge (particles.md §3a).*
+    a fermion meet must depend on charge (particles.md §3a). And `g − 2` says meetings must see spin
+    and have inelastic outcomes (entry 25).*
     §3 says absorbing adds `φφ†` to the label and raises the mass. A free electron cannot absorb a real photon:
     energy and momentum cannot both be conserved at fixed mass; it Compton-scatters instead (established). One
     fermion per site (entry 6) makes every meeting two-body. Either an elementary fermion's mass changes, and
@@ -203,6 +204,18 @@ These need no further decisions.
     (its history), which says nothing here: field photons are labels like any photon, and their energy is their scale.
     The one candidate so far, a steady in-and-out stream of field photons, meets the first two and fails the last.
     Done when: a carrier is found that meets all four, or the four are shown incompatible on the lattice.
+
+25. **g − 2 from meetings.** *Model, then numeric.* Added 2026-12-18.
+    The sketch gives `a = 0` exactly: the field step turns spin with momentum (`field_keeps_spin_angle`, `g = 2`), and
+    the mirror is blind to spin. Measured `a_e = 1.15965218 × 10⁻³`, universal (positron equal, muon's leading part
+    the same), so not from surroundings. With no self field (entry 24), the pairs-only route is the
+    Gerasimov–Drell–Hearn sum rule: `2π²α a²/m² = ∫ (σ₃/₂ − σ₁/₂) dν/ν`, about 289 μb for the electron. Spin-blind
+    two-body meetings give zero, as tree-level quantum electrodynamics does at `g = 2`. So meetings must see the spin
+    `S` and have inelastic outcomes (a photon emitted, a pair made), which is also what Klein–Nishina's spread of
+    angles asks (entry 21). Assumed, not shown: that the sketch's cross sections, as distributions over phases, obey
+    the sum rule.
+    Done when: a meeting rule that sees spin is stated, and its helicity-weighted integral is computed against
+    289 μb, or shown to be zero for every such rule.
 
 ## Numeric
 

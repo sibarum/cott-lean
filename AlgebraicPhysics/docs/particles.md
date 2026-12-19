@@ -149,7 +149,8 @@ There are two channels, and they divide the work cleanly: the field turns a labe
   the time axis is kept and every spatial dot product among turned events is multiplied by the same `s²`,
   `s = n² + det G` (proved, `mink_time`, `field_keeps_spin_angle`). So the angle between the spin and the momentum
   is kept exactly: helicity is constant, as at `g = 2`. It comes from the field acting on spinors, not from a
-  magnetic moment put in. The anomaly, `g − 2 ≈ α/π`, is a radiative correction and is not in the sketch.
+  magnetic moment put in. The anomaly `a = (g − 2)/2 ≈ α/2π` is zero here; where it can come from is below
+  ("g − 2 needs meetings that see spin").
 
 **Contact is a mirror, and keeps the mass** (particle-probes.md 21, 2026-12-18; this replaces "contact changes
 the mass").
@@ -177,6 +178,34 @@ the mass").
   charge (the Thomson cross section, `∝ q⁴/m²`, established). So whether a photon and a fermion meet at all has to
   depend on the fermion's charge, and a photon passes a neutral fermion. Rule 4's "never pass through each other" then
   holds between fermions, and between a photon and a charge, not for every pair.
+
+**g − 2 needs meetings that see spin** (checked 2026-12-18, particle-probes.md 25).
+
+- **The sketch gives `a = 0` exactly.** Every field step turns spin and momentum by one transformation (§3b,
+  `spin_transform`, `field_keeps_spin_angle`): `g = 2` in any field, at every tick. The mirror reads labels only,
+  so it is blind to spin. Nothing else acts on a fermion. Measured, `a_e = 1.15965218 × 10⁻³` (Penning trap, to
+  about 10⁻¹³, established), with `α/2π = 1.1614 × 10⁻³` its leading part. The sketch is off by 0.116 % in `g`.
+- **Not from the surroundings.** With no self field (§3e), the anomaly has to come from other charges. But it is a
+  property of the particle: the electron's agrees with quantum electrodynamics in a cavity whose small effects are
+  corrected for, the positron's equals the electron's (Dehmelt, about 10⁻¹² in `g`), and the muon's, in a storage
+  ring, has the same `α/2π` leading part (all established). Local surroundings cannot give one universal number.
+- **From meetings with real photons.** The Gerasimov–Drell–Hearn sum rule (established; checked for the proton at
+  Mainz and Bonn) fixes a particle's anomalous moment by its scattering of real photons: `2π²α κ²/m²` equals
+  `∫ (σ₃/₂ − σ₁/₂) dν/ν`, the difference between photon and particle spins parallel and antiparallel. Real photons
+  meeting a charge are pairs, so this is a pairs-only account with no self-interaction in it. For the electron the
+  integral has to come out at about 289 μb (derived from established constants).
+- **What the sketch's meetings give.** A spin-blind meeting has `σ₃/₂ = σ₁/₂`, so the integral is zero and `κ = 0`:
+  consistent with the field step's `g = 2`, and the same as quantum electrodynamics at tree level, where 2 → 2
+  scattering at `g = 2` contributes nothing to the integral (Brodsky and Schmidt, established). In quantum
+  electrodynamics the electron's integral comes at the next order, from inelastic meetings, a photon emitted or a
+  pair made, and from the corrections to Compton scattering.
+- **So two open items are one.** §3a's assumption that meetings read labels only already leaves one Compton angle
+  where Klein–Nishina has a spread. `g − 2` is a second, quantitative reason the assumption must go: meetings must
+  see the spin `S`, and must have inelastic outcomes. The target is fixed: the spin dependence must integrate to
+  about 289 μb.
+- **The quiet assumption in this check.** The sum rule rests on a causal forward scattering amplitude and its low
+  energy limit. The sketch is deterministic, and its cross sections would be distributions over phases (§5). That
+  they obey the sum rule is assumed, not shown.
 - **Every channel now keeps an elementary mass.** The field step keeps it (`field_keeps_mass`), and so does the
   mirror. A fixed electron mass is then a consequence, given its initial value. Why every electron has the same value
   is not touched (mass ratios, §7).
@@ -768,8 +797,9 @@ The working list of what to probe next, with what each needs and when it is done
 - **How matter absorbs light.** Meetings are mirrors and keep every elementary mass (§3a), so a photon is never removed
   by a two-body meeting. Absorption is a property of patterns, and it waits on optical phonons (§3e, particle-probes.md
   22). Spectral lines and the photoelectric effect come after.
-- **Self-interaction effects from pairs alone.** A charge has no field of its own (§3e), so the Lamb shift, `g − 2`
-  and spontaneous emission must come from the other charges, as direct-action electrodynamics claims. Untested here.
+- **Self-interaction effects from pairs alone.** A charge has no field of its own (§3e). For `g − 2` the pairs-only
+  route is the Gerasimov–Drell–Hearn sum rule: meetings must see spin and have inelastic outcomes, integrating to
+  about 289 μb for the electron (§3a, particle-probes.md 25). The Lamb shift and spontaneous emission are not checked.
 - **How the shared part moves.** The cross term holds the pair energy (`cross_det`); how it rides on the lattice
   is not said.
 - **Photon heights in practice.** That lamp light's heights are large enough is argued from its history, not
