@@ -34,3 +34,4 @@ import AlgebraicPhysics.Reading
 import AlgebraicPhysics.DiracWalk
 import AlgebraicPhysics.FermionWalk
 import AlgebraicPhysics.WeylWalk
+import AlgebraicPhysics.FermionWeyl

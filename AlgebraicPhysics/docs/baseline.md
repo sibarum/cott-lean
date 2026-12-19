@@ -46,7 +46,7 @@ Each rung is worked the same way.
 | rung | content | reference checks | status |
 |---|---|---|---|
 | 0 | free Dirac walk, 1 + 1D, one particle | dispersion `cos ω = cos μ · cos k`, light cone, continuum Dirac at small `k` and `μ` | **done**, below |
-| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **in progress**: many fermions in 1 + 1D and the one-particle walk in 3 + 1D done, below |
+| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **in progress**: many fermions in 1 + 1D and 3 + 1D done, below; a first interaction left |
 | 2 | U(1) gauge field in 1 + 1D: the Schwinger model | pair production, string breaking, chiral condensate; exact diagonalization at small `N` (run on trapped ions: Martinez et al. 2016) | |
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
@@ -126,8 +126,8 @@ differently.
 
 ## Rung 1: many fermions
 
-In progress. Done so far: steps 1 and 2 below, in 1 + 1D, and step 3 for one particle. [`FermionWalk.lean`](../FermionWalk.lean); the runs are
-[`tools/FermionWalkBench.java`](../../tools/FermionWalkBench.java).
+In progress. Done so far: steps 1 to 3 below; step 4, a first interaction, is left. For 1 + 1D see
+[`FermionWalk.lean`](../FermionWalk.lean); the runs are [`tools/FermionWalkBench.java`](../../tools/FermionWalkBench.java).
 
 **The encoding.** One qubit per fermion mode, in Jordan–Wigner order: mode `2x + a` is site `x`, component `a`. A
 site's two modes are adjacent, so the coin needs no Jordan–Wigner string. It acts as `fock C`: `1` on the empty site,
@@ -234,15 +234,63 @@ order, with a first anisotropy that is odd under `k ↦ −k`. With `λλ' = 64`
   `(π, π, 0)` and its permutations are the same mode, which is why the other zeros of `cos ω = 1` at those momenta are
   not doublers of the BCC walk.
 
+### Many fermions in 3 + 1D
+
+[`FermionWeyl.lean`](../FermionWeyl.lean); the runs are [`tools/FermionWeylBench.java`](../../tools/FermionWeylBench.java).
+
+**The circuit.** One qubit per mode, in Jordan–Wigner order: site `(x, y, z)`, spin fastest, then `x`, `y`, `z`. Each
+axis of the walk factors exactly into a basis change, a shift and the change back (`ax_factor_x`, `ax_factor_y`):
+`A_j ψ(r) = V_j†·((V_j ψ(r + e_j))₀, (V_j ψ(r − e_j))₁)`, with `V_x = [1, 1; 1, −1]` and `V_y = [1, −i; 1, i]`, each of
+scale 2. Along `z` there is no basis change, `A_z ψ(r) = 2·(ψ(r + e_z)₀, ψ(r − e_z)₁)` (`ax_factor_z`). On qubits the
+basis change is the two-qubit gate `fock V_j` on a site's two spin modes, and the shift is a permutation of modes, run
+as a network of fermionic swaps.
+
+| statement | Lean |
+|---|---|
+| Each axis is a basis change, a shift and the change back; `z` is a shift alone | `vX_unitary`, `vY_unitary`, `ax_factor_x`, `ax_factor_y`, `ax_factor_z` |
+| Any two-mode gate `fock C` with `C·Z·C†` off the diagonal is magic on qubits | `fock_conj_ZI`, `fock_magic` |
+| The basis changes into `σ_x`'s and `σ_y`'s eigenbases are magic on qubits | `vX_magic`, `vY_magic` |
+
+**Derived: the many-fermion walk is magic in any encoding where Majorana operators are Pauli strings**, whatever the
+factoring. That covers Jordan–Wigner, Bravyi–Kitaev, and the encodings with auxiliary fermions, whose Majoranas are
+products of Pauli strings. A number-conserving free unitary with one-particle matrix `u` sends each Majorana operator to
+a real combination of Majoranas, one term for each nonzero entry in its column of `u`'s real form. Distinct Majoranas
+are distinct Pauli strings, which are linearly independent, so a Clifford gate needs one nonzero per column: `u` must
+be a permutation with phases `±1, ±i`. A column of the walk's tick has entries at the eight neighbours
+`(±1, ±1, ±1)`, so the tick is not Clifford in any such encoding. This is not in Lean: it needs the Fock space on
+`2N` modes. It is also no cost for a classical simulator, since every gate is still a matchgate.
+
+**Measured**, exact over ℤ[i]. A random state over all sectors with at most three particles runs through the circuit:
+3 × 2 × 1 sites (12 qubits) and 2 × 2 × 2 (16 qubits) for 3 ticks, 3 × 3 × 1 (18 qubits) for 2. After every tick
+every amplitude of up to three particles equals the `k × k` minor of the one-particle walk, built straight from
+`A_j ψ(r) = (1 + σ_j)ψ(r + e_j) + (1 − σ_j)ψ(r − e_j)`, and each sector's total is multiplied by exactly `64ᵏ`. A copy
+of the tool whose fermionic swap drops its sign fails on all three lattices. So the circuit is the walk's exterior
+power in 3 + 1D too, Jordan–Wigner strings included.
+
+**The cost of Jordan–Wigner.** Per tick, the circuit has `4·L³` basis-change gates (two per site for each of `x` and
+`y`), all magic, and the fermionic swaps of the three shifts, all Clifford. The swaps are counted as the inversions
+of each shift's permutation, the fewest adjacent swaps that do it in this order:
+
+| `L` | modes | `x` | `y` | `z` | per mode `(x, y, z)` |
+|---|---|---|---|---|---|
+| 4 | 128 | 256 | 1,024 | 4,096 | 2.0, 8.0, 32.0 |
+| 8 | 1,024 | 2,560 | 20,480 | 163,840 | 2.5, 20.0, 160.0 |
+| 12 | 3,456 | 9,216 | 110,592 | 1,327,104 | 2.7, 32.0, 384.0 |
+| 16 | 8,192 | 22,528 | 360,448 | 5,767,168 | 2.8, 44.0, 704.0 |
+
+Per mode the `x` shift costs a constant, `y` grows like `L` (`3L − 4`) and `z` like `L²` (`2.75·L²` at `L = 16`). The
+local walk, eight neighbours per site, costs about `L⁵` adjacent gates per tick in this encoding instead of `L³`. That
+is Jordan–Wigner's nonlocality, measured. Encodings with auxiliary fermions make each hop a bounded number of local
+gates at the price of more qubits (established: Verstraete and Cirac 2005; Bravyi and Kitaev 2002).
+
 ### Next
 
 1. ~~The many-fermion 1 + 1D walk as a qubit circuit~~: done above, measured. A Lean statement on `2N` qubits is
    still open.
 2. ~~The cost ledger, and free evolution as matchgates at every angle~~: done above.
-3. ~~The walk in 3 + 1D~~: done above, one particle and the Dirac pair, over ℤ[i]. Open: many fermions in 3 + 1D.
-   Jordan–Wigner is nonlocal there, so the encoding is part of the step (Bravyi–Kitaev 2002, Verstraete–Cirac 2005),
-   and the basis change into `σ_x`'s and `σ_y`'s eigenbasis becomes a two-mode gate on a site's spin modes, a
-   fermionic beam splitter, which looks magic by the argument of `fock_not_clifford` but is not yet proved so.
+3. ~~The walk in 3 + 1D~~: done above, one particle, the Dirac pair, and many fermions in Jordan–Wigner order. Open:
+   a local encoding with auxiliary fermions, and a Lean statement on `2N` modes, which the Majorana argument also
+   needs.
 4. A first interaction, the simplest that leaves the matchgate class, so the ledger has a cost a classical simulator
    cannot match.
 
