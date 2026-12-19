@@ -208,7 +208,8 @@ These need no further decisions.
 25. **g − 2 from meetings.** *Model, then numeric. Worked 2026-12-18 (particles.md §3a), waits on 26: the target is
     `3α/16π` of the Thomson cross section, so the elastic meeting must integrate to zero however it sees spin (else
     `a ≈ 0.06`), and the anomaly sits in inelastic meetings, a photon emitted or a pair made, one power of `α` down.
-    A free charge cannot emit (`no_free_emission`). Emission has no rule yet, and the photon no helicity.*
+    A free charge cannot emit (`no_free_emission`). Emission and helicity are now stated (26); the integral waits on
+    quanta (27).*
     Added 2026-12-18.
     The sketch gives `a = 0` exactly: the field step turns spin with momentum (`field_keeps_spin_angle`, `g = 2`), and
     the mirror is blind to spin. Measured `a_e = 1.15965218 × 10⁻³`, universal (positron equal, muon's leading part
@@ -221,7 +222,12 @@ These need no further decisions.
     Done when: a meeting rule that sees spin is stated, and its helicity-weighted integral is computed against
     289 μb, or shown to be zero for every such rule.
 
-26. **When a charge emits.** *Model.* Added 2026-12-18, from entries 25, 22 and 24.
+26. **When a charge emits.** *Model, then proof. Done in part 2026-12-18 (particles.md §3g; `kick_transverse`,
+    `kicks_telescope`, `field_square`): every kick emits `q·(P'/(P'·K) − P/(P·K))` in each light direction, and
+    the amplitudes interfere. It is transverse because charge is kept, gives Low's spectrum for one kick, and for a
+    field step's small kicks it is the classical radiation integral, Larmor's power (that the lattice sum reaches it
+    is not shown). Helicity is the sense in which the radiation field's spinor turns: a null field is one spinor
+    squared. Open: quanta, entry 27.* Added 2026-12-18, from entries 25, 22 and 24.
     A free charge cannot emit (`no_free_emission`), so emission happens in a meeting or a field. Three things wait on
     it: the inelastic meetings that must carry `g − 2` (25), the photons a forming pattern radiates (hydrogen's
     13.6 eV, particles.md §3e), and radiation reaction, which with no self field (24) is the recoil from emitted
@@ -230,6 +236,14 @@ These need no further decisions.
     is (one candidate, the sense in which its phase turns).
     Done when: emission is a rule that gives Low's soft spectrum for a mirror kick and Larmor's power for a charge in a
     field, with the photon's helicity defined.
+
+27. **A photon's energy and its frequency.** *Model.* Added 2026-12-18, from entry 26.
+    The emission rule gives a classical amplitude. Counting it as photons needs `E = ħω`: a photon's energy tied to how
+    fast its phase turns. In the sketch a photon's energy is its label over its scale (entry 19) and its phase rate is
+    not defined. A fermion's clock turns about its spin (particles.md §5), which may be where a rate comes from.
+    Waiting on it: the soft-photon count, the frequencies a pattern radiates (spectral lines, entry 22), and the
+    inelastic integral for `g − 2` (entry 25).
+    Done when: a photon's phase rate is defined from the rules and shown proportional to its energy, or shown not to be.
 
 ## Numeric
 

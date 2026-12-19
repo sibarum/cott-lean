@@ -1341,4 +1341,39 @@ theorem unit_scale_entries (W : TwoAxes.M2) (h : W * Wᴴ = 1) (a b : Fin 2) :
   have n1 := Zsqrtd.norm_nonneg (by norm_num) (W a 1)
   fin_cases b <;> simp <;> omega
 
+/-! ## Emission: a kick radiates, and the radiation interferes
+
+The rule tried (particles.md §3g): whenever a charge's label changes from `P` to `P'`, by a mirror or by a field
+step, it emits in each light direction `K` the amplitude `q·(P'/(P'·K) − P/(P·K))`, and amplitudes from every kick
+add as spinors (photons interfere, `photons_interfere`). Cleared of denominators the amplitude is
+`J = (P·K)·P' − (P'·K)·P`.
+
+* `kick_transverse`: `J·K = 0`. The amplitude is a real photon's polarization, because the same charge enters both
+  terms.
+* `kicks_telescope`: at a common phase, the amplitudes of many small kicks sum to that of the net kick.
+* `field_square`: `F² = ((e + ib)·(e + ib))·1`, so a radiation field (`|e| = |b|`, `e ⊥ b`) is nilpotent: it is one
+  spinor squared, whose phase carries the helicity.
+-/
+
+/-- **A kick's radiation is transverse**: `(P·K)·P' − (P'·K)·P` is orthogonal to `K`. -/
+theorem kick_transverse (P P' K : TwoAxes.M2) :
+    mink (mink P K • P' - mink P' K • P) K = 0 := by
+  simp only [mink, Matrix.trace_sub, Matrix.trace_smul, Matrix.sub_mul, Matrix.smul_mul, smul_eq_mul]
+  ring
+
+/-- **Many small kicks radiate as their net kick**, at a common phase: the soft factors telescope. -/
+theorem kicks_telescope {G : Type*} [AddCommGroup G] (f : ℕ → G) (N : ℕ) :
+    ∑ n ∈ Finset.range N, (f (n + 1) - f n) = f N - f 0 :=
+  Finset.sum_range_sub f N
+
+/-- **The square of a field**: `((e + ib)·σ)² = ((e + ib)·(e + ib))·1`. -/
+theorem field_square (e₁ e₂ e₃ b₁ b₂ b₃ : ℤ) :
+    fieldOf e₁ e₂ e₃ b₁ b₂ b₃ * fieldOf e₁ e₂ e₃ b₁ b₂ b₃ =
+      (((e₁ ^ 2 + e₂ ^ 2 + e₃ ^ 2 - (b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2) : ℤ) : GaussianInt) +
+        gi * ((2 * (e₁ * b₁ + e₂ * b₂ + e₃ * b₃) : ℤ) : GaussianInt)) • 1 := by
+  refine Matrix.ext fun a b => ?_
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply]
+  fin_cases a <;> fin_cases b <;>
+    simp [fieldOf, event, gi] <;> refine Zsqrtd.ext ?_ ?_ <;> simp [sq] <;> ring
+
 end AlgebraicPhysics.Particles

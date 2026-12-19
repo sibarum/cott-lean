@@ -578,6 +578,39 @@ directions leave holes around simple ones, so something must make heights large 
   saying for positions between sites: particle-probes.md 10.
 - **What carries the static field** is answered in §3e: pairs share it, and no charge has one of its own.
 
+## 3g. Emission: a kick radiates, and the radiation interferes
+
+A free charge cannot emit (`no_free_emission`), so emission happens when something changes a charge's label: a
+meeting or a field (particle-probes.md 26).
+
+- **The rule tried.** Whenever a charge's label changes from `P` to `P'`, it emits in each light direction `K` the
+  amplitude `q·(P'/(P'·K) − P/(P·K))`, and the amplitudes of all its kicks add as spinors, since photons interfere
+  (§0, `photons_interfere`). Nothing is chosen beyond that: the amplitude uses only the kick and the charge, the
+  same `q` as the field step.
+- **It is a real photon.** Cleared of denominators, the amplitude is `J = (P·K)·P' − (P'·K)·P`, and `J·K = 0` (proved,
+  `kick_transverse`): it is transverse, as a photon's polarization must be. That holds because the same charge
+  enters before and after: charge is kept. No kick, no emission.
+- **One kick gives Low's spectrum.** For a single sudden kick the amplitude is Low's soft factor, by construction,
+  so a mirror meeting radiates the soft spectrum quantum electrodynamics gives for Compton scattering with soft
+  photons emitted (established).
+- **Many small kicks give Larmor.** A field step is a small kick every tick. At frequencies low against the tick
+  rate the amplitudes keep one phase and telescope to the net kick's (proved, `kicks_telescope`): uniform motion,
+  with no net kick, radiates nothing. With the phases `e^{ik·x}` of where each kick happens, the sum is the classical
+  radiation integral of the charge's path, whose power is Larmor's `(2/3) q² a²` (Jackson; established). So one
+  rule covers both, and radiation reaction is the recoil from what is emitted (§3e). That the lattice sum reaches
+  the continuum integral is not shown here.
+- **Helicity.** A field squares to `((e + ib)·(e + ib))·1` (proved, `field_square`). A radiation field has
+  `|e| = |b|` and `e ⊥ b`, so its square is zero: it is a single spinor squared, `φφ` with `φ` along the light ray
+  (Penrose's null field, established). Its helicity is the sense in which that spinor's phase turns: `e + ib` turns
+  one way for one circular polarization and the other way for the other (the Riemann–Silberstein form,
+  established). This settles which spinor carries a photon's helicity; how its phase turns tick by tick is part of
+  the next item.
+- **What is not here: quanta.** The rule gives a classical amplitude. Counting it as photons of energy `ħω` needs a
+  photon's energy tied to how fast its phase turns, and the sketch has no such tie: a photon's energy is its label
+  over its scale (§3f), and its phase rate is not defined (particle-probes.md 27). Until then the infrared count of
+  soft photons, the frequencies of what a pattern radiates, and the inelastic integral of particle-probes.md 25
+  cannot be computed.
+
 ## 4. The type is a phase
 
 A particle's type is an integer `q`, acting on its spinors as `ζ^q` (proved, `Charge12.lean`). On the Standard Model
@@ -824,6 +857,8 @@ The working list of what to probe next, with what each needs and when it is done
   about 289 μb for the electron (§3a, particle-probes.md 25). The elastic part must integrate to zero, so the
   anomaly needs an emission rule and a photon helicity (particle-probes.md 26). The Lamb shift and spontaneous
   emission are not checked.
+- **Quanta.** Emission is a classical amplitude (§3g); counting photons needs `E = ħω`, a photon's energy tied to
+  how fast its phase turns, which the sketch does not yet define (particle-probes.md 27).
 - **How the shared part moves.** The cross term holds the pair energy (`cross_det`); how it rides on the lattice
   is not said.
 - **Photon heights in practice.** That lamp light's heights are large enough is argued from its history, not
