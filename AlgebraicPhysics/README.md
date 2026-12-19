@@ -229,6 +229,13 @@ through `ζ`, a dodecagonal quasicrystal cut from it by a window in the second v
   physical one by `7 + 4√3` and the perpendicular one by `7 − 4√3`, so every power of `u` keeps the window
   `|σ₅x|² ≤ c` while `|uᵏx|² ≥ (1 + 12k)·|x|²`. Within any physical size the window holds finitely many points:
   the view is discrete, a quasicrystal and not a smear.
+* **Proved and run (2026-12-19):** a walk on these sites (`Z12Walk.lean`, `tools/Z12WalkBench.java`). A hop along
+  the unit `d` projects the spin with `[1, d̄; d, 1]`, so the spin axis is the hop direction and sites and amplitudes
+  share the ring; the hop is twice a unitary (`hop_inv`). It moves in the view its amplitudes are read in, as a
+  2 + 1D Weyl particle, and at first order not at all in the perpendicular view (`firstOrder_views`; numerically
+  `ε ∝ k′³`). Pairing orthogonal hops makes it isotropic to relative order `k⁴`. The doublers are zero lines in the
+  four-dimensional zone, most of them moving in the perpendicular view too. The view is a plane, so the dimension
+  question stands.
 * **Open:** that the view is also relatively dense (no arbitrarily large holes) and its 12-fold symmetry; the
   automaton's rule; showing the projection hides signalling, which vexelray-sim-quantum's `Audit` would test.
 
@@ -343,6 +350,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `FermionWeyl.lean` | baseline rung 1, many fermions in 3 + 1D: `vX`, `vY`, `vX_unitary`, `vY_unitary`, `ax_factor_x`, `ax_factor_y`, `ax_factor_z`, `fock_conj_ZI`, `fock_magic`, `vX_magic`, `vY_magic` |
 | `ThirringWalk.lean` | baseline rung 1, a first interaction: `thirring`, `thirring_apply`, `thirring_scale`, `thirring_comm_fock`, `thirring_matchgate`, `thirring_matchgate_iff`, `pauli_pattern_X`, `thirring_conj_entries`, `thirring_not_clifford`, `Field2`, `mv`, `coin2`, `meet`, `sh0`, `sh1`, `tick2`, `mv_mv`, `sh1_add_sh0`, `step2_eq`, `tick2_free`, `tick2_antisymm`, `tick2_translate`, `sum_shift`, `total2_mv`, `total2_meet`, `total2_coin2`, `total2_tick2` |
 | `TessWalk.lean` | rung 0 in the tessarines, the algebra tested against the baseline: `rp`, `rm`, `ext_halves`, `U`, `rp_U`, `rm_U`, `rp_j`, `rm_j`, `jflip`, `jflipHom`, `plus_jflip`, `minus_jflip`, `jflip_i`, `im`, `coinT`, `coinT_halves`, `pair`, `coinT_massCoin`, `no_mult_mass`, `coinT_charge`, `tstep`, `step_eq`, `sq_eq_one`, `U_eq`, `decomp`, `aut_fix_i`, `coin_forced`, `sketchCoin`, `sketchCoin_dirac`, `sketch_not_linear`, `sketch_charge`, `sketch_rest`, `massCoin_mat`, `mat_diagonal` |
+| `Z12Walk.lean` | question 0, a Weyl walk with its sites in ℤ[ζ₁₂]: `proj`, `proj_sq`, `proj_orth`, `proj_orth'`, `proj_add`, `proj_herm`, `Field`, `hop`, `unhop`, `hop_inv`, `zeta_hops_unit`, `firstOrder`, `firstOrder_views` |
 | `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results, rung 1's so far and its next steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |

@@ -181,11 +181,48 @@ does not decide the cost. The interaction does: the meeting leaves the matchgate
 **What stays open.**
 
 * **Question 0, the sites.** Rung 1 runs on ℤ in 1 + 1D and on the body-centred cubic lattice in 3 + 1D, not on
-  ℤ[ζ₁₂]. Nothing here tests the quasicrystal picture.
+  ℤ[ζ₁₂]. The next section runs a walk there: it works in 2 + 1D, and the dimension question stays.
 * **The 3 + 1D walk.** It splits the spinor along `σ_x`, `σ_y`, `σ_z` in turn. Those are non-commuting maps on pairs,
   in line with "non-commutativity lives in the maps", but not derived from the tessarines here.
 * **The two angles.** `μ` and `χ` are free. The ring reaches particular ones at small scale: `μ ∈ {π/6, π/4, π/3}` and
   `χ` a multiple of `π/6`. But the continuum needs `μ → 0`, which takes large scales. Nothing selects a value.
+
+## The walk on ℤ[ζ₁₂] sites (2026-12-19)
+
+Question 0, run: a Weyl walk on the rank-4 lattice ℤ[ζ₁₂] itself, with positions and amplitudes in the same ring
+([`Z12Walk.lean`](../Z12Walk.lean), `tools/Z12WalkBench.java`).
+
+* **The hop.** A hop along the unit `d` sends the two halves of the spin along `d` to `x + d` and `x − d`. At scale
+  2 the projectors onto those halves are `[1, d̄; d, 1]` and its partner with `−d`. So **the spin axis of a hop is the
+  hop's own direction, read as a phase**. The projectors are idempotent, orthogonal, Hermitian and sum to 2
+  (proved, `proj_sq`, `proj_orth`, `proj_add`, `proj_herm`). The hop is local, and twice a unitary: the reverse hop
+  undoes it at scale 4 (proved, `hop_inv`). A tick is the six hops along `1, ζ, …, ζ⁵`, then the same six reversed.
+* **It moves in the view its amplitudes are read in.** The linear term of a tick pairs each hop's phase, read through
+  a view `σₘ`, with its spin axis, read through `ζ`. Over the six hops that sum is `3k` in view 1, mirrored in view
+  11, and zero in the perpendicular views 5 and 7 (proved, `firstOrder_views`). The long-wavelength reading is a
+  2 + 1D Weyl particle, speed 6 per tick of twelve hops. Perpendicular momentum `k′` enters only as `ε ∝ k′³`
+  (1.13 to 2.87 `k′³` by direction), and with a mass coin as `ε − μ ∝ k′⁶`. Read the amplitudes through `σ₅` and the
+  same ring-level walk moves in the other view. The step does not choose which view is space; the reading does.
+* **The order of the hops is a free choice, and it sets the isotropy.** In sequential order the speed varies with
+  direction at relative order `k²` (a spread of `1.06 k²`), like the square-lattice walk (`1.55 k²` at the same
+  quasi-energy). Pairing orthogonal axes, `(1, ζ³)(ζ⁴, ζ)(ζ², ζ⁵)`, makes three square-lattice steps turned by 0°, 120°
+  and 60°. Their `cos 4φ` errors cancel, and the spread falls to relative order `k⁴`: `2.5·10⁻⁶` at `k = 0.1`, against
+  `1.5·10⁻²` for the square lattice. What is left is an isotropic `−0.084 k²`.
+* **Doubling is worse than on ℤ².** In a four-dimensional Brillouin zone the zeros of a two-band walk are generically
+  lines: three conditions in four dimensions. The bench finds them, 1291 and 2271 zeros on a 48⁴ grid away from the
+  quarter-period points, for the two orders. Of the zeros at the quarter-period points, 16 are clean copies of the
+  origin, speed 6 in the physical view and none in the perpendicular. The other 159 (sequential) or 158 (paired)
+  have cones that also move in the perpendicular view, at rms speeds up to 4 there. Excitations at those momenta
+  travel through perpendicular space, out of any window. Rank 4 does not tame the doublers; it adds species that
+  leave the view.
+* **The window.** The walk runs on the whole lattice. On the quasicrystal alone, the window's points, a hop along
+  `ζʲ` moves the perpendicular position by `ζ⁵ʲ`, so the step is not closed there and would need a rule at the
+  window's edge. Not attempted.
+
+**Verdict.** The ring carries a correct 2 + 1D Weyl/Dirac walk with sites and amplitudes in one ring, more
+isotropic than the square lattice with the right order, and its perpendicular direction is inert at long
+wavelengths. Against it: the view is a plane, so the dimension disagreement of question 0 stands, now with a working
+walk on the plane side. And the lattice artifacts, the doublers, move through the perpendicular space.
 
 ## Ledger of unforced bits
 
@@ -199,3 +236,6 @@ Every component of the step that is not a translation, a ring unit, or a scaled 
 | the exterior algebra over sites | many fermions, exclusion | question 2's hypothesis; works (`FermionWalk.lean`) |
 | the meeting phase `χ` | the interaction | form forced (the general on-site gate); angle **unforced** |
 | the meeting on the coin's own pair | one flavour, the massive Thirring model | **unforced**: Bisio et al.'s placement is as local and gives two flavours |
+| the hop projector `[1, d̄; d, 1]` (sites in ℤ[ζ₁₂]) | the spin axis along the hop | allowed: a scaled unitary over the ring, scale 2 (`proj_sq`, `hop_inv`) |
+| the order of the six hops | isotropy | **unforced**; pairing orthogonal axes cancels the cubic anisotropy |
+| which embedding reads the amplitudes | picks the view the walk moves in | a reading, not a step component (`firstOrder_views`) |

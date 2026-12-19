@@ -37,3 +37,4 @@ import AlgebraicPhysics.WeylWalk
 import AlgebraicPhysics.FermionWeyl
 import AlgebraicPhysics.ThirringWalk
 import AlgebraicPhysics.TessWalk
+import AlgebraicPhysics.Z12Walk
