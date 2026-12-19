@@ -649,6 +649,14 @@ theorem absorb_raises_mass (E p₁ p₂ p₃ T x y z : ℤ) (hE : 0 ≤ E) (hm :
     nlinarith
   nlinarith
 
+/-- **A free charge cannot emit a photon**: the reverse of `absorb_raises_mass`. If a fermion's label after
+emitting is `(E, p)`, massive and future, and the photon `(T, k)` is nonzero, the label before was heavier, so an
+elementary mass cannot be kept. Emission needs a meeting or a field to take up the difference. -/
+theorem no_free_emission (E p₁ p₂ p₃ T x y z : ℤ) (hE : 0 ≤ E) (hm : p₁ ^ 2 + p₂ ^ 2 + p₃ ^ 2 < E ^ 2)
+    (hT : 0 < T) (hk : T ^ 2 = x ^ 2 + y ^ 2 + z ^ 2) :
+    (E + T) ^ 2 - ((p₁ + x) ^ 2 + (p₂ + y) ^ 2 + (p₃ + z) ^ 2) ≠ E ^ 2 - (p₁ ^ 2 + p₂ ^ 2 + p₃ ^ 2) :=
+  (absorb_raises_mass E p₁ p₂ p₃ T x y z hE hm hT hk).ne'
+
 /-- **Compton at 180°**: an electron at rest (mass `m`) and a photon of energy `k` along `z`. The total has
 `det Q = m(m + 2k)`, and the mirrored photon is `m²·(k, 0, 0, −k)` over it: energy `k·m/(m + 2k)`, going back. -/
 theorem compton_backscatter (m k : ℤ) :

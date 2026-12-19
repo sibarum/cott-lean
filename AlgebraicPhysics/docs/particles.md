@@ -206,6 +206,28 @@ the mass").
 - **The quiet assumption in this check.** The sum rule rests on a causal forward scattering amplitude and its low
   energy limit. The sketch is deterministic, and its cross sections would be distributions over phases (§5). That
   they obey the sum rule is assumed, not shown.
+
+**What a meeting rule that sees spin must do** (particle-probes.md 25, worked 2026-12-18, not settled).
+
+- **The target is small next to elastic scattering.** With `a = α/2π`, the sum rule's integral is `3α/16π` of the
+  Thomson cross section `σ_T = (8π/3)(α/m)²`, about `4.4 × 10⁻⁴ σ_T` (derived). A two-body meeting that sees spin
+  has helicity differences of order `σ_T`. If they did not integrate to zero, `κ` would come out about 48 times too
+  large, `a ≈ 0.06`, refuted. So the elastic meeting must keep `∫ (σ₃/₂ − σ₁/₂) dν/ν = 0` exactly, however it sees
+  spin, as tree-level quantum electrodynamics does at `g = 2`. This binds probe 21's Klein–Nishina spread too: the
+  spin dependence that spreads the angles has to integrate to zero.
+- **The anomaly is in the inelastic meetings, one power of `α` down.** Photon emission and pair making in a meeting
+  occur at rates of order `α σ_T`, the right size. A free charge cannot emit (proved, `no_free_emission`, the reverse
+  of `absorb_raises_mass`), so emission needs a meeting or a field to take up the difference.
+- **Emission is not yet a rule, and need not be a free one.** For soft photons, how often a kicked charge emits is
+  fixed by its charge and the elastic kick alone (Low's theorem, established), and classically by the radiation of
+  a sudden change of velocity. So the rate of emission in a mirror meeting should follow from the mirror and the
+  same charge `q` as the field step, with nothing added. The helicity difference that makes `g − 2` sits beyond the
+  soft limit, where spin enters.
+- **The photon has no helicity yet.** `σ₃/₂ − σ₁/₂` compares the photon's spin with the fermion's. A photon here is
+  one spinor `φ` with label `φφ†`; its helicity is not in the label. One candidate is the sense in which its phase
+  turns, the photon's version of the clock (§5), which interference already makes physical. Not worked out.
+- **So probe 25 waits on two definitions:** when a charge emits (particle-probes.md 26), and what a photon's helicity
+  is. Then the inelastic integral can be computed against 289 μb.
 - **Every channel now keeps an elementary mass.** The field step keeps it (`field_keeps_mass`), and so does the
   mirror. A fixed electron mass is then a consequence, given its initial value. Why every electron has the same value
   is not touched (mass ratios, §7).
@@ -799,7 +821,9 @@ The working list of what to probe next, with what each needs and when it is done
   22). Spectral lines and the photoelectric effect come after.
 - **Self-interaction effects from pairs alone.** A charge has no field of its own (§3e). For `g − 2` the pairs-only
   route is the Gerasimov–Drell–Hearn sum rule: meetings must see spin and have inelastic outcomes, integrating to
-  about 289 μb for the electron (§3a, particle-probes.md 25). The Lamb shift and spontaneous emission are not checked.
+  about 289 μb for the electron (§3a, particle-probes.md 25). The elastic part must integrate to zero, so the
+  anomaly needs an emission rule and a photon helicity (particle-probes.md 26). The Lamb shift and spontaneous
+  emission are not checked.
 - **How the shared part moves.** The cross term holds the pair energy (`cross_det`); how it rides on the lattice
   is not said.
 - **Photon heights in practice.** That lamp light's heights are large enough is argued from its history, not

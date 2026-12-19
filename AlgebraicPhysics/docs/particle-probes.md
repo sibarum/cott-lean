@@ -205,7 +205,11 @@ These need no further decisions.
     The one candidate so far, a steady in-and-out stream of field photons, meets the first two and fails the last.
     Done when: a carrier is found that meets all four, or the four are shown incompatible on the lattice.
 
-25. **g − 2 from meetings.** *Model, then numeric.* Added 2026-12-18.
+25. **g − 2 from meetings.** *Model, then numeric. Worked 2026-12-18 (particles.md §3a), waits on 26: the target is
+    `3α/16π` of the Thomson cross section, so the elastic meeting must integrate to zero however it sees spin (else
+    `a ≈ 0.06`), and the anomaly sits in inelastic meetings, a photon emitted or a pair made, one power of `α` down.
+    A free charge cannot emit (`no_free_emission`). Emission has no rule yet, and the photon no helicity.*
+    Added 2026-12-18.
     The sketch gives `a = 0` exactly: the field step turns spin with momentum (`field_keeps_spin_angle`, `g = 2`), and
     the mirror is blind to spin. Measured `a_e = 1.15965218 × 10⁻³`, universal (positron equal, muon's leading part
     the same), so not from surroundings. With no self field (entry 24), the pairs-only route is the
@@ -216,6 +220,16 @@ These need no further decisions.
     the sum rule.
     Done when: a meeting rule that sees spin is stated, and its helicity-weighted integral is computed against
     289 μb, or shown to be zero for every such rule.
+
+26. **When a charge emits.** *Model.* Added 2026-12-18, from entries 25, 22 and 24.
+    A free charge cannot emit (`no_free_emission`), so emission happens in a meeting or a field. Three things wait on
+    it: the inelastic meetings that must carry `g − 2` (25), the photons a forming pattern radiates (hydrogen's
+    13.6 eV, particles.md §3e), and radiation reaction, which with no self field (24) is the recoil from emitted
+    photons. Low's theorem (established) fixes soft emission from the charge and the elastic kick alone, so the rule
+    should follow from the mirror and the field step's `q`, with nothing added. Alongside it: what a photon's helicity
+    is (one candidate, the sense in which its phase turns).
+    Done when: emission is a rule that gives Low's soft spectrum for a mirror kick and Larmor's power for a charge in a
+    field, with the photon's helicity defined.
 
 ## Numeric
 
