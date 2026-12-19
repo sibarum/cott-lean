@@ -123,6 +123,9 @@ These need no further decisions.
     Done when: a rule is chosen that passes the lamp test (a point source of ordinary light shows no pattern of
     discrete rays at any distance we can measure) and says whether any light, the CMB in particular (entry 20), can
     have coarse directions.
+    Added from entry 23: whatever carries the static field must give Coulomb's force down to `10⁻¹⁸ m` while its
+    energy near a charge stays under the charge's mass, so sub-quadratic in its strength there, and radiation's
+    energy must still go as `E²`.
 
 21. **Can a free electron absorb a photon?** *Model, then proof. Done 2026-12-18: no, it is mirrored;
     `absorb_raises_mass`, `mirror`, `mirror_sum`, `mirror_det`, `mirror_null`, `mirror_rest`, `mirror_twice`,
@@ -132,7 +135,9 @@ These need no further decisions.
     labels alone it is forced (pass-through being forbidden). Open: atoms do absorb light, and
     two-body mirrors cannot; that is a property of patterns and waits on optical phonons (entry 22).
     Also open: the Klein–Nishina spread of angles (from spin, the clock, or photons as interfering
-    patterns), what the mirror does to spin, and annihilation's split into two photons.*
+    patterns), what the mirror does to spin, and annihilation's split into two photons. A quiet
+    assumption found later: the mirror is blind to charge, but neutrinos do not scatter light, so whether a photon and
+    a fermion meet must depend on charge (particles.md §3a).*
     §3 says absorbing adds `φφ†` to the label and raises the mass. A free electron cannot absorb a real photon:
     energy and momentum cannot both be conserved at fixed mass; it Compton-scatters instead (established). One
     fermion per site (entry 6) makes every meeting two-body. Either an elementary fermion's mass changes, and
@@ -170,7 +175,13 @@ These need no further decisions.
     and the electron is pointlike to about `10⁻¹⁸ m` (established). So inside a femtometre the field's energy must
     stop growing like `1/a`, as quantum electrodynamics' log does (Weisskopf, established).
     Done when: the sketch says what shapes the field near a charge so that its energy stays within the charge's mass,
-    or this is shown impossible. The electron's two halves, both charged, are the candidate already present.
+    or this is shown impossible.
+    Worked 2026-12-18 (particles.md §3e; `field_from_coupling`, `null_source_no_field`): the field is the coupling's,
+    and a half alone has none, but the halves as a cutoff at the Compton wavelength are refuted by Møller and Bhabha
+    scattering, which see Coulomb far inside it. What is left is a spec for entry 19: the static field's force is
+    Coulomb's to `10⁻¹⁸ m`, its energy stays under the mass, so near a charge it is sub-quadratic in its strength,
+    while radiation's energy is `E²`. A steady in-and-out stream of field photons meets the first two, but its energy
+    grows with the stream's reach, which would make masses depend on surroundings.
 
 ## Numeric
 

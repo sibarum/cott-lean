@@ -172,6 +172,11 @@ the mass").
   rule 4 forbids, and the mirror (derived, not yet in Lean). So nothing is chosen. The assumption is that spin and
   phase play no part, and it is the one to watch: the spin `S` (§2) is a third vector, and with it other angles become
   possible.
+- **A second quiet assumption: the mirror is blind to charge** (found 2026-12-18). As written it mirrors a photon
+  off any fermion. Neutrinos do not scatter light (established), and Compton scattering's strength goes with the
+  charge (the Thomson cross section, `∝ q⁴/m²`, established). So whether a photon and a fermion meet at all has to
+  depend on the fermion's charge, and a photon passes a neutral fermion. Rule 4's "never pass through each other" then
+  holds between fermions, and between a photon and a charge, not for every pair.
 - **Every channel now keeps an elementary mass.** The field step keeps it (`field_keeps_mass`), and so does the
   mirror. A fixed electron mass is then a consequence, given its initial value. Why every electron has the same value
   is not touched (mass ratios, §7).
@@ -476,6 +481,32 @@ already give, and what they do not:
 - **What the bare part is.** If most of an electron's mass were field, mass ratios (§7) would be ratios of field
   structures, not of couplings. Nothing here says how the two divide.
 
+**What shapes the field near a charge** (particle-probes.md 23; worked 2026-12-18, not settled).
+
+- **The field is the coupling's.** The numerator of a source's field, `det P · T`, is `c·c̄ · T` with `c` the
+  coupling of its halves (proved, `field_from_coupling`), and a half alone, being null, has none (proved,
+  `null_source_no_field`; a charge at the speed of light keeps only a flat shock, established). So the Coulomb field
+  is a property of the two halves coupled, not of either.
+- **The halves as the cutoff: refuted.** If the field saw the halves separately inside the scale where they couple,
+  the Compton wavelength `ħ/mc ≈ 386 fm` for the electron, the field energy outside it would be `α m c²/2`, well within
+  the mass and the same order as quantum electrodynamics' self-energy. But the field the other charges feel is
+  Coulomb's far inside 386 fm: Møller scattering of MeV electrons brings them within about a femtometre and agrees
+  with quantum electrodynamics, and Bhabha scattering does so to about `10⁻¹⁸ m` (established). A field cut off at the
+  Compton wavelength would show there. So the halves do not cut the force.
+- **What the near field has to do, together.** (i) The force a charge exerts is Coulomb's down to about `10⁻¹⁸ m`.
+  (ii) The energy its field holds is less than its mass (§3e above). (iii) Radiation's energy goes as the square of
+  its field, `E²` (Poynting, established). Classically (i) and (ii) clash, since a static field's energy is `∫E²`.
+  So in the sketch the energy of a static field cannot be quadratic in its strength near the charge, while
+  radiation's is. Whatever carries the static field (particle-probes.md 19) is not radiation in that respect. In
+  quantum electrodynamics the same split appears: the static field is carried by virtual photons, and the classical
+  `∫E²` divergence is cancelled down to a `log` by the pair cloud (Weisskopf, established).
+- **One candidate, with its flaw.** If the static field is a steady stream of field photons, in and out (a
+  time-symmetric field, §3b), its energy is the photons' labels, linear in their number, and the force is linear in
+  it too. The energy density then goes as `1/r²` like the force, and the energy inside any radius is finite: (ii)
+  holds near the charge. But the energy grows with how far the stream runs, so a charge's mass would depend on its
+  surroundings, where the electron's mass is the same everywhere to high precision (established). It would need the
+  stream to end at a fixed reach, which nothing gives.
+
 **Still open.** Where the driving photon's label ends up; whether a pattern's mode energies come out discrete, which
 would be where quanta come from (one guess: on an exact lattice a bounce is periodic only when it closes exactly,
 and closing may select energies; nothing here shows it); and what holds a pattern of more than two charges.
@@ -723,5 +754,7 @@ The working list of what to probe next, with what each needs and when it is done
   22). Spectral lines and the photoelectric effect come after.
 - **The field near a charge.** A measured mass includes the field (§3e), and there is no negative bare mass, so an
   electron's field holds at most `0.511 MeV`. A Coulomb field reaches that at about 1.4 fm, and the electron is
-  pointlike far below it, so the field must stop growing like `1/a` inside a femtometre. What does that is open.
+  pointlike far below it, so the field must stop growing like `1/a` inside a femtometre. The halves do not do it
+  (§3e: scattering sees Coulomb far inside the Compton wavelength); the static field's energy must be sub-quadratic
+  in its strength near a charge.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

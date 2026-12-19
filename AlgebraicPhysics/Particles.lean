@@ -716,6 +716,20 @@ theorem field_within_mass (a₀ b₀ a_f b_f m₀ m_f : ℤ) (ha₀ : 0 ≤ a₀
   have := mul_nonneg ha₀ hb_f; have := mul_nonneg ha_f hb₀
   nlinarith
 
+/-- **The field's strength is the coupling's**: the numerator `det P · T` of a source's field is `c·c̄ · T`, with
+`c = det[ψ χ]` the coupling of its halves. -/
+theorem field_from_coupling (Rm : TwoAxes.M2) (ψ χ : Fin 2 → GaussianInt) :
+    (momentum ψ χ).det • tl2 (Rm * (momentum ψ χ).adjugate) =
+      (coupling ψ χ * star (coupling ψ χ)) • tl2 (Rm * (momentum ψ χ).adjugate) := by
+  rw [mass_eq_coupling]
+
+/-- **A half alone has no Coulomb field**: a null source's numerator `det P · T` vanishes. A source moving at the
+speed of light keeps only the field in the plane where `R·P = 0`: its velocity field flattens to a shock
+(established). -/
+theorem null_source_no_field (Rm : TwoAxes.M2) (ψ : Fin 2 → GaussianInt) :
+    (null ψ).det • tl2 (Rm * (null ψ).adjugate) = 0 := by
+  rw [null_eq_nullR, nullR_det, zero_smul]
+
 
 /-! ## Electric charge from the type
 
