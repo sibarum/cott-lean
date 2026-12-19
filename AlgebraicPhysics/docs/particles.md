@@ -106,7 +106,8 @@ A particle's label is its energy-momentum, a Hermitian matrix
 ## 3. What follows
 
 - **Mass is emergent** (derived). No particle type carries a mass. It is the coupling `det[ψ χ]` of a particle's two
-  halves, so anything that changes the halves changes it.
+  halves, so anything that changes the halves changes it. That is the bare part: a charge's measured mass also
+  includes its field (§3e).
 - **Combining adds labels** (derived). Adding conserves energy and momentum together. The new mass is the
   determinant of the sum, not the sum of the masses, so kinetic and binding energy become mass. The established case:
   about 99% of the proton's mass is binding, not its quarks' masses.
@@ -435,23 +436,45 @@ already give, and what they do not:
 
 - In 1+1, two future labels of masses `m₁` and `m₂` sum to a label of mass at least `m₁ + m₂` (proved,
   `composite_heavier`); in 3+1 it is the reverse triangle inequality for future timelike vectors (established).
-  Photon labels are future too, so adding field photons does not change this.
+  Photon labels are future too, so adding field photons cannot take a pattern below its parts' labels; what can make
+  it lighter is the field's own labels being smaller together than apart.
 - Bound patterns are lighter than their parts: hydrogen by 13.6 eV, the deuteron by 2.2 MeV (established). So a
   pattern's mass cannot be the sum of its fermions' labels alone, and §3's "combining adds labels" gives only positive
   binding (as in the proton, where it is right).
-- **What would make it lighter: interference of the fields.** If a charge's measured mass includes its own field,
-  carried by photons (particle-probes.md 19), then a free charge's mass is its coupling plus its field's energy. In a
-  bound pair the two fields overlap, and between opposite charges they interfere destructively: photons on one site
-  add as spinors and the cross term can lower the energy (`photons_interfere`, `interference_sees_phase`). The
-  pattern is then lighter than the two free charges, each with its whole field. That is classical electrostatics'
-  interaction energy, `∫ E₁·E₂`, negative for opposite charges (established), read as a cross term. On a lattice a
-  point charge's own field energy is finite, which the continuum does not give.
-- **The assumption this rests on:** that a particle's mass is not only the coupling `det[ψ χ]` of §2, but includes
-  its field. §2 does not say so. It is the next thing to settle, and it ties to mass ratios (§7).
+- **What makes it lighter: interference of the fields.** A free charge's measured mass includes its own field (next
+  paragraph). In a bound pair the two fields overlap and add as spinors, and the cross term can lower the energy
+  (`photons_interfere`, `interference_sees_phase`). For opposite charges the fields add between the charges and
+  cancel outside them, and the outside wins: the net is destructive. That is classical electrostatics' interaction
+  energy, `∫ E₁·E₂ = q₁q₂/r`, negative for opposite charges (established), read as a cross term. The pattern is
+  lighter than the two free charges, and the difference left as the kinetic energy of the fall, radiated as photons
+  (hydrogen forming emits 13.6 eV in all, established).
 - **The computed field has no ledger.** Two opposite charges falling together both gain energy: the first-order
   change is `2 e·p` for each (`lorentz_force`), positive for both. With the field computed from the sources (§3b),
   nothing loses that energy. Only a field carried by photons can hold it. So patterns need entry 19's photon-carried
   field before their energy can balance.
+
+**A particle's measured mass includes its field** (derived, 2026-12-18; particle-probes.md 23).
+
+- **It is forced, not chosen.** Energy-momentum is conserved as a sum of labels (§3). The field has to hold energy,
+  since falling charges gain it, so the field is made of labels: photons (particle-probes.md 19). A charge never
+  appears without its field, so what any measurement of its mass sees is the invariant of everything that moves with
+  it: the coupling's label plus its field's photons. The one premise is the photon-carried field. §2's coupling
+  `det[ψ χ]` is then the bare part.
+- **There is no negative bare mass.** The coupling's square is `c·c̄`, a nonnegative integer (proved,
+  `bare_mass_nonneg`), and adding the field's future labels can only add mass (`composite_heavier`). So a charge's
+  field never outweighs it: the measured mass is at least the field's (proved in 1+1, `field_within_mass`). The
+  continuum's way out, a negative bare mass absorbing an infinite field energy (classical renormalization,
+  established), is not available in this algebra.
+- **That is a sharp test.** A Coulomb field outside radius `a` holds `αħc/2a`. For the electron that equals
+  `m_e c² = 0.511 MeV` at `a = αħ/(2 m_e c) ≈ 1.4 fm`, half the classical electron radius (derived from established
+  constants). The electron shows no structure down to about `10⁻¹⁸ m` (established), so its charge is concentrated
+  far inside that radius. So the electron's field cannot be Coulomb's all the way in: below
+  about a femtometre its energy must stop growing like `1/a`. In quantum electrodynamics it does: the electron's
+  self-energy grows only like `log`, because the field near the charge is smeared over the Compton wavelength by the
+  pair cloud (Weisskopf, established). What does that here is open. One candidate the sketch already has: the
+  electron is two halves, and its charge sits on both.
+- **What the bare part is.** If most of an electron's mass were field, mass ratios (§7) would be ratios of field
+  structures, not of couplings. Nothing here says how the two divide.
 
 **Still open.** Where the driving photon's label ends up; whether a pattern's mode energies come out discrete, which
 would be where quanta come from (one guess: on an exact lattice a bounce is periodic only when it closes exactly,
@@ -698,7 +721,7 @@ The working list of what to probe next, with what each needs and when it is done
 - **How matter absorbs light.** Meetings are mirrors and keep every elementary mass (§3a), so a photon is never removed
   by a two-body meeting. Absorption is a property of patterns, and it waits on optical phonons (§3e, particle-probes.md
   22). Spectral lines and the photoelectric effect come after.
-- **Does a particle's mass include its field?** A pattern of labels is never lighter than its parts
-  (`composite_heavier`), and bound patterns are. Destructive interference of the charges' field photons would make
-  them lighter, if a charge's mass includes its field (§3e). §2 has the mass as the coupling alone.
+- **The field near a charge.** A measured mass includes the field (§3e), and there is no negative bare mass, so an
+  electron's field holds at most `0.511 MeV`. A Coulomb field reaches that at about 1.4 fm, and the electron is
+  pointlike far below it, so the field must stop growing like `1/a` inside a femtometre. What does that is open.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

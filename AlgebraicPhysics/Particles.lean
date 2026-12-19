@@ -658,7 +658,9 @@ with its centre fixed: an antiphase mode from the existing rules.
   relative motion, never the centre, which is what makes a mode optical.
 * `composite_heavier`: in 1+1, two future labels of masses `m₁, m₂` sum to a label of mass at least `m₁ + m₂`. A
   pattern whose mass is the sum of its parts' labels is never lighter than its parts, so its binding energy cannot be
-  negative.
+  negative from labels alone.
+* `bare_mass_nonneg`, `field_within_mass`: the coupling's square is a nonnegative integer, so a measured mass that
+  includes the field is at least the field's: no negative bare mass.
 -/
 
 /-- **Motion along the axis has no magnetic part**: a source with momentum `a·r` along the separation `r`. -/
@@ -698,6 +700,20 @@ theorem composite_heavier (a₁ b₁ a₂ b₂ m₁ m₂ : ℤ) (ha₁ : 0 ≤ a
     have h0 : 0 ≤ a₁ * b₂ + a₂ * b₁ := by positivity
     by_contra hc
     nlinarith [mul_self_lt_mul_self h0 (not_le.mp hc)]
+  nlinarith
+
+/-- **No negative bare mass**: the coupling's square `c·c̄` is a nonnegative integer. A particle whose measured mass
+includes its field cannot be lighter than that field: with `composite_heavier`, `m ≥ m_field`. -/
+theorem bare_mass_nonneg (c : GaussianInt) : c * star c = ((c.norm : ℤ) : GaussianInt) ∧ 0 ≤ c.norm :=
+  ⟨(Zsqrtd.norm_eq_mul_conj c).symm, Zsqrtd.norm_nonneg (by norm_num) c⟩
+
+/-- **The field never outweighs the particle** (1+1): if the measured label is the coupling's label plus the field's,
+masses `m₀` and `m_f`, then the measured mass squared is at least `m_f²`. -/
+theorem field_within_mass (a₀ b₀ a_f b_f m₀ m_f : ℤ) (ha₀ : 0 ≤ a₀) (hb₀ : 0 ≤ b₀) (ha_f : 0 ≤ a_f)
+    (hb_f : 0 ≤ b_f) (h₀ : a₀ * b₀ = m₀ ^ 2) (h_f : a_f * b_f = m_f ^ 2) :
+    m_f ^ 2 ≤ (a₀ + a_f) * (b₀ + b_f) := by
+  have := composite_heavier a₀ b₀ a_f b_f m₀ m_f ha₀ hb₀ ha_f hb_f h₀ h_f
+  have := mul_nonneg ha₀ hb_f; have := mul_nonneg ha_f hb₀
   nlinarith
 
 

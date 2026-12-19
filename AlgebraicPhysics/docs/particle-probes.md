@@ -159,6 +159,19 @@ These need no further decisions.
     Done when: a two-charge pattern's antiphase mode is derived from the existing rules, and how light couples to it
     is stated, before spectral lines or the photoelectric effect are attempted.
 
+23. **A particle's mass includes its field.** *Model, then proof. Done in part 2026-12-18: particles.md §3e;
+    `bare_mass_nonneg`, `field_within_mass` in `Particles.lean`.* Added 2026-12-18.
+    Forced, given the photon-carried field (19): labels conserve energy-momentum, the field must hold energy, and a
+    charge never comes without its field, so its measured mass is coupling plus field. Bound patterns are then lighter
+    than their parts through the fields' destructive interference, as hydrogen's 13.6 eV requires (the deuteron's
+    2.2 MeV asks the same of the strong field). The algebra has no negative bare mass (`c·c̄ ≥ 0`), so a charge's
+    field never outweighs it. The test
+    this sets: a Coulomb field outside radius `a` holds `αħc/2a`, equal to the electron's whole mass at about 1.4 fm,
+    and the electron is pointlike to about `10⁻¹⁸ m` (established). So inside a femtometre the field's energy must
+    stop growing like `1/a`, as quantum electrodynamics' log does (Weisskopf, established).
+    Done when: the sketch says what shapes the field near a charge so that its energy stays within the charge's mass,
+    or this is shown impossible. The electron's two halves, both charged, are the candidate already present.
+
 ## Numeric
 
 12. **A solver for strong-coupling histories.** *Numeric.*
