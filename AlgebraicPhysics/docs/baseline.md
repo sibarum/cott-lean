@@ -46,7 +46,7 @@ Each rung is worked the same way.
 | rung | content | reference checks | status |
 |---|---|---|---|
 | 0 | free Dirac walk, 1 + 1D, one particle | dispersion `cos ω = cos μ · cos k`, light cone, continuum Dirac at small `k` and `μ` | **done**, below |
-| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction, its two-particle bound states converging to the continuum, and the filled sea's first breather matching sine-Gordon at every coupling by Bethe ansatz; higher breathers open |
+| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **done**, below: many fermions in 1 + 1D and 3 + 1D, and the Thirring walk as a first interaction, its two-particle bound states converging to the continuum, and the filled sea's whole breather tower matching sine-Gordon by Bethe ansatz |
 | 2 | U(1) gauge field in 1 + 1D: the Schwinger model | pair production, string breaking, chiral condensate; exact diagonalization at small `N` (run on trapped ions: Martinez et al. 2016) | |
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
@@ -522,8 +522,37 @@ sizes takes it to `L → ∞`, and a polynomial in `μ` through `μ = 0.1, 0.05,
 * **The `1/L` drift.** A massive theory would converge exponentially in `L·M`. So the lattice keeps a gapless mode
   somewhere, which these runs do not identify.
 
-Open: the higher breathers (`M₂ = √3·M` at `χ = −π/2`, and three more at `χ = −2`), which are other root
-configurations, likely strings across the two lines.
+**The higher breathers.** A random search over zero-momentum solutions of the complex Bethe equations on 10 qubits
+turns up the configuration. The lower state of the pair that the coupling splits off the free `±k₁` particle–hole states is
+a 2-string centred on line 0 at `x = 0`, with members near `±iη/2`, over a sea of `L − 2` roots on the lower line.
+The first breather is the same with a 1-string: one root on line 0 at `0`.
+
+So the `n`-th breather at rest is taken to be an `n`-string centred on line 0, over a sea of `L − n` roots. On every
+exact solution, the sea's quantum numbers are consecutive and end at the vacuum's top one. Part 2b solves the sea
+with that rule against an ideal string, spaced exactly by `η`, and checks it against the exact complex solution.
+
+* **The exact solutions are the exact diagonalization's states.** At `μ = 0.2`, the 2-string gives 2.15468 M and
+  1.98073 M at `χ = −π/2`, on 10 and 14 qubits, and 1.64689 M and 1.57732 M at `χ = −2`. These are the tracked levels
+  of `FilledSeaBench`.
+* **The 1-string reproduces the particle–hole pair** to every digit on small rings, and to `10⁻¹²` on large ones.
+* **The ideal string becomes exact.** Its distance from the exact one falls about twofold per two cells, from
+  `6·10⁻²` at 10 qubits to `7·10⁻³` at 22 for `n = 2`, and from `1.4·10⁻¹` to `3.5·10⁻³` for `n = 3`. On rings this
+  small the exact solver cannot hold the 4-string.
+
+Part 3 then solves ideal strings on the same large rings as the first breather, for every `n < 1/p`:
+
+| `χ` | `n` | `μ = 0.1` | `μ = 0.05` | `μ = 0.025` | `μ → 0` | sine-Gordon `2 sin(nπp/2)` | gap |
+|---|---|---|---|---|---|---|---|
+| −π/2 | 1 | 1.02207 | 1.00976 | 1.00414 | 0.99887 | 1.00000 | −0.11% |
+| −π/2 | 2 | 1.74015 | 1.73652 | 1.73415 | 1.73141 | 1.73205 | −0.04% |
+| −2.0 | 1 | 0.71829 | 0.69990 | 0.69093 | 0.68210 | 0.68348 | −0.20% |
+| −2.0 | 2 | 1.32264 | 1.30385 | 1.29366 | 1.28292 | 1.28465 | −0.13% |
+| −2.0 | 3 | 1.74556 | 1.74029 | 1.73586 | 1.73023 | 1.73115 | −0.05% |
+| −2.0 | 4 | 1.96590 | 1.96923 | 1.96962 | 1.96917 | 1.96920 | −0.00% |
+
+So the walk's filled sea carries the whole sine-Gordon breather tower, with as many breathers as sine-Gordon at each
+coupling, at its masses, and with no fitted constant. At finite size the fourth breather sits on the threshold: 2.0004 M
+on 354 qubits at `μ = 0.05`. It goes below `2M` only once extrapolated in `L`.
 
 ### Next
 
@@ -537,8 +566,8 @@ configurations, likely strings across the two lines.
    bound states converging to the continuum on the empty state at second order, and the filled sea started: with the
    meeting on the coin's pair the walk is two copies of the fSim / light-cone circuit, breathers on the side `χ < 0`
    only, and by Bethe ansatz on rings up to 2146 qubits the first breather converging to sine-Gordon's mass at
-   every coupling run, to 0.2% at `χ = −2`. Open: the higher breathers as root configurations, a Lean statement of
-   the brickwork mapping, and the Thirring meeting in 3 + 1D.
+   every coupling run, to 0.2% at `χ = −2`, and the higher breathers as `n`-strings, the whole tower within 0.2%.
+   Open: a Lean statement of the brickwork mapping, and the Thirring meeting in 3 + 1D.
 
 ## References
 

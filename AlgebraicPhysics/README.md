@@ -260,7 +260,9 @@ breathers only for `χ < 0`, at `1.8161 M` against sine-Gordon's `1.8168 M` at `
 coupling on those rings. Aleiner's Bethe equations (`tools/BetheBench.java`) reproduce those exact spectra to every
 printed digit, and on rings up to 2146 qubits, extrapolated to `μ → 0`, put the first breather at sine-Gordon's mass
 to 0.00%, 0.03%, 0.11% and 0.20% at `χ = −0.5, −1, −π/2, −2`, with `p = (π − |χ|)/(π + |χ|)` and no fitted constant.
-Next: the higher breathers as root configurations.
+The higher breathers are `n`-strings centred on the upper root line; their exact solutions are the exact spectra's
+states on small rings, and on large rings the whole tower comes out at sine-Gordon's masses,
+`√3·M` at `χ = −π/2` to 0.04% and all four breathers at `χ = −2` within 0.2%.
 
 ### Open
 

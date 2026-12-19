@@ -292,7 +292,9 @@ public class BetheBench {
       if (I != 0) { xh[b] = x; ph_[b] = 1; xp[b] = x; pp[b] = 1; b++; }
     }
     xp[L - 1] = rootFor(0, 0)[0]; pp[L - 1] = 0;
-    double[] Ev = trace(xv, pv, target, steps), Eh = trace(xh, ph_, target, steps), Ep = trace(xp, pp, target, steps);
+    double[] Ev = trace(xv, pv, target, steps);
+    vacX = lastX; vacPar = lastPar; vacE = Ev[0];
+    double[] Eh = trace(xh, ph_, target, steps), Ep = trace(xp, pp, target, steps);
     chi = target; params();
     double M = FilledSeaBench.wrapPi(Eh[0] - Ev[0] - chi);
     double M1 = FilledSeaBench.wrapPi(Ep[0] - Ev[0]);
@@ -428,8 +430,162 @@ public class BetheBench {
       I = quantum(x, par);
       h = h0;
     }
+    lastX = x; lastPar = par;
     return new double[]{lineEnergy(x, par), moved};
   }
+
+  // ============================================================ breathers: strings centred on line 0
+
+  /** The roots of the last state trace followed, and the vacuum's from the last seaStates. */
+  static double[] lastX, vacX;
+  static int[] lastPar, vacPar;
+  static double vacE;
+
+  /** arg sinh(a + ib), continuous in a for fixed b ∉ πℤ (the imaginary part keeps the sign of sin b). */
+  static double argSinh(double a, double b) { return Math.atan2(Math.cosh(a) * Math.sin(b), Math.sinh(a) * Math.cos(b)); }
+  /** Im coth(a + ib), its derivative in a. */
+  static double imCoth(double a, double b) {
+    double sr = Math.sinh(a) * Math.cos(b), si = Math.cosh(a) * Math.sin(b), cr = Math.cosh(a) * Math.cos(b), ci = Math.sinh(a) * Math.sin(b);
+    return (ci * sr - cr * si) / (sr * sr + si * si);
+  }
+  /** Imaginary parts of an ideal n-string's members, spaced by η and centred on line 0. */
+  static double[] stringY(int n) {
+    double[] y = new double[n];
+    for (int m = 0; m < n; m++) y[m] = (m - (n - 1) / 2.0) * eta;
+    return y;
+  }
+  /** Θ of a sea root x (line 1) against a string member at iy: arg S(x + i(π/2 − y)), continuous in x. */
+  static double thS(double x, double y) { return argSinh(x, Math.PI / 2 - y + eta) - argSinh(x, Math.PI / 2 - y - eta); }
+  static double dthS(double x, double y) { return imCoth(x, Math.PI / 2 - y + eta) - imCoth(x, Math.PI / 2 - y - eta); }
+
+  /** The n-th breather at rest: an ideal n-string centred at 0 on line 0, over a sea of L − n roots on line 1 whose
+   *  quantum numbers are consecutive and end at the vacuum's top one, as every exact solution on small rings has them.
+   *  Solved for the sea roots, from the vacuum of the last seaStates at the current χ. Returns E − E_vac, NaN if lost. */
+  static double breather(int n) {
+    int m = L - n;
+    double[] y = stringY(n);
+    int[] Iv = quantum(vacX, vacPar);
+    int top = Iv[0];
+    for (int v : Iv) top = Math.max(top, v);
+    // start: the vacuum with its n central roots taken out
+    double[] s = new double[m];
+    int lo = (L - n) / 2;
+    for (int j = 0, t = 0; j < L; j++) if (j < lo || j >= lo + n) s[t++] = vacX[j];
+    Arrays.sort(s);
+    for (int it = 0; it < 300; it++) {
+      double[] g = new double[m];
+      double[][] J = new double[m][m];
+      for (int j = 0; j < m; j++) {
+        double v = L * q(s[j], 1) - Math.PI * (L - 1) - 2 * Math.PI * (top - m + 1 + j);
+        double d = L * dq(s[j], 1);
+        for (int k = 0; k < m; k++) if (k != j) {
+          v -= ph(s[j] - s[k], eta, 0);
+          double dk = dph(s[j] - s[k], eta, 0);
+          d -= dk; J[j][k] = dk;
+        }
+        for (double yy : y) { v -= thS(s[j], yy); d -= dthS(s[j], yy); }
+        g[j] = v; J[j][j] = d;
+      }
+      double nr = 0;
+      for (double v : g) nr = Math.max(nr, Math.abs(v));
+      if (nr < 1e-10) {
+        double e = 2 * L * phi;
+        for (double v : s) e += eA(v, 1);
+        for (double yy : y)
+          e += argSinh(-theta / 2, yy - eta / 2) - argSinh(-theta / 2, yy + eta / 2) + argSinh(theta / 2, yy + eta / 2) - argSinh(theta / 2, yy - eta / 2);
+        return FilledSeaBench.wrapPi(-e - L * Math.PI - vacE);
+      }
+      double[] dx = gauss(J, g);
+      if (dx == null) return Double.NaN;
+      double big = 0;
+      for (double d : dx) big = Math.max(big, Math.abs(d));
+      double damp = big > 0.5 ? 0.5 / big : 1;
+      for (int i = 0; i < m; i++) s[i] -= damp * dx[i];
+      for (double v : s) if (Math.abs(v) > 60 || Double.isNaN(v)) return Double.NaN;
+    }
+    return Double.NaN;
+  }
+
+  // ---- the same states solved exactly, the string's members free in the complex plane (small rings)
+
+  static double[] lsC(double a, double b) {
+    double re = Math.sinh(a) * Math.cos(b), im = Math.cosh(a) * Math.sin(b);
+    return new double[]{0.5 * Math.log(re * re + im * im), Math.atan2(im, re)};
+  }
+  static double[] cothC(double a, double b) {
+    double sr = Math.sinh(a) * Math.cos(b), si = Math.cosh(a) * Math.sin(b), cr = Math.cosh(a) * Math.cos(b), ci = Math.sinh(a) * Math.sin(b);
+    double d = sr * sr + si * si;
+    return new double[]{(cr * sr + ci * si) / d, (ci * sr - cr * si) / d};
+  }
+  /** Bethe equations as F_j = L·iq(v_j) − Σ_k log S(v_j − v_k) − iπ(n − 1), imaginary part mod 2π; complex Newton. */
+  static double[][] exactSolve(double[] a0, double[] b0) {
+    int n = a0.length;
+    double[] a = a0.clone(), b = b0.clone();
+    for (int it = 0; it < 200; it++) {
+      double[] f = new double[2 * n];
+      double[][] J = new double[2 * n][2 * n];
+      for (int j = 0; j < n; j++) {
+        double re = 0, im = -Math.PI * (n - 1), cr = 0, ci = 0;
+        for (int s = -1; s <= 1; s += 2) {
+          double[] p = lsC(a[j] + s * theta / 2, b[j] + eta / 2), mm = lsC(a[j] + s * theta / 2, b[j] - eta / 2);
+          re += L * (p[0] - mm[0]); im += L * (p[1] - mm[1]);
+          double[] dp = cothC(a[j] + s * theta / 2, b[j] + eta / 2), dm = cothC(a[j] + s * theta / 2, b[j] - eta / 2);
+          cr += L * (dp[0] - dm[0]); ci += L * (dp[1] - dm[1]);
+        }
+        for (int k = 0; k < n; k++) if (k != j) {
+          double[] p = lsC(a[j] - a[k], b[j] - b[k] + eta), mm = lsC(a[j] - a[k], b[j] - b[k] - eta);
+          re -= p[0] - mm[0]; im -= p[1] - mm[1];
+          double[] dp = cothC(a[j] - a[k], b[j] - b[k] + eta), dm = cothC(a[j] - a[k], b[j] - b[k] - eta);
+          double sr = dp[0] - dm[0], si = dp[1] - dm[1];
+          cr -= sr; ci -= si;
+          J[2 * j][2 * k] = sr; J[2 * j][2 * k + 1] = -si; J[2 * j + 1][2 * k] = si; J[2 * j + 1][2 * k + 1] = sr;
+        }
+        J[2 * j][2 * j] = cr; J[2 * j][2 * j + 1] = -ci; J[2 * j + 1][2 * j] = ci; J[2 * j + 1][2 * j + 1] = cr;
+        f[2 * j] = re; f[2 * j + 1] = FilledSeaBench.wrapPi(im);
+      }
+      double nr = 0;
+      for (double v : f) nr = Math.max(nr, Math.abs(v));
+      if (nr < 1e-11) return new double[][]{a, b};
+      double[] dx = gauss(J, f);
+      if (dx == null) return null;
+      double big = 0;
+      for (double v : dx) big = Math.max(big, Math.abs(v));
+      double damp = big > 0.3 ? 0.3 / big : 1;
+      for (int j = 0; j < n; j++) { a[j] -= damp * dx[2 * j]; b[j] -= damp * dx[2 * j + 1]; }
+      for (double v : a) if (Math.abs(v) > 40 || Double.isNaN(v)) return null;
+    }
+    return null;
+  }
+
+  /** The n-th breather at rest solved exactly, started from the ideal-string solution's sea. Returns {E − E_vac, the
+   *  string's largest distance from ideal}, NaN if lost. */
+  static double[] breatherExact(int n) {
+    int m = L - n;
+    double[] y = stringY(n);
+    // the sea from the ideal solution
+    double[] s = new double[m];
+    int lo = (L - n) / 2;
+    for (int j = 0, t = 0; j < L; j++) if (j < lo || j >= lo + n) s[t++] = vacX[j];
+    Arrays.sort(s);
+    double[] a = new double[L], b = new double[L];
+    for (int j = 0; j < m; j++) { a[j] = s[j]; b[j] = Math.PI / 2; }
+    for (int k = 0; k < n; k++) { a[m + k] = 0; b[m + k] = y[k] * 1.02; }
+    double[][] r = exactSolve(a, b);
+    if (r == null) return new double[]{Double.NaN, Double.NaN, Double.NaN};
+    double e = 2 * L * phi, ei = 0;
+    for (int j = 0; j < L; j++) {
+      double[] p = lsC(r[0][j] + theta / 2, r[1][j] + eta / 2), mm = lsC(r[0][j] + theta / 2, r[1][j] - eta / 2);
+      double[] p2 = lsC(r[0][j] - theta / 2, r[1][j] - eta / 2), m2 = lsC(r[0][j] - theta / 2, r[1][j] + eta / 2);
+      e += p[1] - mm[1] + p2[1] - m2[1];
+      ei += p[0] - mm[0] + p2[0] - m2[0];
+    }
+    double dev = 0;
+    for (int k = 0; k < n; k++) dev = Math.max(dev, Math.abs(r[1][m + k] - y[k]) + Math.abs(r[0][m + k]));
+    return new double[]{Math.abs(ei) > 1e-8 ? Double.NaN : FilledSeaBench.wrapPi(-e - L * Math.PI - vacE), dev};
+  }
+
+  /** The number of breathers sine-Gordon has at this coupling: n < 1/p. */
+  static int breathers(double c) { return (int) Math.ceil(1 / pFromChi(c)) - 1; }
 
   static double pFromChi(double c) { return (Math.PI - Math.abs(c)) / (Math.PI + Math.abs(c)); }
 
@@ -455,36 +611,63 @@ public class BetheBench {
       }
       System.out.printf("  mu = %.2f, chi = %+.4f:%s%n", mu, p[1], sb);
     }
+    System.out.println();
+    System.out.println("Part 2b. The n-th breather as an n-string centred on line 0 over a sea of L - n roots: ideal string against the exact");
+    System.out.println("  complex solution, E - E_vac in units of M (n = 1 is the particle-hole pair above)");
+    for (double c : new double[]{-1.5707963, -2.0}) {
+      mu = 0.2;
+      for (int LL : new int[]{5, 7, 9, 11}) {
+        L = LL;
+        double[] r = seaStates(c, 40);
+        StringBuilder sb = new StringBuilder();
+        for (int n = 1; n <= breathers(c); n++) {
+          double id = breather(n) / r[0];
+          double[] ex = breatherExact(n);
+          sb.append(String.format(" n = %d: ideal %.5f, exact %.5f (string off ideal by %.1e);", n, id, ex[0] / r[0], ex[1]));
+        }
+        System.out.printf("  mu = %.2f, chi = %+.4f, N = %d: pair %.5f;%s%n", mu, c, 2 * L, r[1] / r[0], sb);
+      }
+    }
     if (args.length > 0 && args[0].equals("small")) return;
     System.out.println();
-    System.out.println("Part 3. Large rings: M1/M toward the continuum, against sine-Gordon's 2 sin(pi p/2), p = (pi - |chi|)/(pi + |chi|)");
+    System.out.println("Part 3. Large rings: the breathers M_n/M toward the continuum, against sine-Gordon's 2 sin(n pi p/2), p = (pi - |chi|)/(pi + |chi|)");
     System.out.println("  rings sized to L*M = 30, 45, 68, 100; 'L -> inf' fits A + B/L + C/L^2 to the last three sizes;");
-    System.out.println("  'mu -> 0' extrapolates those polynomially in mu (Neville); p implied inverts 2 sin(pi p/2)");
+    System.out.println("  'mu -> 0' extrapolates those polynomially in mu (Neville); n = 1 is the traced particle-hole pair, n >= 2 n-strings");
     double[] chis = args.length > 1 ? Arrays.stream(args[1].split(",")).mapToDouble(Double::parseDouble).toArray() : new double[]{-0.5, -1.0, -Math.PI / 2, -2.0};
     double[] mus = args.length > 2 ? Arrays.stream(args[2].split(",")).mapToDouble(Double::parseDouble).toArray() : new double[]{0.1, 0.05, 0.025};
     for (double c : chis) {
-      double pc = pFromChi(c), pred = 2 * Math.sin(Math.PI * pc / 2);
-      System.out.printf("  chi = %+.4f: sine-Gordon M1/M = %.5f (p = %.5f)%n", c, pred, pc);
-      double[] lim = new double[mus.length];
+      double pc = pFromChi(c);
+      int nb = breathers(c);
+      System.out.printf("  chi = %+.4f (p = %.5f, %d breather%s):%n", c, pc, nb, nb > 1 ? "s" : "");
+      double[][] lim = new double[nb + 1][mus.length];
       for (int mi = 0; mi < mus.length; mi++) {
         mu = mus[mi];
         L = 41;
         double m0 = seaStates(c, 40)[0];
-        StringBuilder sb = new StringBuilder();
-        double[] rs = new double[4], ts = new double[4];
+        double[][] rs = new double[nb + 1][4];
+        double[] ts = new double[4];
         int i = 0, mv = 0;
+        double check = 0;
         for (double lm : new double[]{30, 45, 68, 100}) {
           L = Math.max(41, ((int) Math.ceil(lm / m0)) | 1);
           double[] r = seaStates(c, 40);
-          ts[i] = 1.0 / L; rs[i++] = r[1] / r[0]; mv = Math.max(mv, (int) r[2]);
-          sb.append(String.format(" %d: %.5f;", 2 * L, r[1] / r[0]));
+          ts[i] = 1.0 / L; mv = Math.max(mv, (int) r[2]);
+          rs[1][i] = r[1] / r[0];
+          for (int n = 2; n <= nb; n++) rs[n][i] = breather(n) / r[0];
+          check = Math.max(check, Math.abs(breather(1) - r[1]));
+          i++;
         }
-        lim[mi] = neville(Arrays.copyOfRange(ts, 1, 4), Arrays.copyOfRange(rs, 1, 4));
-        System.out.printf("    mu = %.3f, M = %.5f, N:%s L -> inf: %.5f%s%n", mu, m0, sb, lim[mi], mv > 0 ? " (" + mv + " roots change line)" : "");
+        StringBuilder sb = new StringBuilder();
+        for (int n = 1; n <= nb; n++) {
+          lim[n][mi] = neville(Arrays.copyOfRange(ts, 1, 4), Arrays.copyOfRange(rs[n], 1, 4));
+          sb.append(String.format(" M%d/M %.5f (N = %d) -> %.5f;", n, rs[n][3], (int) Math.round(2 / ts[3]), lim[n][mi]));
+        }
+        System.out.printf("    mu = %.3f, M = %.5f:%s%s [1-string against the pair %.0e]%n", mu, m0, sb, mv > 0 ? " (" + mv + " roots change line)" : "", check);
       }
-      double a = neville(mus, lim);
-      System.out.printf("    mu -> 0: %.5f, against %.5f (%+.2f%%); p implied %.5f%n", a, pred, 100 * (a / pred - 1),
-          2 / Math.PI * Math.asin(a / 2));
+      for (int n = 1; n <= nb; n++) {
+        double a = neville(mus, lim[n]), pred = 2 * Math.sin(n * Math.PI * pc / 2);
+        System.out.printf("    mu -> 0: M%d/M = %.5f, against %.5f (%+.2f%%)%n", n, a, pred, 100 * (a / pred - 1));
+      }
     }
   }
 
