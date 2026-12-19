@@ -236,7 +236,11 @@ through `ζ`, a dodecagonal quasicrystal cut from it by a window in the second v
 translation and one scaled unitary per site give the light cone, exact probability with the scale deferred, and the
 dispersion `cos ω = cos μ · cos k`; the one-particle mass coin is Clifford only at `μ ∈ {0, π/4, π/2}`, and
 `tools/DiracWalkBench.java` measures that `π/4` is already far from the continuum Dirac equation, so every Dirac-like
-mass is magic. Rung 1, many fermions and 3 + 1D, is next.
+mass is magic. Rung 1 is in progress (`FermionWalk.lean`): the coin on two qubits is `1 ⊕ C ⊕ det C`, a matchgate at
+every mass, with the scale deferred per particle; on qubits it is magic at every mass but `μ = π/2` (`iSWAP`); two
+fermions walk as Slater determinants of one; and `tools/FermionWalkBench.java` checks exactly that the qubit circuit's
+`k`-particle sectors are the `k × k` minors of the one-particle walk. Next: the walk in 3 + 1D, then a first
+interaction.
 
 ### Open
 
@@ -301,7 +305,8 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Reading.lean` | the hidden quotient: `instCommRing`, `split`, `split_injective`, `split_mul`, `readPlus`, `readMinus`, `readPlus_eq_zero_iff`, `hidden_half`, `one_sub_j_hidden`, `zero_divisors`, `field_hides_nothing`, `reading_kills_commutators`, `anticommuting_unreadable` |
 | `Occupancy.lean` | probe 6, occupancy against hydrogen: `Fermion`, `Val`, `base`, `val`, `conj`, `q6`, `charges`, `Outcome`, `meet` (rule A, refuted), `tPair`, `positronium_tPair`, `electron_up_annihilate`, `electron_up_charge`, `electron_neutrino_annihilate`, `zero_iff_conj`, `positronium`, `electron_down`, `capture_type`, `exclusion`, `proton`, `proton_builds`, `hydrogen_neutral`, `hydrogen_annihilates`; one fermion per site: `meetOne`, `annihilate_iff_conj`, `never_combine`, `positronium_one`, `protonQuarks`, `hydrogen_stable`, `channels`, `pionMinus`, `pion_capture`, `leftover`, `pion_other_color` |
 | `DiracWalk.lean` | baseline rung 0, the 1 + 1D Dirac walk: `coin`, `step`, `step_local`, `light_cone`, `massless`, `transfer`, `plane_wave`, `transfer_char`, `dispersion`, `staggered`, `massCoin`, `massCoin_unitary`, `normSq`, `coin_norm`, `total`, `total_step`, `massCoin_conj_X`, `massCoin_conj_Z`, `massCoin_clifford` |
-| `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results and rung 1's steps |
+| `FermionWalk.lean` | baseline rung 1, many fermions in 1 + 1D: `Two`, `fockTable`, `fock`, `fock_one`, `fock_mul`, `fock_conserves`, `fock_matchgate`, `fock_massCoin_scale`, `fswap`, `fswap_eq`, `iswap`, `iswap_eq`, `pauli`, `pstr`, `pauli_pattern`, `fock_conj_entries`, `fock_not_clifford`, `sh`, `step_apply`, `step2`, `step2_apply`, `step2_antisymm`, `wedge`, `step2_wedge`, `total2`, `total_eq`, `total2_swap`, `total2_step2` |
+| `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results, rung 1's so far and its next steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |
 | `docs/units-and-readings.md` | the reframe of 2026-12-18: the step built from translations, ring units and scaled unitaries only; the sketch's readings and what descends to them; its rules for motion and meetings set aside as targets; questions 0–4 and the ledger of unforced bits |

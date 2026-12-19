@@ -46,7 +46,7 @@ Each rung is worked the same way.
 | rung | content | reference checks | status |
 |---|---|---|---|
 | 0 | free Dirac walk, 1 + 1D, one particle | dispersion `cos ω = cos μ · cos k`, light cone, continuum Dirac at small `k` and `μ` | **done**, below |
-| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | next |
+| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **in progress**: many fermions in 1 + 1D done, below |
 | 2 | U(1) gauge field in 1 + 1D: the Schwinger model | pair production, string breaking, chiral condensate; exact diagonalization at small `N` (run on trapped ions: Martinez et al. 2016) | |
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
@@ -120,21 +120,64 @@ dispersion says it must.
   mode counts as a doubler depends on reading the tick's phase modulo `π`, so that question is left for rung 1, where
   chirality and many particles enter.
 
-**Not yet**: many particles. In second quantization the same coin acts on a site's two modes as
-`exp(iμ(XX + YY)/2)`, which is Clifford only at `μ ∈ {0, π/2}` (established: `μ = π/4` is `√iSWAP`, which is not
-Clifford). So the one-particle and many-particle readings sort the masses differently, and free fermions are
-classically cheap at any angle anyway. Rung 1 starts there: the multi-fermion walk, its encoding, and where the cost
-ledger puts interactions.
+**Many particles** are rung 1. There the same coin is a two-qubit gate, and it is magic at every mass but
+`μ = π/2` (`FermionWalk.fock_not_clifford`), so the one-particle and many-particle readings sort the masses
+differently.
 
-## Rung 1, the next steps
+## Rung 1: many fermions
 
-1. The many-fermion 1 + 1D walk as a qubit circuit: Jordan–Wigner on a line, the coin as a two-mode gate, and a Lean
-   statement that the one-particle sector of the circuit is `DiracWalk.step`.
-2. The cost ledger for it: which gates are Clifford, which are matchgates, and a proof that free evolution stays in
-   the matchgate class at every angle.
+In progress. Done so far: steps 1 and 2 below, in 1 + 1D. [`FermionWalk.lean`](../FermionWalk.lean); the runs are
+[`tools/FermionWalkBench.java`](../../tools/FermionWalkBench.java).
+
+**The encoding.** One qubit per fermion mode, in Jordan–Wigner order: mode `2x + a` is site `x`, component `a`. A
+site's two modes are adjacent, so the coin needs no Jordan–Wigner string. It acts as `fock C`: `1` on the empty site,
+`C` on one particle, `det C` on two, because `(C c₀†)(C c₁†) = det C · c₀† c₁†` for anticommuting `c†`
+(established: the exterior power). The shift is a permutation of modes, run as a network of fermionic swaps.
+
+### Proved
+
+| statement | Lean |
+|---|---|
+| Second quantization is a homomorphism: `fock (C·D) = fock C · fock D`, `fock 1 = 1` | `fock_mul`, `fock_one` |
+| `fock C` keeps particle number | `fock_conserves` |
+| Every coin is a matchgate: the blocks `{00, 11}` and `{10, 01}` have the same determinant, `det C` | `fock_matchgate` |
+| The scale is per particle: `fock W·(fock W)† = diag(1, s, s, s²)` | `fock_massCoin_scale` |
+| The fermionic swap is the second quantization of the one-particle swap, `fock X = fSWAP` | `fswap_eq` |
+| At `μ = π/2` the coin is `iSWAP` | `iswap_eq` |
+| If `n·m ≠ 0`, `fock W` takes `Z ⊗ 1` to no multiple of a Pauli string: every massive coin but `μ = π/2` is magic on qubits, `√iSWAP` (`μ = π/4`) included | `pauli_pattern`, `fock_conj_entries`, `fock_not_clifford` |
+| Two fermions: the walk acts on each slot of an antisymmetric field, and keeps it antisymmetric | `step_apply`, `step2_apply`, `step2_antisymm` |
+| Slater determinants stay Slater determinants: `u ∧ v` goes to `step u ∧ step v` | `step2_wedge` |
+| One tick multiplies the two-particle total by exactly `(n² + m²)²` | `total_eq`, `total2_swap`, `total2_step2` |
+
+### Measured
+
+`java tools/FermionWalkBench.java` (4 sites, 8 qubits, 6 ticks) and `java tools/FermionWalkBench.java 5 4` (5 sites,
+10 qubits, 4 ticks), exact over ℤ[i], for the coins `(n, m) = (1, 0), (0, 1), (1, 1), (2, 1), (3, 4)`. A random
+state over all sectors with at most three particles runs through the qubit circuit. After every tick, for every
+occupied set `S` of up to three modes, its amplitude equals `Σ_T det(U[S, T])·ψ(T)`, the `k × k` minors of the
+one-particle walk `U` (`DiracWalk.step`) run for the same ticks. The total of the `k`-particle sector is multiplied by
+exactly `(n² + m²)ᵏ` per tick, and no sector above 3 is ever reached. A copy of the tool whose fermionic swap drops its
+sign fails the minors check at `(1, 1)`, so the check is sensitive to the fermionic signs.
+
+So the qubit circuit's `k`-particle sector is the `k`-th exterior power of rung 0's walk. That is measured, not
+proved: Lean has the two-mode gate and the two-fermion walk, but not the circuit on `2N` qubits.
+
+**The ledger per tick**, 1 + 1D: `N` coin gates, Clifford at `μ ∈ {0, π/2}` and magic otherwise; 16 fermionic swaps
+at `N = 4` and 22 at `N = 5` for the shift, all Clifford. The wrap-around mover crosses the whole chain, which is the
+cost of the Jordan–Wigner order on a ring. Every gate is a matchgate, so the free walk is classically cheap at every
+mass however much magic it holds (established: Valiant; Terhal and DiVincenzo; Jozsa and Miyake 2008). Magic alone
+does not measure what a quantum simulator does that a classical one cannot. Interactions do, which is step 4.
+
+### Next
+
+1. ~~The many-fermion 1 + 1D walk as a qubit circuit~~: done above, measured. A Lean statement on `2N` qubits is
+   still open.
+2. ~~The cost ledger, and free evolution as matchgates at every angle~~: done above.
 3. The walk in 3 + 1D (the Weyl walk of Bisio, D'Ariano and Tosini), over ℤ[i] or ℤ[ζ₁₂], with its light cone and
-   dispersion, and its isotropy compared with the continuum at the same size.
-4. A first interaction, the simplest that leaves the matchgate class, so the ledger has a nonzero magic count to read.
+   dispersion, and its isotropy compared with the continuum at the same size. Jordan–Wigner is nonlocal there, so the
+   encoding is part of the step (Bravyi–Kitaev 2002, Verstraete–Cirac 2005).
+4. A first interaction, the simplest that leaves the matchgate class, so the ledger has a cost a classical simulator
+   cannot match.
 
 ## References
 
@@ -151,6 +194,7 @@ ledger puts interactions.
   (2016).
 * L. G. Valiant, *Quantum circuits that can be simulated classically in polynomial time*, SIAM J. Comput. 31 (2002);
   B. M. Terhal, D. P. DiVincenzo, *Classical simulation of noninteracting-fermion quantum circuits*, Phys. Rev. A 65
-  (2002).
+  (2002); R. Jozsa, A. Miyake, *Matchgates and classical simulation of quantum circuits*, Proc. R. Soc. A 464
+  (2008).
 * S. B. Bravyi, A. Yu. Kitaev, *Fermionic quantum computation*, Ann. Phys. 298 (2002); F. Verstraete, J. I. Cirac,
   *Mapping local Hamiltonians of fermions to local Hamiltonians of spins*, J. Stat. Mech. (2005).
