@@ -408,6 +408,55 @@ computing attaches to magic, a stabilizer rank growing exponentially in the numb
 the process, and where it enters is the question of interference: whether particles that meet add spinors, which
 keeps every branch's clock, or labels, which drops them.
 
+## 3e. Patterns of opposite charges: the optical mode
+
+Absorption by matter is a property of patterns (§3a), and it waits on how optical phonons work (particle-probes.md
+22). In a crystal an optical phonon is a vibration in which neighbouring opposite charges move against each other;
+it carries a dipole, so light drives it (the reststrahlen band, phonon-polaritons; established). What the rules
+already give, and what they do not:
+
+**The antiphase mode needs no new rule** (derived; not yet a run).
+
+- Opposite charges attract (`electric_push`, §3b). When they meet they are mirrored (§3a), and in their
+  centre-of-momentum frame the mirror reverses both momenta (`mirror_rest`). So the pair flies apart, the field
+  slows it, and it falls back: it bounces against itself with its centre fixed.
+- Moving along its own axis, the pair feels no magnetic part: a source moving along the line to the particle has
+  `B = 0` (proved, `collinear_no_magnetic`). The bounce stays electric and on its axis.
+- **Light drives only the relative motion.** A uniform field, which is what light is across a pattern much smaller
+  than its wavelength, pushes opposite charges at rest by opposite momenta, with no net push on the centre (proved,
+  `neutral_no_net_push`). The centre is what acoustic modes move; light does not drive them, and it does drive the
+  antiphase one (established for crystals at long wavelength).
+- **Not yet a harmonic mode.** Two charges alone have no separation of balance, only the bounce, whose period depends
+  on its amplitude. A crystal's optical phonon is near-harmonic about a balance set by many neighbours, attraction
+  from opposite charges and repulsion from like ones. That needs a pattern of several charges and the dynamics of
+  §3 run on the lattice (particle-probes.md 10, 13).
+
+**The energy ledger: a pattern of labels is never lighter than its parts.**
+
+- In 1+1, two future labels of masses `m₁` and `m₂` sum to a label of mass at least `m₁ + m₂` (proved,
+  `composite_heavier`); in 3+1 it is the reverse triangle inequality for future timelike vectors (established).
+  Photon labels are future too, so adding field photons does not change this.
+- Bound patterns are lighter than their parts: hydrogen by 13.6 eV, the deuteron by 2.2 MeV (established). So a
+  pattern's mass cannot be the sum of its fermions' labels alone, and §3's "combining adds labels" gives only positive
+  binding (as in the proton, where it is right).
+- **What would make it lighter: interference of the fields.** If a charge's measured mass includes its own field,
+  carried by photons (particle-probes.md 19), then a free charge's mass is its coupling plus its field's energy. In a
+  bound pair the two fields overlap, and between opposite charges they interfere destructively: photons on one site
+  add as spinors and the cross term can lower the energy (`photons_interfere`, `interference_sees_phase`). The
+  pattern is then lighter than the two free charges, each with its whole field. That is classical electrostatics'
+  interaction energy, `∫ E₁·E₂`, negative for opposite charges (established), read as a cross term. On a lattice a
+  point charge's own field energy is finite, which the continuum does not give.
+- **The assumption this rests on:** that a particle's mass is not only the coupling `det[ψ χ]` of §2, but includes
+  its field. §2 does not say so. It is the next thing to settle, and it ties to mass ratios (§7).
+- **The computed field has no ledger.** Two opposite charges falling together both gain energy: the first-order
+  change is `2 e·p` for each (`lorentz_force`), positive for both. With the field computed from the sources (§3b),
+  nothing loses that energy. Only a field carried by photons can hold it. So patterns need entry 19's photon-carried
+  field before their energy can balance.
+
+**Still open.** Where the driving photon's label ends up; whether a pattern's mode energies come out discrete, which
+would be where quanta come from (one guess: on an exact lattice a bounce is periodic only when it closes exactly,
+and closing may select energies; nothing here shows it); and what holds a pattern of more than two charges.
+
 ## 4. The type is a phase
 
 A particle's type is an integer `q`, acting on its spinors as `ζ^q` (proved, `Charge12.lean`). On the Standard Model
@@ -647,6 +696,9 @@ The working list of what to probe next, with what each needs and when it is done
 - **Two per orbital.** A site holds one fermion (§4), so an orbital is a pattern of sites, and two electrons of
   opposite spin sharing one has to come from the dynamics, plausibly their clocks (§5).
 - **How matter absorbs light.** Meetings are mirrors and keep every elementary mass (§3a), so a photon is never removed
-  by a two-body meeting. Absorption is a property of patterns, and it waits on optical phonons (particle-probes.md
+  by a two-body meeting. Absorption is a property of patterns, and it waits on optical phonons (§3e, particle-probes.md
   22). Spectral lines and the photoelectric effect come after.
+- **Does a particle's mass include its field?** A pattern of labels is never lighter than its parts
+  (`composite_heavier`), and bound patterns are. Destructive interference of the charges' field photons would make
+  them lighter, if a charge's mass includes its field (§3e). §2 has the mass as the coupling alone.
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

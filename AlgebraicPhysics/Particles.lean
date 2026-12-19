@@ -646,6 +646,61 @@ theorem compton_backscatter (m k : ℤ) :
   · simp [event, Matrix.det_fin_two]; ring
 
 
+/-! ## Patterns of opposite charges
+
+Probe 22: how a pattern takes up light. Opposite charges attract (`electric_push`), and when they meet they are
+mirrored (`mirror_rest`: both momenta reverse in their centre-of-momentum frame), so a pair bounces against itself
+with its centre fixed: an antiphase mode from the existing rules.
+
+* `collinear_no_magnetic`: a source moving along the line to the particle has no magnetic part, so a pair moving
+  along its own axis feels only the electric field.
+* `neutral_no_net_push`: a uniform field pushes opposite charges at rest by opposite momenta: light drives only the
+  relative motion, never the centre, which is what makes a mode optical.
+* `composite_heavier`: in 1+1, two future labels of masses `m₁, m₂` sum to a label of mass at least `m₁ + m₂`. A
+  pattern whose mass is the sum of its parts' labels is never lighter than its parts, so its binding energy cannot be
+  negative.
+-/
+
+/-- **Motion along the axis has no magnetic part**: a source with momentum `a·r` along the separation `r`. -/
+theorem collinear_no_magnetic (t x y z E a : ℤ) :
+    tl2 (event t x y z * (event E (a * x) (a * y) (a * z)).adjugate) =
+      fieldOf (2 * (E - t * a) * x) (2 * (E - t * a) * y) (2 * (E - t * a) * z) 0 0 0 := by
+  rw [moving_source]
+  congr 1 <;> ring
+
+/-- **A uniform field drives only the relative motion of a neutral pair**: at rest, charges whose scales satisfy
+`c₁E₁ + c₂E₂ = 0` (opposite charges, `c = qΔt/4E`) get opposite first-order pushes. -/
+theorem neutral_no_net_push (e₁ e₂ e₃ c₁ c₂ E₁ E₂ : ℤ) (h : c₁ * E₁ + c₂ * E₂ = 0) :
+    (fieldOf (c₁ * e₁) (c₁ * e₂) (c₁ * e₃) 0 0 0 * event E₁ 0 0 0 +
+        event E₁ 0 0 0 * (fieldOf (c₁ * e₁) (c₁ * e₂) (c₁ * e₃) 0 0 0)ᴴ) +
+      (fieldOf (c₂ * e₁) (c₂ * e₂) (c₂ * e₃) 0 0 0 * event E₂ 0 0 0 +
+        event E₂ 0 0 0 * (fieldOf (c₂ * e₁) (c₂ * e₂) (c₂ * e₃) 0 0 0)ᴴ) = 0 := by
+  have hadd : ∀ a b c d a' b' c' d' : ℤ,
+      event a b c d + event a' b' c' d' = event (a + a') (b + b') (c + c') (d + d') := by
+    intro a b c d a' b' c' d'
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [event] <;> ring
+  have h0 : event 0 0 0 0 = 0 := by
+    refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> simp [event]
+  rw [lorentz_force, lorentz_force, hadd, ← h0]
+  congr 1 <;>
+    first | ring1 | linear_combination 2 * e₁ * h | linear_combination 2 * e₂ * h | linear_combination 2 * e₃ * h
+
+/-- **A sum of labels is never lighter than its parts** (1+1, light-cone coordinates `a = E + p`, `b = E − p`):
+with `a_i, b_i ≥ 0` and `a_i b_i = m_i²`, `(a₁ + a₂)(b₁ + b₂) ≥ (m₁ + m₂)²`. -/
+theorem composite_heavier (a₁ b₁ a₂ b₂ m₁ m₂ : ℤ) (ha₁ : 0 ≤ a₁) (hb₁ : 0 ≤ b₁) (ha₂ : 0 ≤ a₂) (hb₂ : 0 ≤ b₂)
+    (h₁ : a₁ * b₁ = m₁ ^ 2) (h₂ : a₂ * b₂ = m₂ ^ 2) :
+    (m₁ + m₂) ^ 2 ≤ (a₁ + a₂) * (b₁ + b₂) := by
+  have hsq : (2 * m₁ * m₂) ^ 2 ≤ (a₁ * b₂ + a₂ * b₁) ^ 2 := by
+    nlinarith [sq_nonneg (a₁ * b₂ - a₂ * b₁)]
+  have hcross : 2 * m₁ * m₂ ≤ a₁ * b₂ + a₂ * b₁ := by
+    have h0 : 0 ≤ a₁ * b₂ + a₂ * b₁ := by positivity
+    by_contra hc
+    nlinarith [mul_self_lt_mul_self h0 (not_le.mp hc)]
+  nlinarith
+
+
 /-! ## Electric charge from the type
 
 The type phase is `3(B − L)`, one integer per field. Electric charge `Q = T₃ + Y` cannot be one: it differs between

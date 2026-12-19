@@ -140,7 +140,13 @@ These need no further decisions.
     Done when: the meeting of an elementary fermion and a photon has a rule that adds no choice, its consequences are
     checked against Compton scattering, and what it says about absorption by atoms is stated.
 
-22. **Optical phonons: how a pattern takes up light.** *Model.* Added 2026-12-18.
+22. **Optical phonons: how a pattern takes up light.** *Model. Partly done 2026-12-18: particles.md §3e;
+    `collinear_no_magnetic`, `neutral_no_net_push`, `composite_heavier` in `Particles.lean`. The antiphase mode needs
+    no new rule: opposite charges attract, meet, are mirrored, and bounce with the centre fixed, and a uniform field
+    drives only the relative motion. Two charges give a bounce, not a harmonic mode; that needs several charges and a
+    run (10, 13). Found on the way: a pattern of labels is never lighter than its parts, so negative binding needs a
+    charge's mass to include its field, with the fields of opposite charges interfering destructively; and the
+    computed field keeps no energy ledger, so patterns need the photon-carried field of entry 19.* Added 2026-12-18.
     Absorption by matter waits on this (entry 21; the user's call). An optical phonon is a vibration in which
     neighbouring opposite charges of a pattern move against each other; it carries a dipole, so light drives it, and
     an ionic crystal reflects or absorbs strongly near its frequency (the reststrahlen band, phonon-polaritons;
