@@ -168,7 +168,9 @@ These need no further decisions.
     Done when: a two-charge pattern's antiphase mode is derived from the existing rules, and how light couples to it
     is stated, before spectral lines or the photoelectric effect are attempted.
 
-23. **A particle's mass includes its field.** *Model, then proof. Done in part 2026-12-18: particles.md §3e;
+23. **A particle's mass includes its field.** *Model, then proof. Resolved 2026-12-18 by entry 24: the title's premise
+    was the error. A charge has no field of its own, so there is no self energy to bound; the field energy is shared
+    between pairs. Earlier work: particles.md §3e;
     `bare_mass_nonneg`, `field_within_mass` in `Particles.lean`.* Added 2026-12-18.
     Forced, given the photon-carried field (19): labels conserve energy-momentum, the field must hold energy, and a
     charge never comes without its field, so its measured mass is coupling plus field. Bound patterns are then lighter
@@ -187,7 +189,14 @@ These need no further decisions.
     while radiation's energy is `E²`. A steady in-and-out stream of field photons meets the first two, but its energy
     grows with the stream's reach, which would make masses depend on surroundings.
 
-24. **What carries the static field.** *Model.* Added 2026-12-18, split from entries 19 and 23.
+24. **What carries the static field.** *Model, then proof. Done 2026-12-18: pairs share it; no charge has a field
+    of its own. particles.md §3e; `cross_det`, `cross_opposite` in `Particles.lean`. §3b's field step already
+    computes the field from the other sources only, the form of Wheeler–Feynman direct interaction. The pair energy
+    is the cross term of their spinors, never a particle (`det = −c·c̄`), and it can be negative, so it holds the
+    energy a falling pair gains. All four requirements are met, and entry 23's 1.4 fm trouble came from a self term
+    the sketch never had. The risk: QED's self-interaction effects (Lamb shift, `g − 2`, spontaneous emission) must
+    come from the other charges, as direct-action electrodynamics claims (Hoyle–Narlikar, Davies; not checked).*
+    Added 2026-12-18, split from entries 19 and 23.
     Whatever carries the static field must give Coulomb's force down to `10⁻¹⁸ m` while its energy near a charge
     stays under the charge's mass, so sub-quadratic in its strength there; radiation's energy must still go as `E²`;
     and a charge's mass must not depend on its surroundings. Entry 19 settled what sets a photon's direction height

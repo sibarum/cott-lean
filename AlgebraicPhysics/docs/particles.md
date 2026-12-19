@@ -106,8 +106,8 @@ A particle's label is its energy-momentum, a Hermitian matrix
 ## 3. What follows
 
 - **Mass is emergent** (derived). No particle type carries a mass. It is the coupling `det[ψ χ]` of a particle's two
-  halves, so anything that changes the halves changes it. That is the bare part: a charge's measured mass also
-  includes its field (§3e).
+  halves, so anything that changes the halves changes it. A free charge has no field of its own, so this is
+  its whole mass; a pattern adds the energy its charges share (§3e).
 - **Combining adds labels** (derived). Adding conserves energy and momentum together. The new mass is the
   determinant of the sum, not the sum of the masses, so kinetic and binding energy become mass. The established case:
   about 99% of the proton's mass is binding, not its quarks' masses.
@@ -446,66 +446,50 @@ already give, and what they do not:
 - Bound patterns are lighter than their parts: hydrogen by 13.6 eV, the deuteron by 2.2 MeV (established). So a
   pattern's mass cannot be the sum of its fermions' labels alone, and §3's "combining adds labels" gives only positive
   binding (as in the proton, where it is right).
-- **What makes it lighter: interference of the fields.** A free charge's measured mass includes its own field (next
-  paragraph). In a bound pair the two fields overlap and add as spinors, and the cross term can lower the energy
-  (`photons_interfere`, `interference_sees_phase`). For opposite charges the fields add between the charges and
-  cancel outside them, and the outside wins: the net is destructive. That is classical electrostatics' interaction
-  energy, `∫ E₁·E₂ = q₁q₂/r`, negative for opposite charges (established), read as a cross term. The pattern is
-  lighter than the two free charges, and the difference left as the kinetic energy of the fall, radiated as photons
-  (hydrogen forming emits 13.6 eV in all, established).
+- **What makes it lighter: the shared part of the fields.** Fields add as spinors, and the label of a sum carries
+  a cross term (`photons_interfere`). For opposite charges it is negative: classical electrostatics' interaction
+  energy, `∫ E₁·E₂ = q₁q₂/r` (established), read as a cross term. The pattern is lighter than its free parts, and the
+  difference leaves as the kinetic energy of the fall, radiated as photons (hydrogen forming emits 13.6 eV in all,
+  established). The cross term is not a label of its own: it is never a massive future label (`cross_det`, below),
+  so `composite_heavier` does not bind it.
 - **The computed field has no ledger.** Two opposite charges falling together both gain energy: the first-order
   change is `2 e·p` for each (`lorentz_force`), positive for both. With the field computed from the sources (§3b),
-  nothing loses that energy. Only a field carried by photons can hold it. So patterns need entry 19's photon-carried
-  field before their energy can balance.
+  nothing loses that energy. The cross term is what must hold it.
 
-**A particle's measured mass includes its field** (derived, 2026-12-18; particle-probes.md 23).
+**A charge has no field of its own: only pairs share one** (derived 2026-12-18, particle-probes.md 23 and 24;
+correcting an earlier "a measured mass includes its field").
 
-- **It is forced, not chosen.** Energy-momentum is conserved as a sum of labels (§3). The field has to hold energy,
-  since falling charges gain it, so the field is made of labels: photons (particle-probes.md 19). A charge never
-  appears without its field, so what any measurement of its mass sees is the invariant of everything that moves with
-  it: the coupling's label plus its field's photons. The one premise is the photon-carried field. §2's coupling
-  `det[ψ χ]` is then the bare part.
-- **There is no negative bare mass.** The coupling's square is `c·c̄`, a nonnegative integer (proved,
-  `bare_mass_nonneg`), and adding the field's future labels can only add mass (`composite_heavier`). So a charge's
-  field never outweighs it: the measured mass is at least the field's (proved in 1+1, `field_within_mass`). The
-  continuum's way out, a negative bare mass absorbing an infinite field energy (classical renormalization,
-  established), is not available in this algebra.
-- **That is a sharp test.** A Coulomb field outside radius `a` holds `αħc/2a`. For the electron that equals
-  `m_e c² = 0.511 MeV` at `a = αħ/(2 m_e c) ≈ 1.4 fm`, half the classical electron radius (derived from established
-  constants). The electron shows no structure down to about `10⁻¹⁸ m` (established), so its charge is concentrated
-  far inside that radius. So the electron's field cannot be Coulomb's all the way in: below
-  about a femtometre its energy must stop growing like `1/a`. In quantum electrodynamics it does: the electron's
-  self-energy grows only like `log`, because the field near the charge is smeared over the Compton wavelength by the
-  pair cloud (Weisskopf, established). What does that here is open. One candidate the sketch already has: the
-  electron is two halves, and its charge sits on both.
-- **What the bare part is.** If most of an electron's mass were field, mass ratios (§7) would be ratios of field
-  structures, not of couplings. Nothing here says how the two divide.
-
-**What shapes the field near a charge** (particle-probes.md 23; worked 2026-12-18, not settled).
-
-- **The field is the coupling's.** The numerator of a source's field, `det P · T`, is `c·c̄ · T` with `c` the
-  coupling of its halves (proved, `field_from_coupling`), and a half alone, being null, has none (proved,
-  `null_source_no_field`; a charge at the speed of light keeps only a flat shock, established). So the Coulomb field
-  is a property of the two halves coupled, not of either.
-- **The halves as the cutoff: refuted.** If the field saw the halves separately inside the scale where they couple,
-  the Compton wavelength `ħ/mc ≈ 386 fm` for the electron, the field energy outside it would be `α m c²/2`, well within
-  the mass and the same order as quantum electrodynamics' self-energy. But the field the other charges feel is
-  Coulomb's far inside 386 fm: Møller scattering of MeV electrons brings them within about a femtometre and agrees
-  with quantum electrodynamics, and Bhabha scattering does so to about `10⁻¹⁸ m` (established). A field cut off at the
-  Compton wavelength would show there. So the halves do not cut the force.
-- **What the near field has to do, together.** (i) The force a charge exerts is Coulomb's down to about `10⁻¹⁸ m`.
-  (ii) The energy its field holds is less than its mass (§3e above). (iii) Radiation's energy goes as the square of
-  its field, `E²` (Poynting, established). Classically (i) and (ii) clash, since a static field's energy is `∫E²`.
-  So in the sketch the energy of a static field cannot be quadratic in its strength near the charge, while
-  radiation's is. Whatever carries the static field (particle-probes.md 24) is not radiation in that respect. In
-  quantum electrodynamics the same split appears: the static field is carried by virtual photons, and the classical
-  `∫E²` divergence is cancelled down to a `log` by the pair cloud (Weisskopf, established).
-- **One candidate, with its flaw.** If the static field is a steady stream of field photons, in and out (a
-  time-symmetric field, §3b), its energy is the photons' labels, linear in their number, and the force is linear in
-  it too. The energy density then goes as `1/r²` like the force, and the energy inside any radius is finite: (ii)
-  holds near the charge. But the energy grows with how far the stream runs, so a charge's mass would depend on its
-  surroundings, where the electron's mass is the same everywhere to high precision (established). It would need the
-  stream to end at a fixed reach, which nothing gives.
+- **What was assumed.** The earlier derivation said: falling charges gain energy, so the field holds energy, so a
+  charge's measured mass includes its own field. The quiet step was that each charge has a field of its own, whose
+  energy `∫E₁²` exists without any other charge. That self term led straight to trouble: a Coulomb self field holds
+  `αħc/2a` outside radius `a`, the electron's whole mass at about 1.4 fm, while the electron is pointlike to
+  `10⁻¹⁸ m` and scattering sees Coulomb's force far inside the Compton wavelength (Møller, Bhabha; established). No
+  cutoff by the halves survives that (`field_from_coupling`, `null_source_no_field` still hold: the Coulomb field
+  is the coupled halves', not either half's).
+- **What the field step already does.** §3b computes the field at a particle from the other sources only. That is
+  direct interaction between pairs, the form of Wheeler and Feynman's electrodynamics, in which no charge acts on
+  itself (established as a classical theory). The sketch never had a self field; §3e's derivation added one.
+- **The ledger without a self term.** Two charges' energy is their labels plus their shared part, the cross term.
+  The cross term is spacelike or null, never a particle: `det (ψχ† + χψ†) = −c·c̄` (proved, `cross_det`). Its
+  energy can be negative: opposite spinors share a past light ray (proved, `cross_opposite`). So it can hold the
+  energy the falling pair gains, going more negative as they approach, with the total kept. That the exchanged
+  momentum in a static force is spacelike matches the photon exchanged in Coulomb scattering (established).
+- **The four requirements of particle-probes.md 24, met.** (1) Coulomb's force between charges at every distance:
+  §3b's pairwise field, unchanged. (2) No self energy to exceed the mass: there is none. (3) Radiation is emitted
+  photons, real labels; their energy is their label, independent of this. (4) A free charge's mass is its coupling
+  alone, the same anywhere; what changes with surroundings is the pair energies, as potential energy, not mass.
+- **What it gives up, and the risks.**
+  - The bare mass is the whole mass. `bare_mass_nonneg` and `field_within_mass` stay true, but nothing now needs
+    them.
+  - Quantum electrodynamics attributes the Lamb shift, the electron's anomalous magnetic moment and spontaneous
+    emission to a charge's interaction with its own field (established, and among the best-tested numbers in
+    physics). A theory with no self-interaction has to find them elsewhere. Direct-action electrodynamics attributes
+    them to the response of all other charges, the absorber (Hoyle and Narlikar, Davies; a minority view, not
+    checked here). This is the sharp test: `g − 2` from pairs only.
+  - Wheeler and Feynman needed the advanced half of the field and a complete absorber for radiation reaction. Here a
+    radiating charge recoils from the photons it emits, by the ledger, so neither is assumed (set aside in §3a). When
+    an accelerating charge emits is not yet a rule.
+  - How the cross term rides on the lattice, whose photons it belongs to and how it moves, is not yet said.
 
 **Still open.** Where the driving photon's label ends up; whether a pattern's mode energies come out discrete, which
 would be where quanta come from (one guess: on an exact lattice a bounce is periodic only when it closes exactly,
@@ -541,7 +525,7 @@ directions leave holes around simple ones, so something must make heights large 
 - **A quiet issue for occupancy.** With large heights, photons and moving particles spend almost every tick between
   lattice points: positions are pairs too (§3's "carried exactly"). One fermion per site (§4) and "meeting" then need
   saying for positions between sites: particle-probes.md 10.
-- **What carries the static field** (the spec from §3e) is a separate question: particle-probes.md 24.
+- **What carries the static field** is answered in §3e: pairs share it, and no charge has one of its own.
 
 ## 4. The type is a phase
 
@@ -784,13 +768,10 @@ The working list of what to probe next, with what each needs and when it is done
 - **How matter absorbs light.** Meetings are mirrors and keep every elementary mass (§3a), so a photon is never removed
   by a two-body meeting. Absorption is a property of patterns, and it waits on optical phonons (§3e, particle-probes.md
   22). Spectral lines and the photoelectric effect come after.
-- **The field near a charge.** A measured mass includes the field (§3e), and there is no negative bare mass, so an
-  electron's field holds at most `0.511 MeV`. A Coulomb field reaches that at about 1.4 fm, and the electron is
-  pointlike far below it, so the field must stop growing like `1/a` inside a femtometre. The halves do not do it
-  (§3e: scattering sees Coulomb far inside the Compton wavelength); the static field's energy must be sub-quadratic
-  in its strength near a charge.
-- **What carries the static field.** Coulomb's force to `10⁻¹⁸ m`, energy under the mass, radiation still `E²`, and
-  a mass that does not depend on surroundings (§3e, particle-probes.md 24).
+- **Self-interaction effects from pairs alone.** A charge has no field of its own (§3e), so the Lamb shift, `g − 2`
+  and spontaneous emission must come from the other charges, as direct-action electrodynamics claims. Untested here.
+- **How the shared part moves.** The cross term holds the pair energy (`cross_det`); how it rides on the lattice
+  is not said.
 - **Photon heights in practice.** That lamp light's heights are large enough is argued from its history, not
   computed (§3f); positions between lattice points need occupancy restated (particle-probes.md 10).
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

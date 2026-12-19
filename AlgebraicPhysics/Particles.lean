@@ -262,6 +262,21 @@ theorem photons_interfere (ψ χ : Fin 2 → GaussianInt) :
   refine Matrix.ext fun a b => ?_
   fin_cases a <;> fin_cases b <;> simp [null, cross] <;> ring
 
+/-- **The cross term is never a particle**: `det (ψχ† + χψ†) = −c·c̄` with `c = det[ψ χ]`, so the part two
+sources share is spacelike or null, never a massive future label. Its energy can take either sign. -/
+theorem cross_det (ψ χ : Fin 2 → GaussianInt) :
+    (cross ψ χ).det = -(coupling ψ χ * star (coupling ψ χ)) := by
+  rw [Matrix.det_fin_two]
+  simp only [cross, coupling, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one,
+    star_sub, star_mul']
+  ring
+
+/-- **A shared part can carry negative energy**: opposite spinors share `−2·ψψ†`, a past light ray. -/
+theorem cross_opposite (ψ : Fin 2 → GaussianInt) :
+    cross ψ (fun a => -ψ a) = -((2 : GaussianInt) • null ψ) := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;> simp [null, cross] <;> ring
+
 /-- **Interference sees the phase each label forgets**: turning one photon's phase by `−1`, which leaves its own
 label unchanged (`phase_invisible`), reverses the cross term. -/
 theorem interference_sees_phase (ψ χ : Fin 2 → GaussianInt) :
