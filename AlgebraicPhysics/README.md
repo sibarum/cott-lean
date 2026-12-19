@@ -239,8 +239,12 @@ dispersion `cos ω = cos μ · cos k`; the one-particle mass coin is Clifford on
 mass is magic. Rung 1 is in progress (`FermionWalk.lean`): the coin on two qubits is `1 ⊕ C ⊕ det C`, a matchgate at
 every mass, with the scale deferred per particle; on qubits it is magic at every mass but `μ = π/2` (`iSWAP`); two
 fermions walk as Slater determinants of one; and `tools/FermionWalkBench.java` checks exactly that the qubit circuit's
-`k`-particle sectors are the `k × k` minors of the one-particle walk. Next: the walk in 3 + 1D, then a first
-interaction.
+`k`-particle sectors are the `k × k` minors of the one-particle walk. The walk in 3 + 1D (`WeylWalk.lean`) splits the
+spinor along `σ_x`, `σ_y`, `σ_z` in turn, one axis at a time: scale 64, a light cone in every axis, the BCC lattice's
+eight neighbours, and the dispersion `cos ω = c_x c_y c_z + s_x s_y s_z`; the Dirac walk pairs both handednesses with
+the mass coin and gives `cos ω = (n/√s)·cos ω_W`. `tools/WeylWalkBench.java` measures it against the continuum: exact
+along an axis, a parity-odd anisotropy of relative order `|k|` along the body diagonals. Next: many fermions in
+3 + 1D, where Jordan–Wigner is nonlocal, then a first interaction.
 
 ### Open
 
@@ -306,6 +310,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Occupancy.lean` | probe 6, occupancy against hydrogen: `Fermion`, `Val`, `base`, `val`, `conj`, `q6`, `charges`, `Outcome`, `meet` (rule A, refuted), `tPair`, `positronium_tPair`, `electron_up_annihilate`, `electron_up_charge`, `electron_neutrino_annihilate`, `zero_iff_conj`, `positronium`, `electron_down`, `capture_type`, `exclusion`, `proton`, `proton_builds`, `hydrogen_neutral`, `hydrogen_annihilates`; one fermion per site: `meetOne`, `annihilate_iff_conj`, `never_combine`, `positronium_one`, `protonQuarks`, `hydrogen_stable`, `channels`, `pionMinus`, `pion_capture`, `leftover`, `pion_other_color` |
 | `DiracWalk.lean` | baseline rung 0, the 1 + 1D Dirac walk: `coin`, `step`, `step_local`, `light_cone`, `massless`, `transfer`, `plane_wave`, `transfer_char`, `dispersion`, `staggered`, `massCoin`, `massCoin_unitary`, `normSq`, `coin_norm`, `total`, `total_step`, `massCoin_conj_X`, `massCoin_conj_Z`, `massCoin_clifford` |
 | `FermionWalk.lean` | baseline rung 1, many fermions in 1 + 1D: `Two`, `fockTable`, `fock`, `fock_one`, `fock_mul`, `fock_conserves`, `fock_matchgate`, `fock_massCoin_scale`, `fswap`, `fswap_eq`, `iswap`, `iswap_eq`, `pauli`, `pstr`, `pauli_pattern`, `fock_conj_entries`, `fock_not_clifford`, `sh`, `step_apply`, `step2`, `step2_apply`, `step2_antisymm`, `wedge`, `step2_wedge`, `total2`, `total_eq`, `total2_swap`, `total2_step2` |
+| `WeylWalk.lean` | baseline rung 1, the walk in 3 + 1D: `Site`, `e`, `sig`, `ax`, `axR`, `weyl`, `weylR`, `box`, `box_step`, `box_ax`, `box_weyl`, `light_cone`, `tr1`, `tr1R`, `ax_plane_wave`, `axR_plane_wave`, `weylT`, `weylRT`, `weyl_plane_wave`, `weylR_plane_wave`, `cayley2`, `eigen2`, `tr1_det`, `tr1R_det`, `weyl_det`, `weyl_trace`, `weyl_dispersion`, `tr1_mul_tr1R`, `weyl_mul_weylR`, `dirac_dispersion`, `gi`, `norm_split`, `norm_proj`, `total3`, `total_ax`, `total_axR`, `total_weyl`, `total_weylR`, `dirac`, `totalD`, `total_dirac`, `dirac_plane_wave` |
 | `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results, rung 1's so far and its next steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |

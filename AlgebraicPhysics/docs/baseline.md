@@ -46,7 +46,7 @@ Each rung is worked the same way.
 | rung | content | reference checks | status |
 |---|---|---|---|
 | 0 | free Dirac walk, 1 + 1D, one particle | dispersion `cos ω = cos μ · cos k`, light cone, continuum Dirac at small `k` and `μ` | **done**, below |
-| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **in progress**: many fermions in 1 + 1D done, below |
+| 1 | many fermions; the Dirac/Weyl walk in 3 + 1D | fermion encodings beyond 1D (Jordan–Wigner is nonlocal there; Bravyi–Kitaev 2002, Verstraete–Cirac 2005), isotropy, doublers | **in progress**: many fermions in 1 + 1D and the one-particle walk in 3 + 1D done, below |
 | 2 | U(1) gauge field in 1 + 1D: the Schwinger model | pair production, string breaking, chiral condensate; exact diagonalization at small `N` (run on trapped ions: Martinez et al. 2016) | |
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
@@ -126,7 +126,7 @@ differently.
 
 ## Rung 1: many fermions
 
-In progress. Done so far: steps 1 and 2 below, in 1 + 1D. [`FermionWalk.lean`](../FermionWalk.lean); the runs are
+In progress. Done so far: steps 1 and 2 below, in 1 + 1D, and step 3 for one particle. [`FermionWalk.lean`](../FermionWalk.lean); the runs are
 [`tools/FermionWalkBench.java`](../../tools/FermionWalkBench.java).
 
 **The encoding.** One qubit per fermion mode, in Jordan–Wigner order: mode `2x + a` is site `x`, component `a`. A
@@ -168,14 +168,81 @@ cost of the Jordan–Wigner order on a ring. Every gate is a matchgate, so the f
 mass however much magic it holds (established: Valiant; Terhal and DiVincenzo; Jozsa and Miyake 2008). Magic alone
 does not measure what a quantum simulator does that a classical one cannot. Interactions do, which is step 4.
 
+### The walk in 3 + 1D
+
+[`WeylWalk.lean`](../WeylWalk.lean); the runs are [`tools/WeylWalkBench.java`](../../tools/WeylWalkBench.java).
+
+**The walk.** Rung 0 moved each spinor component along the one axis. In three dimensions the spinor is split along a
+different Pauli matrix for each axis: along axis `j` the `σ_j = +1` part moves one way and the `σ_j = −1` part the
+other, `(A_j ψ)(r) = (1 + σ_j)ψ(r + e_j) + (1 − σ_j)ψ(r − e_j)`, a scaled unitary of scale 4. One tick of the **Weyl
+walk** is `W = A_x A_y A_z`, of scale 64, a power of 2. Each coordinate moves by exactly one site per tick, so a tick
+reaches the eight neighbours `(±1, ±1, ±1)`. Those generate the body-centred cubic (BCC) lattice, the lattice of the
+Weyl automata of Bisio and collaborators (established: arXiv:1601.04832). Their dispersion is
+`ω = arccos(c_x c_y c_z ∓ s_x s_y s_z)`; this walk has the same one with the sign `+` (`weyl_dispersion`), so it is
+at least isospectral with one of theirs. Whether it is the same automaton up to a change of basis is not checked.
+The **Dirac walk** runs the left-handed spinor by `W` and the right-handed one by `W'` (the projectors exchanged),
+then mixes them at every site with rung 0's mass coin. It is built from translations and scaled unitaries only.
+
+| statement | Lean |
+|---|---|
+| After `t` ticks the value at `r` depends only on the field within `t` sites along every axis | `box_step`, `box_ax`, `box_weyl`, `light_cone` |
+| Each axis multiplies `Σ|ψ|²` by exactly 4, a Weyl tick by 64, either handedness | `norm_split`, `norm_proj`, `total_ax`, `total_axR`, `total_weyl`, `total_weylR` |
+| A plane wave stays one, carried by `T_j = (z + w) + (z − w)σ_j` and `W = T_x T_y T_z` | `ax_plane_wave`, `weyl_plane_wave`, `axR_plane_wave`, `weylR_plane_wave` |
+| `det W = 64` and `tr W = 2(c_x c_y c_z + i·s_x s_y s_z)`, `c = z + w`, `s = z − w`, so `λ² − tr W·λ + 64 = 0` | `weyl_det`, `weyl_trace`, `cayley2`, `eigen2`, `weyl_dispersion` |
+| `W·W' = 64`: at each momentum the right-handed walk is the left-handed one run backwards | `tr1_mul_tr1R`, `weyl_mul_weylR` |
+| The Dirac walk multiplies the total by exactly `64(n² + m²)` | `total_dirac` |
+| On a momentum with `W v = λv`, `W' v = λ'v`, the Dirac walk acts on the chiralities as `[nλ, imλ'; imλ, nλ']`, so `μ² − n(λ + λ')μ + (n² + m²)λλ' = 0` | `dirac_plane_wave`, `dirac_dispersion` |
+
+With `z = e^{ik}` and `λ = 8e^{iω}`, the Weyl dispersion reads `cos ω = cos k_x cos k_y cos k_z +
+sin k_x sin k_y sin k_z`. Near `k = 0` it is `ω² ≈ |k|² − 2·k_x k_y k_z`: massless and isotropic at second
+order, with a first anisotropy that is odd under `k ↦ −k`. With `λλ' = 64` the Dirac dispersion reads
+`cos ω = (n/√s)·cos ω_W`, rung 0's relation with the Weyl walk's `ω_W` in place of `k`.
+
+**Measured.** `java tools/WeylWalkBench.java` (defaults: 48³ sites, 16 ticks, packet width 6).
+
+* Exact, over ℤ[i], 10³ sites, from one site: the total is exactly `64ᵗ` times the start for 4 ticks, the field stays
+  within `t` sites on every axis, and every coordinate has moved by `t` mod 2, so the walk stays on one BCC lattice.
+  The Dirac walk's total is exactly `(64(n² + m²))ᵗ` times the start for 3 ticks at `(n, m) = (1, 0), (1, 1), (3, 4)`.
+* The dispersion against the continuum `ω = |k|`. Along an axis it is exact, `ω = |k|` (`c_y = c_z = 1`,
+  `s_y = s_z = 0`). Along `(1, 1, 0)` the walk is slower by 0.04% at `|k| = 0.1` and 1.6% at `0.6`, the same for
+  `±k`. Along `(1, 1, 1)` it differs by `−2.0%` and `+1.9%` at `|k| = 0.1` for the two senses, and by `−14.5%` and
+  `+9.2%` at `0.6`: the parity-odd term, of relative order `|k|`.
+* A packet against `exp(i·t·k·σ)` on the same 48³ modes, 16 ticks, width 6. Overlap `|⟨walk|continuum⟩|²`:
+
+  | `|k₀|` | `(1,0,0)` | `(1,1,0)` | `(1,1,1)`, `+` | `(1,1,1)`, `−` |
+  |---|---|---|---|---|
+  | 0.3 | 0.986 | 0.959 | 0.944 | 0.967 |
+  | 0.6 | 0.981 | 0.817 | 0.734 | 0.893 |
+
+  Along `(1, 1, 1)` at `|k₀| = 0.6` the two senses travel 9.4 and 15.8 sites where the continuum's travel 14.8 and 14.5.
+  A narrower packet, width 3 on 48³, gives lower overlaps (0.84 along an axis at `|k₀| = 0.3`), as its momentum
+  spread reaches the anisotropic region. That the overlap climbs to 0.98 as the packet widens is the sign that the
+  two evolutions agree where they should.
+
+**What the 3 + 1D walk says.**
+
+* **Light, probability and the relativistic dispersion are again free**: three one-axis steps, each a translation and
+  a projector pair, and nothing else.
+* **The one-particle walk is Clifford-friendly**: its scale is 64, a power of 2, and each axis is a basis change into
+  `σ_j`'s eigenbasis, a spin-controlled shift, and back. The mass coin is magic as in rung 0.
+* **Isotropy is not exact**: the walk is the continuum only to second order, and the first error is parity-odd and
+  largest along the body diagonals. That is the cubic (BCC) lattice showing. The ℤ[ζ₁₂] lattice of
+  `Lattice12.lean` has 12-fold rotations instead, and whether a walk on it is isotropic to a higher order is a
+  question this rung now makes concrete.
+* **The cubic lattice holds four copies of the walk.** Each tick moves every coordinate's parity, so the eight
+  parity classes pair into four BCC lattices that never meet. Read on one of them, momenta that differ by
+  `(π, π, 0)` and its permutations are the same mode, which is why the other zeros of `cos ω = 1` at those momenta are
+  not doublers of the BCC walk.
+
 ### Next
 
 1. ~~The many-fermion 1 + 1D walk as a qubit circuit~~: done above, measured. A Lean statement on `2N` qubits is
    still open.
 2. ~~The cost ledger, and free evolution as matchgates at every angle~~: done above.
-3. The walk in 3 + 1D (the Weyl walk of Bisio, D'Ariano and Tosini), over ℤ[i] or ℤ[ζ₁₂], with its light cone and
-   dispersion, and its isotropy compared with the continuum at the same size. Jordan–Wigner is nonlocal there, so the
-   encoding is part of the step (Bravyi–Kitaev 2002, Verstraete–Cirac 2005).
+3. ~~The walk in 3 + 1D~~: done above, one particle and the Dirac pair, over ℤ[i]. Open: many fermions in 3 + 1D.
+   Jordan–Wigner is nonlocal there, so the encoding is part of the step (Bravyi–Kitaev 2002, Verstraete–Cirac 2005),
+   and the basis change into `σ_x`'s and `σ_y`'s eigenbasis becomes a two-mode gate on a site's spin modes, a
+   fermionic beam splitter, which looks magic by the argument of `fock_not_clifford` but is not yet proved so.
 4. A first interaction, the simplest that leaves the matchgate class, so the ledger has a cost a classical simulator
    cannot match.
 
@@ -186,6 +253,8 @@ does not measure what a quantum simulator does that a classical one cannot. Inte
 * D. A. Meyer, *From quantum cellular automata to quantum lattice gases*, J. Stat. Phys. 85 (1996).
 * A. Bisio, G. M. D'Ariano, A. Tosini, *Quantum field as a quantum cellular automaton: the Dirac free evolution in one
   dimension*, Ann. Phys. 354 (2015).
+* A. Bisio et al., *Free quantum field theory from quantum cellular automata: derivation of Weyl, Dirac and Maxwell
+  quantum cellular automata*, arXiv:1601.04832 (2016).
 * P. Arrighi, C. Bény, T. Farrelly, *A quantum cellular automaton for one-dimensional QED*, Quantum Inf. Process. 19
   (2020).
 * J. Kogut, L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975).
