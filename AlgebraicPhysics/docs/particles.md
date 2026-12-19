@@ -497,7 +497,7 @@ already give, and what they do not:
   (ii) The energy its field holds is less than its mass (§3e above). (iii) Radiation's energy goes as the square of
   its field, `E²` (Poynting, established). Classically (i) and (ii) clash, since a static field's energy is `∫E²`.
   So in the sketch the energy of a static field cannot be quadratic in its strength near the charge, while
-  radiation's is. Whatever carries the static field (particle-probes.md 19) is not radiation in that respect. In
+  radiation's is. Whatever carries the static field (particle-probes.md 24) is not radiation in that respect. In
   quantum electrodynamics the same split appears: the static field is carried by virtual photons, and the classical
   `∫E²` divergence is cancelled down to a `log` by the pair cloud (Weisskopf, established).
 - **One candidate, with its flaw.** If the static field is a steady stream of field photons, in and out (a
@@ -510,6 +510,38 @@ already give, and what they do not:
 **Still open.** Where the driving photon's label ends up; whether a pattern's mode energies come out discrete, which
 would be where quanta come from (one guess: on an exact lattice a bounce is periodic only when it closes exactly,
 and closing may select energies; nothing here shows it); and what holds a pattern of more than two charges.
+
+## 3f. A photon's direction: its height comes from its history
+
+A photon moves one lattice unit per tick along `(X, Y, Z)/T`, `T² = X² + Y² + Z²`, a rational point on the sphere,
+and lands on a lattice point every `T` ticks, `T` its height after common factors (particle-probes.md 19). Rational
+directions leave holes around simple ones, so something must make heights large enough that no pattern of rays shows
+(the lamp test).
+
+- **Not the spinor's size.** If a label's integer size were energy in the lattice's momentum unit `ħc/a`, a 2 eV
+  photon would need `a ≳ 100 nm` to have one unit, and a radio photon tens of centimetres (derived from `ħc ≈ 197 eV·nm`).
+  If the unit were a free energy scale below every photon seen, that scale would be an unforced input.
+- **Labels are pairs.** Every label in the sketch is already kept over its scale (the field step's `|1 + det X|²`, the
+  mirror's `det Q`). Physical energy-momentum is the label over its scale, and the integer size alone carries nothing:
+  a scalar on the spinor changes the scale and not the direction (proved, `null_scale`). So energy and direction
+  height are independent.
+- **The height comes from the history** (derived, with one worked case). Every exact step multiplies sizes: the
+  field step sends `P` to `A·P·A†`, the mirror sends `K` to `Q·adj K·Q`. A photon along an axis, height 1, mirrored
+  off an electron with label `(5, 3, 0, 0)` leaves along `(15, 0, −8)/17`, height 17 (proved,
+  `mirror_raises_height`). Light from a lamp comes from matter that has met things countless times, so its heights
+  are astronomically large and the holes lie far below any resolution: it passes the lamp test with no rule added
+  (argued, not proved). Nothing has to set the height; it is what the photon has met.
+- **It can come back down.** The mirror is reversible (`mirror_twice`), so a history run backward lowers heights
+  again. Low heights are not forbidden, only improbable after a long history.
+- **What it does to probe 20.** The CMB was last scattered after many scatterings, so on this rule its heights are
+  large like any light's, and the hypothesis that it alone shows the lattice loses its mechanism, unless the early
+  universe's heights were small and something kept them small. Weakened, not refuted.
+- **Redshift** would act on the scale, not the height, if expansion is a scaling of labels. The sketch does not
+  define expansion.
+- **A quiet issue for occupancy.** With large heights, photons and moving particles spend almost every tick between
+  lattice points: positions are pairs too (§3's "carried exactly"). One fermion per site (§4) and "meeting" then need
+  saying for positions between sites: particle-probes.md 10.
+- **What carries the static field** (the spec from §3e) is a separate question: particle-probes.md 24.
 
 ## 4. The type is a phase
 
@@ -757,4 +789,8 @@ The working list of what to probe next, with what each needs and when it is done
   pointlike far below it, so the field must stop growing like `1/a` inside a femtometre. The halves do not do it
   (§3e: scattering sees Coulomb far inside the Compton wavelength); the static field's energy must be sub-quadratic
   in its strength near a charge.
+- **What carries the static field.** Coulomb's force to `10⁻¹⁸ m`, energy under the mass, radiation still `E²`, and
+  a mass that does not depend on surroundings (§3e, particle-probes.md 24).
+- **Photon heights in practice.** That lamp light's heights are large enough is argued from its history, not
+  computed (§3f); positions between lattice points need occupancy restated (particle-probes.md 10).
 - **Mass ratios.** The rule must produce them; any species given its own rate by hand is unforced bits.

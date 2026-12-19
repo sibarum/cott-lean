@@ -109,8 +109,15 @@ These need no further decisions.
     colorless; triality is the sum mod 3. It echoes Pati–Salam's "lepton as fourth color". Check it reproduces the
     table's charges and see what it says about hydrogen (entry 6).
 
-19. **What sets a photon's direction height.** *Model.* Added 2026-12-18.
-    Context, from the conversation and not yet in particles.md: the field is carried by real photons, not computed,
+19. **What sets a photon's direction height.** *Model. Done 2026-12-18: nothing has to; it comes from the history.
+    particles.md §3f; `null_scale`, `mirror_raises_height` in `Particles.lean`. Energy is not the spinor's size: in
+    lattice momentum units a visible photon would need `a ≳ 100 nm`. Labels are pairs over their scale, so energy and
+    height are independent, and every exact step multiplies sizes: an axis photon mirrored off an electron `(5, 3, 0,
+    0)` leaves at height 17. Lamp light, after countless meetings, has astronomically large heights and passes the
+    lamp test (argued, not proved). Heights can come back down (the mirror is reversible). Redshift would act on the
+    scale. The CMB gets large heights too, which weakens entry 20. The static-field spec from entry 23 moved to 24.*
+    Added 2026-12-18.
+    Context when the entry was added: the field is carried by real photons, not computed,
     which keeps it local (an automaton rule) and root-free (entry 7: every emission–absorption pair is null). A photon
     with spinor `ψ` moves at exactly 1 lattice unit per tick along `(X, Y, Z)/T`, `T² = X² + Y² + Z²`, and lands on a
     lattice point every `T` ticks (`T` after dividing out common factors). Landing every tick allows only the six axis
@@ -123,9 +130,6 @@ These need no further decisions.
     Done when: a rule is chosen that passes the lamp test (a point source of ordinary light shows no pattern of
     discrete rays at any distance we can measure) and says whether any light, the CMB in particular (entry 20), can
     have coarse directions.
-    Added from entry 23: whatever carries the static field must give Coulomb's force down to `10⁻¹⁸ m` while its
-    energy near a charge stays under the charge's mass, so sub-quadratic in its strength there, and radiation's
-    energy must still go as `E²`.
 
 21. **Can a free electron absorb a photon?** *Model, then proof. Done 2026-12-18: no, it is mirrored;
     `absorb_raises_mass`, `mirror`, `mirror_sum`, `mirror_det`, `mirror_null`, `mirror_rest`, `mirror_twice`,
@@ -178,10 +182,18 @@ These need no further decisions.
     or this is shown impossible.
     Worked 2026-12-18 (particles.md §3e; `field_from_coupling`, `null_source_no_field`): the field is the coupling's,
     and a half alone has none, but the halves as a cutoff at the Compton wavelength are refuted by Møller and Bhabha
-    scattering, which see Coulomb far inside it. What is left is a spec for entry 19: the static field's force is
+    scattering, which see Coulomb far inside it. What is left is a spec, now entry 24: the static field's force is
     Coulomb's to `10⁻¹⁸ m`, its energy stays under the mass, so near a charge it is sub-quadratic in its strength,
     while radiation's energy is `E²`. A steady in-and-out stream of field photons meets the first two, but its energy
     grows with the stream's reach, which would make masses depend on surroundings.
+
+24. **What carries the static field.** *Model.* Added 2026-12-18, split from entries 19 and 23.
+    Whatever carries the static field must give Coulomb's force down to `10⁻¹⁸ m` while its energy near a charge
+    stays under the charge's mass, so sub-quadratic in its strength there; radiation's energy must still go as `E²`;
+    and a charge's mass must not depend on its surroundings. Entry 19 settled what sets a photon's direction height
+    (its history), which says nothing here: field photons are labels like any photon, and their energy is their scale.
+    The one candidate so far, a steady in-and-out stream of field photons, meets the first two and fails the last.
+    Done when: a carrier is found that meets all four, or the four are shown incompatible on the lattice.
 
 ## Numeric
 
@@ -203,7 +215,9 @@ These need no further decisions.
     Photon directions from lattice spinors are dense on the sphere. Check how close straight light gets to an arbitrary
     direction within a given spinor size, against the bound of about 10⁻¹⁷ on direction-dependent light speed.
 
-20. **The direction holes as a sky map, against the CMB.** *Numeric, after 19 and 10.* Added 2026-12-18.
+20. **The direction holes as a sky map, against the CMB.** *Numeric, after 19 and 10. Weakened 2026-12-18: on
+    entry 19's answer the CMB, last scattered after many scatterings, has large heights like any light (particles.md
+    §3f), so this needs the early universe's heights to have stayed small.* Added 2026-12-18.
     Hypothesis (the user's): the CMB is the only light still visibly aligned with the lattice, since it is the only
     light that has streamed freely since one emission epoch and arrives from the whole sky alike, so a pattern in which
     directions are available can show only there. Map the holes of entry 19 on the sphere for directions up to height

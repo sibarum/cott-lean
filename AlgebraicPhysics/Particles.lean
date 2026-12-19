@@ -646,6 +646,32 @@ theorem compton_backscatter (m k : ℤ) :
   · simp [event, Matrix.det_fin_two]; ring
 
 
+/-! ## A photon's direction height comes from its history
+
+A photon's direction is `(X, Y, Z)/T`, a rational point on the sphere; its height is `T` after common factors.
+Labels are pairs, kept over their scale, so a scalar on the spinor changes the scale and not the direction
+(`null_scale`), and the integer size carries no energy by itself. Every exact step multiplies sizes, so the height
+is set by what the photon has met.
+
+* `null_scale`: `(sψ)(sψ)† = s s̄ · ψψ†`.
+* `mirror_raises_height`: a photon along the `z` axis (height 1) mirrored off an electron with label `(5, 3, 0, 0)`
+  leaves along `(15, 0, −8)/17`: height 17.
+-/
+
+theorem null_scale (s : GaussianInt) (ψ : Fin 2 → GaussianInt) :
+    null (fun a => s * ψ a) = (s * star s) • null ψ := by
+  refine Matrix.ext fun a b => ?_
+  fin_cases a <;> fin_cases b <;> simp [null] <;> ring
+
+/-- **A meeting raises the direction's height**: `(1, 0, 0, 1)` off `(5, 3, 0, 0)` gives `2·(17, 15, 0, −8)`, a
+direction of height 17 where the photon came in along an axis. -/
+theorem mirror_raises_height :
+    mirror (event 5 3 0 0 + event 1 0 0 1) (event 1 0 0 1) = (2 : GaussianInt) • event 17 15 0 (-8) := by
+  refine Matrix.ext fun a b => ?_
+  simp only [mirror, Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two, Matrix.smul_apply]
+  fin_cases a <;> fin_cases b <;> simp [event] <;> ring
+
+
 /-! ## Patterns of opposite charges
 
 Probe 22: how a pattern takes up light. Opposite charges attract (`electric_push`), and when they meet they are
