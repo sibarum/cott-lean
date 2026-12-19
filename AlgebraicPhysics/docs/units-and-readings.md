@@ -120,10 +120,82 @@ step that does not. The scale sort of §3d is the expected first boundary. *Proo
 **4. Run it, and audit it.** An exact run (particle-probes.md 13) handed to the audit (14), compared at the same scale.
 *Numeric.*
 
+## Rung 1's step, entered (2026-12-19)
+
+The [baseline](baseline.md) paused at rung 1 to put this note's questions to a step known to be right. That step is
+the 1 + 1D Dirac walk with many fermions and the Thirring meeting. Its continuum is the massive Thirring model, whose
+breather tower it reproduces. This section takes it apart into the components the reframe allows and the ones it
+does not. [`TessWalk.lean`](../TessWalk.lean) proves the one-body part.
+
+**A site is one tessarine.** In 1 + 1D a site holds a left-mover and a right-mover, two Gaussian integers: exactly a
+tessarine's two halves `x₊`, `x₋`. In those terms the walk has three parts.
+
+* **Motion is translation by the halves.** The tick is `(1 + j)·T⁻¹ + (1 − j)·T` after the coin. That is rung 0's
+  walk at twice the scale (proved, `step_eq`; the 2 is a deferred scale). The zero divisors `1 ± j`, which
+  [`Reading.lean`](../Reading.lean) justified as what makes a hidden quotient possible, are what send the halves apart.
+* **No tessarine is the mass.** Multiplication acts on each half alone, so it never mixes the movers (proved,
+  `no_mult_mass`).
+* **The mass is the flip `j ↦ −j`.** The flip is a ring automorphism that swaps the halves, and the coin is
+  `n + i·m·flip` (proved, `jflipHom`, `coinT_massCoin`). It commutes with the charge phase `i` (proved,
+  `coinT_charge`).
+
+Read the other way, as a tessarine acting on the pair of movers, the roles trade. The mass coin is the tessarine
+`n + m·k`, and the shift, which treats the movers differently, is no tessarine (proved, `massCoin_mat`,
+`mat_diagonal`). Either way the step needs exactly one thing beyond translations and multiplication: the flip.
+
+**How much is forced.**
+
+* **The flip is the only choice.** The ring automorphisms of the tessarines that fix the charge phase `i` are the
+  identity and the flip (proved, `aut_fix_i`). A charge-keeping step that is not a plain multiplication has nothing
+  else to use.
+* **The coin is forced up to a phase and one ratio.** Every parity-symmetric coin `[p, q; q, p]` whose `C·C†` has no
+  off-diagonal part becomes, times `p̄`, the mass coin of `|p|²` and an integer `r` (proved, `coin_forced`). What is
+  left is an overall phase, a vector phase no label reads, and the mass angle `tan μ = r/|p|²`.
+* **Many bodies: the exterior algebra (question 2) works.** The many-fermion walk is the exterior power of the
+  one-body walk: its amplitudes are the minors (`FermionWalk.lean`). Exclusion is a property of the space, as the
+  hypothesis said. The Jordan–Wigner qubits are an encoding of that space. They are local in 1 + 1D and not in 3 + 1D
+  (`FermionWeyl.lean`).
+* **The meeting is the general on-site interaction.** A number-conserving gate on a site's two modes is a phase on
+  the empty site, a 2 × 2 block on the singly occupied ones and a phase on the full one. So it is `fock(C)` times
+  `exp(iχ n₀n₁)`, up to an overall phase (established, elementary). The Thirring meeting adds nothing but the one
+  angle `χ`.
+* **The doubling is a consequence, not a bit.** The free walk splits into two sublattices that never touch (rung 1),
+  as every local lattice fermion doubles (Nielsen–Ninomiya, established; `Doublers.lean`).
+
+**Answer to question 1.** The sketch's chirality writes the second half as the right half conjugated, `χ = ψ̄_R`
+(§3c). In those variables the Dirac mass is not linear over `ℤ[i]`, so it is not a mixing `[ψ χ]·W` (proved,
+`sketch_not_linear`). It still keeps every charge `(u, ū)`: it is a Dirac mass, not a Majorana one (proved,
+`sketch_charge`). On a particle at rest it is the vector phase `(u, ū)`, `u = n + i·m` (proved, `sketch_rest`), which
+is §3c's clock.
+
+So §3c's `charge_forbids_mixing` is right about linear mixings, and they are Majorana. But the Dirac mass is not
+among them, and it does not forbid that mass. §3c's statement that a free charged particle's halves do not move holds
+for a particle at rest. In motion, the mass mixes the halves through the conjugation.
+
+**What the cost ledger changes in §3d.** §3d's hypothesis is that a turn is magic when its scale has an odd prime.
+That is true of one particle read as a qubit (`DiracWalk.massCoin_clifford`). For many fermions the free step is a
+matchgate circuit at every angle, which is classically cheap. So in the fermions' own reading the scale of the coin
+does not decide the cost. The interaction does: the meeting leaves the matchgate class exactly when `χ ≠ 0`
+(`ThirringWalk.thirring_matchgate_iff`).
+
+**What stays open.**
+
+* **Question 0, the sites.** Rung 1 runs on ℤ in 1 + 1D and on the body-centred cubic lattice in 3 + 1D, not on
+  ℤ[ζ₁₂]. Nothing here tests the quasicrystal picture.
+* **The 3 + 1D walk.** It splits the spinor along `σ_x`, `σ_y`, `σ_z` in turn. Those are non-commuting maps on pairs,
+  in line with "non-commutativity lives in the maps", but not derived from the tessarines here.
+* **The two angles.** `μ` and `χ` are free. The ring reaches particular ones at small scale: `μ ∈ {π/6, π/4, π/3}` and
+  `χ` a multiple of `π/6`. But the continuum needs `μ → 0`, which takes large scales. Nothing selects a value.
+
 ## Ledger of unforced bits
 
 Every component of the step that is not a translation, a ring unit, or a scaled unitary over the ring.
 
 | component | why it is there | status |
 |---|---|---|
-| *(none yet; no step is written)* | | |
+| the flip `j ↦ −j` (rung 1: the mass in the chiral reading, the motion in the rest-frame one) | the only thing beyond translations and multiplication the walk needs | **forced**: the only automorphism fixing the charge phase (`aut_fix_i`); one addition to the allowed list |
+| the zero divisors `1 ± j` in the shift | send the halves apart | ring elements, not units; the scale 2 is deferred |
+| the mass angle `μ` | the mass | **unforced**: any rational angle (`coin_forced` leaves exactly this) |
+| the exterior algebra over sites | many fermions, exclusion | question 2's hypothesis; works (`FermionWalk.lean`) |
+| the meeting phase `χ` | the interaction | form forced (the general on-site gate); angle **unforced** |
+| the meeting on the coin's own pair | one flavour, the massive Thirring model | **unforced**: Bisio et al.'s placement is as local and gives two flavours |

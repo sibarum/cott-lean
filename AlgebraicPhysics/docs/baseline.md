@@ -51,6 +51,11 @@ Each rung is worked the same way.
 | 3 | QED as a walk in 3 + 1D | Coulomb's law, emission, tree-level scattering | |
 | 4 | non-abelian SU(2), SU(3), with truncated links | confinement in small volumes | |
 
+**Paused at rung 1** (2026-12-19). Rungs 3 and 4 are open research problems rather than consolidation, and rung 1
+already gives a correct step with mass, a light cone, exclusion, a binding interaction and the right vacuum. So the
+next work tests the project's algebra against that step: [units-and-readings.md](units-and-readings.md), "Rung 1's
+step, entered". Rung 2 waits until that test asks for a gauge field.
+
 What this gives the rest of the project: the particle sketch's rules (the mirror, emission, occupancy) stop being
 guesses checked one at a time. Each is compared with what the standard walk does at the same scale, and the reframe's
 question, which readings the step descends to, is asked of a step already known to be right.

@@ -415,6 +415,14 @@ particle keeps. A free charged particle's halves do not move. That agrees with �
 picture of `T` jumping at the mass rate is a reading, not a motion. Rule 3's "interacts with itself every tick" is,
 for a free particle, its clock advancing.
 
+**What rung 1 does to this reading** (2026-12-19, [units-and-readings.md](units-and-readings.md), `TessWalk.lean`).
+The Dirac walk of the baseline has a mass that mixes the halves of a charged fermion, and nothing above forbids it.
+In this section's variables, `χ = ψ̄_R`, that mass is not linear over `ℤ[i]`, so it is no mixing `[ψ χ]·W`
+(`sketch_not_linear`). It still keeps every charge (`sketch_charge`), and on a particle at rest it is the vector
+clock `(u, ū)` (`sketch_rest`). So `charge_forbids_mixing` is right about the linear mixings, which are Majorana. But
+the Dirac mass lies outside them, in the conjugation. "A free charged particle's halves do not move" holds at rest,
+not in motion.
+
 **Still open.**
 
 - **Zitterbewegung.** In Dirac's theory it is interference between the positive-energy and negative-energy
@@ -464,6 +472,11 @@ Gaussian prime.
   Clifford phases and powers of `ω = ζ₃` are qutrit Clifford phases, but `diag(1, ζ₁₂)` is not a qubit Clifford gate:
   a finite-order magic where the 2-structure and the 3-structure meet. A quark's type phase `ζ` sits there. That is
   suggestive and nothing more.
+
+**What rung 1 does to this hypothesis** (2026-12-19, [units-and-readings.md](units-and-readings.md)). The odd prime
+sorts one particle read as a qubit (`DiracWalk.massCoin_clifford`). For many fermions the free step is a matchgate
+circuit at every angle and classically cheap whatever its scale. There the boundary is the interaction: the on-site
+meeting leaves the matchgate class exactly when its phase `χ ≠ 0` (`ThirringWalk.thirring_matchgate_iff`).
 
 **Why it matters for the reading of quantum mechanics** (hypothesis). In the substrate, magic is cheap: one
 particle turned by `(2 + i)/(2 − i)` is plain Gaussian arithmetic, exact and deterministic. The cost quantum

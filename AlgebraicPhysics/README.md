@@ -15,7 +15,9 @@ matches known physics so far, with its status and theorems, and runs four of the
 Clifford machine's pattern: dynamics from the ring's units only, particles as the quotients those units carry along.
 [The baseline](docs/baseline.md) is the current direction: known physics on qubits, as a ladder of quantum cellular
 automata from the free Dirac walk to gauge fields, each rung proved, run exactly and compared with its reference at
-the same size, before the project's own algebra is asked to account for it.
+the same size, before the project's own algebra is asked to account for it. It is paused at rung 1 (2026-12-19):
+rungs 3 and 4 are open research problems, and rung 1 already has a correct step to test the algebra against. That
+test is now the direction (below, and in the reframe note's ledger).
 
 ## Question
 
@@ -264,6 +266,15 @@ The higher breathers are `n`-strings centred on the upper root line; their exact
 states on small rings, and on large rings the whole tower comes out at sine-Gordon's masses,
 `√3·M` at `χ = −π/2` to 0.04% and all four breathers at `χ = −2` within 0.2%.
 
+The ladder is paused there, and rung 1's step is entered in the reframe note's ledger of unforced bits
+(`TessWalk.lean`). A 1 + 1D site is one tessarine, the two movers its halves. Motion is translation by the halves,
+through the zero divisors `1 ± j`. No tessarine multiplication is the mass: the mass is the flip `j ↦ −j`, the only
+automorphism that fixes the charge phase `i`. Every parity-symmetric coin is the mass coin up to a phase. So the
+one-body step is forced up to the mass angle, and the many-body walk adds the exterior algebra and one on-site phase
+`χ`. What the algebra leaves free is the two angles `μ` and `χ` and where the meeting sits. In the sketch's
+conjugated variables the Dirac mass is antilinear: §3c's `charge_forbids_mixing` does not reach it, and on a
+particle at rest it is §3c's clock.
+
 ### Open
 
 * **Open:** leptons (charge −3) and the nonabelian and gravitational anomalies on
@@ -331,6 +342,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `WeylWalk.lean` | baseline rung 1, the walk in 3 + 1D: `Site`, `e`, `sig`, `ax`, `axR`, `weyl`, `weylR`, `box`, `box_step`, `box_ax`, `box_weyl`, `light_cone`, `tr1`, `tr1R`, `ax_plane_wave`, `axR_plane_wave`, `weylT`, `weylRT`, `weyl_plane_wave`, `weylR_plane_wave`, `cayley2`, `eigen2`, `tr1_det`, `tr1R_det`, `weyl_det`, `weyl_trace`, `weyl_dispersion`, `tr1_mul_tr1R`, `weyl_mul_weylR`, `dirac_dispersion`, `gi`, `norm_split`, `norm_proj`, `total3`, `total_ax`, `total_axR`, `total_weyl`, `total_weylR`, `dirac`, `totalD`, `total_dirac`, `dirac_plane_wave` |
 | `FermionWeyl.lean` | baseline rung 1, many fermions in 3 + 1D: `vX`, `vY`, `vX_unitary`, `vY_unitary`, `ax_factor_x`, `ax_factor_y`, `ax_factor_z`, `fock_conj_ZI`, `fock_magic`, `vX_magic`, `vY_magic` |
 | `ThirringWalk.lean` | baseline rung 1, a first interaction: `thirring`, `thirring_apply`, `thirring_scale`, `thirring_comm_fock`, `thirring_matchgate`, `thirring_matchgate_iff`, `pauli_pattern_X`, `thirring_conj_entries`, `thirring_not_clifford`, `Field2`, `mv`, `coin2`, `meet`, `sh0`, `sh1`, `tick2`, `mv_mv`, `sh1_add_sh0`, `step2_eq`, `tick2_free`, `tick2_antisymm`, `tick2_translate`, `sum_shift`, `total2_mv`, `total2_meet`, `total2_coin2`, `total2_tick2` |
+| `TessWalk.lean` | rung 0 in the tessarines, the algebra tested against the baseline: `rp`, `rm`, `ext_halves`, `U`, `rp_U`, `rm_U`, `rp_j`, `rm_j`, `jflip`, `jflipHom`, `plus_jflip`, `minus_jflip`, `jflip_i`, `im`, `coinT`, `coinT_halves`, `pair`, `coinT_massCoin`, `no_mult_mass`, `coinT_charge`, `tstep`, `step_eq`, `sq_eq_one`, `U_eq`, `decomp`, `aut_fix_i`, `coin_forced`, `sketchCoin`, `sketchCoin_dirac`, `sketch_not_linear`, `sketch_charge`, `sketch_rest`, `massCoin_mat`, `mat_diagonal` |
 | `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results, rung 1's so far and its next steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |
