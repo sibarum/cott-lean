@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebraic physics so far</title>
+<meta name="claude:search" content="An interactive map of the AlgebraicPhysics experiment in cott-lean: which pieces of known physics have been read off tessarines and the ring Z[zeta12], with their Lean status. A live particle made of two light rays shows momentum, spin and mass, and demos show the charge wheel, Clifford versus magic turns, Compton backscatter as a mirror, and one-fermion-per-site meetings. A concept map and explorable explanation on a cobalt ground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0f1a);--ink:light-dark(#12141b,#e9ecf5);--mute:light-dark(#4b5060,#a6adc0);--rule:light-dark(#dfe2ea,#252b3d);
+--cob:light-dark(#1b3fd6,#14279a);--cobink:#ffffff;--cobmute:light-dark(#c9d4ff,#aab7f0);
+--psi:#5fe1ff;--chi:#ff7a63;--acc:#ff5a43;--panel:light-dark(#f3f5fb,#141a2b);--chip:light-dark(#1b3fd6,#8ea4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;max-width:22ch}
+h3{font-size:21px;font-weight:700;line-height:1.2}
+p{margin:0}
+code,.m{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--cob);color:var(--cobink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero p.lede{font-size:18px;color:var(--cobmute);margin-top:18px;max-width:60ch}
+.hero p.lede b{color:#fff;font-weight:600}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
+.figs div{display:flex;flex-direction:column}
+.figs b{font-family:'Space Grotesk',sans-serif;font-size:30px;line-height:1.1}
+.figs span{font-size:13px;color:var(--cobmute)}
+.stage{background:rgba(0,0,0,.18);border-radius:14px;padding:14px}
+.views{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}
+.views svg{width:100%;height:300px;display:block;touch-action:none}
+#tri{height:300px}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.read div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px}
+.read span{display:block;font-size:13px;color:var(--cobmute)}
+.read b{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero button{border-color:rgba(255,255,255,.45)}
+.hero button:hover{background:rgba(255,255,255,.12)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero button[aria-pressed=true]{background:#fff;color:var(--cob);border-color:#fff}
+.note{font-size:13px;color:var(--cobmute);margin-top:10px}
+.note .k{font-family:'JetBrains Mono',monospace}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:baseline}
+nav.scroll{display:flex;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:var(--cob)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:end;margin-bottom:28px}
+.head p{max-width:62ch;color:var(--mute)}
+.base{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink);margin-bottom:40px}
+.base div{padding:14px 16px 16px 0;border-bottom:1px solid var(--rule)}
+.base div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.base b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;margin-bottom:4px}
+.base span{font-size:15px;color:var(--mute)}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.lane h3{padding-bottom:10px;border-bottom:3px solid var(--cob);margin-bottom:4px}
+.lane h3 small{display:block;font:400 14px/1.4 Inter,sans-serif;color:var(--mute);margin-top:4px;min-height:2.8em}
+@media (max-width:980px){.lane h3 small{min-height:0}}
+.node{padding:12px 0 12px 18px;border-bottom:1px solid var(--rule);position:relative}
+.node::before{content:"";position:absolute;left:3px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--cob)}
+.node::after{content:"";position:absolute;left:6.5px;top:30px;bottom:-12px;width:1px;background:var(--rule)}
+.node:last-child::after{display:none}
+.node.refuted::before{background:var(--acc)}.node.hyp::before,.node.num::before{background:transparent;border:1.5px solid var(--cob)}
+.node b{font-weight:600}
+.node .mt{display:block;font-size:15px;margin-top:3px}
+.node .mt i{font-style:normal;color:var(--cob);font-weight:600}
+:root[data-theme=dark] .node .mt i{color:#8ea4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .node .mt i{color:#8ea4ff}}
+.node .th{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:13px;line-height:20px;padding:0 7px;border-radius:5px;margin-left:6px;vertical-align:1px;border:1px solid var(--chip);color:var(--chip);white-space:nowrap}
+.chip.proved{background:var(--chip);color:var(--bg)}
+.chip.hyp,.chip.num{border-style:dashed}
+.chip.refuted{border-color:var(--acc);color:var(--acc);text-decoration:line-through}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--mute);margin-top:22px}
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.demo{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.demo p{color:var(--mute);max-width:62ch}
+.demo svg{width:100%;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-size:15px;color:var(--mute)}
+input[type=range]{width:min(100%,280px);accent-color:var(--cob);height:44px}
+.out{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--panel);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+.out b{color:var(--cob)}
+:root[data-theme=dark] .out b{color:#8ea4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .out b{color:#8ea4ff}}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:16px;border-radius:3px;background:var(--cob)}
+.bars i.c{background:var(--acc)}.bars i.g{background:var(--mute)}
+.bars em{font-style:normal;font-family:'JetBrains Mono',monospace;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:left}
+th{font-weight:600}
+td.a{color:var(--acc);font-weight:600}
+.open{background:var(--cob);color:#fff}
+.open h2{max-width:none}
+.open .head p{color:var(--cobmute)}
+.risks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,40px)}
+.risks div{padding:14px 0;border-top:1px solid rgba(255,255,255,.3)}
+.risks b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;margin-bottom:4px}
+.risks span{color:var(--cobmute);font-size:15px}
+.risks em{white-space:nowrap;display:inline-block;font-style:normal;font-size:13px;border:1px solid #fff;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.risks em.r{background:var(--acc);border-color:var(--acc)}
+footer{font-size:14px;color:var(--cobmute);margin-top:28px}
+@media (max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.lanes{grid-template-columns:minmax(0,1fr)}.risks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.base{grid-template-columns:repeat(2,minmax(0,1fr))}.base div:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:560px){.views{grid-template-columns:minmax(0,1fr)}.views svg{height:240px}#tri{height:190px}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.risks{grid-template-columns:minmax(0,1fr)}.base{grid-template-columns:minmax(0,1fr)}.base div+div{border-left:0;padding-left:0}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>Physics read off the algebra</h1>
+<p class="lede">The AlgebraicPhysics experiment in cott-lean starts from <b>tessarines over ℤ[ζ₁₂], kept as unquotiented pairs</b>, and imposes nothing physical. So far relativity, the Dirac equation, the Lorentz force, Compton scattering and the Standard Model's charges come out of it, each checked in Lean. On the right is one particle as the sketch has it: <b>two light rays</b>, whose sum is its energy-momentum, whose difference is its spin, and whose coupling is its mass.</p>
+<div class="figs">
+<div><b>~800</b><span>theorems in 38 files</span></div>
+<div><b>588</b><span>certificate vectors in 4D</span></div>
+<div><b>3</b><span>axioms, Lean's standard</span></div>
+<div><b>19</b><span>stages, as of 2026-12-18</span></div>
+</div>
+</div>
+<div class="stage" aria-label="A particle as two light rays">
+<div class="views">
+<svg id="v3" role="img" aria-label="The two halves, momentum and spin as arrows in space; drag to turn"></svg>
+<svg id="tri" role="img" aria-label="Energy, momentum and mass as a right triangle"></svg>
+</div>
+<div class="read" id="read"></div>
+<div class="btns" id="acts">
+<button data-a="rest">At rest</button>
+<button data-a="moving">Moving</button>
+<button data-a="light">Parallel halves</button>
+<button data-a="rand">Random spinors</button>
+</div>
+<div class="btns" id="ops">
+<button data-o="bz">Boost +z</button>
+<button data-o="bzm">Boost −z</button>
+<button data-o="rz">Quarter turn z</button>
+<button data-o="rx">Quarter turn x</button>
+<button data-o="swap">Swap halves</button>
+</div>
+<p class="note"><span class="sw" style="background:var(--psi)"></span>ψ, left half <span class="sw" style="background:var(--chi);margin-left:10px"></span>χ, right half conjugated <span class="sw" style="background:#fff;margin-left:10px"></span>momentum P = ψψ† + χχ† · dashed: spin S = ψψ† − χχ†. Every number is exact over the Gaussian integers; a boost or turn multiplies the spinors and keeps the scale as the pair's second half. Drag the left view to turn it.</p>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#map">The map</a><a href="#charge">Charge wheel</a><a href="#magic">Clifford and magic</a><a href="#mirror">The mirror</a><a href="#sites">One fermion per site</a><a href="#open">Open and at risk</a>
+</nav>
+
+<section class="band" id="map">
+<div class="wrap">
+<div class="head">
+<h2>Three lanes, one set of commitments</h2>
+<p>Each piece below is a claim the experiment makes, what it matches in known physics, and where it is proved. Read top to bottom: each lane builds on the rows above it.</p>
+</div>
+<div class="base" id="base"></div>
+<div class="lanes" id="lanes"></div>
+<div class="legend">
+<span><span class="chip proved" style="margin:0">proved</span> in Lean</span>
+<span><span class="chip" style="margin:0">derived</span> on paper</span>
+<span><span class="chip hyp" style="margin:0">hypothesis</span></span>
+<span><span class="chip num" style="margin:0">numeric</span> a run</span>
+<span><span class="chip refuted" style="margin:0">refuted</span> tried and dropped</span>
+<span>The <b style="color:var(--chip)">blue</b> phrase in each row is the known physics it matches.</span>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap">
+<div class="head">
+<h2>Four mechanisms you can run</h2>
+<p>Each is computed in the page with exact integers, the same way the Lean proofs state them.</p>
+</div>
+<div class="demos">
+
+<div class="demo" id="charge">
+<h3>Every fermion's type is a twelfth of a turn</h3>
+<p>The type acts as ζ<sup>3(B−L)</sup>: quarks at ζ, leptons at ζ⁹. Raise it to a power and the Standard Model's structure falls out of one integer.</p>
+<svg id="wheel" viewBox="0 0 360 330" role="img" aria-label="The twelve roots of unity with fermions placed on them"></svg>
+<div class="row"><label for="kp">Power k</label><input type="range" id="kp" min="1" max="6" value="4"><b id="kv" class="m"></b></div>
+<div class="row" id="wmode"><button data-w="t" aria-pressed="true">Type ζ^(k·3(B−L))</button><button data-w="q" aria-pressed="false">Charge ζ^(6Q)</button></div>
+<div class="out" id="wout"></div>
+</div>
+
+<div class="demo" id="magic">
+<h3>Scale 2 comes home; scale 5 never does</h3>
+<p>A magnetic tick multiplies p<sub>x</sub> + i·p<sub>y</sub> by (n − i·a)², exactly. Scale 2 is a lattice quarter turn and comes home in 4 ticks. Scale 5 is the V gate: it never closes, and the remainder is carried forever.</p>
+<svg id="orbit" viewBox="0 0 360 300" role="img" aria-label="Momentum directions after each tick"></svg>
+<div class="row" id="tmode"><button data-t="1,1" aria-pressed="false">(1, 1) · scale 2</button><button data-t="2,1" aria-pressed="true">(2, 1) · scale 5</button><button data-t="3,2" aria-pressed="false">(3, 2) · scale 13</button></div>
+<div class="row"><label for="tk">Ticks</label><input type="range" id="tk" min="0" max="80" value="24"><b id="tkv" class="m"></b></div>
+<div class="out" id="tout"></div>
+</div>
+
+<div class="demo" id="mirror">
+<h3>A meeting is a mirror, and it is Compton's formula at 180°</h3>
+<p>With Q = P + K the total, each label goes to Q·adj X·Q / det Q. Energy-momentum is conserved, both masses are kept, and the photon comes back with k·m/(m + 2k).</p>
+<svg id="mir" viewBox="0 0 360 150" role="img" aria-label="Photon and electron before and after the mirror"></svg>
+<div class="row"><label for="kk">Photon energy k</label><input type="range" id="kk" min="1" max="50" value="10"><b id="kkv" class="m"></b></div>
+<div class="bars" id="mbars"></div>
+<div class="out" id="mout"></div>
+</div>
+
+<div class="demo" id="sites">
+<h3>One fermion per site keeps hydrogen and finds π⁻p → nγ</h3>
+<p>Two fermions that meet annihilate exactly when their types sum to zero, and reflect otherwise. Types are three colour slots summing to 3(B−L), then (T<sub>L</sub>, T<sub>R</sub>). Pick the pion's colour.</p>
+<div class="row" id="pcol"><button data-c="0" aria-pressed="true">Red pion</button><button data-c="1" aria-pressed="false">Green pion</button><button data-c="2" aria-pressed="false">Blue pion</button></div>
+<div class="scroll"><table id="grid"></table></div>
+<div class="out" id="sout"></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="band open" id="open">
+<div class="wrap">
+<div class="head">
+<h2>What it does not give yet</h2>
+<p>From particles.md §7 and particle-probes.md. The first four are where the sketch could break against known physics.</p>
+</div>
+<div class="risks" id="risks"></div>
+<footer>Source: cott-lean, AlgebraicPhysics/ (README, docs/particles.md, docs/particle-probes.md, docs/charges.md, docs/tessarines.md), develop at f8f881c. Axiom check: propext, Quot.sound, Classical.choice only.</footer>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- the map ---------- */
+const base=[
+['Unquotiented pairs','A value is kept as a pair; a quotient is taken late, by name, into its own type. A reading is a quotient.'],
+['Tessarines','i² = −1 for totality, j² = +1 for reversibility, commuting since nothing is tuned. Reading one half is a ring map (Reading.lean).'],
+['ℤ[ζ₁₂]','The smallest ring holding i and ζ₃: Gaussian Z4 and Eisenstein Z6, meeting in ±1. An integral domain.'],
+['Rules','Space is a lattice, time is ticks, light moves at c, particles never pass through each other, nothing physical is imposed.']];
+const lanes=[
+{t:'Space and spacetime',s:'The tessarine read as a spinor, stages 1–16',n:[
+['A tessarine is a 2-spinor','proved','k rotates a direction, j boosts it, i only changes its phase: <i>the Lorentz group on the sky</i>.','Spinor.lean · classify_mat'],
+['Two axes leave a residual','proved','A loop of boosts leaves a rotation: <i>Thomas–Wigner rotation</i>.','TwoAxes.lean'],
+['Spinors square to light rays','proved','ψψ† is null and moves as an event; det is T² − X² − Y² − Z²: <i>Minkowski spacetime</i>.','Spacetime.lean'],
+['Orders of ε near a pole','proved','A boost by ω sends every finite direction to ∞: <i>the headlight effect</i>.','Orders.lean'],
+['Weyl halves, j = γ⁵','proved','The two halves are <i>left- and right-handed Weyl spinors</i>; conjJ is parity.','Dirac.lean'],
+['Clifford relation and covariance','proved','γ<sup>μ</sup>γ<sup>ν</sup> + γ<sup>ν</sup>γ<sup>μ</sup> = 2η<sup>μν</sup>; <i>the Dirac equation in every frame</i>, with an integer particle of energy 5, momentum 4, mass 3.','Clifford.lean · Covariance.lean · dirac_frame'],
+['The Dirac current','proved','A 4-vector, never spacelike: <i>a conserved probability current</i> flowing at the particle’s speed.','Current.lean'],
+['Lattice gauge fields','proved','Z4 and Z12 link phases keep the lattice Dirac equation exactly invariant; a uniform field exists: <i>lattice QED</i>.','Gauge.lean · Lattice12.lean'],
+['Doublers and Ginsparg–Wilson','proved','16 species, half each chirality, as <i>Nielsen–Ninomiya</i>; the overlap is exact in integers.','Doublers.lean · GinspargWilson.lean'],
+['The index in a gauge field','proved','2D: index q per flux quantum, Σχq². 4D: q²·Q₁₂Q₃₄: <i>the chiral anomaly</i> from zero modes.','Index2D.lean · Index4D*.lean'],
+['Conservation','proved','4-momentum balanced in every frame; translation keeps lattice momentum: <i>discrete Noether</i>.','Conservation.lean'],
+['ε is the derivative','proved','The ε coefficient of f(x + ε) is f′; orbits carry Jacobians of determinant 1: <i>symplectic flow</i>.','Derivative.lean · tangent_det'],
+['ℤ[ζ₁₂] seen twice','proved','ζ ↦ ζ⁵ is a second view; 2 + √3 trades one for the other; the window cut is discrete: <i>a dodecagonal quasicrystal</i>.','Perp12.lean · Window12.lean']]},
+{t:'Charge',s:'Where 3(B − L) and electric charge come from',n:[
+['Z12 picks one charge','proved','With fermion parity as the 6th power and triality as the 4th, the only vector-like charge is <i>3(B − L)</i>; the only axial one is X = 5(B − L) − 4Y.','Charge12.lean · z12_vector'],
+['Anomaly cancellation gives the span','proved','One generation with ν<sub>R</sub>: the free lattice is spanned by 6Y and T; the 3 in 3(B − L) is <i>the number of colours</i>. Input: the matter content.','Anomaly.lean · eisenstein_three'],
+['Mass makes the charge vector-like','proved','Only phases alike on both halves survive a mass: <i>charges of massive fermions are vector-like</i>.','VectorLike.lean'],
+['The bit is a charge','proved','T = (3(B − L) − 6Y)/3 is −1, 0 or +1 on every field, 0 on left halves: <i>6Q = 3(B − L) − 3T<sub>R</sub></i> gives 2/3, −1/3, 0, −1.','Particles.lean · t_ternary · charge_from_type'],
+['Charge passes through the mass','proved','Left = right + Higgs in 6Y, T and 3(B − L); the Higgs member used is neutral: <i>the Higgs mechanism conserves Q</i>.','mass_keeps_charge'],
+['Axial charge and the Higgs','proved','A bare mass breaks the axial charge; a Higgs of charge ζ⁶ restores it: <i>a Yukawa coupling</i>.','Axial12.lean'],
+['Summing types on a site','refuted','Hydrogen is zero in every charge, so a summing site annihilates it.','hydrogen_annihilates'],
+['One fermion per site','proved','Annihilation is exactly particle with antiparticle; hydrogen is stable; <i>radiative pion capture π⁻p → nγ</i> emerges.','Occupancy.lean · hydrogen_stable · pion_capture'],
+['The type hides in the phase','proved','(uψ)(uψ)† = ψψ† for all twelve ζ<sup>q</sup>: energy-momentum forgets the type, <i>a gauge phase</i>.','phase_invisible12']]},
+{t:'Particles',s:'The particle sketch in 3+1, Particles.lean',n:[
+['A photon is one spinor','proved','A massless label has rank one, ψψ†: <i>light rays as Pythagorean quadruples</i>.','lightRay_null'],
+['Mass is the coupling of two halves','proved','det(ψψ† + χχ†) = |det[ψ χ]|²: <i>the Dirac mass term</i> coupling left and right.','mass_eq_coupling'],
+['Two photons make mass','proved','2·det = T₁T₂ − v₁·v₂: <i>a photon pair’s invariant mass E₁E₂(1 − cos θ)</i>, cosine never taken.','two_photon_mass'],
+['Spin is the difference','proved','S = ψψ† − χχ† is orthogonal to P and as long as the mass: <i>the axial current, Fierz identities</i>.','spin_orthogonal · spin_length'],
+['The Dirac equation is an identity','proved','Every label satisfies P·ψ<sub>R</sub> = c̄·ψ<sub>L</sub>: <i>the momentum-space Dirac equation</i>, not imposed.','dirac_right · dirac_left'],
+['The field step keeps the mass','proved','A Cayley pair (1 + X)², with no inverse needed: <i>the Lorentz force never changes rest mass</i>.','cayley_pair · field_keeps_mass'],
+['Signs of the Lorentz force','proved','Like charges repel, a charge circles the right way, parallel currents attract: <i>q(E + v × B)</i> and its work.','lorentz_force · magnetic_turn · parallel_currents'],
+['g = 2','proved','Spin and momentum turn by one Lorentz map; helicity kept in a magnetic step: <i>Bargmann–Michel–Telegdi at g = 2</i>.','spin_transform · field_keeps_spin_angle'],
+['The field of a source','proved','The traceless part of R·adj P is drift invariant; at rest it is <i>Coulomb’s</i>; moving, B = v × E; on the light cone it is <i>retarded Liénard–Wiechert</i>, rational.','drift_invariant · coulomb · null_root_free'],
+['A meeting is a mirror','proved','Conserves, keeps masses, reversible; a free electron cannot absorb: <i>Compton backscatter</i>.','mirror_det · absorb_raises_mass · compton_backscatter'],
+['The clock turns about the spin','proved','The vector phase is <i>de Broglie’s clock</i>, a turn about S; opposite spins are opposite clocks, as in <i>Hestenes’s reading</i>.','clock_spin · clock_opposite'],
+['Photons interfere','proved','On one site photons add as spinors, and the cross term sees the phase each label forgets: <i>interference</i>.','photons_interfere'],
+['Clifford and magic by scale','proved','Scale 1 is the lattice, scale 2 is Hadamard, scale 5 is <i>the V gate</i>, which never closes.','hadamard_clifford · tick5_never_closes'],
+['Patterns and the optical mode','derived','Light pushes opposite charges oppositely, driving only relative motion: <i>optical phonons</i>. A pattern is never lighter than its labels.','neutral_no_net_push · composite_heavier'],
+['A ticking particle makes two null waves','num','Summed over ticks, ω² − k² = (4π/Δτ)²: <i>the de Broglie dispersion</i>, the tick as the Compton period.','HistoryTest (1+1, floating point)']]}];
+const chipTxt={proved:'proved',derived:'derived',hyp:'hypothesis',num:'numeric',refuted:'refuted'};
+$('base').innerHTML=base.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('lanes').innerHTML=lanes.map(l=>`<div class="lane"><h3>${l.t}<small>${l.s}</small></h3>${l.n.map(([t,s,m,f])=>`<div class="node ${s}"><b>${t}</b><span class="chip ${s}">${chipTxt[s]}</span><span class="mt">${m}</span><span class="th">${f}</span></div>`).join('')}</div>`).join('');
+
+/* ---------- risks ---------- */
+const risks=[
+['Only one scattering angle','r','The mirror gives backscatter; Compton scattering has the Klein–Nishina spread. It would have to come from spin, the clock, or photons as patterns.'],
+['Atoms absorb light','r','Two-body mirrors never remove a photon. Absorption has to be a property of patterns: optical phonons, probe 22.'],
+['The anomaly g − 2','r','The sketch gives g = 2 exactly, a = 0, against a measured 1.16 × 10⁻³. Meetings would have to see the spin and have inelastic outcomes: a free charge cannot emit, so emission needs a meeting (probes 25 and 26).'],
+['Effects with no self field','r','A charge has no field of its own, only fields shared with other charges, as in Wheeler–Feynman direct interaction. So the Lamb shift, g − 2 and spontaneous emission must all come from the other charges.'],
+['Two per orbital','','One fermion per site, so two electrons sharing an orbital has to come from their clocks.'],
+['The position lattice in 3+1','','Which lattice the photon steps generate, which events are null-separated, and isotropy to about 10⁻¹⁷.'],
+['Radiation as photons','','The 1/r acceleration field is not in F; the field has to be carried by photons to keep an energy ledger.'],
+['Full colour and the weak force','','ζ<sup>q</sup> gives triality, not SU(3); why only left halves are doublets, and why T is ±1.'],
+['Mass ratios','','A rule has to produce them; any species given its own rate by hand is unforced bits.'],
+['Inputs still taken','','The matter content and anomaly cancellation are inputs; the continuum limit of the overlap is open.']];
+$('risks').innerHTML=risks.map(([b,r,s])=>`<div><b>${b}${r?'<em class="r">at risk</em>':'<em>open</em>'}</b><span>${s}</span></div>`).join('');
+
+/* ---------- exact Gaussian arithmetic ---------- */
+const B=BigInt;
+const G=(r,i=0)=>({r:B(r),i:B(i)});
+const gm=(a,b)=>({r:a.r*b.r-a.i*b.i,i:a.r*b.i+a.i*b.r});
+const gsub=(a,b)=>({r:a.r-b.r,i:a.i-b.i});
+const gcj=a=>({r:a.r,i:-a.i});
+const gn=a=>a.r*a.r+a.i*a.i;
+const sg=x=>x<0n?'−'+(-x):''+x;
+const gs=a=>{if(a.i===0n)return sg(a.r);const ai=a.i<0n?-a.i:a.i,im=(ai===1n?'':''+ai)+'i';if(a.r===0n)return(a.i<0n?'−':'')+im;return sg(a.r)+(a.i<0n?' − ':' + ')+im};
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+const frac=(n,d)=>{if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;n/=g;d/=g;return d===1n?`${n}`.replace('-','−'):`${n}/${d}`.replace('-','−')};
+const ray=(s)=>{const a=s[0],b=s[1],x=gm(b,gcj(a));return{T:gn(a)+gn(b),X:2n*x.r,Y:2n*x.i,Z:gn(a)-gn(b)}};
+
+/* ---------- hero particle ---------- */
+const presets={
+rest:[[G(1),G(0)],[G(0),G(1)]],
+moving:[[G(2),G(1,1)],[G(-1,1),G(1)]],
+light:[[G(1),G(1)],[G(2),G(2)]]};
+let st={psi:presets.moving[0],chi:presets.moving[1],s:1n},az=0.9,el=0.35;
+const ops={
+bz:[[G(3),G(0)],[G(0),G(1)],3n],
+bzm:[[G(1),G(0)],[G(0),G(3)],3n],
+rz:[[G(1,-1),G(0)],[G(0),G(1,1)],2n],
+rx:[[G(1),G(0,-1)],[G(0,-1),G(1)],2n]};
+const mv=(A,v)=>[{r:gm(A[0][0],v[0]).r+gm(A[0][1],v[1]).r,i:gm(A[0][0],v[0]).i+gm(A[0][1],v[1]).i},{r:gm(A[1][0],v[0]).r+gm(A[1][1],v[1]).r,i:gm(A[1][0],v[0]).i+gm(A[1][1],v[1]).i}];
+const rnd=()=>G(Math.floor(Math.random()*5)-2,Math.floor(Math.random()*5)-2);
+const nz=s=>gn(s[0])+gn(s[1])>0n;
+function heroAct(a){
+if(a==='rand'){let p,c;do{p=[rnd(),rnd()];c=[rnd(),rnd()]}while(!nz(p)||!nz(c));st={psi:p,chi:c,s:1n}}
+else st={psi:presets[a][0],chi:presets[a][1],s:1n};draw3()}
+function heroOp(o){
+if(o==='swap'){st={psi:st.chi,chi:st.psi,s:st.s}}
+else{const [r0,r1,sc]=ops[o];const A=[r0,r1];
+if(st.s>10n**12n)return;
+st={psi:mv(A,st.psi),chi:mv(A,st.chi),s:st.s*sc}}
+draw3()}
+$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)heroAct(b.dataset.a)});
+$('ops').addEventListener('click',e=>{const b=e.target.closest('button');if(b)heroOp(b.dataset.o)});
+
+function proj(v,R){const[x,y,z]=v,c=Math.cos(az),s=Math.sin(az);const x1=c*x+s*y,y1=-s*x+c*y;const ce=Math.cos(el),se=Math.sin(el);return[x1*R,-(z*ce-y1*se)*R]}
+function arrow(p,col,w,dash,lab,cx,cy){const[x,y]=p;const L=Math.hypot(x,y);if(L<1)return'';const ux=x/L,uy=y/L,h=Math.min(10,L*.4);
+const ex=cx+x,ey=cy+y;const hx=ex-ux*h,hy=ey-uy*h;
+return`<line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="5 4"':''} stroke-linecap="round"/><path d="M${ex},${ey} L${hx-uy*h*.5},${hy+ux*h*.5} L${hx+uy*h*.5},${hy-ux*h*.5}Z" fill="${col}"/>`+(lab?`<text x="${ex+ux*12}" y="${ey+uy*12+4}" fill="${col}" font-size="14" text-anchor="middle" font-family="JetBrains Mono,monospace">${lab}</text>`:'')}
+function draw3(){
+const sv=$('v3'),W=sv.clientWidth||400,H=sv.clientHeight||300;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const rp=ray(st.psi),rc=ray(st.chi);
+const P={T:rp.T+rc.T,X:rp.X+rc.X,Y:rp.Y+rc.Y,Z:rp.Z+rc.Z};
+const S={T:rp.T-rc.T,X:rp.X-rc.X,Y:rp.Y-rc.Y,Z:rp.Z-rc.Z};
+const c=gsub(gm(st.psi[0],st.chi[1]),gm(st.psi[1],st.chi[0]));
+const d=Number(2n*st.s);
+const f=o=>[Number(o.X)/d,Number(o.Y)/d,Number(o.Z)/d];
+const vp=f(rp),vc=f(rc),vP=f(P),vS=f(S);
+const mx=Math.max(...[vp,vc,vP,vS].map(v=>Math.hypot(...v)),1e-9);
+const R=Math.min(W,H)*0.38/mx,cx=W/2,cy=H/2;
+let g='';
+for(const[a,l]of[[[1,0,0],'x'],[[0,1,0],'y'],[[0,0,1],'z']]){const[x,y]=proj(a,mx*R*1.05);const[xn,yn]=proj(a.map(t=>-t),mx*R*1.05);g+=`<line x1="${cx+xn}" y1="${cy+yn}" x2="${cx+x}" y2="${cy+y}" stroke="rgba(255,255,255,.22)"/><text x="${cx+x*1.06}" y="${cy+y*1.06+4}" fill="rgba(255,255,255,.55)" font-size="13" text-anchor="middle">${l}</text>`}
+const rim=[];for(let k=0;k<=48;k++){const t=k/48*2*Math.PI;rim.push(proj([Math.cos(t),Math.sin(t),0],mx*R).map((v,i)=>v+(i?cy:cx)).join(','))}
+g+=`<polyline points="${rim.join(' ')}" fill="none" stroke="rgba(255,255,255,.14)"/>`;
+g+=arrow(proj(vS,R),'rgba(255,255,255,.75)',2,true,'S',cx,cy);
+g+=arrow(proj(vp,R),'var(--psi)',3,false,'ψ',cx,cy);
+g+=arrow(proj(vc,R),'var(--chi)',3,false,'χ',cx,cy);
+g+=arrow(proj(vP,R),'#fff',4,false,'P',cx,cy);
+g+=`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#fff"/>`;
+sv.innerHTML=g;
+/* triangle */
+const E=Number(P.T)/d,p=Math.hypot(...vP),m2n=gn(c),m=Math.sqrt(Number(m2n))/Number(st.s);
+const tv=$('tri'),TW=tv.clientWidth||260,TH=tv.clientHeight||300;tv.setAttribute('viewBox',`0 0 ${TW} ${TH}`);
+const sc=Math.min((TW-70)/Math.max(p,1e-9),(TH-70)/Math.max(m,1e-9),(TH-70)/Math.max(E,1e-9)*1.4);
+const ox=30,oy=TH-34,px=ox+p*sc,my=oy-m*sc;
+let t=`<path d="M${ox},${oy} L${px},${oy} L${ox},${my} Z" fill="rgba(255,255,255,.08)" stroke="none"/>`;
+t+=`<line x1="${ox}" y1="${oy}" x2="${px}" y2="${oy}" stroke="#fff" stroke-width="3"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${my}" stroke="var(--chi)" stroke-width="3"/><line x1="${px}" y1="${oy}" x2="${ox}" y2="${my}" stroke="var(--psi)" stroke-width="3"/>`;
+t+=`<text x="${(ox+px)/2}" y="${oy+22}" fill="#fff" font-size="14" text-anchor="middle">|p|</text>`;
+t+=`<text x="${ox-8}" y="${(oy+my)/2+4}" fill="var(--chi)" font-size="14" text-anchor="end">m</text>`;
+t+=`<text x="${(ox+px)/2+8}" y="${(oy+my)/2-6}" fill="var(--psi)" font-size="14">E</text>`;
+t+=`<text x="${TW-6}" y="18" fill="rgba(255,255,255,.7)" font-size="13" text-anchor="end">E² = |p|² + m²</text>`;
+if(m2n===0n)t+=`<text x="${TW/2}" y="${oy-30}" fill="#fff" font-size="14" text-anchor="middle">massless: the halves are parallel</text>`;
+tv.innerHTML=t;
+/* readouts, exact */
+const minkSP=S.T*P.T-S.X*P.X-S.Y*P.Y-S.Z*P.Z;
+const m2s=st.s*st.s;
+$('read').innerHTML=[
+['coupling c = det[ψ χ]',(c.r%st.s===0n&&c.i%st.s===0n)?gs({r:c.r/st.s,i:c.i/st.s}):`(${gs(c)}) / ${st.s}`],
+['mass² = |c|²',frac(m2n,m2s)],
+['energy E',frac(P.T,2n*st.s)],
+['spin·momentum',`${minkSP}`.replace('-','−')]].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('');
+}
+{let drag=null;const sv=$('v3');
+sv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,az,el];sv.setPointerCapture(e.pointerId)});
+sv.addEventListener('pointermove',e=>{if(!drag)return;az=drag[2]+(e.clientX-drag[0])*0.01;el=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*0.01));draw3()});
+sv.addEventListener('pointerup',()=>drag=null);sv.addEventListener('pointercancel',()=>drag=null);}
+const roHero=new ResizeObserver(()=>draw3());roHero.observe($('v3'));
+
+/* ---------- charge wheel ---------- */
+const ferm=[['u','q',1,1],['d','q',1,-1],['ν','l',-3,1],['e','l',-3,-1]];
+const mean={0:'1',1:'ζ',2:'ζ² = 1 + ζ₃',3:'ζ³ = i',4:'ζ⁴ = ω',5:'ζ⁵',6:'ζ⁶ = −1',7:'ζ⁷',8:'ζ⁸ = ω²',9:'ζ⁹ = −i',10:'ζ¹⁰',11:'ζ¹¹'};
+const kTxt={1:'The type itself: quarks at ζ, leptons at ζ⁹ = −i.',2:'Squared: the H1′ unit 1 + ζ₃ for quarks, −1 for leptons.',3:'Cubed: every fermion lands on i, the vector phase the lattice gauges.',4:'Fourth power: quarks on ω, leptons on 1. That is triality, colour’s centre.',5:'Fifth power: ζ⁵ and ζ³. The 5th power is the second view of ℤ[ζ₁₂] (Perp12.lean).',6:'Sixth power: every fermion on −1. That is fermion parity, the spinor sign.'};
+let wm='t';
+function drawWheel(){
+const k=+$('kp').value;$('kv').textContent=wm==='t'?`k = ${k}`:'';
+const cx=180,cy=160,R=118;let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--rule)" stroke-width="2"/>`;
+for(let j=0;j<12;j++){const a=j*Math.PI/6,x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);
+g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--mute)"/>`;
+if(mean[j]){const lx=cx+(R+30)*Math.cos(a),ly=cy-(R+22)*Math.sin(a);g+=`<text x="${lx}" y="${ly+4}" font-size="13" text-anchor="middle" fill="var(--mute)" font-family="JetBrains Mono,monospace">${mean[j]}</text>`}}
+const at={};
+for(const[n,ty,bl,s]of ferm){const q6=bl+3*s;
+for(const anti of[false,true]){const e=wm==='t'?(anti?-1:1)*k*bl:(anti?-1:1)*q6;const j=((e%12)+12)%12;(at[j]=at[j]||[]).push({n:anti?n+'̄':n,ty,anti})}}
+for(const j in at){const a=j*Math.PI/6;const nc=at[j].length>4?2:1;at[j].forEach((f,i)=>{const r=R-22-(i%4)*21,o=(Math.floor(i/4)-(nc-1)/2)*23,x=cx+r*Math.cos(a)+o*Math.sin(a),y=cy-r*Math.sin(a)+o*Math.cos(a);
+const col=f.ty==='q'?'var(--cob)':'var(--acc)';
+g+=`<circle cx="${x}" cy="${y}" r="10" fill="${f.anti?'var(--bg)':col}" stroke="${col}" stroke-width="2"/><text x="${x}" y="${y+4.5}" font-size="13" text-anchor="middle" fill="${f.anti?col:'#fff'}" font-weight="600">${esc(f.n)}</text>`})}
+g+=`<text x="12" y="322" font-size="13" fill="var(--mute)">filled: particles · hollow: antiparticles · blue quarks, red leptons</text>`;
+$('wheel').innerHTML=g;
+$('wout').innerHTML=wm==='t'?esc(kTxt[k]):'Charge phase ζ<sup>6Q</sup> = ζ<sup>3(B−L)</sup> · i<sup>s</sup>, with s the up/down bit: u on ω (Q = 2/3), d on ζ¹⁰ (−1/3), ν on 1 (0), e on −1 (−1). A W flips s and multiplies by ζ⁶ = −1.';
+}
+$('kp').addEventListener('input',drawWheel);
+$('wmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wm=b.dataset.w;for(const x of $('wmode').children)x.setAttribute('aria-pressed',x===b);$('kp').disabled=wm!=='t';drawWheel()});
+
+/* ---------- Clifford and magic ---------- */
+let tn=[2n,1n];
+function drawOrbit(){
+const K=+$('tk').value;$('tkv').textContent=`${K}`;
+const w0={r:tn[0],i:-tn[1]},w=gm(w0,w0),sc=(tn[0]*tn[0]+tn[1]*tn[1]);
+let z={r:1n,i:0n},closed=0,pts=[];const cx=180,cy=150,R=118;
+for(let k=0;k<=K;k++){if(k>0){z=gm(z,w);if(!closed&&z.i===0n&&z.r>0n)closed=k}
+const ang=Math.atan2(Number(z.i),Number(z.r))||0;pts.push([cx+R*Math.cos(ang),cy-R*Math.sin(ang)])}
+let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--rule)" stroke-width="2"/>`;
+g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--cob)" stroke-opacity=".25"/>`;
+pts.forEach((p,i)=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?6:3.5}" fill="${i===pts.length-1?'var(--acc)':'var(--cob)'}"/>`});
+g+=`<text x="${cx+R+6}" y="${cy+4}" font-size="13" fill="var(--mute)">start</text>`;
+$('orbit').innerHTML=g;
+const ds=`${z.r}`.replace('-','').length;
+$('tout').innerHTML=`multiplier per tick: <b>${esc(gs(w))}</b>, scale ${sc} per tick<br>after ${K} ticks: ${ds>40?`a Gaussian integer of ${ds} digits`:esc(gs(z))}<br>`+(closed?`<b>closes after ${closed} ticks</b>: a lattice symmetry, Clifford`:(sc%2n===0n&&(sc&(sc-1n))===0n)?'not closed yet':`<b>never closes</b>: ${esc(gs(w0))} is a Gaussian prime that is not an associate of its conjugate, so no power is real (tick5_never_closes for scale 5)`);
+}
+$('tk').addEventListener('input',drawOrbit);
+$('tmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tn=b.dataset.t.split(',').map(B);for(const x of $('tmode').children)x.setAttribute('aria-pressed',x===b);drawOrbit()});
+
+/* ---------- the mirror ---------- */
+function drawMirror(){
+const K=B($('kk').value),M=10n; /* k = K/10 in units of the electron mass */
+const q1=M+2n*K,q2=M; /* Q = diag(m + 2k, m) in E ± p_z */
+/* photon K = diag(2k, 0) -> diag(0, 2k·m/(m+2k)); electron diag(m,m) -> diag(m+2k, m²/(m+2k)) */
+const kpN=K*M,kpD=q1; /* k' = k m/(m+2k), scaled by 10 */
+const eE_N=q1*q1+M*M,eE_D=2n*q1; /* E_e = ((m+2k) + m²/(m+2k))/2 */
+const k=Number(K)/10,kp=Number(kpN)/Number(kpD)/10,Ee=Number(eE_N)/Number(eE_D)/10;
+$('kkv').textContent=`${k.toFixed(1)} m ≈ ${Math.round(k*511)} keV`;
+const mx=1+k;
+$('mbars').innerHTML=[['photon in',k,''],['photon back',kp,'c'],['electron after',Ee,'g'],['electron mass',1,'g']].map(([l,v,c])=>`<div><span>${l}</span><i class="${c}" style="width:${(v/mx*100).toFixed(1)}%"></i><em>${v.toFixed(3)}</em></div>`).join('');
+$('mout').innerHTML=`k′ = k·m/(m + 2k) = <b>${frac(kpN,kpD*10n)}</b> m, Compton at 180°: k/(1 + 2k/m) = <b>${frac(K*M,(M+2n*K)*10n)}</b> m<br>electron after: E ± p = ${frac(q1,10n)}, ${frac(M*M,q1*10n)}; mass² = their product = <b>1</b> m² (kept)<br>energy: m + k = ${frac(M+K,10n)} = k′ + E<sub>e</sub> = ${frac(kpN*eE_D+eE_N*kpD,kpD*eE_D*10n)}`;
+const W=360,y=75,r=Math.min(1,k/3);
+let g=`<text x="10" y="18" font-size="13" fill="var(--mute)">before</text><text x="190" y="18" font-size="13" fill="var(--mute)">after, in the lab</text><line x1="180" y1="10" x2="180" y2="140" stroke="var(--rule)"/>`;
+g+=`<path d="M20,${y} q8,-10 16,0 t16,0 t16,0 t16,0 t16,0 t16,0" fill="none" stroke="var(--acc)" stroke-width="${2+3*r}"/><path d="M116,${y} l-10,-6 v12z" fill="var(--acc)"/><circle cx="140" cy="${y}" r="11" fill="var(--cob)"/><text x="140" y="${y+28}" font-size="13" text-anchor="middle" fill="var(--mute)">e at rest</text>`;
+const pl=Math.max(30,60*kp/k);
+g+=`<path d="M${280-pl},${y} h${pl}" stroke="var(--acc)" stroke-width="${2+3*Math.min(1,kp/3)}" stroke-dasharray="6 5"/><path d="M${270-pl},${y} l10,-6 v12z" fill="var(--acc)"/><circle cx="${300}" cy="${y}" r="11" fill="var(--cob)"/><path d="M312,${y} h${20+20*Math.min(1,(Ee-1)/2)}" stroke="var(--cob)" stroke-width="3"/><text x="${280-pl/2}" y="${y-14}" font-size="13" text-anchor="middle" fill="var(--mute)">k′ back</text>`;
+$('mir').innerHTML=g;
+}
+$('kk').addEventListener('input',drawMirror);
+
+/* ---------- one fermion per site ---------- */
+const cn=['red','green','blue'];
+const unit=c=>[0,1,2].map(i=>i===c?1:0);
+const fq=(n,c,TR,anti)=>{const t=[...unit(c),0,TR];return{n:anti?`${n}̄ (anti-${cn[c]})`:`${n} (${cn[c]})`,t:anti?t.map(x=>-x):t}};
+const electron={n:'e⁻',t:[-1,-1,-1,0,1]};
+let pc=0;
+function drawSites(){
+const proton=[fq('u',0,-1),fq('u',1,-1),fq('d',2,1)];
+const pion=[fq('d',pc,1),fq('u',pc,-1,true)];
+const rows=[...pion.map(f=>({...f,who:'π⁻'})),{...electron,who:'H atom'}];
+const meet=(a,b)=>a.t.every((x,i)=>x+b.t[i]===0);
+let ann=[];
+const h=`<thead><tr><th>meets →</th>${proton.map(p=>`<th>${esc(p.n)}</th>`).join('')}</tr></thead>`;
+const b=rows.map(r=>`<tr><th>${esc(r.who)}: ${esc(r.n)}</th>${proton.map((p,j)=>{const z=meet(r,p);if(z)ann.push([r,j]);return z?`<td class="a">annihilate</td>`:`<td>reflect</td>`}).join('')}</tr>`).join('');
+$('grid').innerHTML=h+'<tbody>'+b+'</tbody>';
+let s='Electron row: it meets the proton quark by quark and reflects off each, so <b>hydrogen is stable</b> (hydrogen_stable).<br>';
+if(ann.length){const j=ann[0][1];const left=[pion[0],...proton.filter((_,i)=>i!==j)];
+s+=`Pion row: only ū meets the ${cn[pc]} u. Left on their own sites: ${left.map(f=>esc(f.n)).join(', ')}: one quark of each colour, u d d, <b>a neutron</b>. That is π⁻p → nγ (pion_capture, leftover).`}
+else s+=`Pion row: the proton has no ${cn[pc]} u, so <b>no channel</b> (pion_other_color). Capture depends on how the quarks move.`;
+$('sout').innerHTML=s;
+}
+$('pcol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pc=+b.dataset.c;for(const x of $('pcol').children)x.setAttribute('aria-pressed',x===b);drawSites()});
+
+const press=(box,attr,val)=>{for(const x of $(box).children)x.setAttribute('aria-pressed',x.dataset[attr]===val)};
+function start(d){
+try{if(d&&d.h){const g=d.h.map(([r,i])=>G(r,i));st={psi:[g[0],g[1]],chi:[g[2],g[3]],s:B(d.s)};az=+d.az;el=+d.el;
+$('kp').value=d.k;wm=d.wm;tn=d.tn.map(B);$('tk').value=d.tk;$('kk').value=d.kk;pc=+d.pc;
+press('wmode','w',wm);press('tmode','t',tn.join(','));press('pcol','c',''+pc);$('kp').disabled=wm!=='t'}}catch(e){}
+drawWheel();drawOrbit();drawMirror();drawSites();draw3();
+window.claude?.hot?.snapshot?.(()=>({h:[...st.psi,...st.chi].map(g=>[''+g.r,''+g.i]),s:''+st.s,az,el,k:$('kp').value,wm,tn:tn.map(String),tk:$('tk').value,kk:$('kk').value,pc}));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
