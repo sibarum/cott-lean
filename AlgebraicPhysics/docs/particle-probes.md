@@ -5,6 +5,11 @@ check it, and what kind of work it is: **proof** (Lean, exact), **model** (a dec
 proved), or **numeric** (a run). Take an entry, mark it *in progress* with your session or name, and update it when
 done. Started 2026-12-18.
 
+**Reframed 2026-12-18.** The sketch is now read as [units and readings](units-and-readings.md): the step is built
+from units, and the rules for motion and meetings are targets, not rules. Its questions 0–4 come before the model
+entries below that refine those rules (21–27). The targets those entries collected stay; their meeting and emission
+rules are set aside.
+
 The structure so far, in one line: a particle's label is the sum of two null spinor halves (energy-momentum), their
 coupling is the mass, the field turns both halves by an exact Cayley pair, a source's field is the traceless part of
 `R · adj P`, and the type is a point of the anomaly lattice, `(3(B − L), T)`. Proofs are in `Particles.lean`.

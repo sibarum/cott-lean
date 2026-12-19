@@ -31,3 +31,4 @@ import AlgebraicPhysics.Conservation
 import AlgebraicPhysics.Particles
 import AlgebraicPhysics.Occupancy
 import AlgebraicPhysics.Reading
+import AlgebraicPhysics.DiracWalk

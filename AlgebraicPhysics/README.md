@@ -11,6 +11,11 @@ stage by stage up to lattice gauge fields, doublers and the Ginsparg–Wilson re
 [hypothesis document](docs/hypothesis.md) is the full statement, and this README is the status and the
 file list. [The physics map](docs/physics-map.html), one page to open in a browser, shows every piece that
 matches known physics so far, with its status and theorems, and runs four of the mechanisms in exact integers.
+[The step is units; particles are readings](docs/units-and-readings.md) reframes the particle sketch on the
+Clifford machine's pattern: dynamics from the ring's units only, particles as the quotients those units carry along.
+[The baseline](docs/baseline.md) is the current direction: known physics on qubits, as a ladder of quantum cellular
+automata from the free Dirac walk to gauge fields, each rung proved, run exactly and compared with its reference at
+the same size, before the project's own algebra is asked to account for it.
 
 ## Question
 
@@ -28,7 +33,7 @@ with the Lean statuses and decisions recorded here.
 
 ## Status
 
-Last change 2026-12-17.
+Last change 2026-12-18.
 
 ### Space and spacetime: the tessarine as a spinor
 
@@ -225,6 +230,14 @@ through `ζ`, a dodecagonal quasicrystal cut from it by a window in the second v
 * **Open:** that the view is also relatively dense (no arbitrarily large holes) and its 12-fold symmetry; the
   automaton's rule; showing the projection hides signalling, which vexelray-sim-quantum's `Audit` would test.
 
+### The baseline: known physics on qubits
+
+[docs/baseline.md](docs/baseline.md). Rung 0, the free Dirac walk in 1 + 1D, is done (`DiracWalk.lean`): a
+translation and one scaled unitary per site give the light cone, exact probability with the scale deferred, and the
+dispersion `cos ω = cos μ · cos k`; the one-particle mass coin is Clifford only at `μ ∈ {0, π/4, π/2}`, and
+`tools/DiracWalkBench.java` measures that `π/4` is already far from the continuum Dirac equation, so every Dirac-like
+mass is magic. Rung 1, many fermions and 3 + 1D, is next.
+
 ### Open
 
 * **Open:** leptons (charge −3) and the nonabelian and gravitational anomalies on
@@ -287,8 +300,11 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Particles.lean` | the particle sketch's algebra. 1+1 tessarines: `tnorm`, `mul_conjJ`, `real_norm`, `coupling_parts`, `cayley_balanced_iff`, `turn_keeps_norm`, `cayley_boost`. 3+1 labels: `momentum` (`ψψ† + χχ†`), `mass_eq_coupling`, `massless_iff`, `two_photons_mass`, `rayDot`, `two_photon_mass`, `null_dot_bound`, `lightRay_time_nonneg`, `two_photon_mass_range`, `back_to_back`, `momentum_transform`, `phase_invisible`, `cross`, `photons_interfere`, `interference_sees_phase`. Over any commutative star ring: `nullR`, `momentumR`, `couplingR`, `nullR_det`, `mass_eq_couplingR`, `massless_iffR`, `nullR_mulVec`, `momentumR_transform`, `phase_invisibleR`, `null_eq_nullR`. Over `ℤ[ζ₁₂]`: `zeta_unit`, `phase_invisible12`, `zeta_not_gaussian`, `mass_eq_coupling12`, `momentum_transform12`, `massless_iff12`, `null_gauss`. The field step: `traceless_sq`, `cayley_pair`, `det_one_add`, `field_keeps_mass`. The field of a source: `tl2`, `drift_invariant`, `det_tl2`, `tl2_conj`, `source_covariant`, `coulomb`, `cone_quadratic`, `cone_discriminant`, `null_root_free`. Signs: `fieldOf`, `lorentz_force`, `moving_source`, `electric_push`, `magnetic_turn`, `parallel_currents`. The meeting: `det_add_two`, `adjugate_add_two`, `mirror`, `mirror_sum`, `mirror_det`, `mirror_null`, `mirror_rest`, `mirror_twice`, `absorb_raises_mass`, `compton_backscatter`. Patterns: `collinear_no_magnetic`, `neutral_no_net_push`, `composite_heavier`, `bare_mass_nonneg`, `field_within_mass`, `field_from_coupling`, `null_source_no_field`, `null_scale`, `mirror_raises_height`, `cross_det`, `cross_opposite`, `no_free_emission`, `kick_transverse`, `kicks_telescope`, `field_square`, `null_mink`, `one_ratio`. Charge: `charge_from_type` (`6Q = 3(B − L) + 3s` on both halves), `tOf`, `t_ternary`, `t_is_bit`, `yukawaCheck`, `mass_keeps_charge`. The internal clock: `halves`, `mix`, `mix_keeps_label`, `label_fixes_halves`, `mix_coupling`, `lorentz_commutes`, `tick_unitary`, `tick_det`, `axial_phase`, `one_half_moves`. Chirality: `conjSpinor`, `right_half`, `right_law`, `null_conjSpinor`, `dirac_right`, `dirac_left`, `vector_phase`, `charge_forbids_mixing`. Spin: `spin`, `mink`, `mink_self`, `spin_orthogonal`, `spin_length`, `spin_transform`, `mink_transform`, `tick_unitary'`, `det_real`, `mink_time`, `spatialDot`, `field_keeps_spin_angle`. The clock: `clockW`, `clock_spin`, `clock_turn`, `clock_eigen`, `clock_opposite`. Magic: `pauliX`, `pauliY`, `pauliZ`, `hadamard`, `hadamard_clifford`, `tick5_conj_X`, `tick5_not_clifford`, `eigen_pow`, `toZMod5`, `tick5_never_closes`, `norm_le_one`, `unit_scale_entries` |
 | `Reading.lean` | the hidden quotient: `instCommRing`, `split`, `split_injective`, `split_mul`, `readPlus`, `readMinus`, `readPlus_eq_zero_iff`, `hidden_half`, `one_sub_j_hidden`, `zero_divisors`, `field_hides_nothing`, `reading_kills_commutators`, `anticommuting_unreadable` |
 | `Occupancy.lean` | probe 6, occupancy against hydrogen: `Fermion`, `Val`, `base`, `val`, `conj`, `q6`, `charges`, `Outcome`, `meet` (rule A, refuted), `tPair`, `positronium_tPair`, `electron_up_annihilate`, `electron_up_charge`, `electron_neutrino_annihilate`, `zero_iff_conj`, `positronium`, `electron_down`, `capture_type`, `exclusion`, `proton`, `proton_builds`, `hydrogen_neutral`, `hydrogen_annihilates`; one fermion per site: `meetOne`, `annihilate_iff_conj`, `never_combine`, `positronium_one`, `protonQuarks`, `hydrogen_stable`, `channels`, `pionMinus`, `pion_capture`, `leftover`, `pion_other_color` |
+| `DiracWalk.lean` | baseline rung 0, the 1 + 1D Dirac walk: `coin`, `step`, `step_local`, `light_cone`, `massless`, `transfer`, `plane_wave`, `transfer_char`, `dispersion`, `staggered`, `massCoin`, `massCoin_unitary`, `normSq`, `coin_norm`, `total`, `total_step`, `massCoin_conj_X`, `massCoin_conj_Z`, `massCoin_clifford` |
+| `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results and rung 1's steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |
+| `docs/units-and-readings.md` | the reframe of 2026-12-18: the step built from translations, ring units and scaled unitaries only; the sketch's readings and what descends to them; its rules for motion and meetings set aside as targets; questions 0–4 and the ledger of unforced bits |
 | `docs/particle-probes.md` | the working list of what to probe next in the particle sketch, each entry marked proof, model or numeric |
 | `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current, the lattice gauge coupling with `Z4` and `Z12` phases, the axial charge, the doublers and Ginsparg–Wilson, with each stage's theorems |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |

@@ -4,6 +4,13 @@ Part of the [`AlgebraicPhysics`](../README.md) experiment. A back-of-the-envelop
 implementation guide. *Status: redrafted 2026-12-18 in 3+1. Claims are marked **established** (known physics),
 **derived** (follows on paper), **proved** (in `Particles.lean` or the file named), or **hypothesis**.*
 
+**Reframed 2026-12-18: [the step is units; particles are readings](units-and-readings.md).** The sketch is now read
+on the Clifford machine's pattern: the dynamics is one step built only from translations, ring units and scaled
+unitaries over the ring, and particles, labels and charges are quotients of its state. What here is a reading (§2,
+§3c, §3d, §4, and the Cayley pair of §3a as a unit action) stays. The rules for motion and meetings (§0 rules 2–4, the
+mirror of §3a, the source law of §3b, §3e–§3g, the meeting half of §3h, `Occupancy.lean`) are kept as written but are
+no longer rules of the model: each is a target the step must reproduce, refute, or pay for as unforced bits.
+
 "Rational" here means an unquotiented pair over the ring at hand, never an element of ℚ. A quotient is taken late, by
 name, and lands in its own type.
 
