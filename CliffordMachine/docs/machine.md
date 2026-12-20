@@ -531,6 +531,10 @@ transform above, and the costs and depths above.
 * **2026-12-20.** A deterministic meeting for GHZ: two of three clicks read locally, one per gauge sign, the fact set
   by comparing and the third click following; Mermin certain for every emission and any two clicks even given the fact
   (`Rotors.lean`, now 112 theorems), and the quantum joint distribution at the eight settings run (`tools/GhzMeetBench.java`).
+* **2026-12-20.** GHZ with settings out of the plane: the photons are the state's symmetries, the meeting reads the
+  whole distribution from the records, two clicks are Malus's law against their own records and the product is set
+  by the rotor rule against the steered direction; the plane meeting is the case z = 0 (`Rotors.lean`, now 127
+  theorems; `tools/GhzSphereBench.java`, eight settings).
 
 ## Sources
 

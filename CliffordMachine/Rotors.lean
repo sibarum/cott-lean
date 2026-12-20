@@ -63,7 +63,10 @@ leaves it (`relJoint_rotate`).
 The same cancellation with three detectors gives GHZ: only the three records together carry a relation, the angles
 add, Mermin's products come out certain, and no local values give them (section *Three records: GHZ*). A meeting that draws nothing gives GHZ as well: two clicks
 read alone, the fact set by comparing, Mermin certain for every emission, and any two clicks even given the fact
-(section *A deterministic meeting for three records*). On
+(section *A deterministic meeting for three records*). With settings anywhere on the sphere the pairs
+correlate along the axis, the photons are a symmetry of the relation, and the same meeting, two clicks by Malus's law
+against their own records and the product set by the rotor rule against the steered direction, gives the quantum
+distribution (section *GHZ with settings out of the plane*). On
 quaternions the settings may point anywhere in space, and the rule is spin-1/2's `cos²(θ/2)`, still bounded by
 `2√2` (section *In space*).
 -/
@@ -909,6 +912,191 @@ theorem ghzMeet_even_bc (g : ℝ → ℝ) (φa φb φc k l : ℝ) :
 end Flips
 
 end GHZMeet
+
+/-! ## GHZ with settings out of the plane
+
+A setting is a Bloch direction `(w, z)`: `w` its part in the plane, `z` its part along the axis. Quantum mechanics
+for `(|000⟩ + |111⟩)/√2` gives `P(x₁, x₂, x₃) = (1 + Σ xⱼ xₖ zⱼ zₖ + x₁ x₂ x₃ Re(w₁ w₂ w₃))/8` (`ghz_sphere_quantum`):
+out of the plane the pairs are correlated, along the axis.
+
+* **The photons are a symmetry of the relation**: rotations about the axis whose product is `1`
+  (`ghz_phase_symm`), and the half turn of all three (`ghz_flip_symm`). A record is the setting seen through its
+  photon (`sphRec`, `sphAxis`), and the meeting reads from the records exactly what the settings would give: the
+  plane parts multiply with the photons dropping out (`sph_compare`), the axis parts compare as the settings do
+  (`sph_axis_compare`), so the whole distribution is read from the records (`sph_records`).
+* **Two clicks can be local**: Malus's law against each record's own axis part, with the half turn shared, gives the
+  pair distribution of quantum mechanics (`sph_pair_local`, `sph_pair_quantum`).
+* **The meeting sets the product** with the rule `sphFact`, and the local pair times the rule is the quantum joint
+  (`sph_meeting`). The rule is the rotor rule against `x₁ x₂` times the direction the two local clicks steer the
+  third photon to, a unit vector (`sph_steer_unit`, `sph_fact_eq`), so it is a probability (`sph_fact_bound`).
+* **In the plane it is the plane meeting** (`sph_plane`), and **on the axis the three agree** (`sph_axis_agree`).
+-/
+section GHZSphere
+
+open Complex ComplexConjugate
+open scoped Real
+
+/-- The projector onto the result `x` along the Bloch direction `(w, z)`, `(1 + x n · σ)/2`. -/
+noncomputable def projB (x : ℝ) (w : ℂ) (z : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![(((1 + x * z) / 2 : ℝ) : ℂ), ((x / 2 : ℝ) : ℂ) * conj w; ((x / 2 : ℝ) : ℂ) * w, (((1 - x * z) / 2 : ℝ) : ℂ)]
+
+/-- The quantum joint distribution of GHZ with settings anywhere. -/
+noncomputable def sphJoint (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ x₃ : ℝ) : ℝ :=
+  (1 + x₁ * x₂ * (z₁ * z₂) + x₁ * x₃ * (z₁ * z₃) + x₂ * x₃ * (z₂ * z₃) + x₁ * x₂ * x₃ * (w₁ * w₂ * w₃).re) / 8
+
+theorem ghz_sphere_quantum (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ x₃ : ℝ) :
+    (1 / 2 : ℂ) * dotProduct ghzVec
+      (Matrix.mulVec (Matrix.kronecker (Matrix.kronecker (projB x₁ w₁ z₁) (projB x₂ w₂ z₂)) (projB x₃ w₃ z₃))
+        ghzVec) = sphJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ x₃ := by
+  simp only [dotProduct, Matrix.mulVec, Matrix.kronecker, Matrix.kroneckerMap, Fintype.sum_prod_type,
+    Fin.sum_univ_two, ghzVec, projB, sphJoint]
+  apply Complex.ext <;> simp [mul_re, mul_im] <;> ring
+
+variable {G : Type*} [CommGroup G] (e : G →* ℂ)
+
+/-- **The photons are a symmetry of the relation**: rotations about the axis whose product is `1`. -/
+theorem ghz_phase_symm (p q : G) :
+    Matrix.mulVec (Matrix.kronecker (Matrix.kronecker (!![1, 0; 0, e p] : Matrix (Fin 2) (Fin 2) ℂ)
+      !![1, 0; 0, e q]) !![1, 0; 0, e (p * q)⁻¹]) ghzVec = ghzVec := by
+  have hp : e p ≠ 0 := by intro h0; have := map_mul_eq_one e (mul_inv_cancel p); simp [h0] at this
+  have hq : e q ≠ 0 := by intro h0; have := map_mul_eq_one e (mul_inv_cancel q); simp [h0] at this
+  funext ⟨⟨i, j⟩, k⟩
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [Matrix.mulVec, dotProduct, Matrix.kronecker, Matrix.kroneckerMap, Fintype.sum_prod_type,
+      Fin.sum_univ_two, ghzVec, hp, hq, mul_assoc]
+
+/-- **And so is the half turn of all three**. -/
+theorem ghz_flip_symm :
+    Matrix.mulVec (Matrix.kronecker (Matrix.kronecker (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ)
+      !![0, 1; 1, 0]) !![0, 1; 1, 0]) ghzVec = ghzVec := by
+  funext ⟨⟨i, j⟩, k⟩
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [Matrix.mulVec, dotProduct, Matrix.kronecker, Matrix.kroneckerMap, Fintype.sum_prod_type,
+      Fin.sum_univ_two, ghzVec]
+
+/-- A record: the setting's part in the plane seen through the photon `t`, conjugated by the half turn. -/
+noncomputable def sphRec (lam : Bool) (t w : ℂ) : ℂ := t * (if lam then w else conj w)
+
+/-- A record's part along the axis. -/
+def sphAxis (lam : Bool) (z : ℝ) : ℝ := if lam then z else -z
+
+/-- **The middle drops out of the plane parts.** -/
+theorem sph_compare (lam : Bool) (p q : G) (w₁ w₂ w₃ : ℂ) :
+    (sphRec lam (e p) w₁ * sphRec lam (e q) w₂ * sphRec lam (e (p * q)⁻¹) w₃).re = (w₁ * w₂ * w₃).re := by
+  have h : e p * e q * e (p * q)⁻¹ = 1 := by rw [← map_mul, ← map_mul, mul_inv_cancel, map_one]
+  cases lam
+  · simp only [sphRec, Bool.false_eq_true, if_false]
+    rw [show e p * conj w₁ * (e q * conj w₂) * (e (p * q)⁻¹ * conj w₃) =
+        (e p * e q * e (p * q)⁻¹) * conj (w₁ * w₂ * w₃) by simp only [map_mul]; ring, h, one_mul, conj_re]
+  · simp only [sphRec, if_true]
+    rw [show e p * w₁ * (e q * w₂) * (e (p * q)⁻¹ * w₃) = (e p * e q * e (p * q)⁻¹) * (w₁ * w₂ * w₃) by ring,
+      h, one_mul]
+
+/-- **The axis parts compare as the settings do.** -/
+theorem sph_axis_compare (lam : Bool) (z₁ z₂ : ℝ) : sphAxis lam z₁ * sphAxis lam z₂ = z₁ * z₂ := by
+  cases lam <;> simp [sphAxis]
+
+/-- **The meeting reads the settings' distribution from the records**, whatever the photons. -/
+theorem sph_records (lam : Bool) (p q : G) (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ x₃ : ℝ) :
+    sphJoint (sphRec lam (e p) w₁) (sphRec lam (e q) w₂) (sphRec lam (e (p * q)⁻¹) w₃)
+      (sphAxis lam z₁) (sphAxis lam z₂) (sphAxis lam z₃) x₁ x₂ x₃ = sphJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ x₃ := by
+  simp only [sphJoint, sph_compare, sph_axis_compare]
+
+/-- **Two clicks can be local**: Malus's law against each record's own axis part, the half turn shared, gives the
+pair distribution of quantum mechanics. -/
+theorem sph_pair_local (x₁ x₂ z₁ z₂ : ℝ) :
+    (1 / 2) * ((1 + x₁ * sphAxis true z₁) / 2 * ((1 + x₂ * sphAxis true z₂) / 2)) +
+      (1 / 2) * ((1 + x₁ * sphAxis false z₁) / 2 * ((1 + x₂ * sphAxis false z₂) / 2)) =
+      (1 + x₁ * x₂ * (z₁ * z₂)) / 4 := by
+  simp only [sphAxis, if_true, Bool.false_eq_true, if_false]; ring
+
+theorem sph_pair_quantum (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ : ℝ) :
+    sphJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ 1 + sphJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ (-1) = (1 + x₁ * x₂ * (z₁ * z₂)) / 4 := by
+  unfold sphJoint; ring
+
+theorem sph_single_quantum (z₁ z₂ x₁ : ℝ) :
+    (1 + x₁ * 1 * (z₁ * z₂)) / 4 + (1 + x₁ * (-1) * (z₁ * z₂)) / 4 = (1 : ℝ) / 2 := by ring
+
+/-- The meeting's rule: the probability that the product is `+1`, given the two local clicks. -/
+noncomputable def sphFact (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ : ℝ) : ℝ :=
+  (1 + (x₂ * (z₁ * z₃) + x₁ * (z₂ * z₃) + (w₁ * w₂ * w₃).re) / (1 + x₁ * x₂ * (z₁ * z₂))) / 2
+
+/-- **The meeting gives quantum mechanics**: the local pair's distribution times the meeting's rule for the
+product is the quantum joint distribution. -/
+theorem sph_meeting {x₁ x₂ : ℝ} (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ : ℝ) (hx₁ : x₁ = 1 ∨ x₁ = -1) (hx₂ : x₂ = 1 ∨ x₂ = -1)
+    (hd : 1 + x₁ * x₂ * (z₁ * z₂) ≠ 0) (x₃ : ℝ) (hx₃ : x₃ = 1 ∨ x₃ = -1) :
+    (1 + x₁ * x₂ * (z₁ * z₂)) / 4 *
+        (if x₁ * x₂ * x₃ = 1 then sphFact w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ else 1 - sphFact w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂) =
+      sphJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ x₃ := by
+  unfold sphFact sphJoint
+  rcases hx₁ with rfl | rfl <;> rcases hx₂ with rfl | rfl <;> rcases hx₃ with rfl | rfl <;> norm_num at hd ⊢ <;>
+    field_simp <;> ring
+
+/-- **The steered direction is a unit vector**: the meeting's rule is the rotor rule against
+`(conj(w₁ w₂), x₂ z₁ + x₁ z₂)/(1 + x₁ x₂ z₁ z₂)` (`sph_fact_eq`), which is `x₁ x₂` times the direction the two local
+clicks steer the third photon to, and it has unit length. -/
+theorem sph_steer_unit {w₁ w₂ : ℂ} {z₁ z₂ x₁ x₂ : ℝ} (h₁ : normSq w₁ + z₁ ^ 2 = 1) (h₂ : normSq w₂ + z₂ ^ 2 = 1)
+    (hx₁ : x₁ = 1 ∨ x₁ = -1) (hx₂ : x₂ = 1 ∨ x₂ = -1) :
+    (x₂ * z₁ + x₁ * z₂) ^ 2 + normSq (w₁ * w₂) = (1 + x₁ * x₂ * (z₁ * z₂)) ^ 2 := by
+  rw [map_mul, show normSq w₁ = 1 - z₁ ^ 2 by linarith, show normSq w₂ = 1 - z₂ ^ 2 by linarith]
+  rcases hx₁ with rfl | rfl <;> rcases hx₂ with rfl | rfl <;> ring
+
+theorem sph_fact_eq (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ : ℝ) :
+    sphFact w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ =
+      (1 + (z₃ * (x₂ * z₁ + x₁ * z₂) + (w₃ * (w₁ * w₂)).re) / (1 + x₁ * x₂ * (z₁ * z₂))) / 2 := by
+  unfold sphFact; congr 3; rw [show w₃ * (w₁ * w₂) = w₁ * w₂ * w₃ by ring]; ring
+
+/-- **The rule is a probability.** -/
+theorem sph_fact_bound {w₁ w₂ w₃ : ℂ} {z₁ z₂ z₃ x₁ x₂ : ℝ} (h₁ : normSq w₁ + z₁ ^ 2 = 1)
+    (h₂ : normSq w₂ + z₂ ^ 2 = 1) (h₃ : normSq w₃ + z₃ ^ 2 = 1) (hx₁ : x₁ = 1 ∨ x₁ = -1)
+    (hx₂ : x₂ = 1 ∨ x₂ = -1) :
+    0 ≤ sphFact w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ ∧ sphFact w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ ≤ 1 := by
+  rw [sph_fact_eq]
+  set d := 1 + x₁ * x₂ * (z₁ * z₂) with hd
+  set P := x₂ * z₁ + x₁ * z₂
+  set Q := (w₁ * w₂).re
+  set S := (w₁ * w₂).im
+  have hunit : P ^ 2 + (Q ^ 2 + S ^ 2) = d ^ 2 := by
+    have := sph_steer_unit h₁ h₂ hx₁ hx₂
+    rw [normSq_apply] at this; nlinarith [this]
+  have hN : (w₃ * (w₁ * w₂)).re = w₃.re * Q - w₃.im * S := by simp [Q, S, mul_re]
+  have h3 : w₃.re ^ 2 + w₃.im ^ 2 + z₃ ^ 2 = 1 := by rw [normSq_apply] at h₃; nlinarith [h₃]
+  have z1 : z₁ ^ 2 ≤ 1 := by nlinarith [normSq_nonneg w₁]
+  have z2 : z₂ ^ 2 ≤ 1 := by nlinarith [normSq_nonneg w₂]
+  have hd0 : 0 ≤ d := by
+    rcases hx₁ with rfl | rfl <;> rcases hx₂ with rfl | rfl <;> nlinarith [sq_nonneg (z₁ * z₂), sq_nonneg (z₁ + z₂),
+      sq_nonneg (z₁ - z₂), mul_self_nonneg (1 - z₁ ^ 2), mul_nonneg (sub_nonneg.mpr z1) (sub_nonneg.mpr z2)]
+  set N := z₃ * P + (w₃ * (w₁ * w₂)).re
+  have hNN : N ^ 2 ≤ d ^ 2 := by
+    have : N = z₃ * P + w₃.re * Q - w₃.im * S := by simp only [N, hN]; ring
+    rw [this, ← hunit]
+    nlinarith [sq_nonneg (z₃ * Q - w₃.re * P), sq_nonneg (z₃ * S + w₃.im * P), sq_nonneg (w₃.re * S + w₃.im * Q)]
+  rcases hd0.eq_or_lt with h0 | hpos
+  · rw [← h0]; norm_num
+  · have hlo : -d ≤ N := by nlinarith
+    have hhi : N ≤ d := by nlinarith
+    constructor
+    · have : -1 ≤ N / d := by rw [le_div_iff₀ hpos]; linarith
+      linarith
+    · have : N / d ≤ 1 := by rw [div_le_one hpos]; exact hhi
+      linarith
+
+/-- **In the plane the meeting is the plane meeting**: with every setting in the plane the rule is the rotor rule of
+the comparison, and the joint is the plane one. -/
+theorem sph_plane (w₁ w₂ w₃ : ℂ) (x₁ x₂ x₃ : ℝ) :
+    sphFact w₁ w₂ w₃ 0 0 0 x₁ x₂ = (1 + (w₁ * w₂ * w₃).re) / 2 ∧
+      sphJoint w₁ w₂ w₃ 0 0 0 x₁ x₂ x₃ = (1 + x₁ * x₂ * x₃ * (w₁ * w₂ * w₃).re) / 8 := by
+  constructor <;> simp [sphFact, sphJoint]
+
+/-- **On the axis the three agree**: with every setting at the pole, the three results are equal, each way half the
+time. -/
+theorem sph_axis_agree {x₁ x₂ x₃ : ℝ} (hx₁ : x₁ = 1 ∨ x₁ = -1) (hx₂ : x₂ = 1 ∨ x₂ = -1)
+    (hx₃ : x₃ = 1 ∨ x₃ = -1) :
+    sphJoint 0 0 0 1 1 1 x₁ x₂ x₃ = if x₁ = x₂ ∧ x₂ = x₃ then 1 / 2 else 0 := by
+  unfold sphJoint
+  rcases hx₁ with rfl | rfl <;> rcases hx₂ with rfl | rfl <;> rcases hx₃ with rfl | rfl <;> norm_num
+
+end GHZSphere
 
 /-! ## In space: spin-1/2 on quaternions
 

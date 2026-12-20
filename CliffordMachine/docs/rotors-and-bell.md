@@ -208,6 +208,61 @@ gauge sign, is what the three-record case shows; n records are not done. The fac
 records (A and B). Any function of the doubled phases would do, since the gauge changes none of them, but no
 symmetric one with a uniform distribution is written down.
 
+## GHZ with settings out of the plane
+
+The plane meeting extends to settings anywhere on the sphere. A setting is a Bloch direction n = (w, z): w is its
+part in the plane and z its part along the axis.
+
+**What quantum mechanics asks.** For (|000⟩ + |111⟩)/√2,
+
+P(x, y, z) = (1 + xy z₁z₂ + xz z₁z₃ + yz z₂z₃ + xyz Re(w₁w₂w₃))/8 (`ghz_sphere_quantum`).
+
+Every single list is still random. Out of the plane, though, pairs are correlated along the axis: E(xy) = z₁z₂. With
+all three settings on the axis the three results always agree (`sph_axis_agree`). The three together carry the plane
+relation Re(w₁w₂w₃), which is cos(φa + φb + φc) when the settings lie in the plane.
+
+**The photons are a symmetry of the relation.** The source draws a random symmetry of the state and applies it:
+- rotations about the axis by t₁, t₂, t₃ with t₁ + t₂ + t₃ = 0 (`ghz_phase_symm`);
+- with probability ½, the half turn of all three about e₁ (`ghz_flip_symm`), written λ = −1.
+
+A record is the setting seen through its photon. Its plane part is e^{it}w (or e^{it}w̄ after the half turn), and
+its axis part is λz. The setting is held as a rotor, so the record's phase survives at the poles. The meeting reads
+from the records exactly what the settings would give, whatever the photons were:
+- the plane parts multiply and the photons drop out, Re(w₁′w₂′w₃′) = Re(w₁w₂w₃) (`sph_compare`);
+- the axis parts compare as the settings do, zⱼ′zₖ′ = zⱼzₖ (`sph_axis_compare`, `sph_records`).
+
+**Two clicks can be local.** Each local end applies Malus's law against its own record's axis part. Its click is +1
+iff frac(phase/2π) < (1 + z′)/2, using the record's own phase as its only number. Because the half turn is shared,
+this gives exactly the quantum pair distribution, (1 + xy z₁z₂)/4 (`sph_pair_local`, `sph_pair_quantum`). The pair
+is correlated through the shared λ, the "which branch" of |000⟩ and |111⟩. That is possible because GHZ's two-party
+marginals are classical mixtures. In the plane, where z′ = 0, the click is the old sign⟨A⟩₂.
+
+**The meeting sets the product.** The rule for "xyz = +1", given the two local clicks, is
+
+P = ½ (1 + (y z₁z₃ + x z₂z₃ + Re(w₁w₂w₃))/(1 + xy z₁z₂)).
+
+The local pair's distribution times this rule is the quantum joint (`sph_meeting`).
+- **It is the rotor rule.** Given their results, the two local clicks steer the third photon to a direction m: C's
+  click is +1 with probability (1 + n₃·m)/2. P is the rotor rule (1 + n₃·m′)/2 against m′ = xy·m, and m is a unit
+  vector (`sph_steer_unit`, `sph_fact_eq`), so
+  the rule is a probability (`sph_fact_bound`).
+- **The dice.** The meeting's number is u = frac(r_A + r_B). Here r is what is left of a local record's phase inside
+  the interval its click chose, rescaled to [0, 1); it is uniform and independent of the click.
+- **In the plane it reduces exactly.** The rule becomes the rotor rule of the comparison (`sph_plane`), and the
+  residual becomes the doubled phase. So with λ = +1 this is the plane meeting to the last click.
+
+**What changes, and what it costs.**
+- **The click is no longer the gauge-fixing sign.** Off the plane, a half turn of two photons does not flip a local
+  click, because the threshold is no longer at ½. The half turn is still a symmetry of the state, and the statistics
+  are unchanged.
+- **What drops out at the meeting.** The meeting needs the plane product and the pairs' axis products. Both are read
+  from the records alone, and both are what is left once the photons drop out.
+- **Prior art.** Producing a three-party distribution by computing the last output from the other two outputs is a
+  known construction; any distribution whose pair marginals are local can be made that way if the settings are
+  known. What is particular here: the meeting never sees the settings, only the records; the photons are exactly the
+  state's symmetries; the local clicks are Malus's law against the clicker's own record; and the rule is the rotor
+  rule against the steered direction.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -270,9 +325,29 @@ The rotor rule is computed as (1 + ⟨M⟩₀)/2 for the unit M: the rotor (1 + 
 where Mermin’s XYY settings put it, and rounding there picks a direction at random. A first run that formed the rotor
 directly missed 31,000 of 400,000 Mermin products for that reason.
 
+### GHZ with settings out of the plane (`tools/GhzSphereBench.java`, 2026-12-20)
+
+The meeting of “GHZ with settings out of the plane”. The source draws λ = ±1 and t₁, t₂ uniform, with the third
+photon at −(t₁ + t₂). The target is computed from spinor amplitudes, not from the closed form; the two agree to
+8.9e-16.
+
+- **Records.** The meeting reads Re(w₁w₂w₃) from the records to 2.3e-15, and the axis products exactly, whatever the
+  photons were.
+- **Joint distribution.** It matches quantum mechanics at eight settings: in the plane, on the axis, Z Z X, and five
+  generic. That holds whichever pair of ends is read locally. The largest cell error is 0.0010 to 0.0024 with 400,000
+  triples per setting and 0.0004 to 0.0008 with 4,000,000, falling as one over the square root of the count. The
+  largest cells, p = ½ on the axis, have a standard error of 0.0008 at 400,000.
+- **Moments.** Every single list averages to zero. The pairs give zⱼzₖ and the triple Re(w₁w₂w₃), all within 0.004.
+  C's set click and its pairing with A do not move as B's setting crosses the sphere.
+- **Certainties.** None of 100,000 triples is off at each of: Mermin's four settings, ZZZ (all three equal), ZZX
+  (x = y) and XZZ (y = z).
+- **Plane reduction.** In the plane with λ = +1, all three clicks equal those of `GhzMeetBench` in 100,000 of
+  100,000 draws.
+
 ## What is proved (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-112 theorems, using only Lean’s standard axioms. Names in `code` are theorems in
+127 theorems,
+ using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
 
 **In any Clifford algebra**, over any ring and quadratic form:
@@ -338,6 +413,20 @@ u < ⟨R⟩₀² with u read from the doubled phases of A and B; the third click
   the fact: either sign can be flipped without changing the weight of any fact (`ghzMeet_even_ab`, `ghzMeet_even_ac`,
   `ghzMeet_even_bc`, from `even_split`).
 
+**GHZ with settings out of the plane.** A setting is a Bloch direction (w, z).
+
+- **Quantum mechanics.** For (|000⟩ + |111⟩)/√2 it gives (1 + Σ xⱼxₖ zⱼzₖ + x₁x₂x₃ Re(w₁w₂w₃))/8
+  (`ghz_sphere_quantum`). On the axis the three results agree (`sph_axis_agree`).
+- **The photons.** Rotations about the axis whose product is 1, and the half turn of all three, leave the state as it
+  is (`ghz_phase_symm`, `ghz_flip_symm`).
+- **The records.** The meeting reads the whole distribution from the records, the photons dropping out (`sph_compare`,
+  `sph_axis_compare`, `sph_records`).
+- **Local clicks.** Malus's law against each record's own axis part, with the half turn shared, gives the quantum
+  pair distribution (`sph_pair_local`, `sph_pair_quantum`).
+- **The meeting.** The local pair times the meeting's rule for the product is the quantum joint (`sph_meeting`). The
+  rule is the rotor rule against the steered direction, which is a unit vector, so the rule is a probability
+  (`sph_steer_unit`, `sph_fact_eq`, `sph_fact_bound`). In the plane it is the plane meeting (`sph_plane`).
+
 **In space (spin-1/2).** Vectors as pure quaternions, uv = −(u·v as quaternions), so settings may point anywhere:
 
 - The middle drops out (`compare3`), the probability is (1 + a·b)/2 = cos²(θ/2) for Bloch directions θ apart
@@ -351,8 +440,9 @@ equal settings agree, is (1 + ⟨M⟩₀)/2 (`born_of_mixture`, `born_forced`; t
 **Not proved in Lean.** That the two-record deterministic meeting reproduces the distribution is checked by the
 bench, not proved. For three records the structure is proved (gauge, product, Mermin, evenness), but that the
 meeting’s number is uniform over a continuous source, which turns the evenness into the quantum distribution, is
-checked by the bench only. The GHZ results use settings in a plane and a source whose three photons multiply to 1;
-the general case is not done.
+checked by the bench only. The same holds off the plane: the algebra of the meeting is proved, and the uniformity of
+the local residuals and of the meeting's number over a continuous source is checked by the bench. Only three records
+are done.
 
 ## Qubits run on the same mechanism
 
@@ -371,7 +461,7 @@ Answered in this document:
 - Why each list is random and the comparison exact: the photon meets itself, (ap)(pb) = a(pp)b = ab, and a single side’s sign is a gauge (The middle drops out).
 - Three or more entangled particles (GHZ): with three records whose photons multiply to 1, the middle drops out of
   all three, every single record and pair is random, the angles add as quantum mechanics requires, and Mermin’s
-  products come out certain (What is proved). Settings in a plane only.
+  products come out certain (What is proved). Settings in a plane here; out of it below.
 - The two-sided meeting, in part: the rotor squares back to the relation, R R = M, so two halves make the whole
   (What is proved).
 - What a click is: the reading of the relation from one end. One click per pair may be a local fact, and reading it
@@ -382,6 +472,9 @@ Answered in this document:
 - A deterministic meeting with three records (GHZ): two clicks are read locally, the fact is set by comparing, and
   the third click follows; Mermin’s products are certain for every emission, and the quantum distribution follows
   from the gauge (A deterministic meeting for three records).
+- GHZ with settings out of the plane: the pairs correlate along the axis, the photons are the state's symmetries, two
+  clicks are Malus's law against their own records, and the product is set by the rotor rule against the steered
+  direction (GHZ with settings out of the plane).
 - Consistency when a relation is split into finer pieces, in the form of mixtures: a relation given as a mixture is
   read as the mixture, and this forces the rule.
 
@@ -389,8 +482,8 @@ Still open:
 
 - Why the meeting reads mixtures linearly. It is assumed in `born_of_mixture`, as the statement that the relation is
   all there is; it is not derived from the algebra.
-- GHZ with settings out of the plane, and n records: whether n − 1 clicks are always local, one per gauge sign, with
-  one set at the meeting.
+- n records: whether n − 1 clicks are always local with one set at the meeting, as for GHZ in and out of the plane,
+  and states whose pair marginals are entangled (W), where two local clicks may not be possible.
 - A meeting number symmetric in the three records. The one used names A and B; any function of the doubled phases
   gives the same statistics, but no symmetric one with a uniform distribution is written down.
 - Whether any experiment could tell the deterministic meeting from other readings with the same statistics. None is
