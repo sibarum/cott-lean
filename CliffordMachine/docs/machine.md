@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the linearity derived from the end-swap gauge, which the bench confirms for three outcomes in distribution; a pair-by-pair three-outcome meeting open | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the linearity derived from no signalling under steering, which the end swap gives for two outcomes but not three; a deterministic three-outcome meeting run | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -562,14 +562,21 @@ transform above, and the costs and depths above.
   ([rotors-and-bell.md](rotors-and-bell.md)).
 * **2026-12-20.** Measurements with more outcomes as readings of the record: Malus's law against each direction,
   weighted, is a probability exactly when the measurement is balanced, as the quantum effects add to the identity
-  exactly then. No signalling becomes the gauge of which end is local, and that forces the rotor rule
-  (`born_of_gauge`); with it the meeting is the quantum measurement outcome by outcome (`meet_quantum`; `Rotors.lean`,
+  exactly then. No signalling becomes the gauge of which end is local (corrected below), and that forces the rotor rule
+  (`born_of_local_list`); with it the meeting is the quantum measurement outcome by outcome (`meet_quantum`; `Rotors.lean`,
   now 173 theorems). Open: the gauge itself for three outcomes, checked by no bench yet.
 * **2026-12-20.** The three-outcome meeting run from either end (`tools/MultiOutcomeBench.java`): with the rotor rule
   the two ends agree with each other and with quantum mechanics to sampling noise, 0.0034 at worst; with the rule
   linear in the angle they agree for two outcomes but part for three, and Bob's list moves from 0.499 to 0.556 when
   Alice switches to the trine. Distributions only: no pair-by-pair coupling for three outcomes yet
   ([rotors-and-bell.md](rotors-and-bell.md)).
+* **2026-12-20.** A deterministic three-outcome meeting, and a correction. Read at its own end by arcs of its record's
+  gauge-invariant angle, with Bob set by the photon's phase within the arc, the three-outcome result matches quantum
+  mechanics and the pair is unchanged by p → −p for every photon. Set at the meeting instead, with Bob local, it
+  matches in distribution but the pair changes under the gauge for every photon. So for three outcomes which end is
+  local is not a gauge, and the entry above overstated: `born_of_gauge`, renamed `born_of_local_list`, asks no
+  signalling rather than deriving it. Open: what makes Bob's list local when the far measurement has three outcomes,
+  and a natural local reading for three outcomes (`tools/MultiOutcomeBench.java`, part 3).
 
 ## Sources
 

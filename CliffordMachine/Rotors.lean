@@ -43,8 +43,8 @@ angle `α` is the unit vector at `2α` (`pol`).
   `born_steered`), and the rotor rule passes (`rotor_balanced`). No continuity is assumed.
 * **Measurements with more outcomes are readings of the record**: Malus's law against each direction, weighted
   (`reading`), a probability for every photon exactly when the measurement is balanced (`reading_total_iff`). Bob's
-  list in the meeting with Alice local must match Bob read locally, since which end is local is a gauge, and that
-  forces the rotor rule (`born_of_gauge`); with it the meeting is the quantum measurement with effects
+  list in the meeting with Alice local must be a list his own record could give (no signalling), and that forces the
+  rotor rule (`born_of_local_list`); with it the meeting is the quantum measurement with effects
   `t_k (1 + a_k·σ)` (`meet_quantum`, `effect_sum`).
 
 ## The bounds
@@ -694,9 +694,11 @@ A local end with two outcomes applies Malus's law against its own record: `+` wi
 
 The meeting then sets Bob as it does for two outcomes, by a rule `f` of the steered relation `a_k b` (`meetJoint`),
 and Bob's list comes out at `∑ t_k f(a_k b)` (`meet_bob`). Read Bob locally instead, by Malus against his own record,
-and his list is `1/2` (`bob_local`). Which end is local is a gauge (model D and model E of the bench), so the two must
-agree, and that, for every balanced measurement, forces the rotor rule (`born_of_gauge`). No signalling is not
-assumed: it is the gauge. With the rotor rule the joint distribution is the quantum one for the measurement with
+and his list is `1/2` (`bob_local`). Asking the two to agree for every balanced measurement, that is, asking Bob's
+list to be one his own record could give, forces the rotor rule (`born_of_local_list`). This is no signalling, and it
+is asked, not derived. For two outcomes it comes free, since which end is local is a gauge there (models D and E of
+the bench); for three it does not, since a three-outcome result has no partner under `p ↦ −p` and must be read at its
+own end (`tools/MultiOutcomeBench.java`, part 3). With the rotor rule the joint distribution is the quantum one for the measurement with
 effects `t_k (1 + a_k·σ)` on `Φ⁺` (`meet_quantum`), and those effects add to the identity exactly when the directions
 are balanced (`effect_sum`). -/
 
@@ -768,9 +770,9 @@ theorem bob_local {ι : Type*} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι
   have h : ∑ i, (bob (src i) b).re = 0 := by rw [← re_sum, bob_mean_zero src flip hflip, zero_re]
   rw [← Finset.sum_div, Finset.sum_add_distrib, h]; simp; ring
 
-/-- **The rule from the gauge.** If, for every balanced measurement at Alice, the meeting with Alice local gives
-Bob's list as reading Bob locally does, then `f` is the rotor rule on unit relations. -/
-theorem born_of_gauge (f : ℂ → ℝ)
+/-- **The rule from Bob's local list.** If, for every balanced measurement at Alice, the meeting with Alice local
+gives Bob's list as reading Bob locally does, then `f` is the rotor rule on unit relations. -/
+theorem born_of_local_list (f : ℂ → ℝ)
     (hgauge : ∀ {ι : Type} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι), (∀ i, src (flip i) = -src i) →
       ∀ (n : ℕ) (a : Fin n → ℂ) (t : Fin n → ℝ) (b : ℂ), (∀ k, ‖a k‖ = 1) → ‖b‖ = 1 → (∀ k, 0 ≤ t k) →
       ∑ k, t k = 1 → ∑ k, (t k : ℂ) * a k = 0 →

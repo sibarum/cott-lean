@@ -110,7 +110,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `../tools/GhzSphereBench.java` | not in the library: GHZ with settings anywhere on the sphere, the photons as the state's symmetries, two clicks by Malus's law against their own records and the product set at the meeting, against quantum mechanics computed from spinor amplitudes |
 | `../tools/GhzNBench.java` | not in the library: GHZ on n records, n = 2 to 8, all ends but one read locally and the last set at the meeting, against quantum mechanics, with Mermin's polynomial and the all-local bound, and what one end's result carries off the plane |
 | `../tools/WStateBench.java` | not in the library: W states, one end read locally and two set at the meeting against quantum mechanics, the axis argument against two local ends, Mermin's sum, and an LP search for Bell inequalities broken by a pair |
-| `../tools/MultiOutcomeBench.java` | not in the library: measurements with two, three and more outcomes in the meeting, Alice local or Bob local, with the rotor rule and the rule linear in the angle, against quantum mechanics computed from effects on `Φ⁺` |
+| `../tools/MultiOutcomeBench.java` | not in the library: measurements with two, three and more outcomes in the meeting, Alice local or Bob local, with the rotor rule and the rule linear in the angle, against quantum mechanics computed from effects on `Φ⁺`, and deterministic meetings under the gauge |
 | `../tools/H2Terms.java` | not in the library: computes the eight coefficients of H₂ from its integrals, and compares the levels with a numerical diagonalization |
 | `../tools/HChainCert.java` | not in the library: finds and writes the certificates for a chain of hydrogen atoms |
 

@@ -1,7 +1,7 @@
 import java.util.*;
 
 /**
- * Measurements with more than two outcomes in the rotor meeting, and the gauge of which end is local
+ * Measurements with more than two outcomes in the rotor meeting, either end local, and deterministic meetings
  * (CliffordMachine/docs/rotors-and-bell.md, "Measurements with more outcomes, as readings").
  *
  * Algebra as in RotorBellBench: Cl(2,0) on the Poincare circle, a polarizer at phi is the unit vector at 2 phi, the
@@ -19,8 +19,9 @@ import java.util.*;
  * Model A: Alice local, Bob set at the meeting: Bob "+" with probability f((a_k p)(p b)).
  * Model B: Bob local, Alice set at the meeting: outcome k with probability 2 t_k f(y (a_k p)(p b)).
  *
- * Which end is local is a gauge, so A and B must give the same joint distribution. Lean (born_of_gauge) says the gauge
- * can hold for every balanced measurement only with the rotor rule f(M) = <R>_0^2, R = (1 + M)/|1 + M|. This bench
+ * If A and B are to give the same joint distribution, Bob's list in A must be the 1/2 his own record gives. Lean
+ * (born_of_local_list) says that can hold for every balanced measurement only with the rotor rule
+ * f(M) = <R>_0^2, R = (1 + M)/|1 + M|. This bench
  * runs both models with that rule and with the rule linear in the angle, f(M) = 1 - |arg M| / pi (the textbook local
  * model's), and compares each with quantum mechanics, computed from 4x4 matrices: effects t_k (1 + a_k . sigma) at
  * Alice, projectors (1 + y b . sigma)/2 at Bob, on Phi+ = (|HH> + |VV>)/sqrt 2.
@@ -28,6 +29,11 @@ import java.util.*;
  * Checks, per measurement and Bob setting: the largest cell error of A and of B against quantum mechanics and against
  * each other; Bob's list in A (should be 1/2 whatever Alice measures) and Alice's list in B (should be t_k). For the
  * linear rule also: how far the set end's probabilities in B are from adding to 1 (they are renormalized to sample).
+ *
+ * Part 3 runs two deterministic meetings, nothing drawn but the source: T reads the three-outcome result at its own end
+ * and sets Bob at the meeting, S reads Bob at his end and sets the three-outcome result at the meeting. Both are checked
+ * against quantum mechanics and under the gauge p -> -p, and against each other pair by pair. Only T is gauge invariant:
+ * with three outcomes, which end is local is not a gauge.
  *
  * Run: java tools/MultiOutcomeBench.java [samples per setting, default 400000]
  */
@@ -190,6 +196,70 @@ public class MultiOutcomeBench {
     }
   }
 
+  // ---- deterministic meetings: nothing drawn but the source ----
+
+  static double frac(double x) { return x - Math.floor(x); }
+
+  static double arg(Rotor r) { return Math.atan2(r.b(), r.s()); }
+
+  /**
+   * Model T: Alice's outcome read from her own record alone, by its gauge-invariant angle: v = frac(arg(a_1 p) / pi),
+   * unchanged by p -> -p. Outcome k is the k-th arc of [0, 1), of length t_k. The meeting number is the photon's phase
+   * within that arc, u = (v - start_k) / t_k, and Bob is "+" iff u < f((a_k p)(p b)). Returns {k, y}.
+   */
+  static int[] modelT(Measurement m, Vec b, Vec p, Rule f) {
+    double v = frac(arg(m.a()[0].mul(p)) / Math.PI), start = 0;
+    int k = 0;
+    while (k < m.n() - 1 && v >= start + m.t()[k]) { start += m.t()[k]; k++; }
+    double u = (v - start) / m.t()[k];
+    Rotor rel = m.a()[k].mul(p).mul(p.mul(b));
+    return new int[]{k, u < f.same(rel) ? 0 : 1};
+  }
+
+  /**
+   * Model S: Bob's click read from his own record alone, sign <p b>_2, as model E does for two outcomes; Alice's outcome
+   * set at the meeting, k by the weights 2 t_k f(y (a_k p)(p b)) at the photon's phase as the two records hold it,
+   * frac((arg(a_1 p) - arg(p b)) / 2 pi). Returns {k, y}.
+   */
+  static int[] modelS(Measurement m, Vec b, Vec p, Rule f) {
+    Rotor bobRec = p.mul(b);
+    int y = bobRec.b() >= 0 ? 0 : 1;
+    double sign = y == 0 ? 1 : -1;
+    double v = frac((arg(m.a()[0].mul(p)) - arg(bobRec)) / (2 * Math.PI)), c = 0;
+    int k = m.n() - 1;
+    for (int j = 0; j < m.n(); j++) {
+      c += 2 * m.t()[j] * f.same(m.a()[j].mul(p).mul(bobRec).scale(sign));
+      if (v < c) { k = j; break; }
+    }
+    return new int[]{k, y};
+  }
+
+  interface Det { int[] at(Measurement m, Vec b, Vec p, Rule f); }
+
+  /** Joint distribution of a deterministic model over the source, and the fraction of photons whose pair changes under p -> -p. */
+  static double[] detRun(Det model, Measurement m, Vec b, int samples, Random rng, double[][] joint) {
+    long changed = 0;
+    for (int s = 0; s < samples; s++) {
+      double phi = 2 * Math.PI * rng.nextDouble();
+      Vec p = new Vec(Math.cos(phi), Math.sin(phi));
+      int[] r = model.at(m, b, p, ROTOR), q = model.at(m, b, new Vec(-p.x(), -p.y()), ROTOR);
+      joint[r[0]][r[1]] += 1.0 / samples;
+      if (r[0] != q[0] || r[1] != q[1]) changed++;
+    }
+    return new double[]{(double) changed / samples};
+  }
+
+  static double detAgree(Measurement m, Vec b, int samples, Random rng) {
+    long same = 0;
+    for (int s = 0; s < samples; s++) {
+      double phi = 2 * Math.PI * rng.nextDouble();
+      Vec p = new Vec(Math.cos(phi), Math.sin(phi));
+      int[] r = modelT(m, b, p, ROTOR), q = modelS(m, b, p, ROTOR);
+      if (r[0] == q[0] && r[1] == q[1]) same++;
+    }
+    return (double) same / samples;
+  }
+
   public static void main(String[] args) {
     int samples = args.length > 0 ? Integer.parseInt(args[0]) : 400000;
     Random rng = new Random(20261220L);
@@ -220,6 +290,23 @@ public class MultiOutcomeBench {
           if (f == LINEAR) System.out.printf("          %.4f", rb.normDefect());
           System.out.println();
         }
+      }
+    }
+
+    System.out.println();
+    System.out.println("Part 3: deterministic meetings with the rotor rule, nothing drawn but the source");
+    System.out.println("  T: Alice's outcome from her own record, Bob set at the meeting");
+    System.out.println("  S: Bob's click from his own record, Alice's outcome set at the meeting");
+    System.out.println("  measurement                          Bob   T-QM    S-QM    T changed by p->-p  S changed by p->-p  T = S");
+    for (Measurement m : ms.subList(1, ms.size())) {
+      for (double bd : bobDeg) {
+        Vec b = Vec.polarizer(bd);
+        double[][] q = quantum(m, b);
+        double[][] jt = new double[m.n()][2], js = new double[m.n()][2];
+        double ct = detRun(MultiOutcomeBench::modelT, m, b, samples, rng, jt)[0];
+        double cs = detRun(MultiOutcomeBench::modelS, m, b, samples, rng, js)[0];
+        System.out.printf("  %-36s %5.1f  %.4f  %.4f  %.4f              %.4f              %.4f%n", m.name(), bd,
+            maxDiff(jt, q), maxDiff(js, q), ct, cs, detAgree(m, b, samples, rng));
       }
     }
   }

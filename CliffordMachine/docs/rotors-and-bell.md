@@ -170,10 +170,12 @@ p and −p are one emission: the half comes from the symmetry, not from a coin.
   (`reading_total_iff`), so balance is not assumed: it is what makes the reading a probability. Over the source,
   outcome k comes t_k of the time (`reading_mean`). The meeting sets Bob by a rule f of the steered relation a_k b
   (`meetJoint`), and Bob's list comes out at Σ t_k f(a_k b) (`meet_bob`). Read Bob locally instead, by Malus against
-  his own record, and his list is 1/2 (`bob_local`). Which end is local is the gauge of the two-record meeting (model
-  D and model E agree pair by pair), so the two must give the same list, and for every balanced measurement that
-  forces the rotor rule (`born_of_gauge`). No signalling is then not a requirement put on the reading: it is the
-  gauge. With the rotor rule the meeting's joint distribution, outcome by outcome, is the quantum one for the
+  his own record, and his list is 1/2 (`bob_local`). Asking the two to agree for every balanced measurement, so that
+  Bob's list is one his own record could give, forces the rotor rule (`born_of_local_list`). That request is no
+  signalling. For two outcomes it comes free, because which end is local is a gauge there (models D and E agree pair
+  by pair). For three outcomes it does not: a three-outcome result has no partner under p → −p, so it is a fact, not a
+  convention, and it must be read at its own end (More outcomes, deterministic). So for three outcomes no signalling is
+  asked, not derived. With the rotor rule the meeting's joint distribution, outcome by outcome, is the quantum one for the
   measurement with effects t_k(1 + a_k·σ) on Φ⁺ (`meet_quantum`), and those effects add to the identity exactly when
   the measurement is balanced (`effect_sum`): the reading and quantum mechanics have the same measurements.
 - Deterministic: the records carry the photon’s phase as well as the relation. Read from both,
@@ -645,11 +647,36 @@ to the direction Bob's result steers her to; for two outcomes this is f itself. 
   the set end's probabilities do not add to 1: off by up to 0.1111 for the trine, the 1/9 that the correlations
   1, −1/3, −1/3 give. Both models are off quantum mechanics by 0.014 to 0.053.
 
-What the run checks and what it does not. The rotor rule's agreement of A and B is what `born_of_gauge` and
+What the run checks and what it does not. The rotor rule's agreement of A and B is what `born_of_local_list` and
 `meet_quantum` say; the bench checks the reading and the meeting as coded against matrices that type in no formula.
 It compares distributions, not pairs: unlike models D and E for two outcomes, A and B draw separately, and no
 coupling under which they agree pair by pair is written down. Model B's rule for a set end with more than two
 outcomes, 2t_k f, is the reading carried over, not derived.
+
+### More outcomes, deterministic (`tools/MultiOutcomeBench.java`, part 3, 2026-12-20)
+
+Nothing drawn but the source, as in models D and E. The source has one gauge-invariant number, the photon's angle
+with p and −p identified; D and E spend the gauge-odd half on the local click, which is a convention, and the
+invariant angle on the meeting's number.
+
+- **Model T: the three-outcome end read at its own end.** Alice's outcome is read from her own record by its
+  gauge-invariant angle, v = frac(arg(a₁p)/π): outcome k is the k-th arc of [0, 1), of length t_k. The meeting's
+  number is the photon's phase within that arc, u = (v − start_k)/t_k, uniform whatever k, and Bob is "+" iff
+  u < ⟨R⟩₀² of (a_k p)(p b). It matches quantum mechanics (largest cell error 0.0003 to 0.0016, three measurements,
+  four Bob settings, 400,000 photons each), and its pair is unchanged by p → −p for every photon.
+- **Model S: Bob read at his end, the three-outcome result set at the meeting**, the analogue of E. Bob's click is
+  sign⟨pb⟩₂, and Alice's outcome is drawn by the weights 2t_k⟨R_k⟩₀² at the photon's phase as both records hold it.
+  It also matches quantum mechanics (0.0002 to 0.0017), but its pair changes under p → −p for every photon: Bob's
+  click flips with the gauge, as in E, and a three-outcome result has no partner to flip with it. T and S give the same
+  pair for only 12% to 43% of photons.
+
+So with three outcomes, which end is local is not a gauge. With two, the local click is a convention and either end
+can hold it; a three-outcome result is a fact, unchanged by the gauge, and only a reading at its own end keeps the
+pair gauge invariant. The meeting then sets only Bob, by the photon's phase within Alice's arc. Two consequences.
+First, the derivation of the rule through Bob's local list (`born_of_local_list`) cannot lean on the end swap for
+three outcomes: that Bob's list is one his own record could give is no signalling, asked. Second, the arcs are a
+choice: any local rule giving outcome k a fraction t_k and leaving the phase within it uniform does the same, and
+none is singled out.
 
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
@@ -792,7 +819,7 @@ reads every balanced ensemble as 1/2 on average, is unchanged by swapping the en
 over a source emitting p and −p equally gives outcome k a fraction t_k of the time (`reading_mean`). With Alice local
 and Bob set by f of the steered relation, Bob's list is Σ t_k f(a_k b) (`meetJoint`, `meet_source`, `meet_bob`);
 with Bob local it is 1/2 (`bob_local`); if the two agree for every balanced measurement, f is the rotor rule
-(`born_of_gauge`). With the rotor rule the joint distribution is the quantum one for effects t_k(1 + a_k·σ) on Φ⁺
+(`born_of_local_list`). With the rotor rule the joint distribution is the quantum one for effects t_k(1 + a_k·σ) on Φ⁺
 (`meet_quantum`), which add to the identity exactly when the measurement is balanced (`effect_sum`).
 
 **Not proved in Lean.** That the two-record deterministic meeting reproduces the distribution is checked by the
@@ -844,19 +871,22 @@ Answered in this document:
   read as the mixture, and this forces the rule.
 - Why the meeting reads mixtures linearly: it need not be assumed. A measurement with any number of outcomes is
   Malus's law against each direction, weighted; it is a probability exactly when the measurement is balanced
-  (`reading_total_iff`), which is also when its effects add to the identity (`effect_sum`). Bob's list must not
-  depend on which end is local, and that forces the rotor rule on unit relations, with no linearity, no non-unit
-  relations and no continuity (`born_of_gauge`, through `born_of_steering`). What remains is below.
+  (`reading_total_iff`), which is also when its effects add to the identity (`effect_sum`). Asking Bob's list to be
+  one his own record could give forces the rotor rule on unit relations, with no linearity, no non-unit relations and
+  no continuity (`born_of_local_list`, through `born_of_steering`). What remains is below.
+- A deterministic three-outcome meeting: the three-outcome result read at its own end by arcs of its record's
+  gauge-invariant angle, Bob set by the photon's phase within the arc. It matches quantum mechanics and is gauge
+  invariant pair by pair; setting the three-outcome result at the meeting instead is not (More outcomes,
+  deterministic).
 
 Still open:
 
-- The gauge for more than two outcomes. That model D and model E agree pair by pair is checked for two-outcome clicks
-  by the bench; `born_of_gauge` asks it of every balanced measurement, and asks that the meeting set Bob by a rule of
-  the steered relation alone, as it does for two outcomes. Neither is yet derived for three outcomes. The bench
-  (`MultiOutcomeBench`) runs the three-outcome meeting from either end: with the rotor rule the two agree in
-  distribution and with quantum mechanics, and with the linear rule they part and Bob's list signals. Still missing:
-  a deterministic three-outcome meeting under which the two ends agree pair by pair, as models D and E do, and a
-  derivation of the set end's rule 2t_k f.
+- No signalling for three outcomes. For two outcomes it is the gauge of which end is local; for three that gauge does
+  not exist, since the three-outcome result must be read at its own end, so `born_of_local_list` asks Bob's list to be
+  one his own record could give rather than deriving it. Also asked: that the meeting set Bob by a rule of the steered
+  relation alone. What in the algebra makes Bob's list local when the far measurement has three outcomes is open.
+- A natural local reading for three outcomes. The arcs of model T work, and so does any rule that gives outcome k a
+  fraction t_k and leaves the phase within it uniform; none is singled out, unlike the sign of the record for two.
 - Whether W's two-particle state has a local model for all measurements. That would let two ends be local, with
   hidden variables beyond W's symmetries. Also general states, where the symmetries may be fewer still.
 - A meeting number symmetric in the records. The one used sums the local ends' residuals, so it names which end is
