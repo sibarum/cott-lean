@@ -181,7 +181,8 @@ does not decide the cost. The interaction does: the meeting leaves the matchgate
 **What stays open.**
 
 * **Question 0, the sites.** Rung 1 runs on ℤ in 1 + 1D and on the body-centred cubic lattice in 3 + 1D, not on
-  ℤ[ζ₁₂]. The next section runs a walk there: it works in 2 + 1D, and the dimension question stays.
+  ℤ[ζ₁₂]. The next section runs a walk there: it works in 2 + 1D, and the dimension question stays. The section
+  after it adds a third axis by a Galois twist, at the cost of a line of zero modes along the fourth direction.
 * **The 3 + 1D walk.** It splits the spinor along `σ_x`, `σ_y`, `σ_z` in turn. Those are non-commuting maps on pairs,
   in line with "non-commutativity lives in the maps", but not derived from the tessarines here.
 * **The two angles.** `μ` and `χ` are free. The ring reaches particular ones at small scale: `μ ∈ {π/6, π/4, π/3}` and
@@ -224,6 +225,56 @@ isotropic than the square lattice with the right order, and its perpendicular di
 wavelengths. Against it: the view is a plane, so the dimension disagreement of question 0 stands, now with a working
 walk on the plane side. And the lattice artifacts, the doublers, move through the perpendicular space.
 
+## The twisted hop: a third axis from a Galois automorphism (2026-12-20)
+
+The walk above is planar because its spin axes are phases. Rung 1 needed one thing beyond translations and
+multiplication, a ring automorphism (the flip). So this run allows the same here: operators `T(a, b) : ψ ↦ a·ψ +
+b·σ(ψ)`, with `σ` a Galois automorphism of `ℤ[ζ₁₂]`. This is the commutative composition with its conjugation counted,
+as `CC.twist` turns the bicomplex product into the quaternions. One amplitude in `ℤ[ζ₁₂]` per site suffices: read
+through two embeddings, `(σ₁ψ, σ_mψ)` is a two-component spinor ([`TwistWalk.lean`](../TwistWalk.lean),
+`tools/TwistWalkBench.java`).
+
+* **The twist must not be complex conjugation.** `Z12Walk`'s projector is the twist by `σ₁₁ = star`. A multiplier
+  that anticommutes with it has `star a = −a`, so its square is minus a norm (proved, `star_anticomm`). It is never a
+  reflection, and the Hermitian traceless operators span only 2 dimensions (bench). Under `σ₅` or `σ₇` they span 3.
+  The fixed field decides: `ℚ(√3)` for `σ₁₁` is real, while `ℚ(i)` for `σ₅` contains a square root of `−1`.
+* **Three anticommuting reflections.** `σ₅` negates `√3` and `√−3 = 1 + 2ω`. So `T(√3, 0)`, `T(0, 1)` and `T(0, √−3)`
+  anticommute in pairs, with squares 3, 1 and 3 (proved, `clifford_triple`). Composition is the twisted product
+  (proved, `act_tmul`). The hop axes are `T(α√3, b)`, `b ∈ ℤ[ω]`, a reflection at scale `3α² + |b|²` (proved,
+  `tw_sq`). As the scale grows these directions become dense on the sphere. Scale 1 gives only the six in the plane;
+  scale 3 adds the poles `±√3` and six more in the plane; scale 4 adds twelve tilted 60° out of it (`axes_four`).
+* **The walk moves in three directions.** Take six hops along `1, ζ, …, ζ⁵`, each with an axis from the scale ≤ 4
+  set (26 directions). In 95.6% of the 3.1·10⁸ assignments the velocity map from the four momentum components has
+  rank 3.
+* **Isotropy costs scale 12.** No assignment is isotropic at first order at scales up to 9. The even and odd hops are
+  two hexagons on orthogonal momentum planes, so a meet-in-the-middle search is possible. At scale 12 it finds 3456
+  isotropic assignments, all with speed `3√2` per tick of twelve hops. Each 3D subspace holds half the physical plane
+  and half the perpendicular one: the spinor mixes the views, and so does the motion. 12 = 4·3 carries the odd
+  prime that §3d associates with magic.
+* **The fourth direction is a flat line of zeros.** In every isotropic assignment the momentum direction left out is
+  `√3·ζᵐ`, and along it the tick is exactly the identity, at every order. Along `√3` only the hops `ζ` and `ζ⁵` see a
+  phase, because they differ by `√3` (`zeta_sub_zeta5`). First-order isotropy forces their axes equal, and two hops
+  with the same axis and opposite phases undo each other in a palindromic tick. Off the line every point is a Weyl
+  cone, its speed varying from `0.26 v` to `1.04 v` over direction. Some line was unavoidable. A two-band walk whose
+  velocity has rank 3 on a rank-4 lattice has a curve of zeros through the origin, by the implicit function theorem.
+  So the fourth lattice direction carries a continuum of massless species. It is not inert.
+* **Quotienting the line does not leave a clean 3D walk.** The quotient `ℤ[ζ₁₂]/ℤ√3` is a periodic rank-3
+  lattice, and the walk descends to it. But in all 576 isotropic assignments with this inert direction, the
+  quotient's Brillouin zone has whole lines of zeros, not isolated Weyl points. For example, with the hops `ζ, ζ³, ζ⁵`
+  at zero phase, a reflection relation between the even hops' axes, which isotropy imposes, makes the tick the
+  identity along a line. The isotropy that remains is also only to relative order `k²`: a spread of `0.53 k²` with
+  the best hop order, against `Z12Walk`'s `k⁴` in the plane.
+
+**Verdict.** The twist does what the plane could not: one ring and one automorphism give three anticommuting
+reflections, and a walk whose velocity has rank 3. It does not give a 3 + 1D Weyl particle. A rank-4 site lattice
+with a two-component spinor has one momentum direction too many, and with three velocity directions that direction
+becomes a line of zero modes. The candidates that follow:
+
+* a four-component spinor, two ring amplitudes per site as in `Z12Walk`, twisted. There, four or five anticommuting
+  operators exist, and a mass-like term along the fourth direction can gap it. That is the domain-wall construction
+  (Kaplan 1992, established), with the fourth direction as the extra one.
+* sites of rank 3 from the start, chosen rather than quotiented.
+
 ## Ledger of unforced bits
 
 Every component of the step that is not a translation, a ring unit, or a scaled unitary over the ring.
@@ -239,3 +290,5 @@ Every component of the step that is not a translation, a ring unit, or a scaled 
 | the hop projector `[1, d̄; d, 1]` (sites in ℤ[ζ₁₂]) | the spin axis along the hop | allowed: a scaled unitary over the ring, scale 2 (`proj_sq`, `hop_inv`) |
 | the order of the six hops | isotropy | **unforced**; pairing orthogonal axes cancels the cubic anisotropy |
 | which embedding reads the amplitudes | picks the view the walk moves in | a reading, not a step component (`firstOrder_views`) |
+| the Galois twist `σ₅` on values (sites in ℤ[ζ₁₂]) | a third spin axis | **forced up to `σ₅` or `σ₇`**: `σ₁₁` stays planar (`star_anticomm`); an automorphism, like rung 1's flip |
+| the six hops' twisted axes | 3D isotropy at first order | **unforced**: 3456 choices at scale 12, none below; all leave a flat zero line along `√3·ζᵐ` |
