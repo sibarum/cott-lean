@@ -54,6 +54,32 @@ Entangled photons are already correlated, but what they share is a relation, not
 
 The interval between a photon’s emission and its absorption is null, so no proper time passes along its path. For an entangled pair, Alice’s detection connects back to the source by one null segment, and the source connects to Bob’s detection by another. The pair is one relation viewed from both ends, and the state of the photon never changes between emission and detection, because from the photon’s side those are not separate moments.
 
+## The middle drops out
+
+The two detections do not need to be at zero interval from each other. The photon’s internal state is set at
+emission regardless, and the comparison of the two records does the rest.
+
+Let a be Alice’s detector axis, b Bob’s, and p the photon emitted from the source. Alice sees ap; Bob sees pb. When the
+records are compared, the photon meets itself, p p = 1, and the middle drops out:
+
+(ap)(pb) = a(pp)b = ab
+
+So the information of both detectors is not available until both results are compared, and what is then available
+depends on the settings alone:
+
+- **Each list alone is random.** Alice’s record ap depends on p, which she does not know; so does Bob’s.
+- **The comparison is fixed.** p cancels, leaving ab, whose scalar part is a·b. The correlation is a function of the
+  two settings and nothing else.
+- **The state never needs the settings.** p is set once, at emission; a and b only decide how it is read.
+
+**Only relative sign exists.** p and −p are the same emission: replacing one by the other flips the sign of both
+records, ap and pb, and leaves their product ab unchanged. A single side’s sign is therefore a convention, a gauge, and
+only the comparison is invariant. This is why the third Bell assumption, a result held by each detector alone, is the
+one dropped: such a result is not invariant, and the joint fact is.
+
+Bob’s natural record would be bp; pb is its reverse. The comparison reads one end of the relation backwards, which is
+what one relation viewed from both ends means.
+
 ## Where the correlation comes from
 
 The probability that two detectors give the same result is the scalar part of the rotor between their settings, squared. For spin-1/2 with settings at angle θ, the rotor R = (1 + ba) / |1 + ba| has scalar part cos(θ/2), so P(same) = cos²(θ/2) = (1 + cos θ)/2 and the correlation is cos θ. For photons the same rule gives cos²Δ for polarizers Δ apart, which is exactly Malus’s law.
@@ -109,6 +135,29 @@ The relational rotor model reproduces the quantum correlation at every angle and
 
 In the relational simulation the match probability was computed from the geometric product of the two setting vectors (rotor scalar part, squared); no cosine was typed in. Each detector’s own list averaged to zero, so each side alone looked random.
 
+### Records compared, not settings (`tools/RotorBellBench.java`, 2026-12-20)
+
+The bench runs the middle-drops-out picture with each step blind to what it should not see. A detector holds only its
+own setting and the photon p it meets, and returns its record, ap or pb, in Cl(2,0) on the polarization plane (a
+polarizer at φ is the unit vector at 2φ). The comparison holds only the two records: it multiplies them, forms the
+rotor R = (1 + M)/|1 + M| from M = (ap)(pb), and draws “same” with probability ⟨R⟩₀². It never sees a, b or p.
+
+- The middle drops out: (ap)(pb) equals ab to 5e-16 over 100,000 random draws, and p → −p changes it by exactly 0.
+- The correlation is cos 2Δ at every angle from 0° to 90° (400,000 pairs per angle), and CHSH at 0°, 45° / 22.5°, 67.5°
+  is 2.8282.
+- Each list averages to zero, and Alice’s does not move as Bob’s setting goes from 0° to 90°.
+
+Two models in which each detector writes its bit alone, from its own record, run beside it. Writing the sign of ⟨ap⟩₀
+gives the straight line and CHSH 1.9985. Passing the photon by Malus’s law, with probability (1 + ⟨ap⟩₀)/2, gives
+½ cos 2Δ, CHSH 1.4137, and 75% agreement at equal settings.
+
+What the run shows and what it assumes. The comparison produces the cosine from the records alone, with no setting in
+view: that is the cancellation working. The bits are written as the gauge reading says. Alice’s bit is the sign
+convention σ, a fair coin, and Bob’s bit, read against hers, is σ times the joint fact. So Bob’s bit exists only once
+the records are compared, and the randomness of each list is built in by the convention coin rather than found. The two
+local models show what goes wrong if each record is turned into a bit before comparison: p no longer drops out, and
+the score falls to 2 or below.
+
 ## Qubits run on the same mechanism
 
 A qubit is a spinor, so it is a relative value with no absolute reference point. Its global phase cannot be observed; only the relative phase between its components, and its orientation relative to a measurement basis, have physical meaning.
@@ -124,7 +173,13 @@ Answered in this document:
 - The reading step: the detector reads the fixed emitted relation as one half of that meeting, and the photon supplies the other half.
 - Angle doubling: projecting the spinor onto the unit circle is the squaring map z → z², which doubles angles; it is the same squaring as the Born rule (Photons as rotors, pairs as one relation).
 
+- Why each list is random and the comparison exact: the photon meets itself, (ap)(pb) = a(pp)b = ab, and a single side’s sign is a gauge (The middle drops out).
+
 Still open:
+
+- What a click is. A detector fires in one port, so a record is shown as ±1, while the cancellation needs the records
+  themselves, ap and pb, to be compared. If each record were turned into a bit on its own, p would not drop out
+  (`RotorBellBench`, models L and M). The click has to be relative: a port is “+” only against the other record.
 
 - A rigorous form of the two-sided meeting, including consistency when a relation is split into finer pieces.
 - Three or more entangled particles (GHZ states), where quantum mechanics predicts outcomes with certainty: does the relational picture handle them cleanly?

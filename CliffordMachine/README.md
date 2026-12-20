@@ -103,6 +103,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
 | `docs/rotors-and-bell.md` | the new research direction: distinctions as vectors, a photon pair as one rotor, the correlation as its scalar part squared |
 | `kernels/` | not in the library: the kernels in SupirVast, the machine that runs circuits on them, and their tests |
+| `../tools/RotorBellBench.java` | not in the library: the rotor picture of Bell correlations run with detectors that see only their own setting and a comparison that sees only the two records; against two models that write each bit locally |
 | `../tools/H2Terms.java` | not in the library: computes the eight coefficients of H₂ from its integrals, and compares the levels with a numerical diagonalization |
 | `../tools/HChainCert.java` | not in the library: finds and writes the certificates for a chain of hydrogen atoms |
 
