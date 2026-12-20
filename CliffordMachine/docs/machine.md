@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 186 theorems, W states included; the rule and no signalling derived from totality at each end, noncontextuality from a coin between devices; that a device is its list taken | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 201 theorems, W states included; the rule and no signalling derived from totality at each end, noncontextuality from a coin between devices; coin consistency beyond polarizers taken | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -597,6 +597,14 @@ transform above, and the costs and depths above.
   nothing but its list, so equal entries read alike. From those two, every outcome reads the same on every list
   (`noncontextual`), linearly in its weight (`reading_form`), and with totality the rotor rule follows
   (`born_of_mixing`). Left: that a device is nothing but its list (`Rotors.lean`, now 186 theorems).
+* **2026-12-20.** Why a device is its list, split in two. Label-blindness is the meeting principle: a reading that sees
+  only the weighted records, which carry no labels, is label-blind and relational (`labelBlind_of_records`,
+  `relational_of_records`). Consistency with coins is not: a reading from records that sees the list's second moment is
+  total, nonnegative and the rotor rule on polarizers, yet a coin between two polarizers reads it 1/16 off
+  (`ctx_not_mix`); the rotor reading is consistent (`rotor_mix`). It only matters beyond polarizers: coins of
+  polarizers have third moment 0 and the trine 1 (`trine_not_polarCoin`), and on coins of polarizers any complementary
+  rule is total (`polarCoin_total`). Open: why a device built from interfering paths reads as the coin of its list
+  (`Rotors.lean`, now 201 theorems).
 
 ## Sources
 

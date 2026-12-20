@@ -58,6 +58,10 @@ angle `α` is the unit vector at `2α` (`pol`).
   chosen one scaled (`MixConsistent`), and equal entries of one list read alike (`LabelBlind`). Then an outcome reads
   the same on every list (`noncontextual`), linearly in its weight (`reading_form`), and totality gives the rotor rule
   (`born_of_mixing`).
+* **Why a device is its list, in part**: a reading from unlabelled records is label-blind and relational
+  (`labelBlind_of_records`, `relational_of_records`), but consistency with coins is not given by that (`ctx_not_mix`)
+  and picks the rotor rule (`rotor_mix`); it only matters for devices beyond coins of polarizers, such as the trine
+  (`trine_not_polarCoin`, `polarCoin_total`).
 
 ## The bounds
 
@@ -1092,6 +1096,183 @@ theorem born_of_mixing {R : Reading} (hL : LabelBlind R) (hM : MixConsistent R) 
   rw [reading_form hL hM hRel h hp k,
     born_of_local_total _ hT hrev hone (normSq_gp (h.1 k) hp)]
   ring
+
+/-! ### Why a device is its list
+
+`LabelBlind` and `MixConsistent` together say a device is its list. They are of different kinds.
+
+The first is the meeting principle. A reading that sees only the photon's records, `a_k p` with their weights, and
+not which entry made which record, is label-blind and relational at once (`FromRecords`, `labelBlind_of_records`,
+`relational_of_records`): a record carries no name of the device, the coin or the entry that formed it.
+
+The second is not given by that. `ctxReading` sees only records too, adds to `1` (`ctx_total`), is nonnegative
+(`ctx_nonneg`), and is the rotor rule on every polarizer (`ctx_polar`), yet a coin between two polarizers reads
+`1/16` away from the chosen one halved (`ctx_not_mix`). The rotor reading is consistent with coins (`rotor_mix`). So
+among readings from records, consistency with coins is exactly what picks the rotor rule.
+
+And it bites only where the plane cannot reach with polarizers. Every device a coin builds from polarizers has third
+moment `∑ t_k a_k³ = 0` (`PolarCoin`, `polarCoin_m3`), while the trine has `1` (`trine_m3`), so the trine is not
+such a device (`trine_not_polarCoin`). On polarizers and their coins, any rule with `h(M) + h(−M) = 1` is total
+(`polarCoin_total`): the rule linear in the angle passes. The devices that force the rule are the ones that need more
+than polarizers and coins, as optics builds them, with interfering paths. Why such a device is its list is a question
+about that larger system, not the plane. -/
+
+/-- A reading that sees only the photon's weighted records, relabelled freely. -/
+def FromRecords (R : Reading) : Prop :=
+  ∃ F : (n : ℕ) → (Fin n → ℝ) → (Fin n → ℂ) → Fin n → ℝ,
+    (∀ (n : ℕ) (t : Fin n → ℝ) (r : Fin n → ℂ) (σ : Equiv.Perm (Fin n)) (k : Fin n),
+      F n (t ∘ σ) (r ∘ σ) k = F n t r (σ k)) ∧
+    ∀ (n : ℕ) (t : Fin n → ℝ) (a : Fin n → ℂ) (p : ℂ) (k : Fin n), R n t a p k = F n t (fun l => gp (a l) p) k
+
+theorem comp_swap_eq {α : Type*} {n : ℕ} (f : Fin n → α) {i j : Fin n} (h : f i = f j) :
+    f ∘ Equiv.swap i j = f := by
+  ext l
+  simp only [Function.comp]
+  by_cases hi : l = i
+  · subst hi; rw [Equiv.swap_apply_left, h]
+  by_cases hj : l = j
+  · subst hj; rw [Equiv.swap_apply_right, h]
+  rw [Equiv.swap_apply_of_ne_of_ne hi hj]
+
+/-- **The meeting principle gives label-blindness**: equal records with equal weights cannot be told apart. -/
+theorem labelBlind_of_records {R : Reading} (h : FromRecords R) : LabelBlind R := by
+  obtain ⟨F, hσ, hR⟩ := h
+  intro n t a p _ _ i j hti hai
+  rw [hR, hR]
+  have e := hσ n t (fun l => gp (a l) p) (Equiv.swap i j) i
+  rw [comp_swap_eq t hti, comp_swap_eq (fun l => gp (a l) p) (by simp only [hai]), Equiv.swap_apply_left] at e
+  exact e
+
+/-- **And relational**: turning photon and device together leaves every record. -/
+theorem relational_of_records {R : Reading} (h : FromRecords R) : Relational R := by
+  obtain ⟨F, -, hR⟩ := h
+  intro n t a p u _ hu k
+  rw [hR, hR]
+  simp only [gp_rotate hu]
+
+/-- A reading from records that also sees the list's second moment: `t_k(1 + ⟨r_k⟩₀) + ¼ t_k(⟨r_k²⟩₀ − ∑ t_l ⟨r_l²⟩₀)`. -/
+noncomputable def ctxF (n : ℕ) (t : Fin n → ℝ) (r : Fin n → ℂ) (k : Fin n) : ℝ :=
+  t k * (1 + (r k).re) + 1 / 4 * t k * ((r k ^ 2).re - ∑ l, t l * (r l ^ 2).re)
+
+noncomputable def ctxReading : Reading := fun n t a p k => ctxF n t (fun l => gp (a l) p) k
+
+theorem ctx_records : FromRecords ctxReading := by
+  refine ⟨ctxF, fun n t r σ k => ?_, fun _ _ _ _ _ => rfl⟩
+  simp only [ctxF, Function.comp]
+  rw [Equiv.sum_comp σ (fun l => t l * (r l ^ 2).re)]
+
+theorem ctx_total {n : ℕ} {t : Fin n → ℝ} {a : Fin n → ℂ} {p : ℂ} (h : Balanced t a) :
+    ∑ k, ctxReading n t a p k = 1 := by
+  obtain ⟨_, _, hs, hz⟩ := h
+  have hre : ∑ k, t k * (gp (a k) p).re = 0 := by
+    have := congrArg Complex.re (steer_sum a t p)
+    rw [hz] at this
+    simpa [gp, Complex.re_sum, re_ofReal_mul] using this
+  set S := ∑ l, t l * (gp (a l) p ^ 2).re
+  have e : ∀ k, ctxReading n t a p k =
+      t k + t k * (gp (a k) p).re + 1 / 4 * (t k * (gp (a k) p ^ 2).re) - 1 / 4 * S * t k := by
+    intro k; simp only [ctxReading, ctxF]; ring
+  rw [Finset.sum_congr rfl (fun k _ => e k)]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  rw [hs, hre]; ring
+
+theorem ctx_nonneg {n : ℕ} {t : Fin n → ℝ} {a : Fin n → ℂ} {p : ℂ} (h : Balanced t a) (hp : ‖p‖ = 1)
+    (k : Fin n) : 0 ≤ ctxReading n t a p k := by
+  obtain ⟨ha, ht, hs, _⟩ := h
+  have unit : ∀ l, (gp (a l) p).re ^ 2 + (gp (a l) p).im ^ 2 = 1 := fun l => by
+    have := normSq_gp (ha l) hp; rw [normSq_apply] at this; nlinarith [this]
+  have sq : ∀ l, (gp (a l) p ^ 2).re = 2 * (gp (a l) p).re ^ 2 - 1 := fun l => by
+    rw [pow_two, mul_re]; nlinarith [unit l]
+  have hS : ∑ l, t l * (gp (a l) p ^ 2).re ≤ 1 := by
+    calc ∑ l, t l * (gp (a l) p ^ 2).re ≤ ∑ l, t l :=
+          Finset.sum_le_sum (fun l _ => by
+            have : (gp (a l) p ^ 2).re ≤ 1 := by rw [sq l]; nlinarith [unit l, sq_nonneg (gp (a l) p).im]
+            nlinarith [ht l])
+      _ = 1 := hs
+  have hx : -1 ≤ (gp (a k) p).re := by nlinarith [unit k, sq_nonneg (gp (a k) p).im]
+  simp only [ctxReading, ctxF]
+  rw [sq k]
+  have : 0 ≤ 1 + (gp (a k) p).re + 1 / 4 * ((2 * (gp (a k) p).re ^ 2 - 1) -
+      ∑ l, t l * (gp (a l) p ^ 2).re) := by nlinarith [sq_nonneg ((gp (a k) p).re + 1)]
+  nlinarith [ht k]
+
+/-- On a polarizer the extra term vanishes: `ctxReading` is the rotor rule there. -/
+theorem ctx_polar {c p : ℂ} (k : Fin 2) :
+    ctxReading 2 (fun _ => 1 / 2) ![c, -c] p k = 1 / 2 * (1 + (gp (![c, -c] k) p).re) := by
+  have hneg : gp (-c) p ^ 2 = gp c p ^ 2 := by simp [gp]
+  fin_cases k <;> simp [ctxReading, ctxF, Fin.sum_univ_two, hneg] <;> ring
+
+/-- **The coin catches it**: a fair coin between the polarizers at `0` and `45°` reads `1/16` away. -/
+theorem ctx_not_mix : ¬ MixConsistent ctxReading := by
+  intro h
+  have h1 := (h 2 2 (fun _ => 1 / 2) ![1, -1] (fun _ => 1 / 2) ![I, -I] 1 (1 / 2)
+    (balanced_polar (by simp)) (balanced_polar (by simp)) (by simp) (by norm_num) (by norm_num)).1 0
+  simp only [ctxReading, ctxF, mixW, Fin.sum_univ_add, Fin.sum_univ_two, Fin.append_left, Fin.append_right] at h1
+  simp [gp] at h1
+  norm_num at h1
+
+/-- The rotor reading `t_k (1 + ⟨a_k p⟩₀)`. -/
+noncomputable def rotorReading : Reading := fun _ t a p k => t k * (1 + (gp (a k) p).re)
+
+theorem rotor_mix : MixConsistent rotorReading := by
+  intro n m t a t' a' p r _ _ _ _ _
+  refine ⟨fun i => ?_, fun j => ?_⟩ <;> simp only [rotorReading, mixW, Fin.append_left, Fin.append_right] <;> ring
+
+/-- Devices a coin builds from polarizers. -/
+inductive PolarCoin : (n : ℕ) → (Fin n → ℝ) → (Fin n → ℂ) → Prop
+  | polar {c : ℂ} : ‖c‖ = 1 → PolarCoin 2 (fun _ => 1 / 2) ![c, -c]
+  | mix {n m : ℕ} {t : Fin n → ℝ} {a : Fin n → ℂ} {t' : Fin m → ℝ} {a' : Fin m → ℂ} (q : ℝ) :
+      PolarCoin n t a → PolarCoin m t' a' → PolarCoin (n + m) (mixW q t t') (Fin.append a a')
+
+/-- **Polarizers and coins have no third moment.** -/
+theorem polarCoin_m3 {n : ℕ} {t : Fin n → ℝ} {a : Fin n → ℂ} (h : PolarCoin n t a) :
+    ∑ k, (t k : ℂ) * a k ^ 3 = 0 := by
+  induction h with
+  | polar _ => simp [Fin.sum_univ_two]; ring
+  | mix q _ _ ih ih' =>
+    simp only [mixW, Fin.sum_univ_add, Fin.append_left, Fin.append_right, ofReal_mul, mul_assoc,
+      ← Finset.mul_sum, ih, ih', mul_zero, add_zero]
+
+/-- **On polarizers and coins any complementary rule is total**, the linear one included. -/
+theorem polarCoin_total (h : ℂ → ℝ) (hc : ∀ M, h M + h (-M) = 1) {n : ℕ} {t : Fin n → ℝ} {a : Fin n → ℂ}
+    (hd : PolarCoin n t a) (p : ℂ) : ∑ k, 2 * t k * h (gp (a k) p) = 1 := by
+  induction hd with
+  | @polar c _ =>
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    have : gp (-c) p = -gp c p := by simp [gp]
+    rw [this]; linarith [hc (gp c p)]
+  | mix q _ _ ih ih' =>
+    simp only [mixW, Fin.sum_univ_add, Fin.append_left, Fin.append_right]
+    have e1 : ∀ (s : ℕ) (w : Fin s → ℝ) (c : Fin s → ℂ) (x : ℝ),
+        ∑ k, 2 * (x * w k) * h (gp (c k) p) = x * ∑ k, 2 * w k * h (gp (c k) p) := by
+      intro s w c x; rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun k _ => by ring)
+    rw [e1, e1, ih, ih']; ring
+
+/-- The trine's directions on the Poincaré circle: `1`, `ω`, `ω²`, `ω = e^{2πi/3}`. -/
+noncomputable def ω3 : ℂ := ⟨-1 / 2, Real.sqrt 3 / 2⟩
+
+theorem ω3_sq : ω3 ^ 2 = ⟨-1 / 2, -(Real.sqrt 3 / 2)⟩ := by
+  have h3 := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  apply Complex.ext <;> simp [ω3, pow_two] <;> nlinarith [h3]
+
+theorem ω3_cube : ω3 ^ 3 = 1 := by
+  have h3 := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  rw [pow_succ, ω3_sq]
+  apply Complex.ext <;> simp [ω3] <;> nlinarith [h3]
+
+/-- The trine has third moment `1`. -/
+theorem trine_m3 :
+    ∑ k, ((fun _ : Fin 3 => (1 / 3 : ℝ)) k : ℂ) * (![1, ω3, ω3 ^ 2] k) ^ 3 = 1 := by
+  simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    Matrix.cons_val_two, Matrix.tail_cons]
+  rw [← pow_mul, show 2 * 3 = 3 * 2 by rfl, pow_mul, ω3_cube]; push_cast; ring
+
+/-- **The trine is not built from polarizers and coins.** -/
+theorem trine_not_polarCoin : ¬ PolarCoin 3 (fun _ => 1 / 3) ![1, ω3, ω3 ^ 2] := by
+  intro h
+  have := polarCoin_m3 h
+  rw [trine_m3] at this
+  exact one_ne_zero this
 end Plane
 
 /-! ## Three records: GHZ

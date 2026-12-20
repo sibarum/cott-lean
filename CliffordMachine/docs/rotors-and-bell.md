@@ -199,11 +199,14 @@ p and −p are one emission: the half comes from the symmetry, not from a coin.
   noncontextuality, the assumption under Gleason's and Busch's theorems, and for a set end with only two outcomes it is
   what carries the rule over from the measurements with more.
 - Noncontextuality, from a coin, not from the algebra. The algebra alone does not give it. The reading
-  R_k = t_k(1 + ⟨a_k p⟩₀) + λ t_k Re((a_k² − Q) p̄²), with Q = Σ t_l a_l² the list's second moment and λ = (1 − |Q|²)/32,
-  is built from the algebra's own operations and is turned with the setup and blind to p → −p. It adds to 1 (the extra
-  terms sum to Σ t_k a_k² − Q = 0), and it is nonnegative: λ ≤ (1 − |Q|)/16 is enough, by a quadratic in |sin θ| near
-  p = −a_k. It is the rotor rule on every polarizer, where a_k² = Q, and it is unchanged when an outcome is split in two
-  and added back. Yet the outcome (¼, polarizer 0) reads 0.003 apart on two lists (bench, part 5). What rules it out
+  R_k = t_k(1 + ⟨r_k⟩₀) + ¼ t_k(⟨r_k²⟩₀ − Σ t_l ⟨r_l²⟩₀), r_k = a_k p the records (`ctxReading`), sees the rest of the
+  list through its second moment. It is built from the algebra's own operations and is turned with the setup and blind
+  to p → −p. It adds to 1 (the extra terms cancel, `ctx_total`), and it is nonnegative (`ctx_nonneg`): with
+  x = ⟨r_k⟩₀, ⟨r_k²⟩₀ = 2x² − 1 and the sum is at most 1, so the bracket is at least (1 + x)²/2. It is the rotor rule on
+  every polarizer, where both records square alike (`ctx_polar`), and it is unchanged when an outcome is split in two
+  and added back. Yet the outcome (¼, polarizer 0) reads 0.031 apart on two lists (bench, part 5). An earlier version
+  of this entry weighted the extra term by (1 − |Q|²)/32 and bounded it near p = −a_k; the constant ¼ is simpler and
+  proved. What rules it out
   is a coin. A coin choosing device M with chance q, else M′, is itself a device: its list is M's weights times q
   beside M′'s times 1 − q (`mixW`, `balanced_mix`), and it reads as the chosen device scaled by the coin
   (`MixConsistent`). A device is nothing but its list, so two outcomes with equal weight and direction on one list read
@@ -213,6 +216,20 @@ p and −p are one emission: the half comes from the symmetry, not from a coin.
   (`reading_form`, using that no outcome of a balanced measurement weighs more than ½, `weight_le_half`). With
   totality that gives the rotor rule (`born_of_mixing`). The contextual reading fails exactly here: it reads the coin's
   list by the mixed Q, not by the chosen device's.
+- Why a device is its list: half of it is the meeting principle, half is not, and the half that is not only matters
+  for devices the plane cannot build. `LabelBlind` is what a reading from records gives. A record carries no name of
+  the device, the coin or the entry that formed it, so a reading that sees only the weighted records, relabelled
+  freely (`FromRecords`), is label-blind and relational at once (`labelBlind_of_records`, `relational_of_records`).
+  `MixConsistent` is not given by that: `ctxReading` reads from records too (`ctx_records`), and a fair coin between
+  the polarizers at 0 and 45° reads 1/16 away from the chosen one halved (`ctx_not_mix`), while the rotor reading is
+  consistent with coins (`rotor_mix`). So among readings from records, consistency with coins is exactly what picks
+  the rotor rule. And it only bites beyond polarizers. Every device a coin builds from polarizers (`PolarCoin`) has
+  third moment Σ t_k a_k³ = 0 (`polarCoin_m3`); the trine has 1 (`trine_m3`), so it is not such a device
+  (`trine_not_polarCoin`). On polarizers and their coins, any rule with h(M) + h(−M) = 1 is total
+  (`polarCoin_total`), the rule linear in the angle included, so they force nothing. This is the plane's version of
+  why Gleason's theorem needs three dimensions and Busch's needs unsharp measurements. The devices that force the rule
+  are those that optics builds with interfering paths, not coins. Why such a device is its list is a question about
+  polarization and path together, which the plane model does not yet have.
 - Deterministic: the records carry the photon’s phase as well as the relation. Read from both,
   u = frac((arg(ap) − arg(pb))/2π) = frac((2φ_p − φ_a − φ_b)/2π) is uniform over the source, unchanged by p → −p
   and the same from either end. “Same” iff u < ⟨R⟩₀². With this rule model D has no random draw anywhere but the
@@ -720,24 +737,23 @@ rule giving outcome k a fraction t_k and leaving the phase within it uniform doe
 
 ### A contextual reading and the coin (`tools/MultiOutcomeBench.java`, part 5, 2026-12-20)
 
-The reading R_k = t_k(1 + ⟨a_k p⟩₀) + λ t_k Re((a_k² − Q) p̄²), Q = Σ t_l a_l², λ = (1 − |Q|²)/32, was tried on the
-trine, the two-outcome measurement, the {M, conj M, −1} family, 2000 random triangles and 500 coins between random
-triangles, at 400 photons each:
+The reading R_k = t_k(1 + ⟨a_k p⟩₀) + ¼ t_k Re((a_k² − Q) p̄²), Q = Σ t_l a_l² (the same as `ctxReading`), was tried
+on the trine, the two-outcome measurement, the {M, conj M, −1} family, 2000 random triangles and 500 coins between
+random triangles, at 400 photons each:
 
-- It adds to 1 to 7e-16. Its smallest probability is 2e-9, never negative. On every polarizer it differs from the
-  rotor rule by at most 2e-16.
+- It adds to 1 to 7e-16. Its smallest probability is 1e-6, never negative (proved, `ctx_nonneg`). On every polarizer it
+  differs from the rotor rule by at most 2e-16.
 - Splitting a trine outcome into two halves and adding them back changes nothing (0).
-- A coin choosing the trine or a polarizer reads up to 0.0033 away from the chosen device's reading halved. The outcome
-  (¼, polarizer 0) reads 0.0029 apart on {coin: trine | polarizer} and on {coin: polarizer | polarizer}. The coin
+- A coin choosing the trine or a polarizer reads up to 0.031 away from the chosen device's reading halved. The outcome
+  (¼, polarizer 0) reads 0.031 apart on {coin: trine | polarizer} and on {coin: polarizer | polarizer}. The coin
   between two polarizers keeps it exactly.
 
-The size of the effect is set by λ, kept small so that nonnegativity is proved and not just sampled. Larger λ (up to
-1/4) gives up to 0.026 and still sampled nonnegative.
+An earlier run weighted the extra term by (1 − |Q|²)/32 and found 0.003; the constant ¼ is proved nonnegative.
 
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-186 theorems,
+201 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -943,13 +959,17 @@ Answered in this document:
   the list through Q = Σ t_l a_l² and still be total, nonnegative and the rotor rule on polarizers (bench, part 5).
   A coin choosing between devices does give it, with a device read as its list (`noncontextual`, `reading_form`,
   `born_of_mixing`).
+- Why a device is its list, in part: label-blindness is the meeting principle, since records carry no labels
+  (`labelBlind_of_records`). Consistency with coins is not, and it is what picks the rotor rule among readings from
+  records (`ctx_not_mix`, `rotor_mix`). It only matters for devices that are not coins of polarizers, such as the
+  trine (`trine_not_polarCoin`, `polarCoin_total`).
 
 Still open:
 
-- That a device is nothing but its list. Noncontextuality now rests on it (`LabelBlind`, with `MixConsistent`). In
-  the rotor model a device is given as its weights and directions and nothing else, so it holds by construction. What
-  is not derived is why a physical device, a coin and two devices included, should leave no trace in the reading
-  beyond its list. That is Spekkens's measurement noncontextuality, an operational principle, not the algebra.
+- Consistency with coins for devices beyond polarizers. A device like the trine is built, in optics, from polarization
+  and path interfering, not from a coin. Why it reads as the coin of the same list would, which is Spekkens's
+  measurement noncontextuality, needs a model of polarization and path together. The plane has only polarization,
+  where coins of polarizers force nothing.
 - Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of
   local readings makes them agree, as D and E agree on the fact, is open.
 - A natural local reading for three outcomes. The arcs of model T work, and so does any rule that gives outcome k a

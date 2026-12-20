@@ -36,7 +36,7 @@ import java.util.*;
  * U reads Bob by his record's gauge-invariant angle and sets the three-outcome result at the meeting; T and U are gauge
  * invariant, S is not, because it reads Bob by the gauge-odd sign. Part 4 checks one end alone: does a reading of one
  * photon add to 1 for every photon? Part 5 builds a reading from the algebra that sees the rest of the list (through
- * Q = sum t_l a_l^2): total, nonnegative (lam <= (1 - |Q|)/16 is enough), consistent when an outcome is split, and the
+ * Q = sum t_l a_l^2, lam = 1/4): total, nonnegative (proved for lam <= 1/4), consistent when an outcome is split, and the
  * rotor rule on every polarizer, yet the same outcome reads differently on two lists; a coin choosing between devices,
  * read as the device of the mixed list, catches it (Lean: noncontextual, born_of_mixing).
  *
@@ -368,7 +368,7 @@ public class MultiOutcomeBench {
 
     System.out.println();
     System.out.println("Part 5: a contextual reading built from the algebra, and the coin that rules it out");
-    System.out.println("  R_k = t_k (1 + a_k.p) + lam t_k Re((a_k^2 - Q) conj(p)^2), Q = sum t_l a_l^2, lam = (1 - |Q|^2)/32");
+    System.out.println("  R_k = t_k (1 + a_k.p) + lam t_k Re((a_k^2 - Q) conj(p)^2), Q = sum t_l a_l^2, lam = 1/4");
     List<Measurement> pool = new ArrayList<>(ms);
     for (int s = 0; s < 2000; s++) pool.add(randomTriangle(rng));
     for (int s = 0; s < 500; s++) pool.add(mix(0.5, randomTriangle(rng), randomTriangle(rng)));
@@ -427,7 +427,7 @@ public class MultiOutcomeBench {
       qx += m.t()[k] * (a.x() * a.x() - a.y() * a.y());
       qy += m.t()[k] * (2 * a.x() * a.y());
     }
-    double lam = (1 - (qx * qx + qy * qy)) / 32;
+    double lam = 0.25;
     double cx = p.x() * p.x() - p.y() * p.y(), cy = -2 * p.x() * p.y(); // conj(p)^2
     double[] r = new double[m.n()];
     for (int k = 0; k < m.n(); k++) {
