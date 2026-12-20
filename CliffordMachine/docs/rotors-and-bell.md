@@ -1,0 +1,130 @@
+# Clifford machines: distinction, rotors and Bell correlations
+
+Dec 20, 2026 · @James
+
+## Summary
+
+Bell correlations come from geometry, not from spooky influence or hidden instructions. An entangled photon pair is one Clifford rotor, a relation rather than two objects, and the measured correlation is that rotor’s scalar part squared. Nothing travels backward in time and nothing is decided in advance; the correlation is the symmetric part of the geometric product between the two detector settings.
+
+The chain in six steps:
+
+1. A distinction is a vector. It has no properties of its own, only relations.
+2. A relation between two distinctions is their geometric product: ba = b·a + b∧a.
+3. A photon is a rotor: a relation, not a thing with an absolute orientation.
+4. An entangled pair is one rotor. Emission and both detections are joined by null paths, so from the photon’s side they are not separated.
+5. The pair’s state is fixed at emission. Each measurement reads that relation against its own setting. Only relative sign exists, so each list alone is random.
+6. The probability of matching results is the rotor’s scalar part squared, which gives the cosine correlation and a CHSH score of 2.83.
+
+## The mythos: the universe as the formation of distinction
+
+The universe begins as the sudden formation of distinction. Two regions form. Each has a position relative to the other, but neither can tell itself apart, because they are symmetric. The regions then mix and branch into further distinct regions.
+
+This is the mythos of Clifford machines. Clifford algebra has the same shape:
+
+- A single distinction is a generator e with e·e = +1, -1 or 0.
+- Two symmetric regions are e1 and e2. Their only intrinsic difference is orientation: e1e2 = -e2e1. Swap them and the orientation flips.
+- A distinction that squares to 0 is null: real, but invisible to itself. That is the first two regions, which exist relative to each other but cannot tell themselves apart.
+- Mixing two distinctions creates something neither had alone: e1e2 squares to -1, a rotation.
+- Branching doubles: n distinctions give 2^n regions (scalars, vectors, bivectors and so on).
+
+The mythos is not decoration. It is the intuition that picks out which mathematics to use, and it points directly at the relational reading of quantum correlations below.
+
+## Why distinctions are directional
+
+Distinctions must be directional because they have no absolute value. The electric potential is the physical model: shifting it everywhere by a constant changes nothing, so only differences in potential are physical. A difference has a direction, and the field built from those differences is a vector, E = -∇V. Having no absolute value does not remove information; it turns it into direction.
+
+The same holds for distinctions. With no absolute value, a distinction can only be a difference, so it is a vector. The product of two differences is a rotor, the relation between them. In spacetime algebra the electric and magnetic fields together form one bivector, F, the same grade-2 structure a product of two directions produces. Electromagnetism, built from potential differences, lands in the same structure as the rotors of the mythos.
+
+## Relations as geometric products
+
+Every relation between two distinctions u and v is their geometric product, uv = u·v + u∧v, and the two parts mean different things:
+
+- u·v, the symmetric part, measures agreement: how much one lies along the other.
+- u∧v, the antisymmetric part, measures difference: the oriented plane the two span.
+
+For unit vectors, uv = cos θ + B sin θ, where B is the unit plane. Every relation is an angle. Aligned distinctions commute and give pure agreement. Perpendicular ones anticommute and give pure difference.
+
+Relations also act. Sandwiching one distinction with another, n v n, reflects v across n. Two reflections make a rotation by twice the angle between them. A rotor is the product of two vectors, so a rotor is a relation that has become an action.
+
+## Photons as rotors, pairs as one relation
+
+A photon is a rotor: a relation between distinctions, not an object carrying a direction. Its polarization state is a spinor on the Poincaré sphere, where polarizers 90° apart are opposite points. A polarizer at angle θ therefore corresponds to a rotor with half-angle θ, which is why photon correlations run as cos 2θ. The doubling comes from projecting the spinor onto the unit circle: written as a unit complex number z = e^(iθ), the projection is the squaring map z → z² = e^(2iθ). It is the same squaring that gives the Born rule, so angle doubling and the square in the probability are one operation.
+
+Entangled photons are already correlated, but what they share is a relation, not a value. A shared polarization line cannot be the explanation: two photons with the same random line, each passing its polarizer by Malus’s law, agree only 75% of the time when both polarizers are set to the same angle. Entangled photons agree 100% of the time at every common angle. No single line matches along every axis; a relation does.
+
+The interval between a photon’s emission and its absorption is null, so no proper time passes along its path. For an entangled pair, Alice’s detection connects back to the source by one null segment, and the source connects to Bob’s detection by another. The pair is one relation viewed from both ends, and the state of the photon never changes between emission and detection, because from the photon’s side those are not separate moments.
+
+## Where the correlation comes from
+
+The probability that two detectors give the same result is the scalar part of the rotor between their settings, squared. For spin-1/2 with settings at angle θ, the rotor R = (1 + ba) / |1 + ba| has scalar part cos(θ/2), so P(same) = cos²(θ/2) = (1 + cos θ)/2 and the correlation is cos θ. For photons the same rule gives cos²Δ for polarizers Δ apart, which is exactly Malus’s law.
+
+The squared scalar part has several geometric meanings, all the same quantity:
+
+- Pythagorean split: for a unit rotor, scalar part squared + bivector part squared = 1. P(same) is the share carried by agreement (the symmetric part); P(different) is the share carried by difference (the antisymmetric part).
+- Shadow: the squared length of one unit direction’s projection onto another. This is Malus’s law, cos²Δ.
+- Thales’ triangle: a setting and its opposite point form a diameter; the other setting on the circle makes a right triangle whose squared legs, divided by the squared diameter, are P(same) and P(different).
+- Half-angle average: cos²(θ/2) is the midpoint between certainty (1) and the full-angle agreement (cos θ).
+- Archimedes’ cap: (1 + cos θ)/2 is the fraction of a sphere’s surface inside a cap, because cap area depends linearly on height.
+
+Malus’s law is the right physics; what matters is what it acts on. If each photon carried its own polarization line from the source, the correlation would be half strength, ½ cos 2Δ. The emitted state is not a line but a relation, “same along any axis”, fixed at emission and independent of the settings. Each detector reads that relation against its own setting, and comparing the two readings gives the full cos²Δ.
+
+A polarizing lens is the everyday version of the same mechanism. A single photon passes a polarizer with probability cos²θ, where θ is the angle between its polarization and the polarizer’s axis: the squared scalar part of the rotor between the two directions. A beam is many photons, so the fraction of light that gets through is that same probability. In an entangled pair the rule is unchanged; each photon is read against the other half of the relation instead of its own polarization. One rule covers a polarizing lens, a Bell test and a qubit measurement.
+
+### Why the square: a two-sided meeting
+
+The leading candidate for why probability is squared is that a measurement is a meeting from both sides. The sensor does only half the work; the photon meets it the rest of the way.
+
+Rotors already work this way. A rotor rotates a vector by sandwiching it, v → R v R̃, and each side contributes half the angle, which is why R = exp(Bθ/2) carries θ/2. If the sensor supplies one half and the photon the other, each contributes the scalar part cos(θ/2), and the meeting gives cos²(θ/2): the squaring rule. The half-angle of spinors and the square of the Born rule would be the same fact seen from two sides.
+
+This is also self-interaction in the Clifford sense: a vector times itself gives a scalar, v·v = |v|². A distinction cannot see itself directly; squaring is how it becomes visible. Along the null path, the photon is not a package that arrives and is inspected; it and the sensor reach each other across an interval with no time in it.
+
+## Why card models stop at 2
+
+A card model gives every pair a value at the emitter, and each detector turns its setting plus its card into Passed or Blocked. Every such model, including spinor versions with emitter-chosen half-boundaries, scores at most 2 on the CHSH test. For any one pair, Alice’s two possible results A and A’ and Bob’s two B and B’ are fixed at +1 or -1, so A(B - B’) + A'(B + B’) is always +2 or -2, and the average cannot exceed 2.
+
+The geometric reason: with sharp pass/block boundaries and cards spread evenly, the cards on which two detectors disagree form slivers that widen in proportion to the angle. The correlation is a straight line. The quantum cosine is flat at its minimum, so entangled pairs stay locked together near 0° far more tightly than any shared card allows.
+
+Bell’s bound rests on four assumptions. Breaking any one allows the cosine:
+
+1. Locality: each result depends only on the card and its own setting.
+2. Setting independence: the card does not depend on the settings.
+3. One definite result per run, held by each detector on its own.
+4. Every pair is counted.
+
+The Clifford-machine reading drops the third. Outcomes are relational: the fact is “same” or “different”, a single joint fact about the pair. The popular claim that Bell ruled out hidden variables is an overclaim. Bell ruled out hidden variables that are set in advance, independent of the settings and read off locally.
+
+## No retrocausation, determinism kept
+
+Nothing in this picture runs backward in time, because nothing needs to. A photon has no “meanwhile”: emission and detection are joined by a null interval, so they are one null-connected event, not an earlier and a later event with an influence crossing between them. A detector setting does not reach back and change a state, because there was never an intermediate state to change.
+
+Ordinary causation holds wherever it applies. Every timelike process runs forward, no signal goes backward, and Alice’s list stays random whatever Bob does. What fails is only the assumption that each detector’s result is a value fixed by the emitted state and its own setting alone. The state is fixed at emission; the results are readings of a relation, and only their comparison is a fact.
+
+The internal state is determined at emission and never changes. It does not depend on Alice’s or Bob’s settings: it is the relation between the two photons. The settings only decide how that relation is read. Bell correlations are often presented as an obstacle to a fixed, deterministic state; they are an obstacle only to models in which each detector’s result is fixed by that state and its own setting alone.
+
+## Simulation results
+
+The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
+
+*Chart: The relational rotor model follows the cosine; card models follow a straight line (Monte Carlo simulation in chat · 400,000 to 1,000,000 pairs per angle)*
+
+In the relational simulation the match probability was computed from the geometric product of the two setting vectors (rotor scalar part, squared); no cosine was typed in. Each detector’s own list averaged to zero, so each side alone looked random.
+
+## Qubits run on the same mechanism
+
+A qubit is a spinor, so it is a relative value with no absolute reference point. Its global phase cannot be observed; only the relative phase between its components, and its orientation relative to a measurement basis, have physical meaning.
+
+Gates are rotors. The probability of a measurement outcome is cos²(θ/2), where θ is the angle between the qubit’s Bloch direction and the measurement axis: the same squared scalar part as in a Bell test. An entangled register is a relation across qubits, read against the measurement settings, exactly as with photon pairs.
+
+## Open questions
+
+Answered in this document:
+
+- Where rotors come from: a distinction has no absolute value, so it is a difference, a vector; the product of two differences is a rotor (Why distinctions are directional).
+- Why probability is squared: a measurement is a two-sided meeting, with the sensor and the photon each supplying half the angle (Why the square: a two-sided meeting).
+- The reading step: the detector reads the fixed emitted relation as one half of that meeting, and the photon supplies the other half.
+- Angle doubling: projecting the spinor onto the unit circle is the squaring map z → z², which doubles angles; it is the same squaring as the Born rule (Photons as rotors, pairs as one relation).
+
+Still open:
+
+- A rigorous form of the two-sided meeting, including consistency when a relation is split into finer pieces.
+- Three or more entangled particles (GHZ states), where quantum mechanics predicts outcomes with certainty: does the relational picture handle them cleanly?

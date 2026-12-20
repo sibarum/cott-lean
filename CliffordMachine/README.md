@@ -9,6 +9,10 @@ specification the kernels follow, the state of every milestone, and the theorem 
 **New to this?** [A better representation than the Hilbert vector](docs/representation.md) is a note for readers from
 outside the project: why a tableau can replace the state vector for these circuits, with a table of the memory each needs and links to the proofs.
 
+**New direction (2026-12-20):** [Clifford machines: distinction, rotors and Bell correlations](docs/rotors-and-bell.md).
+An entangled pair is one rotor, a relation; the correlation is that rotor's scalar part squared. It starts fresh and
+takes nothing from the earlier `BellCorrelations` experiment, which it replaces as the working theory.
+
 ## Question
 
 Can a machine on ordinary silicon copy both the shape and the algebra of a quantum computer? The first step is the
@@ -97,6 +101,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `H4Near.lean`, `H4Far.lean` | the certificates for four hydrogen atoms at 1.8 and 4.5 bohr, generated data, and their `levels` |
 | `Kuramoto.lean` | the oscillator picture: the energy and its descent, locking, bits as Ising spins, the frustrated triangle, pinning, and the bound on a local readout |
 | `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
+| `docs/rotors-and-bell.md` | the new research direction: distinctions as vectors, a photon pair as one rotor, the correlation as its scalar part squared |
 | `kernels/` | not in the library: the kernels in SupirVast, the machine that runs circuits on them, and their tests |
 | `../tools/H2Terms.java` | not in the library: computes the eight coefficients of H₂ from its integrals, and compares the levels with a numerical diagonalization |
 | `../tools/HChainCert.java` | not in the library: finds and writes the certificates for a chain of hydrogen atoms |

@@ -520,6 +520,8 @@ transform above, and the costs and depths above.
   the row rules and the state vector. The row-major or transpose question is closed by doing neither: the deterministic
   measurement reads running parities down each column, proved in `Columns.lean` (`detW_eq`, `runC_correct`). Stim is
   still to come.
+* **2026-12-20.** A new research direction: [distinction, rotors and Bell correlations](rotors-and-bell.md). It
+  replaces the earlier Bell theory and carries over none of its assumptions.
 
 ## Sources
 
