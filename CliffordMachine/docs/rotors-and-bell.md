@@ -158,6 +158,72 @@ the records are compared, and the randomness of each list is built in by the con
 local models show what goes wrong if each record is turned into a bit before comparison: p no longer drops out, and
 the score falls to 2 or below.
 
+## What is proved (`CliffordMachine/Rotors.lean`, 2026-12-20)
+
+79 theorems, using only Lean’s standard axioms. Names in `code` are theorems in
+[`Rotors.lean`](../Rotors.lean).
+
+**In any Clifford algebra**, over any ring and quadratic form:
+
+- The middle drops out, (ap)(pb) = ab, for every p of unit square (`middle_drops`). In general p leaves its square as
+  a scalar (`middle_scales`): a null p kills the relation (`middle_null`), and p² = −1 flips it (`middle_neg_one`).
+- Only relative sign exists: p → −p flips both records and leaves their product (`gauge_alice`, `gauge_bob`,
+  `gauge_compare`).
+- Bob’s record pb is the reverse of bp (`bob_reverse`).
+
+**On the polarization plane** (vectors as complex numbers, uv = conj(u)·v, a polarizer at α the unit vector at 2α):
+
+- The comparison is the same whichever photon was emitted, and turning the whole setup leaves it (`compare`,
+  `compare_indep`, `gp_rotate`).
+- Each record alone averages to zero over any source that emits p and −p equally (`alice_mean_zero`,
+  `bob_mean_zero`), and over a rotation-symmetric source Alice’s record is distributed exactly as the photon is,
+  whatever her setting (`alice_uniform`).
+- The rotor R = (1 + M)/|1 + M| has ⟨R⟩₀² = (1 + ⟨M⟩₀)/2 and ⟨R⟩₂² = (1 − ⟨M⟩₀)/2, adding to 1 (`pSame_eq`,
+  `pDiff_eq`, `pSame_add_pDiff`). For polarizers this is Malus’s law, cos²(α − β), whatever photon was emitted
+  (`malus`), and the correlation is cos 2(α − β) (`corr_pol`).
+- The two halves of the meeting: R R = M (`rotor_sq`). Each side supplying R makes the whole relation, and the
+  probability is the half’s scalar part, squared.
+- Angle doubling is squaring: a polarizer is the square of its half-angle rotor (`pol_eq_sq`), and Malus’s law is the
+  half-angle relation’s scalar part, squared (`malus_half`).
+
+**The bounds:**
+
+- CHSH reaches 2√2 at 0°, 45° / 22.5°, 67.5° (`chsh_pol`) and never more, for any four settings (`chsh_le`,
+  `chsh_ge`).
+- Any model in which each side’s result, or its mean, is a function of its own setting and a shared variable, averaged
+  over any distribution, has |S| ≤ 2 (`local_chsh_le`), so no such model gives the relational correlation
+  (`no_local_rel`). Writing the sign of one’s own record is such a model, and that sign is not gauge invariant
+  (`sign_gauge`).
+- Malus’s law applied at each detector alone gives half strength, ½ cos 2(α − β) (`malus_local_corr`), and 3/4
+  agreement at equal settings (`malus_local_agree`).
+
+**Against quantum mechanics:**
+
+- The relational joint distribution is (1 + xy cos 2(α − β))/4 (`relJoint_eq`). Its marginals are 1/2 whatever either
+  setting (`relJoint_marg_left`, `relJoint_marg_right`), flipping both results leaves it (`relJoint_flip`), equal
+  settings agree on every axis (`relJoint_equal`), and turning the setup leaves it (`relJoint_rotate`).
+- It equals the quantum prediction for two photons in (|HH⟩ + |VV⟩)/√2 (`relJoint_eq_quantum`).
+
+**Three records (GHZ).** The source emits three photons whose product is 1, (p, q, (pq)⁻¹), from a finite group of
+rotations; each record is the setting rotor times its own photon, and the comparison multiplies the three.
+
+- The middle drops out of all three, leaving the product of the settings (`ghz_compare`).
+- Each record alone and each pair average to zero (`ghz_single_zero`, `ghz_pair_ab_zero`, `ghz_pair_ac_zero`): only
+  the three together carry a relation.
+- “Product +1” has probability (1 + cos(φa + φb + φc))/2 (`ghz_prob`), the angles adding, which is the quantum value
+  for (|000⟩ + |111⟩)/√2 with settings in a plane (`ghz_quantum`).
+- At Mermin’s settings every product is certain, +1 for XXX and −1 for XYY, YXY, YYX (`ghz_mermin`), and no
+  assignment of local ±1 values gives all four (`mermin_local`).
+
+**In space (spin-1/2).** Vectors as pure quaternions, uv = −(u·v as quaternions), so settings may point anywhere:
+
+- The middle drops out (`compare3`), the probability is (1 + a·b)/2 = cos²(θ/2) for Bloch directions θ apart
+  (`pSame3_compare`, `born3`), and CHSH stays at most 2√2 (`chsh3_le`).
+
+**Not proved.** Where the probability comes from is still put in: the comparison reads ⟨R⟩₀² by rule, and no
+deterministic process producing the one joint result is given. What a click is stays open. The GHZ result uses
+settings in a plane and a source whose three photons multiply to 1; the general case is not done.
+
 ## Qubits run on the same mechanism
 
 A qubit is a spinor, so it is a relative value with no absolute reference point. Its global phase cannot be observed; only the relative phase between its components, and its orientation relative to a measurement basis, have physical meaning.
@@ -172,14 +238,20 @@ Answered in this document:
 - Why probability is squared: a measurement is a two-sided meeting, with the sensor and the photon each supplying half the angle (Why the square: a two-sided meeting).
 - The reading step: the detector reads the fixed emitted relation as one half of that meeting, and the photon supplies the other half.
 - Angle doubling: projecting the spinor onto the unit circle is the squaring map z → z², which doubles angles; it is the same squaring as the Born rule (Photons as rotors, pairs as one relation).
-
 - Why each list is random and the comparison exact: the photon meets itself, (ap)(pb) = a(pp)b = ab, and a single side’s sign is a gauge (The middle drops out).
+- Three or more entangled particles (GHZ): with three records whose photons multiply to 1, the middle drops out of
+  all three, every single record and pair is random, the angles add as quantum mechanics requires, and Mermin’s
+  products come out certain (What is proved). Settings in a plane only.
+- The two-sided meeting, in part: the rotor squares back to the relation, R R = M, so two halves make the whole
+  (What is proved).
 
 Still open:
 
 - What a click is. A detector fires in one port, so a record is shown as ±1, while the cancellation needs the records
   themselves, ap and pb, to be compared. If each record were turned into a bit on its own, p would not drop out
-  (`RotorBellBench`, models L and M). The click has to be relative: a port is “+” only against the other record.
-
+  (`RotorBellBench`, models L and M; `local_chsh_le`). The click has to be relative: a port is “+” only against the
+  other record.
+- Where the probability comes from: the comparison reads ⟨R⟩₀² by rule. A deterministic process giving the one joint
+  result is not yet written.
 - A rigorous form of the two-sided meeting, including consistency when a relation is split into finer pieces.
-- Three or more entangled particles (GHZ states), where quantum mechanics predicts outcomes with certainty: does the relational picture handle them cleanly?
+- GHZ with settings out of the plane, and the general many-record case.

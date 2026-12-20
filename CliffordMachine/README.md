@@ -11,7 +11,8 @@ outside the project: why a tableau can replace the state vector for these circui
 
 **New direction (2026-12-20):** [Clifford machines: distinction, rotors and Bell correlations](docs/rotors-and-bell.md).
 An entangled pair is one rotor, a relation; the correlation is that rotor's scalar part squared. It starts fresh and
-takes nothing from the earlier `BellCorrelations` experiment, which it replaces as the working theory.
+takes nothing from the earlier `BellCorrelations` experiment, which it replaces as the working theory. What is proved
+of it is in `Rotors.lean`.
 
 ## Question
 
@@ -101,6 +102,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `H4Near.lean`, `H4Far.lean` | the certificates for four hydrogen atoms at 1.8 and 4.5 bohr, generated data, and their `levels` |
 | `Kuramoto.lean` | the oscillator picture: the energy and its descent, locking, bits as Ising spins, the frustrated triangle, pinning, and the bound on a local readout |
 | `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
+| `Rotors.lean` | the rotor direction proved: the middle drops out in any Clifford algebra, the gauge, the rotor probability and Malus's law, `R R = M`, CHSH `2√2` and no more, local models at `2`, the match with the quantum prediction, GHZ from three records, and spin-1/2 on quaternions |
 | `docs/rotors-and-bell.md` | the new research direction: distinctions as vectors, a photon pair as one rotor, the correlation as its scalar part squared |
 | `kernels/` | not in the library: the kernels in SupirVast, the machine that runs circuits on them, and their tests |
 | `../tools/RotorBellBench.java` | not in the library: the rotor picture of Bell correlations run with detectors that see only their own setting and a comparison that sees only the two records; against two models that write each bit locally |

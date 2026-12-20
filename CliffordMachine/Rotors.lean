@@ -1,0 +1,730 @@
+import Mathlib
+
+/-!
+# Bell correlations as one rotor whose middle drops out
+
+The structure of [the rotor note](docs/rotors-and-bell.md). Alice's detector axis is `a`, Bob's is `b`, the photon
+emitted from the source is `p`. Alice's record is `a p`, Bob's is `p b`, and comparing them multiplies them: the
+photon meets itself, `p p = 1`, and the middle drops out, `(a p)(p b) = a b`.
+
+## In any Clifford algebra
+
+* **The middle drops out** for every vector of unit square, over any ring and any quadratic form (`middle_drops`).
+  In general the middle leaves its square as a scalar (`middle_scales`): a null photon kills the relation
+  (`middle_null`), and one of square `−1` flips it (`middle_neg_one`).
+* **Only relative sign exists**: `p ↦ −p` flips both records (`gauge_alice`, `gauge_bob`) and leaves their product
+  (`gauge_compare`).
+* **Bob reads the relation backwards**: his record `p b` is the reverse of `b p` (`bob_reverse`; on the plane, `bob_conj`).
+
+## On the polarization plane
+
+A vector of the plane is a complex number, and the geometric product of two of them is `u v = conj u · v`: its real
+part is `u · v` and its imaginary part `u ∧ v`, with `e₁₂ = i` (`gp_self`, `gp_comm_add`, `gp_e12`). A polarizer at
+angle `α` is the unit vector at `2α` (`pol`).
+
+* **The cancellation and the gauge** (`compare`, `compare_gauge`), and the comparison does not depend on the photon or
+  on a rotation of the whole setup (`compare_indep`, `gp_rotate`).
+* **Each record alone carries nothing.** Over any source that emits `p` and `−p` equally, each record averages to
+  zero (`alice_mean_zero`, `bob_mean_zero`). Over a source that is symmetric under a rotation group, Alice's record
+  is distributed exactly as the photon is, whatever her setting (`alice_uniform`).
+* **The probability is the rotor's scalar part squared.** For a unit `M`, the rotor `(1 + M)/|1 + M|` has
+  `⟨R⟩₀² = (1 + ⟨M⟩₀)/2` (`pSame_eq`) and `⟨R⟩₂² = (1 − ⟨M⟩₀)/2`, and the two add to `1` (`pDiff_eq`, `pSame_add_pDiff`).
+  For polarizers this is Malus's law, `cos²(α − β)` (`malus`), and the correlation is `cos 2(α − β)` (`corr_pol`).
+* **The two halves of the meeting**: the rotor squares back to the relation, `R R = M` (`rotor_sq`), so each side
+  supplying `R` makes the whole, and the probability is the half's scalar part squared.
+* **Angle doubling is squaring**: a polarizer is the square of its half-angle rotor (`pol_eq_sq`), and Malus's law is
+  the half-angle relation's scalar part, squared (`malus_half`).
+
+## The bounds
+
+* **The relational model reaches `2√2`** at `0, π/4` against `π/8, 3π/8` (`chsh_pol`), **and no more** for any four
+  settings (`chsh_le`, `chsh_ge`).
+* **A detector that writes its own result stops at `2`.** Any model in which each side's result, or its mean, is a
+  function of its own setting and a shared variable, averaged over any distribution, has `|S| ≤ 2` (`local_chsh_le`),
+  so **no such model gives the relational correlation** (`no_local_rel`). Writing the sign of one's own record is
+  such a model, and its sign is not gauge invariant (`sign_gauge`).
+* **Malus's law at each detector alone gives half strength.** Over a source symmetric under a quarter turn of the
+  Poincaré circle, the local Malus model's correlation is `½ cos 2(α − β)` (`malus_local_corr`), so equal settings
+  agree `3/4` of the time (`malus_local_agree`).
+
+## Against quantum mechanics
+
+The relational model's joint distribution is `(1 + x y cos 2(α − β))/4` (`relJoint_eq`). Its marginals are `1/2`
+whatever either setting (`relJoint_marg_left`, `relJoint_marg_right`), and it equals the quantum prediction for two
+photons in `(|HH⟩ + |VV⟩)/√2` with polarizers at `α` and `β` (`relJoint_eq_quantum`). Flipping both results leaves
+it (`relJoint_flip`), equal settings always agree, on every axis (`relJoint_equal`), and turning the whole setup
+leaves it (`relJoint_rotate`).
+
+## Three records, and space
+
+The same cancellation with three detectors gives GHZ: only the three records together carry a relation, the angles
+add, Mermin's products come out certain, and no local values give them (section *Three records: GHZ*). On
+quaternions the settings may point anywhere in space, and the rule is spin-1/2's `cos²(θ/2)`, still bounded by
+`2√2` (section *In space*).
+-/
+
+namespace CliffordMachine.Rotors
+
+open CliffordAlgebra
+
+/-! ## In any Clifford algebra -/
+
+section Clifford
+
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {Q : QuadraticForm R M}
+
+/-- In any ring, a factor squaring to `1` in the middle drops out. -/
+theorem middle_drops_ring {A : Type*} [Ring A] (a p b : A) (hp : p * p = 1) : (a * p) * (p * b) = a * b := by
+  rw [mul_assoc, ← mul_assoc p, hp, one_mul]
+
+/-- **The middle leaves its square as a scalar.** -/
+theorem middle_scales (a p b : M) :
+    (ι Q a * ι Q p) * (ι Q p * ι Q b) = algebraMap R _ (Q p) * (ι Q a * ι Q b) := by
+  rw [mul_assoc, ← mul_assoc (ι Q p), ι_sq_scalar, ← mul_assoc, ← Algebra.commutes, mul_assoc]
+
+/-- **The middle drops out**: `(a p)(p b) = a b` for every `p` of unit square. -/
+theorem middle_drops (a p b : M) (hp : Q p = 1) : (ι Q a * ι Q p) * (ι Q p * ι Q b) = ι Q a * ι Q b := by
+  rw [middle_scales, hp, map_one, one_mul]
+
+/-- A null middle kills the relation. -/
+theorem middle_null (a p b : M) (hp : Q p = 0) : (ι Q a * ι Q p) * (ι Q p * ι Q b) = 0 := by
+  rw [middle_scales, hp, map_zero, zero_mul]
+
+/-- A middle of square `−1` flips it. -/
+theorem middle_neg_one (a p b : M) (hp : Q p = -1) :
+    (ι Q a * ι Q p) * (ι Q p * ι Q b) = -(ι Q a * ι Q b) := by
+  rw [middle_scales, hp, map_neg, map_one, neg_one_mul]
+
+/-- `p ↦ −p` flips Alice's record. -/
+theorem gauge_alice (a p : M) : ι Q a * ι Q (-p) = -(ι Q a * ι Q p) := by
+  rw [map_neg, mul_neg]
+
+/-- `p ↦ −p` flips Bob's record. -/
+theorem gauge_bob (p b : M) : ι Q (-p) * ι Q b = -(ι Q p * ι Q b) := by
+  rw [map_neg, neg_mul]
+
+/-- **Only relative sign exists**: `p ↦ −p` leaves the comparison unchanged. -/
+theorem gauge_compare (a p b : M) :
+    (ι Q a * ι Q (-p)) * (ι Q (-p) * ι Q b) = (ι Q a * ι Q p) * (ι Q p * ι Q b) := by
+  rw [gauge_alice, gauge_bob, neg_mul_neg]
+
+/-- **Bob reads the relation backwards**: `p b` is the reverse of `b p`. -/
+theorem bob_reverse (p b : M) : reverse (ι Q b * ι Q p) = ι Q p * ι Q b := by
+  rw [reverse.map_mul, reverse_ι, reverse_ι]
+
+end Clifford
+
+/-! ## On the polarization plane -/
+
+section Plane
+
+open Complex ComplexConjugate
+open scoped Real
+
+/-- The geometric product of two vectors of the plane, written as complex numbers: `u v = conj u · v`. Its real
+part is `u · v` and its imaginary part `u ∧ v`, the bivector `e₁₂` being `i`. -/
+def gp (u v : ℂ) : ℂ := conj u * v
+
+/-- A vector times itself is its squared length. -/
+theorem gp_self (u : ℂ) : gp u u = normSq u := by
+  rw [gp, normSq_eq_conj_mul_self]
+
+/-- The symmetric part is the dot product. -/
+theorem gp_comm_add (u v : ℂ) : gp u v + gp v u = 2 * (u.re * v.re + u.im * v.im) := by
+  apply Complex.ext <;> simp [gp] <;> ring
+
+/-- `e₁ e₂ = e₁₂ = i`, the two anticommute, and `e₁₂` squares to `−1`. -/
+theorem gp_e12 : gp 1 I = I ∧ gp I 1 = -gp 1 I ∧ gp 1 I * gp 1 I = -1 := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [gp]
+
+/-- A polarizer at angle `α`: the unit vector at `2α` on the Poincaré circle. -/
+noncomputable def pol (α : ℝ) : ℂ := exp (↑(2 * α) * I)
+
+/-- Alice's record: her axis against the photon. -/
+def alice (a p : ℂ) : ℂ := gp a p
+
+/-- Bob's record: the photon against his axis. -/
+def bob (p b : ℂ) : ℂ := gp p b
+
+theorem normSq_of_norm {z : ℂ} (h : ‖z‖ = 1) : normSq z = 1 := by
+  rw [← Complex.sq_norm, h, one_pow]
+
+/-- **Comparing the records**: the photon meets itself and leaves only its squared length. -/
+theorem compare_scales (a p b : ℂ) : alice a p * bob p b = normSq p * gp a b := by
+  rw [alice, bob, gp, gp, gp, normSq_eq_conj_mul_self]; ring
+
+/-- **The middle drops out**: for a unit photon, `(a p)(p b) = a b`. -/
+theorem compare {a p b : ℂ} (hp : ‖p‖ = 1) : alice a p * bob p b = gp a b := by
+  rw [compare_scales, normSq_of_norm hp, ofReal_one, one_mul]
+
+/-- The gauge `p ↦ −p` flips each record. -/
+theorem alice_neg (a p : ℂ) : alice a (-p) = -alice a p := by simp [alice, gp]
+
+theorem bob_neg (p b : ℂ) : bob (-p) b = -bob p b := by simp [bob, gp]
+
+/-- **Only relative sign exists**: the gauge leaves the comparison. -/
+theorem compare_gauge (a p b : ℂ) : alice a (-p) * bob (-p) b = alice a p * bob p b := by
+  rw [alice_neg, bob_neg, neg_mul_neg]
+
+/-- The comparison does not depend on which unit photon was emitted. -/
+theorem compare_indep {a p q b : ℂ} (hp : ‖p‖ = 1) (hq : ‖q‖ = 1) :
+    alice a p * bob p b = alice a q * bob q b := by
+  rw [compare hp, compare hq]
+
+/-- Bob's record is the reverse (conjugate) of `b p`. -/
+theorem bob_conj (p b : ℂ) : bob p b = conj (gp b p) := by simp [bob, gp, mul_comm]
+
+/-- Turning the whole setup leaves the relation between the settings. -/
+theorem gp_rotate {g : ℂ} (hg : ‖g‖ = 1) (a b : ℂ) : gp (g * a) (g * b) = gp a b := by
+  have h := normSq_eq_conj_mul_self (z := g)
+  rw [normSq_of_norm hg, ofReal_one] at h
+  simp only [gp, map_mul]
+  linear_combination (-(conj a * b)) * h
+
+/-! ### Each record alone -/
+
+/-- **Each record alone averages to zero** over any source that emits `p` and `−p` equally. -/
+theorem alice_mean_zero {ι : Type*} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι)
+    (hflip : ∀ i, src (flip i) = -src i) (a : ℂ) : ∑ i, alice a (src i) = 0 := by
+  have h : ∑ i, alice a (src (flip i)) = ∑ i, alice a (src i) := Equiv.sum_comp flip (fun i => alice a (src i))
+  simp only [hflip, alice_neg, Finset.sum_neg_distrib] at h
+  linear_combination (-1 / 2 : ℂ) * h
+
+theorem bob_mean_zero {ι : Type*} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι)
+    (hflip : ∀ i, src (flip i) = -src i) (b : ℂ) : ∑ i, bob (src i) b = 0 := by
+  have h : ∑ i, bob (src (flip i)) b = ∑ i, bob (src i) b := Equiv.sum_comp flip (fun i => bob (src i) b)
+  simp only [hflip, bob_neg, Finset.sum_neg_distrib] at h
+  linear_combination (-1 / 2 : ℂ) * h
+
+/-- **Alice's record is distributed as the photon is, whatever her setting**: over a source that is a finite group
+of rotations `e : G →* ℂ`, emitting each element once, any statistic of her record equals that of the photon. -/
+theorem alice_uniform {G : Type*} [Group G] [Fintype G] (e : G →* ℂ) (he : ∀ g, ‖e g‖ = 1) (a : G)
+    {β : Type*} [AddCommMonoid β] (f : ℂ → β) : ∑ p, f (alice (e a) (e p)) = ∑ p, f (e p) := by
+  have hconj : conj (e a) = e a⁻¹ := by
+    have h := normSq_eq_conj_mul_self (z := e a)
+    rw [normSq_of_norm (he a), ofReal_one] at h
+    have h' : e a⁻¹ * e a = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
+    have hne : e a ≠ 0 := fun h0 => by simpa [h0] using he a
+    exact mul_right_cancel₀ hne (h.symm.trans h'.symm)
+  simp only [alice, gp, hconj, ← map_mul]
+  exact Equiv.sum_comp (Equiv.mulLeft a⁻¹) (fun p => f (e p))
+
+/-! ### The probability -/
+
+/-- The rotor `(1 + M)/|1 + M|` halfway from `1` to `M`. -/
+noncomputable def rotor (M : ℂ) : ℂ := (1 + M) * ((‖1 + M‖⁻¹ : ℝ) : ℂ)
+
+/-- The probability the comparison reads "same": the rotor's scalar part, squared. -/
+noncomputable def pSame (M : ℂ) : ℝ := (rotor M).re ^ 2
+
+/-- The probability of "different": the rotor's bivector part, squared. -/
+noncomputable def pDiff (M : ℂ) : ℝ := (rotor M).im ^ 2
+
+theorem normSq_one_add {M : ℂ} (hM : normSq M = 1) : ‖1 + M‖ ^ 2 = 2 * (1 + M.re) := by
+  rw [Complex.sq_norm, normSq_apply]; rw [normSq_apply] at hM; simp; linarith
+
+/-- **The half-angle rule**: for a unit `M`, `⟨R⟩₀² = (1 + ⟨M⟩₀)/2`. -/
+theorem pSame_eq {M : ℂ} (hM : normSq M = 1) : pSame M = (1 + M.re) / 2 := by
+  have hn := normSq_one_add hM
+  simp only [pSame, rotor, re_mul_ofReal, mul_pow, inv_pow, hn]
+  simp only [add_re, one_re]
+  rcases eq_or_ne (1 + M.re) 0 with h | h
+  · simp [h]
+  · field_simp
+
+/-- `⟨R⟩₂² = (1 − ⟨M⟩₀)/2`, for a unit `M` other than `−1`. -/
+theorem pDiff_eq {M : ℂ} (hM : normSq M = 1) (h : M.re ≠ -1) : pDiff M = (1 - M.re) / 2 := by
+  have hn := normSq_one_add hM
+  have h1 : 1 + M.re ≠ 0 := fun h0 => h (by linarith)
+  rw [normSq_apply] at hM
+  simp only [pDiff, rotor, im_mul_ofReal, mul_pow, inv_pow, hn]
+  simp only [add_im, one_im, zero_add]
+  field_simp
+  nlinarith
+
+/-- **Agreement and difference share the whole**: `⟨R⟩₀² + ⟨R⟩₂² = 1`. -/
+theorem pSame_add_pDiff {M : ℂ} (hM : normSq M = 1) (h : M.re ≠ -1) : pSame M + pDiff M = 1 := by
+  rw [pSame_eq hM, pDiff_eq hM h]; ring
+
+theorem normSq_gp {a b : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) : normSq (gp a b) = 1 := by
+  rw [gp, map_mul, normSq_conj, normSq_of_norm ha, normSq_of_norm hb, one_mul]
+
+/-- **The comparison's probability depends on the settings alone.** -/
+theorem same_prob {a p b : ℂ} (ha : ‖a‖ = 1) (hp : ‖p‖ = 1) (hb : ‖b‖ = 1) :
+    pSame (alice a p * bob p b) = (1 + (gp a b).re) / 2 := by
+  rw [compare hp, pSame_eq (normSq_gp ha hb)]
+
+theorem norm_pol (α : ℝ) : ‖pol α‖ = 1 := norm_exp_ofReal_mul_I _
+
+theorem gp_pol (α β : ℝ) : gp (pol α) (pol β) = exp (↑(2 * (β - α)) * I) := by
+  rw [gp, pol, pol, ← exp_conj, ← exp_add]
+  congr 1
+  simp only [map_mul, conj_ofReal, conj_I]
+  push_cast; ring
+
+theorem gp_pol_re (α β : ℝ) : (gp (pol α) (pol β)).re = Real.cos (2 * (α - β)) := by
+  rw [gp_pol, exp_ofReal_mul_I_re, ← Real.cos_neg]; ring_nf
+
+/-- **Malus's law**: the probability of "same" for polarizers at `α` and `β`, whatever photon was emitted. -/
+theorem malus (α β : ℝ) {p : ℂ} (hp : ‖p‖ = 1) :
+    pSame (alice (pol α) p * bob p (pol β)) = Real.cos (α - β) ^ 2 := by
+  rw [same_prob (norm_pol α) hp (norm_pol β), gp_pol_re, Real.cos_sq (α - β)]; ring
+
+/-- The relational correlation: `P(same) − P(different)`. -/
+noncomputable def relCorr (a b : ℂ) : ℝ := 2 * pSame (gp a b) - 1
+
+theorem relCorr_eq {a b : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) : relCorr a b = (gp a b).re := by
+  rw [relCorr, pSame_eq (normSq_gp ha hb)]; ring
+
+/-- **The correlation is `cos 2(α − β)`.** -/
+theorem corr_pol (α β : ℝ) : relCorr (pol α) (pol β) = Real.cos (2 * (α - β)) := by
+  rw [relCorr_eq (norm_pol α) (norm_pol β), gp_pol_re]
+
+/-- **The two halves of the meeting**: the rotor squares back to the relation, `R R = M`, for a unit `M` other than
+`−1`. Each side supplies `R`, whose scalar part is the half-angle cosine, and the probability is that scalar part
+squared (`pSame`). -/
+theorem rotor_sq {M : ℂ} (hM : normSq M = 1) (h : M.re ≠ -1) : rotor M * rotor M = M := by
+  have hn := normSq_one_add hM
+  have h1 : (1 : ℝ) + M.re ≠ 0 := fun h0 => h (by linarith)
+  have hc : conj M * M = 1 := by rw [← normSq_eq_conj_mul_self, hM, ofReal_one]
+  have hsq : (1 + M) * (1 + M) = M * ((2 * (1 + M.re) : ℝ) : ℂ) := by
+    have hre : ((2 * (1 + M.re) : ℝ) : ℂ) = 2 + M + conj M := by
+      apply Complex.ext <;> simp; ring
+    rw [hre]; linear_combination (-1 : ℂ) * hc
+  have hpos : (0 : ℝ) < ‖1 + M‖ := by
+    have : ‖1 + M‖ ^ 2 ≠ 0 := by rw [hn]; exact mul_ne_zero two_ne_zero h1
+    exact lt_of_le_of_ne (norm_nonneg _) (fun h0 => this (by rw [← h0]; ring))
+  simp only [rotor]
+  calc (1 + M) * ((‖1 + M‖⁻¹ : ℝ) : ℂ) * ((1 + M) * ((‖1 + M‖⁻¹ : ℝ) : ℂ))
+      = (1 + M) * (1 + M) * (((‖1 + M‖ ^ 2)⁻¹ : ℝ) : ℂ) := by push_cast; ring
+    _ = M := by
+      rw [hsq, hn, mul_assoc, ← ofReal_mul, mul_inv_cancel₀ (mul_ne_zero two_ne_zero h1), ofReal_one, mul_one]
+
+/-- A polarizer is the square of its half-angle rotor: **angle doubling is squaring**. -/
+theorem pol_eq_sq (α : ℝ) : pol α = exp (↑α * I) ^ 2 := by
+  rw [pol, sq, ← exp_add]; push_cast; ring_nf
+
+/-- **Malus's law is the half-angle relation, squared**: the probability for polarizers at `α` and `β` is the
+square of the scalar part of the relation between their half-angle rotors. -/
+theorem malus_half (α β : ℝ) :
+    pSame (gp (pol α) (pol β)) = ((gp (exp (↑α * I)) (exp (↑β * I))).re) ^ 2 := by
+  have h : gp (exp (↑α * I)) (exp (↑β * I)) = exp (↑(β - α) * I) := by
+    rw [gp, ← exp_conj, ← exp_add]; congr 1; simp only [map_mul, conj_ofReal, conj_I]; push_cast; ring
+  rw [pSame_eq (normSq_gp (norm_pol α) (norm_pol β)), gp_pol_re, h, exp_ofReal_mul_I_re, Real.cos_sq (β - α),
+    ← Real.cos_neg]
+  ring_nf
+
+/-! ## The bounds -/
+
+/-- The CHSH combination. -/
+def chsh (E : ℂ → ℂ → ℝ) (a a' b b' : ℂ) : ℝ := E a b - E a b' + E a' b + E a' b'
+
+/-- **The relational model reaches `2√2`.** -/
+theorem chsh_pol : chsh relCorr (pol 0) (pol (π / 4)) (pol (π / 8)) (pol (3 * π / 8)) = 2 * √2 := by
+  simp only [chsh, corr_pol]
+  have h1 : 2 * (0 - π / 8) = -(π / 4) := by ring
+  have h2 : 2 * (0 - 3 * π / 8) = -(π - π / 4) := by ring
+  have h3 : 2 * (π / 4 - π / 8) = π / 4 := by ring
+  have h4 : 2 * (π / 4 - 3 * π / 8) = -(π / 4) := by ring
+  rw [h1, h2, h3, h4, Real.cos_neg, Real.cos_neg, Real.cos_pi_sub, Real.cos_pi_div_four]
+  ring
+
+theorem re_gp_le {a : ℂ} (ha : ‖a‖ = 1) (z : ℂ) : (gp a z).re ≤ ‖z‖ := by
+  calc (gp a z).re ≤ ‖gp a z‖ := re_le_norm _
+    _ = ‖z‖ := by rw [gp, norm_mul, norm_conj, ha, one_mul]
+
+theorem norm_sub_add_le {b b' : ℂ} (hb : ‖b‖ = 1) (hb' : ‖b'‖ = 1) : ‖b - b'‖ + ‖b + b'‖ ≤ 2 * √2 := by
+  have hsum : ‖b - b'‖ ^ 2 + ‖b + b'‖ ^ 2 = 4 := by
+    have h1 := normSq_of_norm hb
+    have h2 := normSq_of_norm hb'
+    rw [Complex.sq_norm, Complex.sq_norm]
+    rw [normSq_apply] at h1 h2
+    simp [normSq_apply]; nlinarith
+  have hx := norm_nonneg (b - b')
+  have hy := norm_nonneg (b + b')
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have hs0 := Real.sqrt_nonneg 2
+  nlinarith [sq_nonneg (‖b - b'‖ - ‖b + b'‖), sq_nonneg (‖b - b'‖ + ‖b + b'‖ - 2 * √2)]
+
+/-- **No four settings give more than `2√2`.** -/
+theorem chsh_le {a a' b b' : ℂ} (ha : ‖a‖ = 1) (ha' : ‖a'‖ = 1) (hb : ‖b‖ = 1) (hb' : ‖b'‖ = 1) :
+    chsh relCorr a a' b b' ≤ 2 * √2 := by
+  simp only [chsh, relCorr_eq ha hb, relCorr_eq ha hb', relCorr_eq ha' hb, relCorr_eq ha' hb']
+  have e1 : (gp a b).re - (gp a b').re = (gp a (b - b')).re := by simp [gp, mul_sub]
+  have e2 : (gp a' b).re + (gp a' b').re = (gp a' (b + b')).re := by simp [gp, mul_add]
+  have := re_gp_le ha (b - b')
+  have := re_gp_le ha' (b + b')
+  have := norm_sub_add_le hb hb'
+  linarith
+
+theorem chsh_ge {a a' b b' : ℂ} (ha : ‖a‖ = 1) (ha' : ‖a'‖ = 1) (hb : ‖b‖ = 1) (hb' : ‖b'‖ = 1) :
+    -(2 * √2) ≤ chsh relCorr a a' b b' := by
+  have h := chsh_le (a := -a) (a' := -a') (norm_neg a ▸ ha) (norm_neg a' ▸ ha') hb hb'
+  have hn : ∀ x y : ℂ, ‖x‖ = 1 → ‖y‖ = 1 → relCorr (-x) y = -relCorr x y := fun x y hx hy => by
+    rw [relCorr_eq (norm_neg x ▸ hx) hy, relCorr_eq hx hy]; simp [gp]
+  simp only [chsh, hn a b ha hb, hn a b' ha hb', hn a' b ha' hb, hn a' b' ha' hb'] at h
+  simp only [chsh]; linarith
+
+/-- A local model: a shared variable drawn with weights `w`, and each side's result, or its mean, in `[−1, 1]`, a
+function of its own setting and the shared variable only. -/
+structure LocalModel (Λ S T : Type*) [Fintype Λ] where
+  w : Λ → ℝ
+  w_nonneg : ∀ l, 0 ≤ w l
+  w_sum : ∑ l, w l = 1
+  A : S → Λ → ℝ
+  B : T → Λ → ℝ
+  A_le : ∀ s l, |A s l| ≤ 1
+  B_le : ∀ t l, |B t l| ≤ 1
+
+/-- Its correlation at settings `s` and `t`. -/
+def LocalModel.corr {Λ S T : Type*} [Fintype Λ] (m : LocalModel Λ S T) (s : S) (t : T) : ℝ :=
+  ∑ l, m.w l * (m.A s l * m.B t l)
+
+theorem chsh_point {x x' y y' : ℝ} (hx : |x| ≤ 1) (hx' : |x'| ≤ 1) (hy : |y| ≤ 1) (hy' : |y'| ≤ 1) :
+    |x * (y - y') + x' * (y + y')| ≤ 2 := by
+  have h1 : |x * (y - y')| ≤ |y - y'| := by
+    rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) hx
+  have h2 : |x' * (y + y')| ≤ |y + y'| := by
+    rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) hx'
+  have h3 : |y - y'| + |y + y'| ≤ 2 := by
+    rw [abs_le] at hy hy'
+    rcases abs_cases (y - y') with ⟨h, _⟩ | ⟨h, _⟩ <;> rcases abs_cases (y + y') with ⟨h', _⟩ | ⟨h', _⟩ <;>
+      rw [h, h'] <;> linarith
+  calc _ ≤ |x * (y - y')| + |x' * (y + y')| := abs_add_le _ _
+    _ ≤ 2 := by linarith
+
+/-- **A detector that writes its own result stops at `2`.** -/
+theorem local_chsh_le {Λ S T : Type*} [Fintype Λ] (m : LocalModel Λ S T) (s s' : S) (t t' : T) :
+    |m.corr s t - m.corr s t' + m.corr s' t + m.corr s' t'| ≤ 2 := by
+  have e : m.corr s t - m.corr s t' + m.corr s' t + m.corr s' t'
+      = ∑ l, m.w l * (m.A s l * (m.B t l - m.B t' l) + m.A s' l * (m.B t l + m.B t' l)) := by
+    simp only [LocalModel.corr, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun l _ => by ring
+  rw [e]
+  calc _ ≤ ∑ l, |m.w l * (m.A s l * (m.B t l - m.B t' l) + m.A s' l * (m.B t l + m.B t' l))| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ l, m.w l * 2 := Finset.sum_le_sum fun l _ => by
+        rw [abs_mul, abs_of_nonneg (m.w_nonneg l)]
+        exact mul_le_mul_of_nonneg_left (chsh_point (m.A_le s l) (m.A_le s' l) (m.B_le t l) (m.B_le t' l))
+          (m.w_nonneg l)
+    _ = 2 := by rw [← Finset.sum_mul, m.w_sum, one_mul]
+
+/-- **Writing the sign of one's own record is not gauge invariant.** -/
+theorem sign_gauge (a p : ℂ) : Real.sign (alice a (-p)).re = -Real.sign (alice a p).re := by
+  rw [alice_neg, neg_re, Real.sign_neg]
+
+/-- The local Malus model: given `p`, each side passes with probability `(1 + ⟨record⟩₀)/2` on its own, so its mean
+is the record's scalar part, and the two sides are independent. Over a source symmetric under a quarter turn of the
+Poincaré circle (a polarizer turn of `45°`), **its correlation is half the relation's**. -/
+theorem malus_local_corr {ι : Type*} [Fintype ι] (src : ι → ℂ) (hunit : ∀ i, ‖src i‖ = 1) (q : ι ≃ ι)
+    (hq : ∀ i, src (q i) = I * src i) (a b : ℂ) :
+    ∑ i, (alice a (src i)).re * (bob (src i) b).re = Fintype.card ι / 2 * (gp a b).re := by
+  -- the squares of the source cancel
+  have hsq : ∑ i, src i ^ 2 = 0 := by
+    have h : ∑ i, src (q i) ^ 2 = ∑ i, src i ^ 2 := Equiv.sum_comp q (fun i => src i ^ 2)
+    simp only [hq, mul_pow, I_sq, neg_one_mul, Finset.sum_neg_distrib] at h
+    linear_combination (-1 / 2 : ℂ) * h
+  have hpt : ∀ i, (alice a (src i)).re * (bob (src i) b).re
+      = (gp a b).re / 2 + (conj a * conj b * src i ^ 2).re / 2 := fun i => by
+    have h := normSq_of_norm (hunit i)
+    rw [normSq_apply] at h
+    simp only [alice, bob, gp, mul_re, conj_re, conj_im, mul_im, sq]
+    linear_combination ((a.re * b.re + a.im * b.im) / 2) * h
+  simp only [hpt, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  have h0 : ∑ i, (conj a * conj b * src i ^ 2).re / 2 = 0 := by
+    rw [← Finset.sum_div, ← re_sum, ← Finset.mul_sum, hsq, mul_zero, zero_re, zero_div]
+  rw [h0]; ring
+
+/-- **Equal settings agree `3/4` of the time** under the local Malus model. -/
+theorem malus_local_agree {ι : Type*} [Fintype ι] [Nonempty ι] (src : ι → ℂ) (hunit : ∀ i, ‖src i‖ = 1)
+    (q : ι ≃ ι) (hq : ∀ i, src (q i) = I * src i) {a : ℂ} (ha : ‖a‖ = 1) :
+    (1 + (∑ i, (alice a (src i)).re * (bob (src i) a).re) / Fintype.card ι) / 2 = 3 / 4 := by
+  rw [malus_local_corr src hunit q hq, gp_self, normSq_of_norm ha, ofReal_one, one_re]
+  have : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  field_simp; ring
+
+/-! ## Against quantum mechanics -/
+
+/-- `±1` for an outcome. -/
+def sgn : Bool → ℝ
+  | true => 1
+  | false => -1
+
+/-- The relational joint distribution: the gauge coin sets Alice's sign, and the comparison the relative one. -/
+noncomputable def relJoint (a b : ℂ) (x y : Bool) : ℝ :=
+  if x = y then pSame (gp a b) / 2 else (1 - pSame (gp a b)) / 2
+
+theorem relJoint_eq {a b : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (x y : Bool) :
+    relJoint a b x y = (1 + sgn x * sgn y * (gp a b).re) / 4 := by
+  rw [relJoint, pSame_eq (normSq_gp ha hb)]
+  cases x <;> cases y <;> simp [sgn] <;> ring
+
+/-- **Alice's results do not depend on either setting.** -/
+theorem relJoint_marg_left (a b : ℂ) (x : Bool) : relJoint a b x true + relJoint a b x false = 1 / 2 := by
+  cases x <;> simp [relJoint] <;> ring
+
+/-- **Nor do Bob's.** -/
+theorem relJoint_marg_right (a b : ℂ) (y : Bool) : relJoint a b true y + relJoint a b false y = 1 / 2 := by
+  cases y <;> simp [relJoint] <;> ring
+
+/-- The projector of a polarizer at `α`: `true` passes, `false` is blocked. -/
+noncomputable def proj (α : ℝ) : Bool → Matrix (Fin 2) (Fin 2) ℝ
+  | true => !![Real.cos α ^ 2, Real.cos α * Real.sin α; Real.cos α * Real.sin α, Real.sin α ^ 2]
+  | false => !![Real.sin α ^ 2, -(Real.cos α * Real.sin α); -(Real.cos α * Real.sin α), Real.cos α ^ 2]
+
+/-- `|HH⟩ + |VV⟩`, unnormalized; the state is this over `√2`, hence the `1/2` in `quantumJoint`. -/
+def phiPlus : Fin 2 × Fin 2 → ℝ := fun ij => if ij.1 = ij.2 then 1 else 0
+
+/-- The quantum prediction `⟨Φ⁺| Π_x(α) ⊗ Π_y(β) |Φ⁺⟩`. -/
+noncomputable def quantumJoint (α β : ℝ) (x y : Bool) : ℝ :=
+  (1 / 2) * dotProduct phiPlus (Matrix.mulVec (Matrix.kronecker (proj α x) (proj β y)) phiPlus)
+
+theorem relJoint_pol (α β : ℝ) (x y : Bool) :
+    relJoint (pol α) (pol β) x y = if x = y then Real.cos (α - β) ^ 2 / 2 else Real.sin (α - β) ^ 2 / 2 := by
+  have h : pSame (gp (pol α) (pol β)) = Real.cos (α - β) ^ 2 := by
+    rw [pSame_eq (normSq_gp (norm_pol α) (norm_pol β)), gp_pol_re, Real.cos_sq (α - β)]; ring
+  rw [relJoint, h, ← Real.sin_sq]
+
+/-- **The relational model is quantum mechanics** for two photons in `(|HH⟩ + |VV⟩)/√2`. -/
+theorem relJoint_eq_quantum (α β : ℝ) (x y : Bool) : relJoint (pol α) (pol β) x y = quantumJoint α β x y := by
+  rw [relJoint_pol]
+  cases x <;> cases y <;>
+    simp [quantumJoint, proj, phiPlus, dotProduct, Matrix.mulVec, Matrix.kronecker, Matrix.kroneckerMap,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Real.cos_sub, Real.sin_sub] <;> ring
+
+/-- **No local model gives the relational correlation**: at the four settings of `chsh_pol` it would need
+`|S| = 2√2 > 2`. -/
+theorem no_local_rel {Λ : Type*} [Fintype Λ] (m : LocalModel Λ ℂ ℂ) :
+    ¬ (∀ a b, m.corr a b = relCorr a b) := by
+  intro h
+  have hS := local_chsh_le m (pol 0) (pol (π / 4)) (pol (π / 8)) (pol (3 * π / 8))
+  have hv := chsh_pol
+  simp only [chsh] at hv
+  rw [h, h, h, h, hv, abs_of_pos (by positivity)] at hS
+  have h2 : (1 : ℝ) < √2 := by
+    rw [show (1 : ℝ) = √1 by simp]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  linarith
+
+/-- **Only relative sign, at the level of outcomes**: flipping both results leaves the joint distribution. -/
+theorem relJoint_flip (a b : ℂ) (x y : Bool) : relJoint a b (!x) (!y) = relJoint a b x y := by
+  cases x <;> cases y <;> rfl
+
+/-- **Same along every axis**: equal settings always agree, whatever the axis. -/
+theorem relJoint_equal {a : ℂ} (ha : ‖a‖ = 1) (x y : Bool) : relJoint a a x y = if x = y then 1 / 2 else 0 := by
+  rw [relJoint_eq ha ha, gp_self, normSq_of_norm ha]
+  cases x <;> cases y <;> simp [sgn] <;> norm_num
+
+/-- Turning the whole setup leaves the joint distribution. -/
+theorem relJoint_rotate {g : ℂ} (hg : ‖g‖ = 1) (a b : ℂ) (x y : Bool) :
+    relJoint (g * a) (g * b) x y = relJoint a b x y := by
+  rw [relJoint, relJoint, gp_rotate hg]
+
+end Plane
+
+/-! ## Three records: GHZ
+
+The same cancellation with three detectors. The source emits three photons whose product is `1`, `(p, q, (p q)⁻¹)`,
+drawn from a finite group of rotations `e : G →* ℂ`; each detector's record is its setting rotor times its own
+photon, and comparing the three multiplies them.
+
+* **The middle drops out** of the three records, leaving the product of the settings (`ghz_compare`).
+* **Each record alone, and each pair, averages to zero** whenever the source group sums to zero (`ghz_single_zero`,
+  `ghz_pair_ab_zero`, `ghz_pair_ac_zero`): only the three together carry a relation.
+* The comparison reads "product `+1`" with probability `(1 + cos(φ_a + φ_b + φ_c))/2` (`ghz_prob`), the angles adding.
+  This is the quantum value for `(|000⟩ + |111⟩)/√2` with settings in the `xy` plane (`ghz_quantum`).
+* **Mermin's settings**: the relational model gives each product with certainty, `+1` for `XXX` and `−1` for `XYY`,
+  `YXY`, `YYX` (`ghz_mermin`), while **no assignment of local `±1` values** gives all four (`mermin_local`).
+-/
+
+section GHZ
+
+open Complex
+open scoped Real
+
+variable {G : Type*} [CommGroup G] (e : G →* ℂ)
+
+/-- **The middle drops out of three records.** -/
+theorem ghz_compare (a b c : ℂ) (p q : G) : (a * e p) * (b * e q) * (c * e (p * q)⁻¹) = a * b * c := by
+  have h : e p * e q * e (p * q)⁻¹ = 1 := by rw [← map_mul, ← map_mul, mul_inv_cancel, map_one]
+  linear_combination (a * b * c) * h
+
+/-- Each record alone averages to zero. -/
+theorem ghz_single_zero [Fintype G] (hsum : ∑ g, e g = 0) (a : ℂ) : ∑ p : G, ∑ _q : G, a * e p = 0 := by
+  rw [← Finset.sum_comm]; simp [← Finset.mul_sum, hsum]
+
+/-- The first two records together average to zero. -/
+theorem ghz_pair_ab_zero [Fintype G] (hsum : ∑ g, e g = 0) (a b : ℂ) : ∑ p : G, ∑ q : G, (a * e p) * (b * e q) = 0 := by
+  have : ∀ p : G, ∑ q : G, (a * e p) * (b * e q) = (a * e p) * b * ∑ q, e q := fun p => by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun q _ => by ring
+  simp [this, hsum]
+
+/-- The first and the third together average to zero (and by symmetry the second and third). -/
+theorem ghz_pair_ac_zero [Fintype G] (hsum : ∑ g, e g = 0) (a c : ℂ) :
+    ∑ p : G, ∑ q : G, (a * e p) * (c * e (p * q)⁻¹) = 0 := by
+  have hq : ∀ p : G, ∑ q : G, e (p * q)⁻¹ = 0 := fun p => by
+    rw [← hsum]; exact Equiv.sum_comp ((Equiv.mulLeft p).trans (Equiv.inv G)) (fun g => e g)
+  have : ∀ p : G, ∑ q : G, (a * e p) * (c * e (p * q)⁻¹) = (a * e p) * c * ∑ q, e (p * q)⁻¹ := fun p => by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun q _ => by ring
+  rw [Finset.sum_congr rfl fun p _ => this p]
+  simp only [hq, mul_zero, Finset.sum_const_zero]
+
+/-- A setting rotor at angle `φ`. -/
+noncomputable def rot (φ : ℝ) : ℂ := exp (↑φ * I)
+
+theorem rot_mul_re (φa φb φc : ℝ) : (rot φa * rot φb * rot φc).re = Real.cos (φa + φb + φc) := by
+  have h := exp_ofReal_mul_I_re (φa + φb + φc)
+  push_cast at h
+  rw [rot, rot, rot, ← exp_add, ← exp_add, ← add_mul, ← add_mul, h]
+
+theorem normSq_rot3 (φa φb φc : ℝ) : normSq (rot φa * rot φb * rot φc) = 1 := by
+  simp [rot, map_mul, normSq_eq_norm_sq, norm_exp_ofReal_mul_I]
+
+/-- **The three-way probability**: "product `+1`" with probability `(1 + cos(φ_a + φ_b + φ_c))/2`. -/
+theorem ghz_prob (φa φb φc : ℝ) (p q : G) :
+    pSame ((rot φa * e p) * (rot φb * e q) * (rot φc * e (p * q)⁻¹)) = (1 + Real.cos (φa + φb + φc)) / 2 := by
+  rw [ghz_compare, pSame_eq (normSq_rot3 _ _ _), rot_mul_re]
+
+/-- **Mermin's settings are certain**: `XXX` gives `+1`, and `XYY`, `YXY`, `YYX` give `−1`, every time. -/
+theorem ghz_mermin :
+    pSame (rot 0 * rot 0 * rot 0) = 1 ∧ pSame (rot 0 * rot (π / 2) * rot (π / 2)) = 0 ∧
+      pSame (rot (π / 2) * rot 0 * rot (π / 2)) = 0 ∧ pSame (rot (π / 2) * rot (π / 2) * rot 0) = 0 := by
+  simp only [pSame_eq (normSq_rot3 _ _ _), rot_mul_re]
+  refine ⟨by simp, ?_, ?_, ?_⟩ <;> ring_nf <;> simp
+
+/-- **No local `±1` values give Mermin's four products.** -/
+theorem mermin_local (xA yA xB yB xC yC : ℤ) (hA : yA * yA = 1) (hB : yB * yB = 1) (hC : yC * yC = 1) :
+    ¬ (xA * yB * yC = -1 ∧ yA * xB * yC = -1 ∧ yA * yB * xC = -1 ∧ xA * xB * xC = 1) := by
+  rintro ⟨h1, h2, h3, h4⟩
+  have : (xA * yB * yC) * (yA * xB * yC) * (yA * yB * xC) = xA * xB * xC := by
+    linear_combination (xA * xB * xC * yB * yB * yC * yC) * hA + (xA * xB * xC * yC * yC) * hB +
+      (xA * xB * xC) * hC
+  rw [h1, h2, h3, h4] at this
+  norm_num at this
+
+/-- The quantum `σ` at angle `φ` in the `xy` plane. -/
+noncomputable def sigma (φ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := !![0, exp (-(↑φ * I)); exp (↑φ * I), 0]
+
+/-- `|000⟩ + |111⟩`, unnormalized. -/
+def ghzVec : (Fin 2 × Fin 2) × Fin 2 → ℂ := fun i => if i.1.1 = i.1.2 ∧ i.1.2 = i.2 then 1 else 0
+
+/-- **The quantum value**: `⟨GHZ| σ(φ_a) ⊗ σ(φ_b) ⊗ σ(φ_c) |GHZ⟩ = cos(φ_a + φ_b + φ_c)`, so the relational
+probability of `ghz_prob` is quantum mechanics. -/
+theorem ghz_quantum (φa φb φc : ℝ) :
+    (1 / 2 : ℂ) * dotProduct ghzVec
+      (Matrix.mulVec (Matrix.kronecker (Matrix.kronecker (sigma φa) (sigma φb)) (sigma φc)) ghzVec)
+      = Real.cos (φa + φb + φc) := by
+  have key : (2 : ℂ)⁻¹ * (exp (-(↑φa * I)) * exp (-(↑φb * I)) * exp (-(↑φc * I)) +
+      exp (↑φa * I) * exp (↑φb * I) * exp (↑φc * I)) = Complex.cos (↑φa + ↑φb + ↑φc) := by
+    rw [Complex.cos, ← exp_add, ← exp_add, ← exp_add, ← exp_add]
+    ring_nf
+  simpa [dotProduct, Matrix.mulVec, Matrix.kronecker, Matrix.kroneckerMap, Fintype.sum_prod_type,
+    Fin.sum_univ_two, ghzVec, sigma] using key
+
+end GHZ
+
+/-! ## In space: spin-1/2 on quaternions
+
+A vector of space is a pure quaternion, and the geometric product of two is `u v = −(u * v)`, whose scalar part is
+`u · v`. Settings may now point anywhere.
+
+* **The middle drops out** (`compare3`).
+* **The probability is `(1 + a · b)/2 = cos²(θ/2)`** for Bloch directions `θ` apart, the spin-1/2 rule
+  (`pSame3_eq`, `born3`).
+* **No four settings give more than `2√2`** (`chsh3_le`).
+-/
+
+section Space
+
+open Quaternion
+
+/-- The geometric product of two vectors of space. -/
+noncomputable def gp3 (u v : ℍ[ℝ]) : ℍ[ℝ] := -(u * v)
+
+/-- The dot product of the vector parts. -/
+noncomputable def dot3 (u v : ℍ[ℝ]) : ℝ := u.imI * v.imI + u.imJ * v.imJ + u.imK * v.imK
+
+theorem gp3_re {u v : ℍ[ℝ]} (hu : u.re = 0) (hv : v.re = 0) : (gp3 u v).re = dot3 u v := by
+  simp [gp3, dot3, re_mul, hu, hv]; ring
+
+/-- **The middle drops out** in space. -/
+theorem compare3 (a b : ℍ[ℝ]) {p : ℍ[ℝ]} (hp : p.re = 0) (hn : normSq p = 1) :
+    gp3 a p * gp3 p b = gp3 a b := by
+  have h : p * p = -1 := by
+    have := (sq_eq_neg_normSq (a := p)).mpr hp
+    rw [sq, hn] at this; simpa using this
+  simp only [gp3, neg_mul_neg]
+  rw [mul_assoc, ← mul_assoc p, h]; simp
+
+/-- The rotor `(1 + M)/|1 + M|` in space. -/
+noncomputable def rotor3 (M : ℍ[ℝ]) : ℍ[ℝ] := (√(normSq (1 + M)))⁻¹ • (1 + M)
+
+/-- The probability of "same". -/
+noncomputable def pSame3 (M : ℍ[ℝ]) : ℝ := (rotor3 M).re ^ 2
+
+theorem pSame3_eq {M : ℍ[ℝ]} (hM : normSq M = 1) : pSame3 M = (1 + M.re) / 2 := by
+  have hn : normSq (1 + M) = 2 * (1 + M.re) := by
+    rw [normSq_add, hM]; simp; ring
+  have hpos : 0 ≤ 2 * (1 + M.re) := hn ▸ normSq_nonneg
+  simp only [pSame3, rotor3, re_smul, smul_eq_mul, mul_pow, inv_pow, hn, Real.sq_sqrt hpos]
+  simp only [re_add, re_one]
+  rcases eq_or_ne (1 + M.re) 0 with h | h
+  · simp [h]
+  · field_simp
+
+theorem normSq_gp3 {a b : ℍ[ℝ]} (ha : normSq a = 1) (hb : normSq b = 1) : normSq (gp3 a b) = 1 := by
+  rw [gp3, normSq_neg, map_mul, ha, hb, one_mul]
+
+/-- **The spin-1/2 rule from the comparison**: `(1 + a · b)/2`, whatever photon was emitted. -/
+theorem pSame3_compare {a p b : ℍ[ℝ]} (ha : a.re = 0) (hb : b.re = 0) (hp : p.re = 0) (han : normSq a = 1)
+    (hbn : normSq b = 1) (hpn : normSq p = 1) : pSame3 (gp3 a p * gp3 p b) = (1 + dot3 a b) / 2 := by
+  rw [compare3 a b hp hpn, pSame3_eq (normSq_gp3 han hbn), gp3_re ha hb]
+
+/-- **`cos²(θ/2)`** for Bloch directions `θ` apart. -/
+theorem born3 {a p b : ℍ[ℝ]} (ha : a.re = 0) (hb : b.re = 0) (hp : p.re = 0) (han : normSq a = 1)
+    (hbn : normSq b = 1) (hpn : normSq p = 1) {θ : ℝ} (hθ : dot3 a b = Real.cos θ) :
+    pSame3 (gp3 a p * gp3 p b) = Real.cos (θ / 2) ^ 2 := by
+  rw [pSame3_compare ha hb hp han hbn hpn, hθ, Real.cos_sq (θ / 2), show 2 * (θ / 2) = θ by ring]; ring
+
+/-- The correlation in space. -/
+noncomputable def corr3 (a b : ℍ[ℝ]) : ℝ := 2 * pSame3 (gp3 a b) - 1
+
+theorem corr3_eq {a b : ℍ[ℝ]} (ha : a.re = 0) (hb : b.re = 0) (han : normSq a = 1) (hbn : normSq b = 1) :
+    corr3 a b = dot3 a b := by
+  rw [corr3, pSame3_eq (normSq_gp3 han hbn), gp3_re ha hb]; ring
+
+theorem sum_le_two_sqrt_two {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ^ 2 + y ^ 2 = 4) : x + y ≤ 2 * √2 := by
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have hs0 := Real.sqrt_nonneg 2
+  nlinarith [sq_nonneg (x - y), sq_nonneg (x + y - 2 * √2)]
+theorem dot3_self_nonneg (z : ℍ[ℝ]) : 0 ≤ dot3 z z := by
+  simp only [dot3]; nlinarith [mul_self_nonneg z.imI, mul_self_nonneg z.imJ, mul_self_nonneg z.imK]
+
+
+theorem dot3_le {a : ℍ[ℝ]} (ha : a.re = 0) (han : normSq a = 1) (z : ℍ[ℝ]) :
+    dot3 a z ≤ √(dot3 z z) := by
+  rw [normSq_def', ha] at han
+  refine le_trans (le_abs_self _) (Real.abs_le_sqrt ?_)
+  simp only [dot3] at *
+  nlinarith [sq_nonneg (a.imI * z.imJ - a.imJ * z.imI), sq_nonneg (a.imI * z.imK - a.imK * z.imI),
+    sq_nonneg (a.imJ * z.imK - a.imK * z.imJ)]
+
+/-- **No four settings in space give more than `2√2`.** -/
+theorem chsh3_le {a a' b b' : ℍ[ℝ]} (ha : a.re = 0) (ha' : a'.re = 0) (hb : b.re = 0) (hb' : b'.re = 0)
+    (han : normSq a = 1) (han' : normSq a' = 1) (hbn : normSq b = 1) (hbn' : normSq b' = 1) :
+    corr3 a b - corr3 a b' + corr3 a' b + corr3 a' b' ≤ 2 * √2 := by
+  rw [corr3_eq ha hb han hbn, corr3_eq ha hb' han hbn', corr3_eq ha' hb han' hbn, corr3_eq ha' hb' han' hbn']
+  have e1 : dot3 a b - dot3 a b' = dot3 a (b - b') := by simp [dot3]; ring
+  have e2 : dot3 a' b + dot3 a' b' = dot3 a' (b + b') := by simp [dot3]; ring
+  have h1 := dot3_le ha han (b - b')
+  have h2 := dot3_le ha' han' (b + b')
+  have hsum : √(dot3 (b - b') (b - b')) ^ 2 + √(dot3 (b + b') (b + b')) ^ 2 = 4 := by
+    rw [normSq_def', hb] at hbn; rw [normSq_def', hb'] at hbn'
+    rw [Real.sq_sqrt (dot3_self_nonneg _), Real.sq_sqrt (dot3_self_nonneg _)]
+    simp only [dot3, imI_sub, imJ_sub, imK_sub, imI_add, imJ_add, imK_add] at *
+    nlinarith
+  have := sum_le_two_sqrt_two (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hsum
+  linarith
+
+end Space
+
+end CliffordMachine.Rotors

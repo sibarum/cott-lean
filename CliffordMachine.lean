@@ -16,3 +16,4 @@ import CliffordMachine.Hydrogen
 import CliffordMachine.Certificate
 import CliffordMachine.H4Near
 import CliffordMachine.H4Far
+import CliffordMachine.Rotors

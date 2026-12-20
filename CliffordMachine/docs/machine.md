@@ -522,6 +522,9 @@ transform above, and the costs and depths above.
   still to come.
 * **2026-12-20.** A new research direction: [distinction, rotors and Bell correlations](rotors-and-bell.md). It
   replaces the earlier Bell theory and carries over none of its assumptions.
+* **2026-12-20.** The rotor direction proved, `Rotors.lean`: the middle drops out in any Clifford algebra, the rotor
+  probability is quantum mechanics for photon pairs and for spin-1/2, CHSH reaches `2√2` and no more while local models
+  stop at `2`, and three records give GHZ with Mermin's products certain.
 
 ## Sources
 
