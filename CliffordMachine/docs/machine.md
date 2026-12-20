@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the linearity derived from the end-swap gauge, that gauge for three outcomes open | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the linearity derived from the end-swap gauge, which the bench confirms for three outcomes in distribution; a pair-by-pair three-outcome meeting open | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -565,6 +565,11 @@ transform above, and the costs and depths above.
   exactly then. No signalling becomes the gauge of which end is local, and that forces the rotor rule
   (`born_of_gauge`); with it the meeting is the quantum measurement outcome by outcome (`meet_quantum`; `Rotors.lean`,
   now 173 theorems). Open: the gauge itself for three outcomes, checked by no bench yet.
+* **2026-12-20.** The three-outcome meeting run from either end (`tools/MultiOutcomeBench.java`): with the rotor rule
+  the two ends agree with each other and with quantum mechanics to sampling noise, 0.0034 at worst; with the rule
+  linear in the angle they agree for two outcomes but part for three, and Bob's list moves from 0.499 to 0.556 when
+  Alice switches to the trine. Distributions only: no pair-by-pair coupling for three outcomes yet
+  ([rotors-and-bell.md](rotors-and-bell.md)).
 
 ## Sources
 

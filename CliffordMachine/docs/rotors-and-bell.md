@@ -627,6 +627,30 @@ together. The target is computed from spinor amplitudes.
 - **A pair with any hidden variables.** An LP for the critical visibility, checked on the singlet at CHSH's settings
   (0.70711), finds none below 1 for two or three settings per end: no Bell inequality broken there.
 
+### More outcomes, either end local (`tools/MultiOutcomeBench.java`, 2026-12-20)
+
+Alice measures with a balanced set of directions a_k and weights t_k, Bob with a polarizer. Model A reads Alice
+locally (outcome k with probability t_k(1 + ⟨a_k p⟩₀)) and sets Bob at the meeting by f of the relation (a_k p)(p b).
+Model B reads Bob locally by Malus and sets Alice at the meeting, outcome k with probability 2t_k f of her relation
+to the direction Bob's result steers her to; for two outcomes this is f itself. Quantum mechanics is computed from
+4×4 matrices, effects t_k(1 + a_k·σ) on Φ⁺. Four measurements: two outcomes, the trine, the family {M, M̄, −1} of
+`born_of_steering` at 70°, and a random triangle; Bob at 0°, 22.5°, 45° and 80°; 400,000 samples per setting.
+
+- **The rotor rule.** A and B each match quantum mechanics, and each other, with largest cell error 0.0003 to 0.0034,
+  which is sampling noise. Bob's list in A is 0.4985 to 0.5015 whatever Alice measures, and Alice's list in B is t_k
+  to 0.0021.
+- **The rule linear in the angle.** With two outcomes A and B agree (largest gap 0.0013), so the two-outcome gauge
+  cannot tell the rules apart. With three they part, up to 0.0326. Bob's list in A moves with Alice's choice: at
+  Bob 0° it is 0.4993 when she measures two outcomes and 0.5560 when she measures the trine, which is a signal. In B
+  the set end's probabilities do not add to 1: off by up to 0.1111 for the trine, the 1/9 that the correlations
+  1, −1/3, −1/3 give. Both models are off quantum mechanics by 0.014 to 0.053.
+
+What the run checks and what it does not. The rotor rule's agreement of A and B is what `born_of_gauge` and
+`meet_quantum` say; the bench checks the reading and the meeting as coded against matrices that type in no formula.
+It compares distributions, not pairs: unlike models D and E for two outcomes, A and B draw separately, and no
+coupling under which they agree pair by pair is written down. Model B's rule for a set end with more than two
+outcomes, 2t_k f, is the reading carried over, not derived.
+
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
@@ -828,8 +852,11 @@ Still open:
 
 - The gauge for more than two outcomes. That model D and model E agree pair by pair is checked for two-outcome clicks
   by the bench; `born_of_gauge` asks it of every balanced measurement, and asks that the meeting set Bob by a rule of
-  the steered relation alone, as it does for two outcomes. Neither is yet derived for three outcomes, and no bench
-  runs a three-outcome meeting with Bob local.
+  the steered relation alone, as it does for two outcomes. Neither is yet derived for three outcomes. The bench
+  (`MultiOutcomeBench`) runs the three-outcome meeting from either end: with the rotor rule the two agree in
+  distribution and with quantum mechanics, and with the linear rule they part and Bob's list signals. Still missing:
+  a deterministic three-outcome meeting under which the two ends agree pair by pair, as models D and E do, and a
+  derivation of the set end's rule 2t_k f.
 - Whether W's two-particle state has a local model for all measurements. That would let two ends be local, with
   hidden variables beyond W's symmetries. Also general states, where the symmetries may be fewer still.
 - A meeting number symmetric in the records. The one used sums the local ends' residuals, so it names which end is

@@ -1,0 +1,226 @@
+import java.util.*;
+
+/**
+ * Measurements with more than two outcomes in the rotor meeting, and the gauge of which end is local
+ * (CliffordMachine/docs/rotors-and-bell.md, "Measurements with more outcomes, as readings").
+ *
+ * Algebra as in RotorBellBench: Cl(2,0) on the Poincare circle, a polarizer at phi is the unit vector at 2 phi, the
+ * source emits a uniform unit vector p, Alice's record against a direction a is a p, Bob's is p b, and the meeting
+ * multiplies records, so the relation (a p)(p b) = a b is formed without a, b or p in view.
+ *
+ * Alice measures with outcomes k: directions a_k on the circle and weights t_k, balanced (sum t_k = 1,
+ * sum t_k a_k = 0). Bob has a polarizer b with outcomes y = +-1.
+ *
+ * The reading. A local end reads its own records by Malus's law against each direction, weighted: outcome k with
+ * probability t_k (1 + <a_k p>_0). For Bob, two outcomes b, -b with weights 1/2. A set end reads the direction the
+ * local end's result steers it to with the same kind of rule, through a rule f of the relation: the probability of
+ * outcome k is 2 t_k f(relation of a_k to the steered direction); for two outcomes this is f itself.
+ *
+ * Model A: Alice local, Bob set at the meeting: Bob "+" with probability f((a_k p)(p b)).
+ * Model B: Bob local, Alice set at the meeting: outcome k with probability 2 t_k f(y (a_k p)(p b)).
+ *
+ * Which end is local is a gauge, so A and B must give the same joint distribution. Lean (born_of_gauge) says the gauge
+ * can hold for every balanced measurement only with the rotor rule f(M) = <R>_0^2, R = (1 + M)/|1 + M|. This bench
+ * runs both models with that rule and with the rule linear in the angle, f(M) = 1 - |arg M| / pi (the textbook local
+ * model's), and compares each with quantum mechanics, computed from 4x4 matrices: effects t_k (1 + a_k . sigma) at
+ * Alice, projectors (1 + y b . sigma)/2 at Bob, on Phi+ = (|HH> + |VV>)/sqrt 2.
+ *
+ * Checks, per measurement and Bob setting: the largest cell error of A and of B against quantum mechanics and against
+ * each other; Bob's list in A (should be 1/2 whatever Alice measures) and Alice's list in B (should be t_k). For the
+ * linear rule also: how far the set end's probabilities in B are from adding to 1 (they are renormalized to sample).
+ *
+ * Run: java tools/MultiOutcomeBench.java [samples per setting, default 400000]
+ */
+public class MultiOutcomeBench {
+
+  /** An even multivector of Cl(2,0): s + B e12. */
+  record Rotor(double s, double b) {
+    Rotor mul(Rotor o) { return new Rotor(s * o.s - b * o.b, s * o.b + b * o.s); }
+    Rotor scale(double c) { return new Rotor(c * s, c * b); }
+    double norm() { return Math.sqrt(s * s + b * b); }
+  }
+
+  /** A vector of Cl(2,0): x e1 + y e2. */
+  record Vec(double x, double y) {
+    Rotor mul(Vec o) { return new Rotor(x * o.x + y * o.y, x * o.y - y * o.x); }
+    static Vec poincare(double deg) { double t = Math.toRadians(deg); return new Vec(Math.cos(t), Math.sin(t)); }
+    static Vec polarizer(double deg) { return poincare(2 * deg); }
+  }
+
+  /** A measurement: directions on the Poincare circle and weights. */
+  record Measurement(String name, Vec[] a, double[] t) {
+    int n() { return a.length; }
+    double[] balance() {
+      double st = 0, sx = 0, sy = 0;
+      for (int k = 0; k < n(); k++) { st += t[k]; sx += t[k] * a[k].x(); sy += t[k] * a[k].y(); }
+      return new double[]{st, sx, sy};
+    }
+  }
+
+  interface Rule { double same(Rotor m); }
+
+  /** The rotor rule: <R>_0^2 with R = (1 + M) / |1 + M|. */
+  static final Rule ROTOR = m -> {
+    Rotor onePlus = new Rotor(1 + m.s(), m.b());
+    double n = onePlus.norm();
+    if (n < 1e-12) return 0;
+    double r0 = onePlus.s() / n;
+    return r0 * r0;
+  };
+
+  /** The rule linear in the angle of the relation. */
+  static final Rule LINEAR = m -> 1 - Math.abs(Math.atan2(m.b(), m.s())) / Math.PI;
+
+  static int draw(double[] w, Random rng) {
+    double u = rng.nextDouble(), c = 0;
+    for (int k = 0; k < w.length; k++) { c += w[k]; if (u < c) return k; }
+    return w.length - 1;
+  }
+
+  /** Result of one run: joint frequencies [k][y], y index 0 for +, 1 for -, and the largest |sum - 1| at a set end. */
+  record Run(double[][] joint, double normDefect) {}
+
+  static Run run(char model, Measurement m, Vec b, Rule f, int samples, Random rng) {
+    int n = m.n();
+    long[][] count = new long[n][2];
+    double defect = 0;
+    double[] w = new double[n];
+    for (int s = 0; s < samples; s++) {
+      double phi = 2 * Math.PI * rng.nextDouble();
+      Vec p = new Vec(Math.cos(phi), Math.sin(phi));
+      Rotor bobRec = p.mul(b);
+      Rotor[] rel = new Rotor[n];
+      for (int k = 0; k < n; k++) rel[k] = m.a()[k].mul(p).mul(bobRec);   // the meeting: (a_k p)(p b)
+      int k, y;
+      if (model == 'A') {
+        for (int j = 0; j < n; j++) w[j] = m.t()[j] * (1 + m.a()[j].mul(p).s());
+        k = draw(w, rng);
+        y = rng.nextDouble() < f.same(rel[k]) ? 0 : 1;
+      } else {
+        y = rng.nextDouble() < (1 + bobRec.s()) / 2 ? 0 : 1;
+        double sign = y == 0 ? 1 : -1, sum = 0;
+        for (int j = 0; j < n; j++) { w[j] = 2 * m.t()[j] * f.same(rel[j].scale(sign)); sum += w[j]; }
+        defect = Math.max(defect, Math.abs(sum - 1));
+        for (int j = 0; j < n; j++) w[j] /= sum;
+        k = draw(w, rng);
+      }
+      count[k][y]++;
+    }
+    double[][] joint = new double[n][2];
+    for (int k = 0; k < n; k++) for (int y = 0; y < 2; y++) joint[k][y] = (double) count[k][y] / samples;
+    return new Run(joint, defect);
+  }
+
+  // ---- quantum mechanics, from matrices ----
+
+  static double[][] pauliCombo(double c0, double cz, double cx) {
+    return new double[][]{{c0 + cz, cx}, {cx, c0 - cz}};
+  }
+
+  static double[][] kron(double[][] x, double[][] y) {
+    double[][] r = new double[4][4];
+    for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++)
+      for (int k = 0; k < 2; k++) for (int l = 0; l < 2; l++) r[2 * i + k][2 * j + l] = x[i][j] * y[k][l];
+    return r;
+  }
+
+  static double[][] quantum(Measurement m, Vec b) {
+    double[] phi = {1 / Math.sqrt(2), 0, 0, 1 / Math.sqrt(2)};
+    double[][] joint = new double[m.n()][2];
+    for (int k = 0; k < m.n(); k++) for (int y = 0; y < 2; y++) {
+      double t = m.t()[k], sy = y == 0 ? 1 : -1;
+      double[][] e = pauliCombo(t, t * m.a()[k].x(), t * m.a()[k].y());
+      double[][] pr = pauliCombo(0.5, 0.5 * sy * b.x(), 0.5 * sy * b.y());
+      double[][] op = kron(e, pr);
+      double v = 0;
+      for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) v += phi[r] * op[r][c] * phi[c];
+      joint[k][y] = v;
+    }
+    return joint;
+  }
+
+  static double maxDiff(double[][] x, double[][] y) {
+    double d = 0;
+    for (int k = 0; k < x.length; k++) for (int j = 0; j < 2; j++) d = Math.max(d, Math.abs(x[k][j] - y[k][j]));
+    return d;
+  }
+
+  static double bobPlus(double[][] j) { double s = 0; for (double[] r : j) s += r[0]; return s; }
+
+  static double aliceDev(double[][] j, double[] t) {
+    double d = 0;
+    for (int k = 0; k < t.length; k++) d = Math.max(d, Math.abs(j[k][0] + j[k][1] - t[k]));
+    return d;
+  }
+
+  // ---- the measurements ----
+
+  static Measurement trine() {
+    return new Measurement("trine (polarizers 0, 60, 120)",
+        new Vec[]{Vec.polarizer(0), Vec.polarizer(60), Vec.polarizer(120)}, new double[]{1 / 3.0, 1 / 3.0, 1 / 3.0});
+  }
+
+  static Measurement twoOutcome() {
+    return new Measurement("two outcomes (polarizer 10)",
+        new Vec[]{Vec.polarizer(10), Vec.polarizer(100)}, new double[]{0.5, 0.5});
+  }
+
+  /** The family of the Lean proof: {M, conj M, -1} with weights 1/(2 + 2x), 1/(2 + 2x), x/(1 + x), x = <M>_0. */
+  static Measurement family(double poincareDeg) {
+    double x = Math.cos(Math.toRadians(poincareDeg));
+    double w = 1 / (2 + 2 * x);
+    return new Measurement("{M, conj M, -1}, M at " + poincareDeg + " deg",
+        new Vec[]{Vec.poincare(poincareDeg), Vec.poincare(-poincareDeg), Vec.poincare(180)},
+        new double[]{w, w, x / (1 + x)});
+  }
+
+  /** Three random directions whose triangle holds the centre, with the barycentric weights of the centre. */
+  static Measurement randomTriangle(Random rng) {
+    while (true) {
+      Vec[] a = new Vec[3];
+      for (int k = 0; k < 3; k++) a[k] = Vec.poincare(360 * rng.nextDouble());
+      // weights proportional to the opposite sub-triangle areas, signed; all positive iff the centre is inside
+      double w0 = a[1].x() * a[2].y() - a[2].x() * a[1].y();
+      double w1 = a[2].x() * a[0].y() - a[0].x() * a[2].y();
+      double w2 = a[0].x() * a[1].y() - a[1].x() * a[0].y();
+      if ((w0 > 0 && w1 > 0 && w2 > 0) || (w0 < 0 && w1 < 0 && w2 < 0)) {
+        double s = w0 + w1 + w2;
+        return new Measurement("random triangle", a, new double[]{w0 / s, w1 / s, w2 / s});
+      }
+    }
+  }
+
+  public static void main(String[] args) {
+    int samples = args.length > 0 ? Integer.parseInt(args[0]) : 400000;
+    Random rng = new Random(20261220L);
+    List<Measurement> ms = List.of(twoOutcome(), trine(), family(70), randomTriangle(new Random(7)));
+    double[] bobDeg = {0, 22.5, 45, 80};
+
+    System.out.println("Multi-outcome meeting, " + samples + " samples per setting");
+    for (Measurement m : ms) {
+      double[] bal = m.balance();
+      System.out.printf("  %-36s weights %s, balance: sum t - 1 = %.1e, |sum t a| = %.1e%n", m.name(),
+          Arrays.toString(Arrays.stream(m.t()).map(v -> Math.round(v * 1e4) / 1e4).toArray()),
+          bal[0] - 1, Math.hypot(bal[1], bal[2]));
+    }
+
+    for (Rule f : List.of(ROTOR, LINEAR)) {
+      System.out.println();
+      System.out.println(f == ROTOR ? "Part 1: the rotor rule" : "Part 2: the rule linear in the angle");
+      System.out.println("  measurement                          Bob   A-QM    B-QM    A-B     Bob+ in A  Alice dev in B"
+          + (f == LINEAR ? "  B sum defect" : ""));
+      for (Measurement m : ms) {
+        for (double bd : bobDeg) {
+          Vec b = Vec.polarizer(bd);
+          double[][] q = quantum(m, b);
+          Run ra = run('A', m, b, f, samples, rng), rb = run('B', m, b, f, samples, rng);
+          System.out.printf("  %-36s %5.1f  %.4f  %.4f  %.4f  %.4f     %.4f", m.name(), bd,
+              maxDiff(ra.joint(), q), maxDiff(rb.joint(), q), maxDiff(ra.joint(), rb.joint()),
+              bobPlus(ra.joint()), aliceDev(rb.joint(), m.t()));
+          if (f == LINEAR) System.out.printf("          %.4f", rb.normDefect());
+          System.out.println();
+        }
+      }
+    }
+  }
+}
