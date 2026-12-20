@@ -433,6 +433,56 @@ zigzag, close to the locally mediated retrocausal models of Price and Wharton. I
 None of that is needed once a click is definite only in its own convention. The zigzag is kept here only as the
 reading forced on a model whose clicks are absolute facts.
 
+## W states
+
+W, (|001⟩ + |010⟩ + |100⟩)/√3, is the other kind of three-particle entanglement. It cannot be turned into GHZ by
+operations at each end, and the rotor picture shows why: its relations are pairwise, not three-way.
+
+**What quantum mechanics asks** (`w_quantum`). With settings nₖ = (wₖ, zₖ),
+
+P(x) = (1 + Σ xₖzₖ/3 + Σⱼ<ₖ xⱼxₖ ((2/3) Re(wⱼw̄ₖ) − zⱼzₖ/3)
+          + x₁x₂x₃ (−z₁z₂z₃ + (2/3)(z₁ Re(w₂w̄₃) + z₂ Re(w₁w̄₃) + z₃ Re(w₁w̄₂))))/8.
+
+- **Each end alone** follows Malus's law at a third of the strength, ⟨x⟩ = z/3 (`w_single`). It leans toward |0⟩ and
+  is random in the plane.
+- **A pair** carries a relation, (2/3) Re(wⱼw̄ₖ), which is (2/3) cos(φⱼ − φₖ) in the plane, and −zⱼzₖ/3 along the
+  axis (`w_pair`).
+- **The three together** add only the axis part times a pair's relation. No term involves all three plane parts at
+  once.
+- **For contrast.** GHZ's relation is the product of all n plane parts, which no pair sees; W's are relations of
+  pairs, which every pair sees.
+- **Bell's inequalities.** A pair alone breaks no CHSH inequality: the most it reaches is 2√(8/9) = 1.886, by
+  Horodecki's formula. The three together break Mermin's, reaching 3.046 against the local bound 2.
+
+**Its symmetries, and the photon.** W's local symmetries are a common rotation about the axis by one angle t, the
+same at every end (`w_phase_symm`). Among diagonal operations nothing else works (`w_diag_symm`), and there is no
+flip. So the source emits a single angle, shared by all three, and each record is its setting seen through it.
+- **The middle drops out.** The photon drops out of every pair, Re((t wⱼ) conj(t wₖ)) = Re(wⱼw̄ₖ) (`w_compare`), in
+  the same way it drops out of Alice's ap and Bob's pb: one record against the reverse of the other.
+- **The records suffice.** The meeting reads the whole distribution from the records (`w_records`).
+
+**Only one end can be local.** On the axis, W never has two ends both −, yet each end is − a third of the time
+(`w_poles`).
+- **Why two clicks can't do it.** Suppose two clicks are each read from their own record of a shared photon. As the
+  detectors' frame phases vary, the − region of one sweeps across the other's, so for some pair of frames both are −
+  together. The frame phase of a setting on the axis is physically meaningless, so W's statistics cannot depend on
+  it. Hence no two ends can be read locally (`w_two_local_impossible`; in the bench, two Malus clicks give P(−,−) up
+  to 0.33 where it must be 0).
+- **The meeting.** One end is read locally, by Malus's law at a third of the strength, leaving a residual. The other
+  two are set together at the meeting: the residual chooses their pair of results from the quantum conditional
+  distribution, computed from the records (`w_cond_sum`).
+
+**Why GHZ allows n − 1 and W only one.** GHZ's classical part along the axis is one bit: all |0⟩ or all |1⟩. A
+symmetry of the state, the half turn of every end, carries that bit, and that is what let n − 1 ends read the shared
+branch locally. W's classical part is which end holds the 1, a three-valued fact. No local symmetry of W carries it,
+since exchanging ends is not an operation at the ends, so the photon cannot share it among the detectors. The cost
+of the meeting is set by the state's symmetries: one result per run for GHZ, two for W.
+
+**Beyond the symmetry principle.** With hidden variables not drawn from W's symmetries, two ends might still be
+local. That would need a local model of W's two-particle state, ⅓|00⟩⟨00| + ⅔|Ψ⁺⟩⟨Ψ⁺|, for every pair of
+measurements. That state breaks no CHSH inequality, and an LP search over two and three settings per end found no
+Bell inequality it breaks. Whether such a model exists is not settled here.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -535,9 +585,28 @@ The meeting of “n records”, for n = 2 to 8. The target is computed from each
   independent to 0.0003. Ends 2, 3 and 4, the set end among them, have the branch part's distribution to a total
   variation of 0.0005, against noise of about 0.0010.
 
-## What is proved (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-147 theorems,
+### W states (`tools/WStateBench.java`, 2026-12-21)
+
+The meeting of “W states”: the source draws one angle shared by all three, one end is read locally and two are set
+together. The target is computed from spinor amplitudes.
+
+- **The closed form.** It agrees with the amplitudes to 2.8e-16. A common turn of the photon leaves the distribution
+  as read from the records (4.4e-16); unequal turns move it by up to 0.43, so they are not symmetries.
+- **What the ends carry.** A pair reaches CHSH 1.83 in a random search (Horodecki's maximum 1.886). Mermin's sum
+  reaches 3.046.
+- **Two ends on the axis.** Two clicks read by Malus's law from the shared photon give P(−,−) from 0 to 0.33 as the
+  frame phases vary, where quantum mechanics needs 0 for every pair of phases.
+- **The meeting.** It matches quantum mechanics whichever end is local, with largest cell error 0.0013 to 0.0019 at
+  400,000 samples over eight settings (all on the axis, all in the plane, six random). Mermin's sum in the meeting is
+  3.0456 against the quantum 3.0459.
+- **A pair with any hidden variables.** An LP for the critical visibility, checked on the singlet at CHSH's settings
+  (0.70711), finds none below 1 for two or three settings per end: no Bell inequality broken there.
+
+## What is proved
+ (`CliffordMachine/Rotors.lean`, 2026-12-20)
+
+157 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -642,7 +711,19 @@ u < ⟨R⟩₀² with u read from the doubled phases of A and B; the third click
 - **The set end.** The meeting's rule is Malus's law at the set end averaged over the branch's posterior given the
   local results, plus the plane relation (`n_posterior`, `n_fact_posterior`).
 
-**In space (spin-1/2).** Vectors as pure quaternions, uv = −(u·v as quaternions), so settings may point anywhere:
+**W states.**
+
+- **Quantum mechanics.** `w_quantum` gives the prediction. Each end alone is Malus's law at a third of the strength
+  (`w_single`), and a pair carries (2/3) Re(wⱼw̄ₖ) − zⱼzₖ/3 (`w_pair`).
+- **Symmetries.** A common rotation leaves W (`w_phase_symm`), and among diagonal local operations only a common one
+  does (`w_diag_symm`).
+- **The records.** The common photon drops out of each pair, and the meeting reads the distribution from the records
+  (`w_compare`, `w_records`).
+- **Locality.** On the axis two ends are never both − (`w_poles`), so no two ends can be read locally from a shared
+  photon (`w_two_local_impossible`). The meeting's draw for the other two is a distribution (`w_cond_sum`).
+
+**In space (spin-1/2).**
+ Vectors as pure quaternions, uv = −(u·v as quaternions), so settings may point anywhere:
 
 - The middle drops out (`compare3`), the probability is (1 + a·b)/2 = cos²(θ/2) for Bloch directions θ apart
   (`pSame3_compare`, `born3`), and CHSH stays at most 2√2 (`chsh3_le`).
@@ -692,6 +773,8 @@ Answered in this document:
   direction (GHZ with settings out of the plane).
 - n records: all ends but one are local and the last is set by the same rotor rule, and Mermin's polynomial reaches
   2ⁿ⁻¹ against at most 2^(n/2) for local values (n records).
+- W states: their relations are of pairs and their symmetries only a common rotation, so one end is local and two
+  are set at the meeting. The cost is fixed by what the state's symmetries can carry (W states).
 - What a result at one end is, off the plane: a local fact, its reading of the shared branch, plus a share of a
   relation of all the ends that no proper set of ends sees and whose sign at one end is a gauge (A result at one end,
   off the plane).
@@ -702,8 +785,8 @@ Still open:
 
 - Why the meeting reads mixtures linearly. It is assumed in `born_of_mixture`, as the statement that the relation is
   all there is; it is not derived from the algebra.
-- States other than GHZ, whose marginals are entangled (W), where n − 1 local clicks may not be possible, and what the
-  photons are when the state has no such symmetry group.
+- Whether W's two-particle state has a local model for all measurements. That would let two ends be local, with
+  hidden variables beyond W's symmetries. Also general states, where the symmetries may be fewer still.
 - A meeting number symmetric in the records. The one used sums the local ends' residuals, so it names which end is
   set; any such choice gives the same statistics, but no symmetric one with a uniform distribution is written down.
 - Whether any experiment could tell the deterministic meeting from other readings with the same statistics. None is

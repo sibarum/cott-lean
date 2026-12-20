@@ -8,7 +8,7 @@ disagree, this one is right, and the reason is under [Changes from the handoff](
 [Memory: tableau vs. state vector](representation.md) compares the sizes from 8 to 1,000 qubits, and says why a tableau can
 replace the state vector for these circuits.
 
-Last change 2026-12-20.
+Last change 2026-12-21.
 
 ## Where it stands
 
@@ -551,6 +551,10 @@ transform above, and the costs and depths above.
   are brought together, so the meeting is the ordinary comparison of records in the common future of the detections;
   it carries the correlation because each click is definite only in its own convention. The null zigzag through the
   source is kept only as the reading forced on clicks that are absolute facts ([rotors-and-bell.md](rotors-and-bell.md)).
+* **2026-12-21.** W states: their relations are of pairs, and their only local symmetry is a common rotation. So the
+  photon cannot carry which end holds the 1, two ends cannot both be read locally, and the meeting reads one end and
+  sets two. The result is exactly quantum, with Mermin's sum at 3.046 (`Rotors.lean`, now 157 theorems;
+  `tools/WStateBench.java`).
 
 ## Sources
 

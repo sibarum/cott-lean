@@ -69,7 +69,8 @@ against their own records and the product set by the rotor rule against the stee
 distribution (section *GHZ with settings out of the plane*). On n records all ends but one can be local and the
 last is set at the meeting by the same rule, Mermin's polynomial reaching 2^(n−1) against at most 2^(n/2) for
 local values (section *n records*). A result at one end is a reading of the shared branch, a local fact, plus
-its share of the plane relation, which only all the ends together see (section *A result at one end*). On
+its share of the plane relation, which only all the ends together see (section *A result at one end*). W's relations are pairwise and its
+symmetries only a common rotation, so one end is local and two are set at the meeting (section *W states*). On
 quaternions the settings may point anywhere in space, and the rule is spin-1/2's `cos²(θ/2)`, still bounded by
 `2√2` (section *In space*).
 -/
@@ -1404,6 +1405,132 @@ theorem n_fact_posterior (w : Fin n → ℂ) (z x : Fin n → ℝ) (wl : ℂ) (z
   field_simp; ring
 
 end OneEnd
+
+/-! ## W states
+
+`(|001⟩ + |010⟩ + |100⟩)/√3`, with settings anywhere (`w_quantum`).
+
+* **Its relations are pairwise.** The joint depends on the settings through `Re(wⱼ conj wₖ)` and the axis parts, not
+  through the product of all three planes as GHZ does.
+* **Its local symmetries are a common rotation** (`w_phase_symm`), and among diagonal ones only a common rotation
+  (`w_diag_symm`); there is no flip. The photon is one angle shared by all three, and it drops out of each pair as
+  Alice's `ap` and Bob's `pb` do (`w_compare`), so the meeting reads the distribution from the records (`w_records`).
+* **Each end alone** is Malus's law at a third of the strength (`w_single`); **a pair** carries
+  `(2/3) Re(wⱼ conj wₖ) − zⱼ zₖ/3` (`w_pair`).
+* **Two ends cannot both be read locally from the common photon**: on the axis W never has two ends both `−`, while
+  each is `−` a third of the time (`w_poles`), and clicks read from a shared photon cannot do that for every frame
+  (`w_two_local_impossible`). So one end is local and the other two are set at the meeting, whose draw is a
+  distribution (`w_cond_sum`).
+-/
+section WState
+
+open Complex ComplexConjugate
+
+/-- `|001⟩ + |010⟩ + |100⟩`, unnormalized. -/
+def wVec : (Fin 2 × Fin 2) × Fin 2 → ℂ := fun i => if i.1.1.val + i.1.2.val + i.2.val = 1 then 1 else 0
+
+/-- The quantum joint distribution of W with settings anywhere. -/
+noncomputable def wJoint (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ x₃ : ℝ) : ℝ :=
+  (1 + (x₁ * z₁ + x₂ * z₂ + x₃ * z₃) / 3 +
+    x₁ * x₂ * (2 / 3 * (w₁ * conj w₂).re - z₁ * z₂ / 3) + x₁ * x₃ * (2 / 3 * (w₁ * conj w₃).re - z₁ * z₃ / 3) +
+    x₂ * x₃ * (2 / 3 * (w₂ * conj w₃).re - z₂ * z₃ / 3) +
+    x₁ * x₂ * x₃ * (-(z₁ * z₂ * z₃) + 2 / 3 * (z₁ * (w₂ * conj w₃).re + z₂ * (w₁ * conj w₃).re +
+      z₃ * (w₁ * conj w₂).re))) / 8
+
+/-- **The quantum prediction for W.** -/
+theorem w_quantum (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ x₃ : ℝ) :
+    (1 / 3 : ℂ) * dotProduct wVec
+      (Matrix.mulVec (Matrix.kronecker (Matrix.kronecker (projB x₁ w₁ z₁) (projB x₂ w₂ z₂)) (projB x₃ w₃ z₃))
+        wVec) = wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ x₃ := by
+  simp only [dotProduct, Matrix.mulVec, Matrix.kronecker, Matrix.kroneckerMap, Fintype.sum_prod_type,
+    Fin.sum_univ_two, wVec, projB, wJoint]
+  apply Complex.ext <;> simp [mul_re, mul_im] <;> ring
+
+/-- **A common rotation leaves W** (up to a phase). -/
+theorem w_phase_symm (t : ℂ) :
+    Matrix.mulVec (Matrix.kronecker (Matrix.kronecker (!![1, 0; 0, t] : Matrix (Fin 2) (Fin 2) ℂ) !![1, 0; 0, t])
+      !![1, 0; 0, t]) wVec = t • wVec := by
+  funext ⟨⟨i, j⟩, k⟩
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [Matrix.mulVec, dotProduct, Matrix.kronecker, Matrix.kroneckerMap, Fintype.sum_prod_type,
+      Fin.sum_univ_two, wVec]
+
+/-- **And only a common one**: a diagonal local symmetry of W turns every end by the same relative phase. -/
+theorem w_diag_symm {u₁ v₁ u₂ v₂ u₃ v₃ c : ℂ} (h₁ : u₁ ≠ 0) (h₃ : u₃ ≠ 0)
+    (h : Matrix.mulVec (Matrix.kronecker (Matrix.kronecker (!![u₁, 0; 0, v₁] : Matrix (Fin 2) (Fin 2) ℂ)
+      !![u₂, 0; 0, v₂]) !![u₃, 0; 0, v₃]) wVec = c • wVec) :
+    v₁ * u₂ = v₂ * u₁ ∧ v₂ * u₃ = v₃ * u₂ := by
+  have e1 := congrFun h ((0, 0), 1)
+  have e2 := congrFun h ((0, 1), 0)
+  have e3 := congrFun h ((1, 0), 0)
+  simp [Matrix.mulVec, dotProduct, Matrix.kronecker, Matrix.kroneckerMap, Fintype.sum_prod_type,
+    Fin.sum_univ_two, wVec] at e1 e2 e3
+  constructor
+  · have : u₃ * (v₁ * u₂ - v₂ * u₁) = 0 := by linear_combination e3 - e2
+    rcases mul_eq_zero.mp this with h0 | h0
+    · exact absurd h0 h₃
+    · linear_combination h0
+  · have : u₁ * (v₂ * u₃ - v₃ * u₂) = 0 := by linear_combination e2 - e1
+    rcases mul_eq_zero.mp this with h0 | h0
+    · exact absurd h0 h₁
+    · linear_combination h0
+
+/-- **The middle drops out of each pair**: a common photon leaves `Re(wⱼ conj wₖ)`, as Alice's `ap` and Bob's `pb`. -/
+theorem w_compare {t : ℂ} (ht : normSq t = 1) (wj wk : ℂ) : (t * wj * conj (t * wk)).re = (wj * conj wk).re := by
+  rw [map_mul, show t * wj * (conj t * conj wk) = (t * conj t) * (wj * conj wk) by ring, mul_conj, ht]; simp
+
+/-- **The meeting reads the distribution from the records.** -/
+theorem w_records {t : ℂ} (ht : normSq t = 1) (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ x₃ : ℝ) :
+    wJoint (t * w₁) (t * w₂) (t * w₃) z₁ z₂ z₃ x₁ x₂ x₃ = wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ x₃ := by
+  simp only [wJoint, w_compare ht]
+
+/-- **Each end alone**: Malus's law at a third of the strength. -/
+theorem w_single (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ : ℝ) :
+    wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ 1 1 + wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ 1 (-1) + wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ (-1) 1 +
+      wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ (-1) (-1) = (1 + x₁ * z₁ / 3) / 2 := by
+  unfold wJoint; ring
+
+/-- **A pair**: the relation `(2/3) Re(w₁ conj w₂)` in the plane, `−z₁ z₂/3` along the axis. -/
+theorem w_pair (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ : ℝ) :
+    wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ 1 + wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ (-1) =
+      (1 + (x₁ * z₁ + x₂ * z₂) / 3 + x₁ * x₂ * (2 / 3 * (w₁ * conj w₂).re - z₁ * z₂ / 3)) / 4 := by
+  unfold wJoint; ring
+
+/-- **On the axis two ends are never both `−`**, while each is `−` a third of the time. -/
+theorem w_poles (w₃ : ℂ) (z₃ : ℝ) :
+    wJoint 0 0 w₃ 1 1 z₃ (-1) (-1) 1 + wJoint 0 0 w₃ 1 1 z₃ (-1) (-1) (-1) = 0 ∧
+      (1 + (-1) * 1 / 3) / 2 = (1 / 3 : ℝ) := by
+  rw [w_pair]; constructor <;> simp <;> norm_num
+
+/-- **Two ends of W cannot both be read locally from a common photon**: if each end's click is `−` with a
+probability that depends only on its own record, the record being the common photon `t` times the end's frame, and
+each is `−` a third of the time whatever its frame, then for some pair of frames both are `−` together, which on the
+axis W never allows (`w_poles`). -/
+theorem w_two_local_impossible {G : Type*} [Group G] [Fintype G] (p₁ p₂ : G → ℝ) (hp₁ : ∀ a, 0 ≤ p₁ a)
+    (hp₂ : ∀ a, 0 ≤ p₂ a) (hm₁ : ∀ c, ∑ t, p₁ (t * c) = Fintype.card G / 3)
+    (hm₂ : ∀ c, ∑ t, p₂ (t * c) = Fintype.card G / 3)
+    (hzero : ∀ c₁ c₂, ∑ t, p₁ (t * c₁) * p₂ (t * c₂) = 0) : False := by
+  have key : ∀ a b, p₁ a * p₂ b = 0 := by
+    intro a b
+    have h := (Finset.sum_eq_zero_iff_of_nonneg (fun t _ => mul_nonneg (hp₁ _) (hp₂ _))).mp (hzero 1 (a⁻¹ * b)) a
+      (Finset.mem_univ a)
+    simpa [mul_assoc] using h
+  have hprod : (∑ a, p₁ a) * (∑ b, p₂ b) = 0 := by
+    rw [Finset.sum_mul_sum]; simp [key]
+  have h1 : ∑ a, p₁ a = Fintype.card G / 3 := by simpa using hm₁ 1
+  have h2 : ∑ b, p₂ b = Fintype.card G / 3 := by simpa using hm₂ 1
+  rw [h1, h2] at hprod
+  have hc : (0 : ℝ) < Fintype.card G := by exact_mod_cast Fintype.card_pos
+  nlinarith
+
+/-- The meeting's draw is a distribution: given the local end's result, the four results of the other two sum to
+one. -/
+theorem w_cond_sum (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ : ℝ) (h : (1 + x₁ * z₁ / 3) / 2 ≠ 0) :
+    (wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ 1 1 + wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ 1 (-1) + wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ (-1) 1 +
+      wJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ (-1) (-1)) / ((1 + x₁ * z₁ / 3) / 2) = 1 := by
+  rw [w_single]; exact div_self h
+
+end WState
 
 /-! ## In space: spin-1/2 on quaternions
 
