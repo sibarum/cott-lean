@@ -169,6 +169,45 @@ mechanics and to “parallel lives” (Brassard and Raymond-Robichaud), where re
 another when they meet; what this structure adds is the gauge as the reason, the forced rule, and a deterministic
 meeting.
 
+## A deterministic meeting for three records
+
+The same account of a click carries over to GHZ, and the meeting again draws nothing but the source.
+
+**Setup.** The source emits three photons whose product is 1, (p, q, (pq)⁻¹). Each detector holds only its own setting
+and its own photon, and its record is the setting rotor times the photon: A, B and C. Comparing them multiplies them,
+and the middle drops out, ABC = a b c (`ghz_compare`).
+
+**The gauge has two signs.** Flipping any two of the three photons keeps their product 1, so it is the same emission.
+Flipping one alone is not. So there are two free signs, not one, and two clicks can be read locally: x = sign⟨A⟩₂ and
+y = sign⟨B⟩₂, each from its own record alone. Each reading fixes one of the two signs.
+
+**The meeting.** The joint fact, “the product is +1”, is set when the three records are compared. Its number is read
+from the records’ doubled phases, u = frac((arg A² + arg B²)/2π), which no sign flip of a photon changes. The fact
+holds iff u < ⟨R⟩₀², with R the rotor of ABC; the rotor rule gives (1 + cos(φa + φb + φc))/2 (`ghz_prob`). The third
+click is z = x·y·(fact ? +1 : −1), so the three clicks multiply to the fact (`ghzMeet_product`).
+
+**Why it gives quantum mechanics.** The gauge moves any two of the three clicks through all four sign patterns, and
+keeps every doubled phase and the comparison, so it keeps the fact (`ghzFact_ab`, `ghzFact_ac`, `ghzFact_bc`). Any
+two clicks read alone are therefore even given the fact, over any source closed under half turns (`ghzMeet_even_ab`,
+`ghzMeet_even_ac`, `ghzMeet_even_bc`). Over a uniform source u is uniform, so
+P(x, y, z) = ¼ · P(fact = xyz) = (1 + xyz cos(φa + φb + φc))/8, the quantum joint distribution for (|000⟩ + |111⟩)/√2
+with settings in a plane. Every single list and every pair of lists averages to zero and is blind to the far
+settings.
+
+**Mermin’s settings are certain in the meeting itself.** At XXX the rotor rule is 1 and at XYY, YXY, YYX it is 0, and
+u lies in [0, 1), so the fact holds or fails for every emission, not only on average (`ghzMeet_mermin`). There is no
+coin to come up wrong.
+
+**Any two ends may be the local ones.** The fact is a function of the three records, so the same fact serves
+whichever two ends are read locally, and the set click follows the third record under the gauge: kept when the other
+two flip, flipped with its own photon (`ghzZ_ab`, `ghzZ_ac`, `ghzZ_bc`).
+
+**What it costs.** One click of the three has no sign relative to the others until the records meet; two of three
+are local facts. With two ends it was one of two. The pattern, one click set per meeting and the rest local, one per
+gauge sign, is what the three-record case shows; n records are not done. The fact’s number names two of the three
+records (A and B). Any function of the doubled phases would do, since the gauge changes none of them, but no
+symmetric one with a uniform distribution is written down.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -212,9 +251,28 @@ fact. Model E is the same read from Bob’s end. Nothing is drawn but the source
 - Under p → −p, Alice’s click flips and the joint fact stays, in 100,000 of 100,000 random draws, and the joint fact
   read from either end is the same in 100,000 of 100,000.
 
+### Three records, a deterministic meeting (`tools/GhzMeetBench.java`, 2026-12-20)
+
+The meeting of “A deterministic meeting for three records”, with the source drawing t₁, t₂ uniform and the third
+photon −(t₁ + t₂). Nothing else is drawn.
+
+- The middle drops out of the three records to 4.6e-15.
+- The joint distribution matches (1 + xyz cos(φa + φb + φc))/8 at eight settings, whichever pair of ends is read
+  locally: largest cell error 0.0014 to 0.0021 with 400,000 triples per setting, and 0.0004 with 4,000,000, falling
+  as one over the square root of the count.
+- Every single list and pair of lists averages to zero (within 0.005), the triple to cos(φa + φb + φc), and C’s
+  list and its pairing with A do not move as B’s setting turns.
+- At Mermin’s settings none of 400,000 products is off, for each choice of local pair: M = ⟨XXX⟩ − ⟨XYY⟩ − ⟨YXY⟩ −
+  ⟨YYX⟩ = 4. Three clicks each read from its own record, with no meeting, give M ≈ 0, against a local bound of 2.
+- Flipping any two photons keeps the fact, the product xyz and the set click’s rule in 100,000 of 100,000 draws.
+
+The rotor rule is computed as (1 + ⟨M⟩₀)/2 for the unit M: the rotor (1 + M)/|1 + M| is 0/0 at M = −1, which is
+where Mermin’s XYY settings put it, and rounding there picks a direction at random. A first run that formed the rotor
+directly missed 31,000 of 400,000 Mermin products for that reason.
+
 ## What is proved (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-83 theorems, using only Lean’s standard axioms. Names in `code` are theorems in
+112 theorems, using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
 
 **In any Clifford algebra**, over any ring and quadratic form:
@@ -269,6 +327,17 @@ rotations; each record is the setting rotor times its own photon, and the compar
 - At Mermin’s settings every product is certain, +1 for XXX and −1 for XYY, YXY, YYX (`ghz_mermin`), and no
   assignment of local ±1 values gives all four (`mermin_local`).
 
+**A deterministic meeting for three records.** Two clicks are read alone, x = sign⟨A⟩₂ and y = sign⟨B⟩₂; the fact is
+u < ⟨R⟩₀² with u read from the doubled phases of A and B; the third click is x·y times the fact.
+
+- Flipping any two photons keeps the fact (`ghzFact_ab`, `ghzFact_ac`, `ghzFact_bc`), and the set click follows the
+  third record (`ghzZ_ab`, `ghzZ_ac`, `ghzZ_bc`).
+- The three clicks multiply to the fact (`ghzMeet_product`).
+- Mermin’s settings make the fact hold (XXX) or fail (XYY, YXY, YYX) for every emission (`ghzMeet_mermin`).
+- Over a finite source closed under a half turn of each photon, any two of the three clicks read alone are even given
+  the fact: either sign can be flipped without changing the weight of any fact (`ghzMeet_even_ab`, `ghzMeet_even_ac`,
+  `ghzMeet_even_bc`, from `even_split`).
+
 **In space (spin-1/2).** Vectors as pure quaternions, uv = −(u·v as quaternions), so settings may point anywhere:
 
 - The middle drops out (`compare3`), the probability is (1 + a·b)/2 = cos²(θ/2) for Bloch directions θ apart
@@ -279,9 +348,11 @@ mixture, is unchanged by swapping the two ends, swaps “same” and “differen
 equal settings agree, is (1 + ⟨M⟩₀)/2 (`born_of_mixture`, `born_forced`; the symmetries are `gp_swap` and
 `gp_neg_right`).
 
-**Not proved in Lean.** That the deterministic meeting reproduces the distribution is checked by the bench, not
-proved. The GHZ result uses settings in a plane and a source whose three photons multiply to 1; the general case is
-not done.
+**Not proved in Lean.** That the two-record deterministic meeting reproduces the distribution is checked by the
+bench, not proved. For three records the structure is proved (gauge, product, Mermin, evenness), but that the
+meeting’s number is uniform over a continuous source, which turns the evenness into the quantum distribution, is
+checked by the bench only. The GHZ results use settings in a plane and a source whose three photons multiply to 1;
+the general case is not done.
 
 ## Qubits run on the same mechanism
 
@@ -308,6 +379,9 @@ Answered in this document:
 - Where the probability comes from: it is forced by consistency under mixing and the setup’s symmetries
   (`born_of_mixture`), and the one joint result can be produced deterministically from the two records
   (What a click is).
+- A deterministic meeting with three records (GHZ): two clicks are read locally, the fact is set by comparing, and
+  the third click follows; Mermin’s products are certain for every emission, and the quantum distribution follows
+  from the gauge (A deterministic meeting for three records).
 - Consistency when a relation is split into finer pieces, in the form of mixtures: a relation given as a mixture is
   read as the mixture, and this forces the rule.
 
@@ -315,6 +389,9 @@ Still open:
 
 - Why the meeting reads mixtures linearly. It is assumed in `born_of_mixture`, as the statement that the relation is
   all there is; it is not derived from the algebra.
-- The deterministic meeting with three records (GHZ), and GHZ with settings out of the plane.
+- GHZ with settings out of the plane, and n records: whether n − 1 clicks are always local, one per gauge sign, with
+  one set at the meeting.
+- A meeting number symmetric in the three records. The one used names A and B; any function of the doubled phases
+  gives the same statistics, but no symmetric one with a uniform distribution is written down.
 - Whether any experiment could tell the deterministic meeting from other readings with the same statistics. None is
   known: every reading in this family predicts the same numbers.

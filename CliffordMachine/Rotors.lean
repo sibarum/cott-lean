@@ -61,7 +61,9 @@ leaves it (`relJoint_rotate`).
 ## Three records, and space
 
 The same cancellation with three detectors gives GHZ: only the three records together carry a relation, the angles
-add, Mermin's products come out certain, and no local values give them (section *Three records: GHZ*). On
+add, Mermin's products come out certain, and no local values give them (section *Three records: GHZ*). A meeting that draws nothing gives GHZ as well: two clicks
+read alone, the fact set by comparing, Mermin certain for every emission, and any two clicks even given the fact
+(section *A deterministic meeting for three records*). On
 quaternions the settings may point anywhere in space, and the rule is spin-1/2's `cos²(θ/2)`, still bounded by
 `2√2` (section *In space*).
 -/
@@ -686,6 +688,227 @@ theorem ghz_quantum (φa φb φc : ℝ) :
     Fin.sum_univ_two, ghzVec, sigma] using key
 
 end GHZ
+
+/-! ## A deterministic meeting for three records
+
+Two clicks are read locally, each from its own record alone, as the sign of the record's bivector part (`click`).
+The joint fact, "the product is `+1`", is set when the three records are compared: it holds when the meeting's own
+number, read from the doubled phases of two records (`ghzDice`), lies below the rotor rule (`ghzFact`). The third
+click is the product of the first two and the fact (`ghzZ`). Nothing is drawn but the photons at the source.
+
+* **The fact is gauge invariant**: flipping any two of the three photons keeps their product `1` and changes neither
+  the doubled phases nor the comparison (`ghzFact_ab`, `ghzFact_ac`, `ghzFact_bc`). The set click follows the third
+  record: kept when the first two flip, flipped with it otherwise (`ghzZ_ab`, `ghzZ_ac`, `ghzZ_bc`).
+* **The three clicks multiply to the fact** (`ghzMeet_product`).
+* **Mermin's settings are certain** in the meeting itself, not only in probability: `XXX` makes the fact hold and
+  `XYY`, `YXY`, `YYX` make it fail, for every photon the source emits (`ghzMeet_mermin`).
+* **Any two local clicks are even given the fact**: over a source closed under a half turn of each photon, any two of
+  the three clicks read alone take each pair of signs equally often among the emissions with any given fact, so
+  each list, and each pair of lists, says nothing of the settings or of the fact (`ghzMeet_even_ab`,
+  `ghzMeet_even_ac`, `ghzMeet_even_bc`). The same fact therefore serves whichever two ends are read locally.
+-/
+
+section GHZMeet
+
+open Complex
+open scoped Real
+
+/-- A click read from one record alone: the sign of its bivector part (`0` on the edge). -/
+noncomputable def click (w : ℂ) : ℝ := if 0 < w.im then 1 else if w.im < 0 then -1 else 0
+
+theorem click_neg (w : ℂ) : click (-w) = -click w := by
+  unfold click; rw [neg_im]
+  split_ifs <;> linarith
+
+theorem click_sq {w : ℂ} (h : click w ≠ 0) : click w * click w = 1 := by
+  unfold click at *; split_ifs at * <;> norm_num at *
+
+/-- The meeting's own number, read from the doubled phases of the first two records. -/
+noncomputable def ghzDice (A B : ℂ) : ℝ := Int.fract ((arg (A ^ 2) + arg (B ^ 2)) / (2 * π))
+
+/-- The joint fact: the meeting's number lies below the rotor rule for the comparison. -/
+abbrev ghzFact (A B C : ℂ) : Prop := ghzDice A B < pSame (A * B * C)
+
+/-- The fact as a sign. -/
+noncomputable def ghzSign (A B C : ℂ) : ℝ := if ghzFact A B C then 1 else -1
+
+/-- The click set at the meeting. -/
+noncomputable def ghzZ (A B C : ℂ) : ℝ := click A * click B * ghzSign A B C
+
+theorem ghzFact_ab (A B C : ℂ) : ghzFact (-A) (-B) C ↔ ghzFact A B C := by
+  simp only [ghzFact, ghzDice, neg_sq, show -A * -B * C = A * B * C by ring]
+
+theorem ghzFact_ac (A B C : ℂ) : ghzFact (-A) B (-C) ↔ ghzFact A B C := by
+  simp only [ghzFact, ghzDice, neg_sq, show -A * B * -C = A * B * C by ring]
+
+theorem ghzFact_bc (A B C : ℂ) : ghzFact A (-B) (-C) ↔ ghzFact A B C := by
+  simp only [ghzFact, ghzDice, neg_sq, show A * -B * -C = A * B * C by ring]
+
+theorem ghzSign_ab (A B C : ℂ) : ghzSign (-A) (-B) C = ghzSign A B C := by
+  unfold ghzSign; rw [if_congr (ghzFact_ab A B C) rfl rfl]
+
+theorem ghzSign_ac (A B C : ℂ) : ghzSign (-A) B (-C) = ghzSign A B C := by
+  unfold ghzSign; rw [if_congr (ghzFact_ac A B C) rfl rfl]
+
+theorem ghzSign_bc (A B C : ℂ) : ghzSign A (-B) (-C) = ghzSign A B C := by
+  unfold ghzSign; rw [if_congr (ghzFact_bc A B C) rfl rfl]
+
+theorem ghzZ_ab (A B C : ℂ) : ghzZ (-A) (-B) C = ghzZ A B C := by
+  simp only [ghzZ, click_neg, ghzSign_ab]; ring
+
+theorem ghzZ_ac (A B C : ℂ) : ghzZ (-A) B (-C) = -ghzZ A B C := by
+  simp only [ghzZ, click_neg, ghzSign_ac]; ring
+
+theorem ghzZ_bc (A B C : ℂ) : ghzZ A (-B) (-C) = -ghzZ A B C := by
+  simp only [ghzZ, click_neg, ghzSign_bc]; ring
+
+/-- **The three clicks multiply to the fact.** -/
+theorem ghzMeet_product {A B : ℂ} (C : ℂ) (hA : click A ≠ 0) (hB : click B ≠ 0) :
+    click A * click B * ghzZ A B C = ghzSign A B C := by
+  unfold ghzZ
+  rw [show click A * click B * (click A * click B * ghzSign A B C) =
+      (click A * click A) * (click B * click B) * ghzSign A B C by ring, click_sq hA, click_sq hB]
+  ring
+
+theorem ghzFact_of_one {A B C : ℂ} (h : pSame (A * B * C) = 1) : ghzFact A B C := by
+  rw [ghzFact, h]; exact Int.fract_lt_one _
+
+theorem not_ghzFact_of_zero {A B C : ℂ} (h : pSame (A * B * C) = 0) : ¬ ghzFact A B C := by
+  rw [ghzFact, h]; exact not_lt.mpr (Int.fract_nonneg _)
+
+variable {G : Type*} [CommGroup G] (e : G →* ℂ)
+
+/-- **Mermin's settings are certain in the meeting**, for every emission. -/
+theorem ghzMeet_mermin (p q : G) :
+    ghzFact (rot 0 * e p) (rot 0 * e q) (rot 0 * e (p * q)⁻¹) ∧
+      ¬ ghzFact (rot 0 * e p) (rot (π / 2) * e q) (rot (π / 2) * e (p * q)⁻¹) ∧
+      ¬ ghzFact (rot (π / 2) * e p) (rot 0 * e q) (rot (π / 2) * e (p * q)⁻¹) ∧
+      ¬ ghzFact (rot (π / 2) * e p) (rot (π / 2) * e q) (rot 0 * e (p * q)⁻¹) := by
+  refine ⟨ghzFact_of_one ?_, not_ghzFact_of_zero ?_, not_ghzFact_of_zero ?_, not_ghzFact_of_zero ?_⟩ <;>
+    rw [ghz_prob]
+  · simp
+  · rw [show (0 : ℝ) + π / 2 + π / 2 = π by ring]; simp
+  · rw [show π / 2 + (0 : ℝ) + π / 2 = π by ring]; simp
+  · rw [show π / 2 + π / 2 + (0 : ℝ) = π by ring]; simp
+
+/-- Flipping one sign under an involution that keeps the other and the weight. -/
+theorem even_split {α : Type*} [Fintype α] (σ : α ≃ α) (c d h : α → ℝ) (hc : ∀ a, c (σ a) = -c a)
+    (hd : ∀ a, d (σ a) = d a) (hh : ∀ a, h (σ a) = h a) (k l : ℝ) :
+    ∑ a, (if c a = k ∧ d a = l then h a else 0) = ∑ a, (if c a = -k ∧ d a = l then h a else 0) := by
+  rw [← Equiv.sum_comp σ]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  simp only [hc, hd, hh, neg_eq_iff_eq_neg]
+
+theorem even_split' {α : Type*} [Fintype α] (σ : α ≃ α) (c d h : α → ℝ) (hc : ∀ a, c (σ a) = c a)
+    (hd : ∀ a, d (σ a) = -d a) (hh : ∀ a, h (σ a) = h a) (k l : ℝ) :
+    ∑ a, (if c a = k ∧ d a = l then h a else 0) = ∑ a, (if c a = k ∧ d a = -l then h a else 0) := by
+  simp only [and_comm (a := c _ = k)]
+  exact even_split σ d c h hd hc hh l k
+
+/-- The three records of an emission `(p, q, (p q)⁻¹)`. -/
+noncomputable def recA (φ : ℝ) (s : G × G) : ℂ := rot φ * e s.1
+noncomputable def recB (φ : ℝ) (s : G × G) : ℂ := rot φ * e s.2
+noncomputable def recC (φ : ℝ) (s : G × G) : ℂ := rot φ * e (s.1 * s.2)⁻¹
+
+/-- Any weight on the fact. -/
+noncomputable def factWeight (g : ℝ → ℝ) (φa φb φc : ℝ) (s : G × G) : ℝ :=
+  g (ghzSign (recA e φa s) (recB e φb s) (recC e φc s))
+
+section Flips
+
+variable {e} {t : G} (ht : e t = -1)
+include ht
+
+/-- Half turns of two photons: `A, B`; `A, C`; `B, C`. -/
+def flipAB (t : G) : G × G ≃ G × G := (Equiv.mulLeft t).prodCongr (Equiv.mulLeft t)
+def flipAC (t : G) : G × G ≃ G × G := (Equiv.mulLeft t).prodCongr (Equiv.refl G)
+def flipBC (t : G) : G × G ≃ G × G := (Equiv.refl G).prodCongr (Equiv.mulLeft t)
+
+theorem e_half (p : G) : e (t * p) = -e p := by rw [map_mul, ht, neg_one_mul]
+
+theorem e_half_inv (p q : G) : e (t * p * q)⁻¹ = -e (p * q)⁻¹ := by
+  rw [mul_assoc, mul_inv, map_mul, map_inv, ht]; norm_num
+
+theorem e_half2_inv (p q : G) : e (t * p * (t * q))⁻¹ = e (p * q)⁻¹ := by
+  rw [show t * p * (t * q) = t * (t * (p * q)) by rw [mul_comm t p]; simp only [mul_assoc, mul_left_comm t],
+    mul_inv, mul_inv, map_mul, map_mul, map_inv, ht]; norm_num
+
+theorem recs_ab (φa φb φc : ℝ) (s : G × G) :
+    recA e φa (flipAB t s) = -recA e φa s ∧ recB e φb (flipAB t s) = -recB e φb s ∧
+      recC e φc (flipAB t s) = recC e φc s := by
+  simp only [flipAB, Equiv.prodCongr_apply, Prod.map, Equiv.coe_mulLeft, recA, recB, recC, e_half ht,
+    e_half2_inv ht]
+  exact ⟨by ring, by ring, trivial⟩
+
+theorem recs_ac (φa φb φc : ℝ) (s : G × G) :
+    recA e φa (flipAC t s) = -recA e φa s ∧ recB e φb (flipAC t s) = recB e φb s ∧
+      recC e φc (flipAC t s) = -recC e φc s := by
+  simp only [flipAC, Equiv.prodCongr_apply, Prod.map, Equiv.coe_mulLeft, Equiv.coe_refl, id, recA, recB, recC,
+    e_half ht, e_half_inv ht]
+  exact ⟨by ring, trivial, by ring⟩
+
+theorem recs_bc (φa φb φc : ℝ) (s : G × G) :
+    recA e φa (flipBC t s) = recA e φa s ∧ recB e φb (flipBC t s) = -recB e φb s ∧
+      recC e φc (flipBC t s) = -recC e φc s := by
+  simp only [flipBC, Equiv.prodCongr_apply, Prod.map, Equiv.coe_mulLeft, Equiv.coe_refl, id, recA, recB, recC,
+    e_half ht]
+  refine ⟨trivial, by ring, ?_⟩
+  rw [show s.1 * (t * s.2) = t * s.1 * s.2 by rw [mul_left_comm, mul_assoc], e_half_inv ht]; ring
+
+theorem weight_ab (g : ℝ → ℝ) (φa φb φc : ℝ) (s : G × G) :
+    factWeight e g φa φb φc (flipAB t s) = factWeight e g φa φb φc s := by
+  obtain ⟨h1, h2, h3⟩ := recs_ab ht φa φb φc s
+  simp only [factWeight, h1, h2, h3, ghzSign_ab]
+
+theorem weight_ac (g : ℝ → ℝ) (φa φb φc : ℝ) (s : G × G) :
+    factWeight e g φa φb φc (flipAC t s) = factWeight e g φa φb φc s := by
+  obtain ⟨h1, h2, h3⟩ := recs_ac ht φa φb φc s
+  simp only [factWeight, h1, h2, h3, ghzSign_ac]
+
+theorem weight_bc (g : ℝ → ℝ) (φa φb φc : ℝ) (s : G × G) :
+    factWeight e g φa φb φc (flipBC t s) = factWeight e g φa φb φc s := by
+  obtain ⟨h1, h2, h3⟩ := recs_bc ht φa φb φc s
+  simp only [factWeight, h1, h2, h3, ghzSign_bc]
+
+variable [Fintype G]
+
+/-- **The first two clicks are even given the fact**: each of `x` and `y` can be flipped without changing the
+weight of any fact. -/
+theorem ghzMeet_even_ab (g : ℝ → ℝ) (φa φb φc k l : ℝ) :
+    (∑ s, if click (recA e φa s) = k ∧ click (recB e φb s) = l then factWeight e g φa φb φc s else 0) =
+        (∑ s, if click (recA e φa s) = -k ∧ click (recB e φb s) = l then factWeight e g φa φb φc s else 0) ∧
+      (∑ s, if click (recA e φa s) = k ∧ click (recB e φb s) = l then factWeight e g φa φb φc s else 0) =
+        (∑ s, if click (recA e φa s) = k ∧ click (recB e φb s) = -l then factWeight e g φa φb φc s else 0) :=
+  ⟨even_split (flipAC t) _ _ _ (fun s => by rw [(recs_ac ht φa φb φc s).1, click_neg])
+      (fun s => by rw [(recs_ac ht φa φb φc s).2.1]) (weight_ac ht g φa φb φc) k l,
+    even_split' (flipBC t) _ _ _ (fun s => by rw [(recs_bc ht φa φb φc s).1])
+      (fun s => by rw [(recs_bc ht φa φb φc s).2.1, click_neg]) (weight_bc ht g φa φb φc) k l⟩
+
+/-- **The first and third clicks are even given the fact.** -/
+theorem ghzMeet_even_ac (g : ℝ → ℝ) (φa φb φc k l : ℝ) :
+    (∑ s, if click (recA e φa s) = k ∧ click (recC e φc s) = l then factWeight e g φa φb φc s else 0) =
+        (∑ s, if click (recA e φa s) = -k ∧ click (recC e φc s) = l then factWeight e g φa φb φc s else 0) ∧
+      (∑ s, if click (recA e φa s) = k ∧ click (recC e φc s) = l then factWeight e g φa φb φc s else 0) =
+        (∑ s, if click (recA e φa s) = k ∧ click (recC e φc s) = -l then factWeight e g φa φb φc s else 0) :=
+  ⟨even_split (flipAB t) _ _ _ (fun s => by rw [(recs_ab ht φa φb φc s).1, click_neg])
+      (fun s => by rw [(recs_ab ht φa φb φc s).2.2]) (weight_ab ht g φa φb φc) k l,
+    even_split' (flipBC t) _ _ _ (fun s => by rw [(recs_bc ht φa φb φc s).1])
+      (fun s => by rw [(recs_bc ht φa φb φc s).2.2, click_neg]) (weight_bc ht g φa φb φc) k l⟩
+
+/-- **The second and third clicks are even given the fact.** -/
+theorem ghzMeet_even_bc (g : ℝ → ℝ) (φa φb φc k l : ℝ) :
+    (∑ s, if click (recB e φb s) = k ∧ click (recC e φc s) = l then factWeight e g φa φb φc s else 0) =
+        (∑ s, if click (recB e φb s) = -k ∧ click (recC e φc s) = l then factWeight e g φa φb φc s else 0) ∧
+      (∑ s, if click (recB e φb s) = k ∧ click (recC e φc s) = l then factWeight e g φa φb φc s else 0) =
+        (∑ s, if click (recB e φb s) = k ∧ click (recC e φc s) = -l then factWeight e g φa φb φc s else 0) :=
+  ⟨even_split (flipAB t) _ _ _ (fun s => by rw [(recs_ab ht φa φb φc s).2.1, click_neg])
+      (fun s => by rw [(recs_ab ht φa φb φc s).2.2]) (weight_ab ht g φa φb φc) k l,
+    even_split' (flipAC t) _ _ _ (fun s => by rw [(recs_ac ht φa φb φc s).2.1])
+      (fun s => by rw [(recs_ac ht φa φb φc s).2.2, click_neg]) (weight_ac ht g φa φb φc) k l⟩
+
+end Flips
+
+end GHZMeet
 
 /-! ## In space: spin-1/2 on quaternions
 

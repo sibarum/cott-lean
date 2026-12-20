@@ -528,6 +528,9 @@ transform above, and the costs and depths above.
 * **2026-12-20.** What a click is: one end's click read from its own record fixes the gauge, the other end's is set
   when the records meet; the rule is forced by consistency under mixing (`born_of_mixture`), and a deterministic
   meeting reproduces the cosine with no draw but the source (`RotorBellBench`, models D and E).
+* **2026-12-20.** A deterministic meeting for GHZ: two of three clicks read locally, one per gauge sign, the fact set
+  by comparing and the third click following; Mermin certain for every emission and any two clicks even given the fact
+  (`Rotors.lean`, now 112 theorems), and the quantum joint distribution at the eight settings run (`tools/GhzMeetBench.java`).
 
 ## Sources
 
