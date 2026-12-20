@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the linearity derived from one end's totality, with no signalling following; the set end reading by the photon rule taken | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the rule and no signalling derived from totality at each end; noncontextuality of the reading taken | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -585,6 +585,11 @@ transform above, and the costs and depths above.
   (`set_end_total`; bench part 3, model U). What differs from two outcomes is pair-by-pair agreement of the two
   readings, 0% to 55%. Open: why a set end reads the steered relation by the photon rule (`Rotors.lean`, now 176
   theorems).
+* **2026-12-20.** Why the set end reads by the photon rule: it is not told to. It must give some outcome for every
+  direction it can be steered to, and the steered directions are every unit vector, so its rule meets the same
+  totality as a photon reading, which has one solution (`total_reading_unique`); Bob's list is local from the set
+  end's totality alone (`no_signal_of_set_total`). Left under the rule and no signalling: noncontextuality, that an
+  outcome's probability depends only on its own weight and direction (`Rotors.lean`, now 180 theorems).
 
 ## Sources
 

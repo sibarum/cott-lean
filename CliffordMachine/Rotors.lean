@@ -50,6 +50,10 @@ angle `α` is the unit vector at `2α` (`pol`).
   balanced measurement that forces Malus's law (`born_of_local_total`). The middle drops out, so a set end reads the
   far outcome by the same rule, and Bob's list is then the same for every balanced measurement at Alice
   (`no_signal_of_local_total`). Either end can be the local one (`set_end_total`).
+* **The set end's rule is forced on its own**: it must give some outcome for every direction it can be steered to,
+  which is every unit vector (`steered_all`), so it meets the same totality as a photon reading (`TotalReading`),
+  which has one solution (`total_reading_unique`, `pSame_total`). Bob's list is local from that alone
+  (`no_signal_of_set_total`).
 
 ## The bounds
 
@@ -896,6 +900,50 @@ theorem set_end_total {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) {b : ℂ
   have e : ∑ k, 2 * t k * pSame (gp (a k) (if y then b else -b)) =
       2 * ∑ k, t k * pSame (gp (a k) (if y then b else -b)) := by rw [Finset.mul_sum]; congr 1; ext k; ring
   rw [e, h]; norm_num
+
+/-! ### Why the set end reads by the photon rule
+
+It need not be told to. A set end, given the direction `d` the local end's result steers it to, gives outcome `k` of
+its measurement with probability `2 t_k h(a_k d)`, for some rule `h`. It must give *some* outcome, so the weights add
+to `1`, for every direction it can be steered to and every balanced measurement it can make. The steered directions
+are every unit vector (`steered_all`: Bob's setting is any `b`, his result `±`), so this is the same condition that a
+reading of one photon meets (`TotalReading`), and that condition has one solution (`total_reading_unique`): the
+set end's rule and the photon rule are both the rotor rule because both are total, not because one is copied from the
+other. The middle dropping out is what makes the two conditions the same: the set end's input, `a_k b`, is a unit
+relation as a photon's is. Bob's list is then local from the set end's totality alone (`no_signal_of_set_total`). -/
+
+/-- A reading `2 t_k g(a_k d)` that adds to `1` for every unit direction `d` and every balanced measurement. -/
+def TotalReading (g : ℂ → ℝ) : Prop :=
+  ∀ (n : ℕ) (a : Fin n → ℂ) (t : Fin n → ℝ) (p : ℂ), (∀ k, ‖a k‖ = 1) → ‖p‖ = 1 → (∀ k, 0 ≤ t k) →
+    ∑ k, t k = 1 → ∑ k, (t k : ℂ) * a k = 0 → ∑ k, 2 * t k * g (gp (a k) p) = 1
+
+/-- **Every unit direction is a steered direction**: Bob's result `+` at setting `d` steers the far end to `d`. -/
+theorem steered_all {d : ℂ} (hd : ‖d‖ = 1) : ∃ b : ℂ, ∃ y : Bool, ‖b‖ = 1 ∧ (if y then b else -b) = d :=
+  ⟨d, true, hd, rfl⟩
+
+/-- **A total reading is unique**: two rules that are both total, unchanged by reversing the relation and passing a
+photon along the polarizer agree on every unit relation. -/
+theorem total_reading_unique {g h : ℂ → ℝ} (hg : TotalReading g) (hh : TotalReading h)
+    (hrg : ∀ M, g (conj M) = g M) (hrh : ∀ M, h (conj M) = h M) (h1g : g 1 = 1) (h1h : h 1 = 1)
+    {M : ℂ} (hM : normSq M = 1) : g M = h M := by
+  rw [born_of_local_total g hg hrg h1g hM, born_of_local_total h hh hrh h1h hM]
+
+/-- The rotor rule is a total reading. -/
+theorem pSame_total : TotalReading pSame := by
+  intro n a t p ha hp _ hs hz
+  have h := rotor_balanced (fun k => gp (a k) p) t (fun k => normSq_gp (ha k) hp) hs (by rw [steer_sum, hz]; simp [gp])
+  have e : ∑ k, 2 * t k * pSame (gp (a k) p) = 2 * ∑ k, t k * pSame (gp (a k) p) := by
+    rw [Finset.mul_sum]; congr 1; ext k; ring
+  rw [e, h]; norm_num
+
+/-- **No signalling from the set end's totality.** If the set end's rule `h` is total, Bob's list
+`∑ t_k h(a_k b)` is the same for every balanced measurement at Alice. -/
+theorem no_signal_of_set_total {h : ℂ → ℝ} (hh : TotalReading h) (hrh : ∀ M, h (conj M) = h M) (h1h : h 1 = 1)
+    {n m : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) (a' : Fin m → ℂ) (t' : Fin m → ℝ) {b : ℂ}
+    (ha : ∀ k, ‖a k‖ = 1) (ha' : ∀ k, ‖a' k‖ = 1) (hb : ‖b‖ = 1)
+    (hs : ∑ k, t k = 1) (hz : ∑ k, (t k : ℂ) * a k = 0) (hs' : ∑ k, t' k = 1) (hz' : ∑ k, (t' k : ℂ) * a' k = 0) :
+    ∑ k, t k * h (gp (a k) b) = ∑ k, t' k * h (gp (a' k) b) :=
+  no_signal_of_local_total h hh hrh h1h a t a' t' ha ha' hb hs hz hs' hz'
 
 end Plane
 

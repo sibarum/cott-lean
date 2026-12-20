@@ -184,8 +184,20 @@ p and −p are one emission: the half comes from the symmetry, not from a coin.
   (`no_signal_of_local_total`): no signalling is derived, not asked. The other way round, Bob read at his own end and
   Alice set at the meeting, Alice's weights 2t_k g(±a_k b) add to 1 for either of Bob's results (`set_end_total`), so
   either end can be local. The rule linear in the angle fails at the first step: a trine read with it adds to
-  1 ± 1/9 depending on the photon (bench, part 4). What is still taken: that a set end reads the steered relation by
-  the rule it reads a photon with, and the form 2t_k g.
+  1 ± 1/9 depending on the photon (bench, part 4).
+- Why the set end reads by the photon rule: it does not have to be told to. A set end, given the direction d the
+  local end's result steers it to, gives outcome k with probability 2t_k h(a_k d) for some rule h, and it must give
+  some outcome: the weights add to 1 for every direction it can be steered to and every balanced measurement it can
+  make. Bob's setting is any b and his result is ±, so the steered directions are every unit vector (`steered_all`),
+  and the condition on h is the condition on a photon reading word for word (`TotalReading`). It has one solution
+  (`total_reading_unique`; the rotor rule meets it, `pSame_total`), so h and g are both the rotor rule because both
+  are total, not because one is copied from the other. The middle dropping out is what makes the two conditions the
+  same: the set end's input, a_k b, is a unit relation, as a photon's a_k p is. Bob's list is local from the set end's
+  totality alone (`no_signal_of_set_total`); the bench's model U shows the linear rule failing it, its set-end weights
+  missing 1 by up to 1/9. What is still taken, at both ends alike, is the form: an outcome's probability depends on the
+  measurement only through its own weight and direction, the same h whatever else the measurement contains. That is
+  noncontextuality, the assumption under Gleason's and Busch's theorems, and for a set end with only two outcomes it is
+  what carries the rule over from the measurements with more.
 - Deterministic: the records carry the photon’s phase as well as the relation. Read from both,
   u = frac((arg(ap) − arg(pb))/2π) = frac((2φ_p − φ_a − φ_b)/2π) is uniform over the source, unchanged by p → −p
   and the same from either end. “Same” iff u < ⟨R⟩₀². With this rule model D has no random draw anywhere but the
@@ -694,7 +706,7 @@ rule giving outcome k a fraction t_k and leaving the phase within it uniform doe
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-176 theorems,
+180 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -893,13 +905,16 @@ Answered in this document:
 - What makes Bob's list local when Alice measures three outcomes: a reading of one photon must add to 1 whatever the
   photon, which forces Malus's law (`born_of_local_total`), and a set end reads the steered relation by the same rule,
   since the middle drops out. Then Bob's list does not depend on Alice's choice (`no_signal_of_local_total`).
+- Why the set end reads by the photon rule: it must give some outcome for every direction it can be steered to, which
+  is every unit vector, so its rule meets the same totality as a photon reading, and that has one solution
+  (`total_reading_unique`, `no_signal_of_set_total`).
 
 Still open:
 
-- One rule for photon and steered relation. The derivation of no signalling takes it that a set end reads the
-  relation to the far outcome by the rule it reads a photon with, and that a reading has the form 2t_k g. The first is
-  suggested by the middle dropping out, (a_k p)(p b) = a_k b having the form of a relation to a photon, but it is not
-  derived.
+- Noncontextuality of the reading. At both ends an outcome's probability is taken to depend on the measurement only
+  through that outcome's weight and direction, 2t_k g(a_k d), the same g in every measurement. That is the one
+  assumption left under the rule and under no signalling. In quantum mechanics it is that a probability depends only
+  on the effect; in the rotor model it is not yet derived from the algebra.
 - Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of
   local readings makes them agree, as D and E agree on the fact, is open.
 - A natural local reading for three outcomes. The arcs of model T work, and so does any rule that gives outcome k a
