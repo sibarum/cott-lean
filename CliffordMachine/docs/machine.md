@@ -525,6 +525,9 @@ transform above, and the costs and depths above.
 * **2026-12-20.** The rotor direction proved, `Rotors.lean`: the middle drops out in any Clifford algebra, the rotor
   probability is quantum mechanics for photon pairs and for spin-1/2, CHSH reaches `2√2` and no more while local models
   stop at `2`, and three records give GHZ with Mermin's products certain.
+* **2026-12-20.** What a click is: one end's click read from its own record fixes the gauge, the other end's is set
+  when the records meet; the rule is forced by consistency under mixing (`born_of_mixture`), and a deterministic
+  meeting reproduces the cosine with no draw but the source (`RotorBellBench`, models D and E).
 
 ## Sources
 

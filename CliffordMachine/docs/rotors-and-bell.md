@@ -127,6 +127,48 @@ Ordinary causation holds wherever it applies. Every timelike process runs forwar
 
 The internal state is determined at emission and never changes. It does not depend on Alice’s or Bob’s settings: it is the relation between the two photons. The settings only decide how that relation is read. Bell correlations are often presented as an obstacle to a fixed, deterministic state; they are an obstacle only to models in which each detector’s result is fixed by that state and its own setting alone.
 
+## What a click is
+
+A detector fires in one port, so a click is shown as ±1, while the cancellation needs the records ap and pb
+themselves. Three results settle what a click can be.
+
+**Not two absolute bits.** If each click is fixed by its own record, with or without local chance, CHSH stays at 2
+(`local_chsh_le`; models L and M of `RotorBellBench`). So the two clicks cannot both be facts settled at their own
+detectors, each with a sign that means the same thing at both ends.
+
+**One click can be, and taking it fixes the gauge.** Since only relative sign exists, one end’s click can be read
+from its own record alone: the sign of the record’s bivector part, sign⟨ap⟩₂. That sign flips under p → −p, so
+reading it chooses which of p and −p the photon is: it fixes the gauge. The other end’s click is then its relation to
+the first, set when the records meet: the first click times the joint fact. Which end is read first is the gauge
+choice and changes nothing physical. In the bench, model D reads Alice first and model E reads Bob first; the joint
+fact is the same pair by pair (100,000 of 100,000), and both give cos 2Δ and CHSH 2.83. Each list is 50/50 because
+p and −p are one emission: the half comes from the symmetry, not from a coin.
+
+**The joint fact: its probability is forced, and it can be produced deterministically.**
+
+- Forced: let the probability of “same” be any function of the relation alone such that a mixture of relations is
+  read as the same mixture of readings, swapping Alice and Bob changes nothing (it reverses the relation,
+  `gp_swap`), turning one polarizer by 90° exchanges “same” and “different” (it negates the relation,
+  `gp_neg_right`), and equal settings always agree. Then the probability is (1 + ⟨M⟩₀)/2, the rotor rule
+  (`born_of_mixture`, `born_forced`). The cosine is not chosen; it is the only rule a relation can have if the
+  relation is all there is.
+- Deterministic: the records carry the photon’s phase as well as the relation. Read from both,
+  u = frac((arg(ap) − arg(pb))/2π) = frac((2φ_p − φ_a − φ_b)/2π) is uniform over the source, unchanged by p → −p
+  and the same from either end. “Same” iff u < ⟨R⟩₀². With this rule model D has no random draw anywhere but the
+  source, and still gives cos 2Δ at every angle, CHSH 2.83, and each list 50/50 and blind to the far setting.
+
+**So a click is the reading of the relation from one end.** Each end’s click is definite in that end’s own sign
+convention, read from its own record. Sign conventions at two ends are related only through the photon, whose sign is
+a gauge, and the meeting of the records relates them; the joint fact is that relation. Given the photon, everything
+is determined: the records, the click read first, and the joint fact.
+
+**What it costs.** One end’s click has no sign relative to the other’s until the records meet. That is the one place
+this departs from “each detector holds its own result”, and `local_chsh_le` says some such departure is needed for
+the cosine. It is the least one: one click, either one, by gauge choice. The reading is close to relational quantum
+mechanics and to “parallel lives” (Brassard and Raymond-Robichaud), where results become definite relative to one
+another when they meet; what this structure adds is the gauge as the reason, the forced rule, and a deterministic
+meeting.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -158,9 +200,21 @@ the records are compared, and the randomness of each list is built in by the con
 local models show what goes wrong if each record is turned into a bit before comparison: p no longer drops out, and
 the score falls to 2 or below.
 
+### A deterministic meeting (models D and E, 2026-12-20)
+
+Model D reads Alice’s click from her own record, sign⟨ap⟩₂, and sets the joint fact at the meeting from both
+records, “same” iff the photon’s phase u is below ⟨R⟩₀² (What a click is); Bob’s click is Alice’s times the joint
+fact. Model E is the same read from Bob’s end. Nothing is drawn but the source.
+
+- The correlation is cos 2Δ at every angle, CHSH 2.8313 (D) and 2.8276 (E), against 2√2 = 2.8284 (400,000 pairs per
+  setting).
+- Each list averages to zero, and neither moves as the far setting goes from 0° to 90°.
+- Under p → −p, Alice’s click flips and the joint fact stays, in 100,000 of 100,000 random draws, and the joint fact
+  read from either end is the same in 100,000 of 100,000.
+
 ## What is proved (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-79 theorems, using only Lean’s standard axioms. Names in `code` are theorems in
+83 theorems, using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
 
 **In any Clifford algebra**, over any ring and quadratic form:
@@ -220,9 +274,14 @@ rotations; each record is the setting rotor times its own photon, and the compar
 - The middle drops out (`compare3`), the probability is (1 + a·b)/2 = cos²(θ/2) for Bloch directions θ apart
   (`pSame3_compare`, `born3`), and CHSH stays at most 2√2 (`chsh3_le`).
 
-**Not proved.** Where the probability comes from is still put in: the comparison reads ⟨R⟩₀² by rule, and no
-deterministic process producing the one joint result is given. What a click is stays open. The GHZ result uses
-settings in a plane and a source whose three photons multiply to 1; the general case is not done.
+**The rule is forced.** Any probability that depends on the relation alone, reads a mixture of relations as the same
+mixture, is unchanged by swapping the two ends, swaps “same” and “different” when one polarizer turns 90°, and makes
+equal settings agree, is (1 + ⟨M⟩₀)/2 (`born_of_mixture`, `born_forced`; the symmetries are `gp_swap` and
+`gp_neg_right`).
+
+**Not proved in Lean.** That the deterministic meeting reproduces the distribution is checked by the bench, not
+proved. The GHZ result uses settings in a plane and a source whose three photons multiply to 1; the general case is
+not done.
 
 ## Qubits run on the same mechanism
 
@@ -244,14 +303,18 @@ Answered in this document:
   products come out certain (What is proved). Settings in a plane only.
 - The two-sided meeting, in part: the rotor squares back to the relation, R R = M, so two halves make the whole
   (What is proved).
+- What a click is: the reading of the relation from one end. One click per pair may be a local fact, and reading it
+  fixes the gauge; the other end’s click is its relation to the first, set when the records meet (What a click is).
+- Where the probability comes from: it is forced by consistency under mixing and the setup’s symmetries
+  (`born_of_mixture`), and the one joint result can be produced deterministically from the two records
+  (What a click is).
+- Consistency when a relation is split into finer pieces, in the form of mixtures: a relation given as a mixture is
+  read as the mixture, and this forces the rule.
 
 Still open:
 
-- What a click is. A detector fires in one port, so a record is shown as ±1, while the cancellation needs the records
-  themselves, ap and pb, to be compared. If each record were turned into a bit on its own, p would not drop out
-  (`RotorBellBench`, models L and M; `local_chsh_le`). The click has to be relative: a port is “+” only against the
-  other record.
-- Where the probability comes from: the comparison reads ⟨R⟩₀² by rule. A deterministic process giving the one joint
-  result is not yet written.
-- A rigorous form of the two-sided meeting, including consistency when a relation is split into finer pieces.
-- GHZ with settings out of the plane, and the general many-record case.
+- Why the meeting reads mixtures linearly. It is assumed in `born_of_mixture`, as the statement that the relation is
+  all there is; it is not derived from the algebra.
+- The deterministic meeting with three records (GHZ), and GHZ with settings out of the plane.
+- Whether any experiment could tell the deterministic meeting from other readings with the same statistics. None is
+  known: every reading in this family predicts the same numbers.

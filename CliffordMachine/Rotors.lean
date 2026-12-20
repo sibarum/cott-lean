@@ -34,6 +34,9 @@ angle `α` is the unit vector at `2α` (`pol`).
   supplying `R` makes the whole, and the probability is the half's scalar part squared.
 * **Angle doubling is squaring**: a polarizer is the square of its half-angle rotor (`pol_eq_sq`), and Malus's law is
   the half-angle relation's scalar part, squared (`malus_half`).
+* **The rule is forced**: any probability of "same" that depends on the relation alone, reads a mixture of relations
+  as the same mixture, is unchanged by swapping the ends (`gp_swap`), swaps "same" and "different" when one polarizer
+  turns `90°` (`gp_neg_right`), and makes equal settings agree, is `(1 + ⟨M⟩₀)/2` (`born_of_mixture`, `born_forced`).
 
 ## The bounds
 
@@ -518,6 +521,68 @@ theorem relJoint_equal {a : ℂ} (ha : ‖a‖ = 1) (x y : Bool) : relJoint a a 
 theorem relJoint_rotate {g : ℂ} (hg : ‖g‖ = 1) (a b : ℂ) (x y : Bool) :
     relJoint (g * a) (g * b) x y = relJoint a b x y := by
   rw [relJoint, relJoint, gp_rotate hg]
+
+/-! ### The rule is forced -/
+
+/-- Swapping Alice and Bob reverses the relation. -/
+theorem gp_swap (a b : ℂ) : gp b a = conj (gp a b) := by simp [gp, mul_comm]
+
+/-- Turning one polarizer by `90°` (its ports swap) negates the relation. -/
+theorem gp_neg_right (a b : ℂ) : gp a (-b) = -gp a b := by simp [gp]
+
+/-- **The probability rule is forced.** Let the probability of "same" be any function `P` of the relation alone such
+that a mixture of relations is read as the same mixture of readings, swapping Alice and Bob (`gp_swap`) changes
+nothing, swapping one detector's ports (`gp_neg_right`) exchanges "same" and "different", and equal settings always
+agree. Then `P M = (1 + ⟨M⟩₀)/2`. -/
+theorem born_of_mixture (P : ℂ → ℝ)
+    (hmix : ∀ (M N : ℂ) (t : ℝ), 0 ≤ t → t ≤ 1 → P (t * M + (1 - t) * N) = t * P M + (1 - t) * P N)
+    (hrev : ∀ M, P (conj M) = P M) (hport : ∀ M, P (-M) = 1 - P M) (hone : P 1 = 1) (M : ℂ) :
+    P M = (1 + M.re) / 2 := by
+  have h0 : P 0 = 1 / 2 := by have := hport 0; rw [neg_zero] at this; linarith
+  have hsc : ∀ (X : ℂ) (t : ℝ), 0 ≤ t → t ≤ 1 → P (t * X) - 1 / 2 = t * (P X - 1 / 2) := by
+    intro X t h1 h2
+    have := hmix X 0 t h1 h2
+    simp only [mul_zero, add_zero] at this
+    rw [this, h0]; ring
+  have hdbl : ∀ X : ℂ, P (2 * X) - 1 / 2 = 2 * (P X - 1 / 2) := by
+    intro X
+    have := hsc (2 * X) (1 / 2) (by norm_num) (by norm_num)
+    have e : ((1 / 2 : ℝ) : ℂ) * (2 * X) = X := by push_cast; ring
+    rw [e] at this; linarith
+  have hadd : ∀ X Y : ℂ, P (X + Y) - 1 / 2 = (P X - 1 / 2) + (P Y - 1 / 2) := by
+    intro X Y
+    have hm := hmix X Y (1 / 2) (by norm_num) (by norm_num)
+    have e : ((1 / 2 : ℝ) : ℂ) * X + (1 - ((1 / 2 : ℝ) : ℂ)) * Y = (1 / 2 : ℂ) * (X + Y) := by push_cast; ring
+    rw [e] at hm
+    have hd := hdbl ((1 / 2 : ℂ) * (X + Y))
+    rw [show (2 : ℂ) * ((1 / 2) * (X + Y)) = X + Y by ring, hm] at hd
+    linarith
+  have hreal : ∀ r : ℝ, P (r : ℂ) - 1 / 2 = r * (P 1 - 1 / 2) := by
+    have hpos : ∀ r : ℝ, 0 ≤ r → P (r : ℂ) - 1 / 2 = r * (P 1 - 1 / 2) := by
+      intro r hr
+      rcases le_or_gt r 1 with h | h
+      · simpa using hsc 1 r hr h
+      · have hr0 : 0 < r := by linarith
+        have := hsc (r : ℂ) (1 / r) (by positivity) (by rw [div_le_one hr0]; linarith)
+        rw [show ((1 / r : ℝ) : ℂ) * (r : ℂ) = 1 by rw [← ofReal_mul, one_div, inv_mul_cancel₀ hr0.ne', ofReal_one]] at this
+        field_simp at this ⊢; linarith
+    intro r
+    rcases le_or_gt 0 r with h | h
+    · exact hpos r h
+    · have := hpos (-r) (by linarith)
+      have hn := hport (r : ℂ)
+      rw [ofReal_neg, hn] at this
+      linarith
+  have hsum := hadd M (conj M)
+  rw [hrev, add_conj, hreal, hone] at hsum
+  linarith
+
+/-- The rotor rule satisfies the same, so on unit relations **any rule meeting those conditions is the rotor rule**. -/
+theorem born_forced (P : ℂ → ℝ)
+    (hmix : ∀ (M N : ℂ) (t : ℝ), 0 ≤ t → t ≤ 1 → P (t * M + (1 - t) * N) = t * P M + (1 - t) * P N)
+    (hrev : ∀ M, P (conj M) = P M) (hport : ∀ M, P (-M) = 1 - P M) (hone : P 1 = 1) {M : ℂ}
+    (hM : normSq M = 1) : P M = pSame M := by
+  rw [born_of_mixture P hmix hrev hport hone, pSame_eq hM]
 
 end Plane
 
