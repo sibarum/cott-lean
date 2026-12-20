@@ -68,7 +68,8 @@ correlate along the axis, the photons are a symmetry of the relation, and the sa
 against their own records and the product set by the rotor rule against the steered direction, gives the quantum
 distribution (section *GHZ with settings out of the plane*). On n records all ends but one can be local and the
 last is set at the meeting by the same rule, Mermin's polynomial reaching 2^(n−1) against at most 2^(n/2) for
-local values (section *n records*). On
+local values (section *n records*). A result at one end is a reading of the shared branch, a local fact, plus
+its share of the plane relation, which only all the ends together see (section *A result at one end*). On
 quaternions the settings may point anywhere in space, and the rule is spin-1/2's `cos²(θ/2)`, still bounded by
 `2√2` (section *In space*).
 -/
@@ -1300,6 +1301,109 @@ theorem mermin_n_local (a b : Fin n → ℝ) (ha : ∀ k, a k = 1 ∨ a k = -1) 
   rcases ha k with h | h <;> rcases hb k with h' | h' <;> simp [h, h'] <;> norm_num
 
 end GHZn
+
+/-! ## A result at one end
+
+What one end's result is, in and off the plane.
+
+* **The statistics have two parts** (`nQuantum_parts`): the branch part, in which every end reads its own setting
+  against the shared axis, `+` or `−` half the time each, and which factorizes given the branch; and the plane
+  relation of all the ends, `(∏ xₖ) Re(w₁ ⋯ wₙ)/2ⁿ`.
+* **Only all the ends together see the plane relation**: dropping any one end leaves the branch part
+  (`n_drop_any`), so every proper set of ends, the set end included, looks exactly like ends reading the shared branch.
+* **The plane relation's sign at one end is a gauge**: flipping two results leaves it (`corner_flip`). In the plane
+  the branch part carries nothing, so there every pair of results is a gauge (`n_flip_plane`); off the plane the
+  branch part makes a single result physical (`sph_flip_one`).
+* **The set end reads the branch through the others**: the meeting's rule is Malus's law at the set end averaged over
+  what the local results say of the branch (`n_posterior`), plus the plane relation (`n_fact_posterior`).
+-/
+section OneEnd
+
+open Complex ComplexConjugate
+
+variable {n : ℕ}
+
+/-- The branch part: each end reads its own setting against the shared axis, `+` or `−`, half the time each. -/
+noncomputable def branchPart (z x : Fin n → ℝ) : ℝ :=
+  (1 / 2) * ∏ k, ((1 + x k * z k) / 2) + (1 / 2) * ∏ k, ((1 - x k * z k) / 2)
+
+/-- **The two parts of the statistics**: the branch part, which factorizes given the branch, plus the plane relation
+of all `n`, `(∏ xₖ) Re(w₁ ⋯ wₙ)/2ⁿ`. -/
+theorem nQuantum_parts (w : Fin n → ℂ) (z x : Fin n → ℝ) :
+    nQuantum w z x = branchPart z x + (∏ k, x k) * (∏ k, w k).re / 2 ^ n := by
+  have h : ∏ k, (((x k / 2 : ℝ) : ℂ) * w k) = (((∏ k, x k) / 2 ^ n : ℝ) : ℂ) * ∏ k, w k := by
+    rw [Finset.prod_mul_distrib, ← ofReal_prod, Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ,
+      Fintype.card_fin]
+  rw [nQuantum, h, re_ofReal_mul, branchPart]; ring
+
+/-- **Dropping any one end leaves the branch part**: the plane relation is seen only by all `n + 1` together, so
+every proper set of ends, whichever end was set at the meeting, looks exactly like ends reading the shared branch. -/
+theorem n_drop_any (i : Fin (n + 1)) (wi : ℂ) (zi : ℝ) (w : Fin n → ℂ) (z x : Fin n → ℝ) :
+    nQuantum (Fin.insertNth i wi w) (Fin.insertNth i zi z) (Fin.insertNth i 1 x) +
+        nQuantum (Fin.insertNth i wi w) (Fin.insertNth i zi z) (Fin.insertNth i (-1) x) = branchPart z x := by
+  rw [nQuantum_parts, nQuantum_parts]
+  simp only [branchPart, Fin.prod_univ_succAbove _ i, Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove]
+  ring
+
+/-- **The plane relation's sign at one end is a gauge**: flipping the results at two ends leaves it. -/
+theorem corner_flip (x : Fin n → ℝ) (R : ℝ) {i j : Fin n} (hij : i ≠ j) :
+    (∏ k, Function.update (Function.update x i (-x i)) j (-x j) k) * R = (∏ k, x k) * R := by
+  classical
+  have h1 : ∏ k, Function.update x i (-x i) k = -∏ k, x k := by
+    rw [Finset.prod_update_of_mem (Finset.mem_univ i), Finset.sdiff_singleton_eq_erase,
+      ← Finset.mul_prod_erase _ x (Finset.mem_univ i)]; ring
+  have h2 : ∏ k, Function.update (Function.update x i (-x i)) j (-x j) k = -∏ k, Function.update x i (-x i) k := by
+    rw [Finset.prod_update_of_mem (Finset.mem_univ j), Finset.sdiff_singleton_eq_erase,
+      ← Finset.mul_prod_erase _ (Function.update x i (-x i)) (Finset.mem_univ j), Function.update_of_ne hij.symm]
+    ring
+  rw [h2, h1]; ring
+
+/-- **In the plane every pair of results is a gauge**: with every setting in the plane, flipping the results at any
+two ends leaves the whole distribution. -/
+theorem n_flip_plane (w : Fin n → ℂ) (x : Fin n → ℝ) {i j : Fin n} (hij : i ≠ j) :
+    nQuantum w 0 (Function.update (Function.update x i (-x i)) j (-x j)) = nQuantum w 0 x := by
+  have key := corner_flip x ((∏ k, w k).re / 2 ^ n) hij
+  rw [nQuantum_parts, nQuantum_parts]
+  simp only [mul_div_assoc] at key ⊢
+  rw [key]
+  simp [branchPart]
+
+/-- **Off the plane a single result is not a gauge**: the pair distribution of two ends is
+`(1 + x₁ x₂ z₁ z₂)/4`, which flipping one result changes unless `z₁ z₂ = 0`. -/
+theorem sph_flip_one {x₁ x₂ : ℝ} (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ : ℝ) (hx₁ : x₁ = 1 ∨ x₁ = -1) (hx₂ : x₂ = 1 ∨ x₂ = -1) :
+    (sphJoint w₁ w₂ w₃ z₁ z₂ z₃ (-x₁) x₂ 1 + sphJoint w₁ w₂ w₃ z₁ z₂ z₃ (-x₁) x₂ (-1) =
+      sphJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ 1 + sphJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ (-1)) ↔ z₁ * z₂ = 0 := by
+  rw [sph_pair_quantum, sph_pair_quantum]
+  rcases hx₁ with rfl | rfl <;> rcases hx₂ with rfl | rfl <;> constructor <;> intro h <;> linarith
+
+/-- The branch given the local results: `A/(A + B)` for `+`. -/
+theorem n_posterior (z x : Fin n → ℝ) (hd : ∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k) ≠ 0) :
+    (1 / 2) * (∏ k, ((1 + x k * z k) / 2)) / branchPart z x =
+      (∏ k, (1 + x k * z k)) / (∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k)) := by
+  have hA : ∏ k, ((1 + x k * z k) / 2) = (∏ k, (1 + x k * z k)) / 2 ^ n := by
+    rw [Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have hB : ∏ k, ((1 - x k * z k) / 2) = (∏ k, (1 - x k * z k)) / 2 ^ n := by
+    rw [Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [branchPart, hA, hB]
+  generalize ∏ k, (1 + x k * z k) = A at hd ⊢
+  generalize ∏ k, (1 - x k * z k) = B at hd ⊢
+  have h2 : (2 : ℝ) ^ n ≠ 0 := pow_ne_zero _ two_ne_zero
+  field_simp
+
+/-- **The set end reads the branch through the others**: the meeting's rule is Malus's law at the set end averaged
+over what the local results say of the branch, plus the plane relation. -/
+theorem n_fact_posterior (w : Fin n → ℂ) (z x : Fin n → ℝ) (wl : ℂ) (zl : ℝ)
+    (hd : ∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k) ≠ 0) :
+    nFact w z x wl zl =
+      (∏ k, (1 + x k * z k)) / (∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k)) * ((1 + (∏ k, x k) * zl) / 2) +
+        (∏ k, (1 - x k * z k)) / (∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k)) * ((1 - (∏ k, x k) * zl) / 2) +
+          ((∏ k, w k) * wl).re / (∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k)) := by
+  unfold nFact
+  generalize ∏ k, (1 + x k * z k) = A at hd ⊢
+  generalize ∏ k, (1 - x k * z k) = B at hd ⊢
+  field_simp; ring
+
+end OneEnd
 
 /-! ## In space: spin-1/2 on quaternions
 

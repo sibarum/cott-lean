@@ -333,9 +333,9 @@ does not put every result at its detector, not because something crosses between
 relative sign exists: p and −p are one emission, and replacing one by the other flips the sign of a single record
 (`gauge_alice`, `gauge_bob`), so a single click's sign is not gauge invariant (`sign_gauge`). Bell's factorization
 asks for a joint distribution built from single-detector signs, a quantity that is physical only up to that gauge.
-Only the comparison, (ap)(pb) = ab, is invariant (`gauge_compare`). Off the plane the argument is weaker: a half turn
-no longer flips the local click, which is Malus's law against the record's axis part. There the support is the
-structure itself: n − 1 ends local, one relation set at the meeting, exactly quantum (`n_meeting`).
+Only the comparison, (ap)(pb) = ab, is invariant (`gauge_compare`). Off the plane a single sign is not a gauge, and the
+support is sharper: the statistics are local facts (the branch part) plus a relation of all the ends that no proper
+set of ends can see, whose sign at one end is a gauge (“A result at one end, off the plane”, `n_drop_any`).
 
 **What this does not claim.** It does not deny that the correlations violate Bell's inequality; they do, and any
 model of them has to give up one of its premises. The premise given up here is that each result is a definite fact at
@@ -350,6 +350,47 @@ same ground.
 **The claim, worded to stand.** A local model: no event depends on anything outside its past light cone, and nothing
 acts faster than light or backward in time. It is consistent with Bell's theorem because the relation between the
 results is an event at the meeting of the records, not a fact at each detector.
+
+## A result at one end, off the plane
+
+In the plane a single click's sign is a gauge. Off the plane it is not, so the question is what a single result is
+there. The answer splits the statistics in two (`nQuantum_parts`):
+
+P(x) = ½ ∏(1 + xₖzₖ)/2 + ½ ∏(1 − xₖzₖ)/2  +  (∏xₖ) Re(w₁⋯wₙ)/2ⁿ.
+
+**The branch part.** The source's half turn picks a branch, + or −, half the time each. In that branch every end
+reads its own setting against the shared axis by Malus's law, (1 ± xₖzₖ)/2. Given the branch, this part is a
+product of one factor per end, each depending only on its own setting. So it is a local hidden-variable model, it
+meets Bell's factorization, and its content is a local fact at each detector. This is the axis content of a result:
+its correlation with the branch is zₖ, and it is not a gauge. Flipping one result changes the pair distribution
+(1 + xⱼxₖzⱼzₖ)/4 unless zⱼzₖ = 0 (`sph_flip_one`).
+
+**The plane relation.** The last term is a relation of all n ends. Its sign at any one end is a gauge: flipping any
+two results leaves it (`corner_flip`). No proper set of ends sees it at all. Dropping any one end, whichever it is,
+leaves exactly the branch part (`n_drop_any`). It carries all of the violation of Bell's and Mermin's inequalities.
+
+**So a result at one end is a local fact plus a share of a relation.** The local fact is the end's reading of the
+shared branch. The share of the relation is visible only when all n records are compared, and its sign at one end is
+a gauge.
+- **In the plane.** zₖ = 0, so the branch part is a fair coin and carries nothing. A result is then only its share of
+  the relation, which is why every pair of results is a gauge there (`n_flip_plane`).
+- **On the axis.** The plane part vanishes and every result is a local fact.
+- **In between.** The tilt of the setting, zₖ, measures how much of a result is local fact.
+
+**The set end.** In the meeting, n − 1 ends are local, and their results are their branch readings in full. The set
+end's result is fixed at the meeting by Malus's law averaged over what the local results say of the branch, the
+posterior A/(A + B) (`n_posterior`), plus the plane relation (`n_fact_posterior`).
+- **Against the hidden branch.** Its correlation with the branch is weaker than zₖ: 0.47 against 0.62 in the bench.
+  It reads the branch only through the others.
+- **Against everything observable.** No observation of fewer than all n ends can tell it from a local end. Every
+  proper set of ends, the set end included, has the branch part's distribution (`n_drop_any`, and exactly in the
+  bench). The difference shows only in the full comparison, which is the event the meeting is.
+
+**What this gives the locality question.** Off the plane the support is no longer that a single sign is a gauge. It
+is this: the only content the meeting adds is the plane relation, which no proper set of ends can see, and whose
+sign at one end is a gauge. Whatever any subset of detectors can observe is fully accounted for by local facts. The
+departure from local facts lives only in the comparison of all the records, and that comparison is where the model
+puts it.
 
 ## Simulation results
 
@@ -447,10 +488,15 @@ The meeting of “n records”, for n = 2 to 8. The target is computed from each
   2^⌊n/2⌋ (for example 6.9 against 16 at n = 8).
 - **The axis.** With every setting on it, all n clicks agree in 100,000 of 100,000 samples for each n, half the time
   all +1.
+- **One end, off the plane** (n = 4, end 4 set, 2,000,000 samples). Each local result correlates with the branch
+  as zₖ (0.8252 against 0.8253, 0.4542 against 0.4536, −0.6655 against −0.6663). The set end correlates more weakly,
+  0.4685 against z = 0.6216, because it reads the branch through the others. Given the branch, the local results are
+  independent to 0.0003. Ends 2, 3 and 4, the set end among them, have the branch part's distribution to a total
+  variation of 0.0005, against noise of about 0.0010.
 
 ## What is proved (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-140 theorems,
+147 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -546,6 +592,15 @@ u < ⟨R⟩₀² with u read from the doubled phases of A and B; the third click
 - **Mermin.** On local values Mermin's polynomial is Re ∏(aₖ + bₖ i) and so at most 2^(n/2) (`mermin_n_expand`,
   `mermin_n_local`).
 
+**A result at one end.**
+
+- **Two parts.** The statistics are the branch part plus the plane relation of all the ends (`nQuantum_parts`).
+- **Only all the ends see the plane relation.** Dropping any one end leaves the branch part (`n_drop_any`).
+- **Gauge.** Flipping two results leaves the plane relation (`corner_flip`), so in the plane every pair of results is
+  a gauge (`n_flip_plane`). Off the plane a single result's sign is physical (`sph_flip_one`).
+- **The set end.** The meeting's rule is Malus's law at the set end averaged over the branch's posterior given the
+  local results, plus the plane relation (`n_posterior`, `n_fact_posterior`).
+
 **In space (spin-1/2).** Vectors as pure quaternions, uv = −(u·v as quaternions), so settings may point anywhere:
 
 - The middle drops out (`compare3`), the probability is (1 + a·b)/2 = cos²(θ/2) for Bloch directions θ apart
@@ -596,6 +651,9 @@ Answered in this document:
   direction (GHZ with settings out of the plane).
 - n records: all ends but one are local and the last is set by the same rotor rule, and Mermin's polynomial reaches
   2ⁿ⁻¹ against at most 2^(n/2) for local values (n records).
+- What a result at one end is, off the plane: a local fact, its reading of the shared branch, plus a share of a
+  relation of all the ends that no proper set of ends sees and whose sign at one end is a gauge (A result at one end,
+  off the plane).
 - Consistency when a relation is split into finer pieces, in the form of mixtures: a relation given as a mixture is
   read as the mixture, and this forces the rule.
 
@@ -607,8 +665,5 @@ Still open:
   photons are when the state has no such symmetry group.
 - A meeting number symmetric in the records. The one used sums the local ends' residuals, so it names which end is
   set; any such choice gives the same statistics, but no symmetric one with a uniform distribution is written down.
-- What a result at one end is, off the plane. In the plane a single click's sign is a gauge, which is why its value
-  relative to the other ends can wait for the meeting (What local means here); off the plane the local click is not
-  flipped by the half turn, and the corresponding statement is not yet made precise.
 - Whether any experiment could tell the deterministic meeting from other readings with the same statistics. None is
   known: every reading in this family predicts the same numbers.

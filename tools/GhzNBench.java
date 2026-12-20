@@ -35,7 +35,7 @@ public class GhzNBench {
       z[k] = lambda * Math.cos(theta[k]);
       s[k] = Math.sin(theta[k]);
     }
-    return new double[][] {phase, z, s};
+    return new double[][] {phase, z, s, {lambda}};
   }
 
   /** Re(prod w_k') over all records. */
@@ -208,6 +208,45 @@ public class GhzNBench {
         if (x[0] > 0) plus++;
       }
       System.out.printf("  n = %d: not all equal in %d of 100000, all +1 in %d%n", n, miss, plus);
+    }
+
+    System.out.println();
+    System.out.println("Part 4: what one end's result carries, off the plane (n = 4, end 4 set at the meeting)");
+    {
+      int n = 4, N = 2_000_000;
+      double[] th = {0.6, 1.1, 2.3, 0.9}, ph = {0.4, -1.2, 2.0, 0.7};
+      double[] exl = new double[n];
+      double[][] eGiven = new double[2][n];
+      double[][] pairGiven = new double[2][1];
+      double[] cntL = new double[2];
+      double[] margDrop = new double[1 << (n - 1)]; // results of ends 2, 3, 4 (end 1 dropped)
+      for (int m = 0; m < N; m++) {
+        double[][] r = emit(th, ph, rng);
+        int lam = (int) r[3][0], li = lam > 0 ? 1 : 0;
+        int[] x = clicks(r, n - 1);
+        cntL[li]++;
+        for (int k = 0; k < n; k++) { exl[k] += x[k] * lam / (double) N; eGiven[li][k] += x[k]; }
+        pairGiven[li][0] += x[0] * x[1];
+        margDrop[(x[1] > 0 ? 4 : 0) + (x[2] > 0 ? 2 : 0) + (x[3] > 0 ? 1 : 0)] += 1.0 / N;
+      }
+      System.out.println("  correlation of each result with the branch: <x_k lambda> against z_k");
+      for (int k = 0; k < n; k++)
+        System.out.printf("    end %d%s  <x lambda> = %7.4f   z = %7.4f%n", k + 1, k == n - 1 ? " (set)" : "      ", exl[k],
+            Math.cos(th[k]));
+      System.out.println("  given the branch the local results are independent: <x1 x2 | lambda> - <x1|lambda><x2|lambda>");
+      for (int li = 0; li < 2; li++) {
+        double c = pairGiven[li][0] / cntL[li] - (eGiven[li][0] / cntL[li]) * (eGiven[li][1] / cntL[li]);
+        System.out.printf("    lambda = %+d: %8.4f%n", li > 0 ? 1 : -1, c);
+      }
+      double tv = 0;
+      for (int i = 0; i < 8; i++) {
+        int[] o = outcome(i, 3);
+        double b1 = 0.5, b2 = 0.5;
+        for (int k = 0; k < 3; k++) { b1 *= (1 + o[k] * Math.cos(th[k + 1])) / 2; b2 *= (1 - o[k] * Math.cos(th[k + 1])) / 2; }
+        tv += Math.abs(margDrop[i] - (b1 + b2)) / 2;
+      }
+      System.out.printf("  ends 2, 3, 4 (the set end among them), end 1 dropped, against the branch part: TV = %.4f"
+          + " (noise about %.4f)%n", tv, Math.sqrt(8.0 / N) / 2);
     }
   }
 

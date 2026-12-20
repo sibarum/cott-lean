@@ -543,6 +543,9 @@ transform above, and the costs and depths above.
   independence, and fails Bell's factorization only for results located at the detectors; the relation is an event at
   the meeting of the records, in the common future of the detections, so the model is local by the light-cone
   standard ([rotors-and-bell.md](rotors-and-bell.md)).
+* **2026-12-20.** A result at one end, off the plane: the statistics are a branch part, local facts that factorize
+  given the branch, plus a plane relation of all the ends that no proper set of ends sees and whose sign at one end is
+  a gauge; the set end reads the branch through the others (`Rotors.lean`, now 147 theorems; `GhzNBench`, Part 4).
 
 ## Sources
 
