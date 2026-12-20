@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 162 theorems, W states included; linearity reduced to no signalling under steering, multi-outcome measurements as rotor readings open | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the linearity derived from the end-swap gauge, that gauge for three outcomes open | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -560,6 +560,11 @@ transform above, and the costs and depths above.
   linearity, no non-unit relations and no continuity assumed (`born_of_steering`; `Rotors.lean`, now 162 theorems).
   Open: three-outcome measurements as rotor readings, which the derivation uses
   ([rotors-and-bell.md](rotors-and-bell.md)).
+* **2026-12-20.** Measurements with more outcomes as readings of the record: Malus's law against each direction,
+  weighted, is a probability exactly when the measurement is balanced, as the quantum effects add to the identity
+  exactly then. No signalling becomes the gauge of which end is local, and that forces the rotor rule
+  (`born_of_gauge`); with it the meeting is the quantum measurement outcome by outcome (`meet_quantum`; `Rotors.lean`,
+  now 173 theorems). Open: the gauge itself for three outcomes, checked by no bench yet.
 
 ## Sources
 

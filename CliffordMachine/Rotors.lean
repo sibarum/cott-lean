@@ -41,6 +41,11 @@ angle `α` is the unit vector at `2α` (`pol`).
   (`steer_sum`), zero exactly when they are balanced (`steer_unread`). Any rule on unit relations that reads every
   balanced ensemble as `1/2`, with the swap and equal settings, is the rotor rule (`born_of_steering`,
   `born_steered`), and the rotor rule passes (`rotor_balanced`). No continuity is assumed.
+* **Measurements with more outcomes are readings of the record**: Malus's law against each direction, weighted
+  (`reading`), a probability for every photon exactly when the measurement is balanced (`reading_total_iff`). Bob's
+  list in the meeting with Alice local must match Bob read locally, since which end is local is a gauge, and that
+  forces the rotor rule (`born_of_gauge`); with it the meeting is the quantum measurement with effects
+  `t_k (1 + a_k·σ)` (`meet_quantum`, `effect_sum`).
 
 ## The bounds
 
@@ -677,6 +682,155 @@ theorem born_steered (f : ℂ → ℝ)
       ∑ k, t k = 1 → ∑ k, (t k : ℂ) * M k = 0 → ∑ k, t k * f (M k) = 1 / 2)
     (hrev : ∀ M, f (conj M) = f M) (hone : f 1 = 1) {M : ℂ} (hM : normSq M = 1) : f M = pSame M := by
   rw [born_of_steering f hbal hrev hone hM, pSame_eq hM]
+
+/-! ### Measurements with more outcomes, as readings of the record
+
+A local end with two outcomes applies Malus's law against its own record: `+` with probability
+`(1 + ⟨a p⟩₀)/2`. With outcomes `k`, directions `a k` and weights `t k`, the same reading is
+`t k · (1 + ⟨a_k p⟩₀)` (`reading`); two outcomes are `a, −a` with weights `1/2`. Each term is never negative
+(`reading_nonneg`), and the terms add to `1` for every photon **exactly when the directions are balanced**
+(`reading_total_iff`): which measurements exist is a fact of the reading, not an assumption. Over a source that emits
+`p` and `−p` equally, outcome `k` comes `t k` of the time, whatever the photon (`reading_mean`).
+
+The meeting then sets Bob as it does for two outcomes, by a rule `f` of the steered relation `a_k b` (`meetJoint`),
+and Bob's list comes out at `∑ t_k f(a_k b)` (`meet_bob`). Read Bob locally instead, by Malus against his own record,
+and his list is `1/2` (`bob_local`). Which end is local is a gauge (model D and model E of the bench), so the two must
+agree, and that, for every balanced measurement, forces the rotor rule (`born_of_gauge`). No signalling is not
+assumed: it is the gauge. With the rotor rule the joint distribution is the quantum one for the measurement with
+effects `t_k (1 + a_k·σ)` on `Φ⁺` (`meet_quantum`), and those effects add to the identity exactly when the directions
+are balanced (`effect_sum`). -/
+
+theorem norm_of_normSq {z : ℂ} (h : normSq z = 1) : ‖z‖ = 1 := by
+  have h2 : ‖z‖ ^ 2 = 1 := by rw [← normSq_eq_norm_sq, h]
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg z) two_ne_zero).1 h2
+
+/-- A local reading of Alice's record with outcomes `k`: Malus's law against each direction, weighted. -/
+noncomputable def reading {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) (p : ℂ) (k : Fin n) : ℝ :=
+  t k * (1 + (alice (a k) p).re)
+
+theorem reading_sum {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) (p : ℂ) :
+    ∑ k, reading a t p k = ∑ k, t k + (alice (∑ k, (t k : ℂ) * a k) p).re := by
+  simp only [reading, alice, ← steer_sum, re_sum, re_ofReal_mul, mul_add, mul_one, Finset.sum_add_distrib]
+
+theorem reading_nonneg {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) {p : ℂ} (k : Fin n) (ht : 0 ≤ t k)
+    (ha : ‖a k‖ = 1) (hp : ‖p‖ = 1) : 0 ≤ reading a t p k := by
+  apply mul_nonneg ht
+  have := re_gp_le ha (-p)
+  rw [gp_neg_right, neg_re, norm_neg, hp] at this
+  simp only [alice]; linarith
+
+/-- **The reading is a probability for every photon exactly when the measurement is balanced.** -/
+theorem reading_total_iff {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) :
+    (∀ p : ℂ, ‖p‖ = 1 → ∑ k, reading a t p k = 1) ↔ (∑ k, t k = 1 ∧ ∑ k, (t k : ℂ) * a k = 0) := by
+  constructor
+  · intro h
+    have h1 := h 1 (by simp)
+    have h2 := h (-1) (by simp)
+    have h3 := h I (by simp)
+    rw [reading_sum] at h1 h2 h3
+    simp only [alice, gp, mul_one, mul_neg, neg_re, conj_re, mul_re, conj_im, I_re, I_im] at h1 h2 h3
+    simp only [mul_zero, zero_sub, neg_neg] at h3
+    refine ⟨by linarith, Complex.ext (by rw [zero_re]; linarith) (by rw [zero_im]; linarith)⟩
+  · rintro ⟨h1, h2⟩ p _
+    rw [reading_sum, h2, h1]; simp [alice, gp]
+
+/-- Over a source that emits `p` and `−p` equally, **outcome `k` comes `t k` of the time**. -/
+theorem reading_mean {ι : Type*} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι) (hflip : ∀ i, src (flip i) = -src i)
+    {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) (k : Fin n) :
+    ∑ i, reading a t (src i) k = Fintype.card ι * t k := by
+  have h : ∑ i, (alice (a k) (src i)).re = 0 := by
+    rw [← re_sum, alice_mean_zero src flip hflip, zero_re]
+  simp only [reading, ← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul, mul_one, h]
+  ring
+
+/-- The meeting with Alice local: her outcome is read from her record, and Bob is set by `f` of the steered
+relation `a_k b`. -/
+noncomputable def meetJoint (f : ℂ → ℝ) {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) (b p : ℂ) (k : Fin n)
+    (y : Bool) : ℝ :=
+  reading a t p k * (if y then f (gp (a k) b) else 1 - f (gp (a k) b))
+
+theorem meet_source {ι : Type*} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι) (hflip : ∀ i, src (flip i) = -src i)
+    (f : ℂ → ℝ) {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) (b : ℂ) (k : Fin n) (y : Bool) :
+    ∑ i, meetJoint f a t b (src i) k y =
+      Fintype.card ι * (t k * (if y then f (gp (a k) b) else 1 - f (gp (a k) b))) := by
+  simp only [meetJoint, ← Finset.sum_mul, reading_mean src flip hflip]; ring
+
+/-- Bob's list in the meeting with Alice local. -/
+theorem meet_bob {ι : Type*} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι) (hflip : ∀ i, src (flip i) = -src i)
+    (f : ℂ → ℝ) {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) (b : ℂ) :
+    ∑ k, ∑ i, meetJoint f a t b (src i) k true = Fintype.card ι * ∑ k, t k * f (gp (a k) b) := by
+  simp only [meet_source src flip hflip, if_true, Finset.mul_sum]
+
+/-- Bob's list read locally, by Malus against his own record: `1/2`. -/
+theorem bob_local {ι : Type*} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι) (hflip : ∀ i, src (flip i) = -src i)
+    (b : ℂ) : ∑ i, (1 + (bob (src i) b).re) / 2 = Fintype.card ι * (1 / 2) := by
+  have h : ∑ i, (bob (src i) b).re = 0 := by rw [← re_sum, bob_mean_zero src flip hflip, zero_re]
+  rw [← Finset.sum_div, Finset.sum_add_distrib, h]; simp; ring
+
+/-- **The rule from the gauge.** If, for every balanced measurement at Alice, the meeting with Alice local gives
+Bob's list as reading Bob locally does, then `f` is the rotor rule on unit relations. -/
+theorem born_of_gauge (f : ℂ → ℝ)
+    (hgauge : ∀ {ι : Type} [Fintype ι] (src : ι → ℂ) (flip : ι ≃ ι), (∀ i, src (flip i) = -src i) →
+      ∀ (n : ℕ) (a : Fin n → ℂ) (t : Fin n → ℝ) (b : ℂ), (∀ k, ‖a k‖ = 1) → ‖b‖ = 1 → (∀ k, 0 ≤ t k) →
+      ∑ k, t k = 1 → ∑ k, (t k : ℂ) * a k = 0 →
+      ∑ k, ∑ i, meetJoint f a t b (src i) k true = ∑ i, (1 + (bob (src i) b).re) / 2)
+    (hrev : ∀ M, f (conj M) = f M) (hone : f 1 = 1) {M : ℂ} (hM : normSq M = 1) :
+    f M = (1 + M.re) / 2 := by
+  apply born_of_steering f _ hrev hone hM
+  intro n N t hN ht hs hz
+  let src : Fin 2 → ℂ := ![1, -1]
+  have hflip : ∀ i, src (Equiv.swap 0 1 i) = -src i := by
+    intro i; fin_cases i <;> simp [src, Equiv.swap_apply_left, Equiv.swap_apply_right]
+  have hza : ∑ k, (t k : ℂ) * conj (N k) = 0 := by
+    have : ∑ k, (t k : ℂ) * conj (N k) = conj (∑ k, (t k : ℂ) * N k) := by simp [map_sum, conj_ofReal]
+    rw [this, hz, map_zero]
+  have h := hgauge src (Equiv.swap 0 1) hflip n (fun k => conj (N k)) t 1
+    (fun k => by rw [norm_conj]; exact norm_of_normSq (hN k)) (by simp) ht hs hza
+  rw [meet_bob src (Equiv.swap 0 1) hflip, bob_local src (Equiv.swap 0 1) hflip] at h
+  simp only [Fintype.card_fin, gp, Complex.conj_conj, mul_one] at h
+  linarith
+
+/-- The effect `1 + a·σ` of an outcome with direction `a`, in the `H, V` basis: `σ_z` along `1`, `σ_x` along `i`. -/
+noncomputable def effect (a : ℂ) : Matrix (Fin 2) (Fin 2) ℝ := !![1 + a.re, a.im; a.im, 1 - a.re]
+
+/-- **The effects add to the identity exactly when the measurement is balanced**: quantum mechanics has the same
+measurements as the reading. -/
+theorem effect_sum {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) :
+    ∑ k, t k • effect (a k) = 1 ↔ (∑ k, t k = 1 ∧ ∑ k, (t k : ℂ) * a k = 0) := by
+  have hre : (∑ k, (t k : ℂ) * a k).re = ∑ k, t k * (a k).re := by simp [re_sum]
+  have him : (∑ k, (t k : ℂ) * a k).im = ∑ k, t k * (a k).im := by simp [im_sum]
+  constructor
+  · intro h
+    have e00 := congrFun (congrFun h 0) 0
+    have e11 := congrFun (congrFun h 1) 1
+    have e01 := congrFun (congrFun h 0) 1
+    simp [Matrix.sum_apply, effect, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib] at e00 e11 e01
+    refine ⟨by linarith, Complex.ext ?_ ?_⟩
+    · rw [hre, zero_re]; linarith
+    · rw [him, zero_im]; linarith
+  · rintro ⟨h1, h2⟩
+    have r : ∑ k, t k * (a k).re = 0 := by rw [← hre, h2, zero_re]
+    have i : ∑ k, t k * (a k).im = 0 := by rw [← him, h2, zero_im]
+    ext i' j'
+    fin_cases i' <;> fin_cases j' <;>
+      simp [Matrix.sum_apply, effect, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, h1, r, i]
+
+/-- Bob's projector along `b`, outcome `y`. -/
+noncomputable def bobProj (b : ℂ) (y : Bool) : Matrix (Fin 2) (Fin 2) ℝ :=
+  (1 / 2 : ℝ) • !![1 + sgn y * b.re, sgn y * b.im; sgn y * b.im, 1 - sgn y * b.re]
+
+/-- The quantum prediction `⟨Φ⁺| t E(a) ⊗ Π_y(b) |Φ⁺⟩`. -/
+noncomputable def quantumPovm (a : ℂ) (t : ℝ) (b : ℂ) (y : Bool) : ℝ :=
+  (1 / 2) * dotProduct phiPlus (Matrix.mulVec (Matrix.kronecker (t • effect a) (bobProj b y)) phiPlus)
+
+/-- **With the rotor rule the meeting is quantum mechanics**, outcome by outcome, for any measurement at Alice. -/
+theorem meet_quantum {a b : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (t : ℝ) (y : Bool) :
+    t * (if y then pSame (gp a b) else 1 - pSame (gp a b)) = quantumPovm a t b y := by
+  rw [pSame_eq (normSq_gp ha hb)]
+  cases y <;>
+    simp [quantumPovm, effect, bobProj, sgn, phiPlus, dotProduct, Matrix.mulVec, Matrix.kronecker,
+      Matrix.kroneckerMap, Fintype.sum_prod_type, Fin.sum_univ_two, gp] <;> ring
 
 end Plane
 

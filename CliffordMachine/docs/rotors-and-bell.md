@@ -164,6 +164,18 @@ p and −p are one emission: the half comes from the symmetry, not from a coin.
   with weights 1/(2 + 2⟨M⟩₀), 1/(2 + 2⟨M⟩₀) and ⟨M⟩₀/(1 + ⟨M⟩₀), does the rest. The correlation linear in the
   angle, which the textbook local model gives, fails the three-outcome test: the three relations at 1 and at ±120°
   have correlations 1, −1/3, −1/3, which sum to 1/3, not 0.
+- Measurements with more outcomes, as readings: a local end with two outcomes applies Malus's law against its own
+  record. With outcomes k, the same reading is t_k(1 + ⟨a_k p⟩₀) (`reading`). It is never negative
+  (`reading_nonneg`), and it adds to 1 for every photon exactly when the measurement is balanced
+  (`reading_total_iff`), so balance is not assumed: it is what makes the reading a probability. Over the source,
+  outcome k comes t_k of the time (`reading_mean`). The meeting sets Bob by a rule f of the steered relation a_k b
+  (`meetJoint`), and Bob's list comes out at Σ t_k f(a_k b) (`meet_bob`). Read Bob locally instead, by Malus against
+  his own record, and his list is 1/2 (`bob_local`). Which end is local is the gauge of the two-record meeting (model
+  D and model E agree pair by pair), so the two must give the same list, and for every balanced measurement that
+  forces the rotor rule (`born_of_gauge`). No signalling is then not a requirement put on the reading: it is the
+  gauge. With the rotor rule the meeting's joint distribution, outcome by outcome, is the quantum one for the
+  measurement with effects t_k(1 + a_k·σ) on Φ⁺ (`meet_quantum`), and those effects add to the identity exactly when
+  the measurement is balanced (`effect_sum`): the reading and quantum mechanics have the same measurements.
 - Deterministic: the records carry the photon’s phase as well as the relation. Read from both,
   u = frac((arg(ap) − arg(pb))/2π) = frac((2φ_p − φ_a − φ_b)/2π) is uniform over the source, unchanged by p → −p
   and the same from either end. “Same” iff u < ⟨R⟩₀². With this rule model D has no random draw anywhere but the
@@ -618,7 +630,7 @@ together. The target is computed from spinor amplitudes.
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-162 theorems,
+173 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -751,6 +763,14 @@ reads every balanced ensemble as 1/2 on average, is unchanged by swapping the en
 (1 + ⟨M⟩₀)/2, with no continuity assumed and nothing asked of non-unit relations (`born_of_steering`,
 `born_steered`); the rotor rule reads every balanced ensemble as 1/2 (`rotor_balanced`).
 
+**Measurements with more outcomes.** The local reading t_k(1 + ⟨a_k p⟩₀) (`reading`) is never negative
+(`reading_nonneg`), adds to 1 for every photon exactly when the measurement is balanced (`reading_total_iff`), and
+over a source emitting p and −p equally gives outcome k a fraction t_k of the time (`reading_mean`). With Alice local
+and Bob set by f of the steered relation, Bob's list is Σ t_k f(a_k b) (`meetJoint`, `meet_source`, `meet_bob`);
+with Bob local it is 1/2 (`bob_local`); if the two agree for every balanced measurement, f is the rotor rule
+(`born_of_gauge`). With the rotor rule the joint distribution is the quantum one for effects t_k(1 + a_k·σ) on Φ⁺
+(`meet_quantum`), which add to the identity exactly when the measurement is balanced (`effect_sum`).
+
 **Not proved in Lean.** That the two-record deterministic meeting reproduces the distribution is checked by the
 bench, not proved. For three records the structure is proved (gauge, product, Mermin, evenness), but that the
 meeting’s number is uniform over a continuous source, which turns the evenness into the quantum distribution, is
@@ -798,19 +818,18 @@ Answered in this document:
   off the plane).
 - Consistency when a relation is split into finer pieces, in the form of mixtures: a relation given as a mixture is
   read as the mixture, and this forces the rule.
-- Why the meeting reads mixtures linearly, in part: it need not be assumed. In the algebra a measurement that
-  changes nothing at the other end is balanced (`steer_unread`); asking the statistics there to be unchanged too
-  forces the rotor rule on unit relations, with no linearity, no non-unit relations and no continuity
-  (`born_of_steering`). What remains is below.
+- Why the meeting reads mixtures linearly: it need not be assumed. A measurement with any number of outcomes is
+  Malus's law against each direction, weighted; it is a probability exactly when the measurement is balanced
+  (`reading_total_iff`), which is also when its effects add to the identity (`effect_sum`). Bob's list must not
+  depend on which end is local, and that forces the rotor rule on unit relations, with no linearity, no non-unit
+  relations and no continuity (`born_of_gauge`, through `born_of_steering`). What remains is below.
 
 Still open:
 
-- Measurements with more than two outcomes as rotor readings. The derivation uses three-outcome measurements, and
-  takes it that Alice can make any balanced one, that given outcome k Bob's relation is a_k b, and that Bob's
-  statistics do not move with her choice. The algebra gives the middle step and the balance; the model has only
-  defined two-outcome clicks, so the other two are conditions on the reading, not yet facts of the model. Quantum
-  mechanics has all three (every balanced set of Bloch directions is a measurement), so they cost nothing against
-  experiment; they are what a rotor reading of a three-outcome measurement would have to supply.
+- The gauge for more than two outcomes. That model D and model E agree pair by pair is checked for two-outcome clicks
+  by the bench; `born_of_gauge` asks it of every balanced measurement, and asks that the meeting set Bob by a rule of
+  the steered relation alone, as it does for two outcomes. Neither is yet derived for three outcomes, and no bench
+  runs a three-outcome meeting with Bob local.
 - Whether W's two-particle state has a local model for all measurements. That would let two ends be local, with
   hidden variables beyond W's symmetries. Also general states, where the symmetries may be fewer still.
 - A meeting number symmetric in the records. The one used sums the local ends' residuals, so it names which end is
