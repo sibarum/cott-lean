@@ -349,9 +349,8 @@ same ground.
 
 **The claim, worded to stand.** A local model: no event depends on anything outside its past light cone, and nothing
 acts faster than light or backward in time. It is consistent with Bell's theorem because the relation between the
-results is an event at the meeting of the records, not a fact at each detector. A reading with no meeting, which keeps
-every result a fact at its detector and carries the relation along the photons instead, is set out in "Without a
-meeting: the null zigzag".
+results is an event at the meeting of the records, not a fact at each detector. That meeting is nothing more than the
+comparison of the records ("The meeting is the comparison").
 
 ## A result at one end, off the plane
 
@@ -394,42 +393,45 @@ sign at one end is a gauge. Whatever any subset of detectors can observe is full
 departure from local facts lives only in the comparison of all the records, and that comparison is where the model
 puts it.
 
-## Without a meeting: the null zigzag
+## The meeting is the comparison
 
-An alternative to the meeting, argued from the start of this document ("Photons as rotors, pairs as one relation"):
-emission and each detection are joined by a null interval, so for the photons they are one instant. On this
-reading there is no meeting and no nonlocality. The relation is fixed at emission and read at each end, and nothing
-is left to happen when the records are compared.
+Emission and each detection are joined by a null interval, so for the photons they are one instant ("Photons as
+rotors, pairs as one relation"). The pair's state is fixed once, at emission, and never changes, so nothing happens
+between the detectors and each list alone stays random (`alice_mean_zero`, `bob_mean_zero`). That does not by itself
+say where the correlation is.
 
-**What it settles.** The pair's state is fixed once, at emission, and never changes, since no proper time passes along
-either photon. Nothing travels between the detectors through space, and each list alone stays random
-(`alice_mean_zero`, `bob_mean_zero`).
+**A correlation is seen only by comparing.** The statistics depend on a·b, both settings together, but a·b is in
+neither list. A correlation is not a property of Alice's record or of Bob's. It exists only when someone holds both
+records side by side. That comparison takes place in the common future of the two detections, and the records reach it
+by ordinary means, no faster than light. It is all that the "meeting" of this document is: not a special event and
+not an influence between the detectors, only the ordinary act of bringing the results together.
 
-**What it has to add.** The statistics depend on a·b, both settings together, and in delayed-choice experiments both
-are chosen after emission and at spacelike separation from each other. If each click is a function of the emitted
-state and its own setting alone, CHSH stops at 2 (`local_chsh_le`). So on this reading the settings must enter the
-results along the photons. Null separation is not transitive: A and E are null-separated, E and B are null-separated,
-but A and B are spacelike. They are one instant only along the zigzag A ← E → B, back along one photon and forward
-along the other. Bob's setting reaches Alice's result along that zigzag, with zero proper time on each leg.
+**Comparing alone cannot make the correlation.** If each click were an absolute ±1, fixed by the emitted state and its
+own setting, comparing the lists later would change nothing. The lists are what they are, and CHSH stops at 2
+(`local_chsh_le`). Bringing the results together shows a correlation; it cannot create one the lists do not hold. So
+the comparison carries the correlation only together with this: **each click is definite in its own convention.**
+Bob's +1 is +1 against his own record, and only the photon ties his sign to Alice's.
+- **In the plane** a single sign is pure gauge, p and −p being one emission (`gauge_alice`, `gauge_bob`,
+  `sign_gauge`). The relative sign of the two records does not exist until they are compared, and only the comparison
+  is invariant (`gauge_compare`).
+- **Off the plane** a click is a local fact, its reading of the shared branch, plus a share of the all-ends relation
+  that only the full comparison shows ("A result at one end, off the plane", `n_drop_any`).
 
-**Tied to the photons, or empty.** Any two spacelike events have points on the boundaries of both of their past light
-cones, so "joined by a zero-interval path" alone would make every pair of events local to every other and would rule
-nothing out. The reading has content only if the relation is carried along the worldlines of the photons actually
-emitted: no photons, no correlation. That is its form here.
+**The picture.** The emitted state is fixed at emission, one instant for the photons. The relation between the
+results is realized when the records are compared. Nothing travels between the detectors, nothing runs backward, and
+no event depends on anything outside its past light cone.
 
-**What it gives up, against the meeting.**
+**The reading this replaces: the null zigzag.** If every click were an absolute fact at its detector, the other setting
+would have to reach each result some other way. The only path the null intervals offer is the zigzag A ← E → B, back
+along one photon to the source and forward along the other, with zero proper time on each leg: Costa de Beauregard's
+zigzag, close to the locally mediated retrocausal models of Price and Wharton. It costs three things.
+- It must be tied to the photons actually emitted. Any two spacelike events have points on the boundaries of both
+  their past light cones, so a zero-interval path alone would connect everything to everything.
+- It gives up that a result depends only on its past light cone, unless a photon's null path counts as a connection.
+- In coordinate time it runs backward along one leg.
 
-| | The meeting | The null zigzag |
-|---|---|---|
-| Where the relation is fixed | at the meeting of the records, in the common future of the detections | at emission, read along both photons |
-| Each click | n − 1 local facts plus a share of a relation that no proper set of ends sees | a definite fact at its own detector |
-| How the other setting enters | at the meeting, from the records | along the zigzag through the source |
-| Bell premise given up | that every result is a fact at its detector when it fires | that a result depends only on what lies in its past light cone, unless a photon's null path counts as a connection |
-| Retrocausation | none | none in proper time; in coordinate time the zigzag runs back along one photon and forward along the other |
-
-Both give the same statistics, since the rotor rule is the same; they differ in where the relation is located. In the
-literature this reading is the zigzag of Costa de Beauregard, and close to the locally mediated retrocausal models of
-Price and Wharton. The section "No retrocausation, determinism kept" holds for it only in the sense of the last row.
+None of that is needed once a click is definite only in its own convention. The zigzag is kept here only as the
+reading forced on a model whose clicks are absolute facts.
 
 ## Simulation results
 
@@ -706,7 +708,6 @@ Still open:
   set; any such choice gives the same statistics, but no symmetric one with a uniform distribution is written down.
 - Whether any experiment could tell the deterministic meeting from other readings with the same statistics. None is
   known: every reading in this family predicts the same numbers.
-- The meeting or the null zigzag (Without a meeting: the null zigzag). They give the same statistics and give up
-  different premises of Bell's theorem; which is right, or whether the choice is only one of wording, is not settled.
-  The zigzag would need a precise rule for how a setting rides along a photon's null path to the source and on to the
-  other end.
+- Why exactly the all-ends relation waits for the comparison, and nothing else. Off the plane a click is part local
+  fact; that every proper set of ends sees only the branch part is proved (`n_drop_any`), but not derived from the
+  null instant of emission (The meeting is the comparison).
