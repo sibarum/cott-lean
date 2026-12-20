@@ -77,6 +77,10 @@ angle `α` is the unit vector at `2α` (`pol`).
   function of its own setting and a shared variable, averaged over any distribution, has `|S| ≤ 2` (`local_chsh_le`),
   so **no such model gives the relational correlation** (`no_local_rel`). Writing the sign of one's own record is
   such a model, and its sign is not gauge invariant (`sign_gauge`).
+* **With three settings, a third against a quarter.** At `0°, 60°, 120°` at both ends, any such model whose equal
+  settings always agree has different settings agree at least a third of the time (`local_three_ge`,
+  `local_three_agree`); the relation gives `cos² 60° = 1/4` (`trio_agree`), so no such model gives it
+  (`no_local_three`).
 * **Malus's law at each detector alone gives half strength.** Over a source symmetric under a quarter turn of the
   Poincaré circle, the local Malus model's correlation is `½ cos 2(α − β)` (`malus_local_corr`), so equal settings
   agree `3/4` of the time (`malus_local_agree`).
@@ -547,6 +551,106 @@ theorem no_local_rel {Λ : Type*} [Fintype Λ] (m : LocalModel Λ ℂ ℂ) :
   have h2 : (1 : ℝ) < √2 := by
     rw [show (1 : ℝ) = √1 by simp]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   linarith
+
+/-! ### Three settings
+
+Bell's first argument, in Mermin's form: each end chooses one of three polarizers, `0°`, `60°`, `120°`, and equal
+settings always agree. Then a detector that writes its own result must carry an answer for all three, the same at both
+ends; of three two-valued answers two agree, so different settings agree at least a third of the time. The relation
+gives `cos² 60° = 1/4`. Unlike CHSH this needs equal settings to agree every time, which the relation gives
+(`relJoint_equal`). -/
+
+/-- **Agreeing every time fixes both results**: in `[−1, 1]`, `a b = 1` makes `a = b = ±1`. -/
+theorem eq_of_mul_eq_one {a b : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) (h : a * b = 1) : b = a ∧ (a = 1 ∨ a = -1) := by
+  rw [abs_le] at ha hb
+  have ha2 : a ^ 2 ≤ 1 := by nlinarith
+  have hb2 : b ^ 2 ≤ 1 := by nlinarith
+  have hsq : (a - b) ^ 2 = 0 := le_antisymm (by nlinarith) (sq_nonneg _)
+  have hab : b = a := by linarith [sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 hsq)]
+  subst hab
+  exact ⟨rfl, mul_self_eq_one_iff.1 h⟩
+
+/-- Three answers at each end, equal settings agreeing: the different settings correlate at least `−1` in sum. -/
+theorem three_point {x y z x' y' z' : ℝ} (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : |z| ≤ 1) (hx' : |x'| ≤ 1)
+    (hy' : |y'| ≤ 1) (hz' : |z'| ≤ 1) (h1 : x * x' = 1) (h2 : y * y' = 1) (h3 : z * z' = 1) :
+    -1 ≤ x * y' + x * z' + y * z' := by
+  obtain ⟨rfl, hx1⟩ := eq_of_mul_eq_one hx hx' h1
+  obtain ⟨rfl, hy1⟩ := eq_of_mul_eq_one hy hy' h2
+  obtain ⟨rfl, hz1⟩ := eq_of_mul_eq_one hz hz' h3
+  rcases hx1 with rfl | rfl <;> rcases hy1 with rfl | rfl <;> rcases hz1 with rfl | rfl <;> norm_num
+
+/-- A local model whose correlation is `1` agrees on every shared variable that has weight. -/
+theorem LocalModel.agree_of_corr {Λ S T : Type*} [Fintype Λ] (m : LocalModel Λ S T) {s : S} {t : T}
+    (h : m.corr s t = 1) {l : Λ} (hl : 0 < m.w l) : m.A s l * m.B t l = 1 := by
+  have hle : ∀ l, 0 ≤ m.w l * (1 - m.A s l * m.B t l) := fun l => by
+    have hA := abs_le.1 (m.A_le s l)
+    have hB := abs_le.1 (m.B_le t l)
+    exact mul_nonneg (m.w_nonneg l)
+      (by nlinarith [mul_nonneg (sub_nonneg.2 hA.2) (neg_le_iff_add_nonneg.1 hB.1),
+        mul_nonneg (neg_le_iff_add_nonneg.1 hA.1) (sub_nonneg.2 hB.2)])
+  have hsum : ∑ l, m.w l * (1 - m.A s l * m.B t l) = 0 := by
+    have e : ∑ l, m.w l * (1 - m.A s l * m.B t l) = ∑ l, m.w l - m.corr s t := by
+      rw [LocalModel.corr, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun l _ => by ring
+    rw [e, m.w_sum, h, sub_self]
+  have h0 := (Finset.sum_eq_zero_iff_of_nonneg (fun l _ => hle l)).1 hsum l (Finset.mem_univ l)
+  rcases mul_eq_zero.1 h0 with h0 | h0
+  · exact absurd h0 hl.ne'
+  · linarith
+
+/-- **With three settings, a detector that writes its own result**: if equal settings always agree, the three pairs
+of different settings correlate at least `−1` in sum. -/
+theorem local_three_ge {Λ : Type*} [Fintype Λ] (m : LocalModel Λ (Fin 3) (Fin 3)) (heq : ∀ i, m.corr i i = 1) :
+    -1 ≤ m.corr 0 1 + m.corr 0 2 + m.corr 1 2 := by
+  have e : m.corr 0 1 + m.corr 0 2 + m.corr 1 2
+      = ∑ l, m.w l * (m.A 0 l * m.B 1 l + m.A 0 l * m.B 2 l + m.A 1 l * m.B 2 l) := by
+    simp only [LocalModel.corr, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun l _ => by ring
+  rw [e]
+  calc (-1 : ℝ) = ∑ l, m.w l * (-1) := by rw [← Finset.sum_mul, m.w_sum]; ring
+    _ ≤ _ := Finset.sum_le_sum fun l _ => by
+      rcases (m.w_nonneg l).eq_or_lt with h0 | hl
+      · rw [← h0]; simp
+      · exact mul_le_mul_of_nonneg_left (three_point (m.A_le 0 l) (m.A_le 1 l) (m.A_le 2 l) (m.B_le 0 l)
+          (m.B_le 1 l) (m.B_le 2 l) (m.agree_of_corr (heq 0) hl) (m.agree_of_corr (heq 1) hl)
+          (m.agree_of_corr (heq 2) hl)) hl.le
+
+/-- **Different settings agree at least a third of the time** under any local model whose equal settings always
+agree. -/
+theorem local_three_agree {Λ : Type*} [Fintype Λ] (m : LocalModel Λ (Fin 3) (Fin 3)) (heq : ∀ i, m.corr i i = 1) :
+    1 / 3 ≤ ((1 + m.corr 0 1) / 2 + (1 + m.corr 0 2) / 2 + (1 + m.corr 1 2) / 2) / 3 := by
+  have := local_three_ge m heq
+  linarith
+
+/-- Mermin's three polarizers: `0°`, `60°`, `120°`. -/
+noncomputable def trio : Fin 3 → ℝ := ![0, π / 3, 2 * π / 3]
+
+/-- **The relation at the three settings**: each pair of different settings correlates `−1/2`, so `−3/2` in sum. -/
+theorem trio_corr : relCorr (pol (trio 0)) (pol (trio 1)) + relCorr (pol (trio 0)) (pol (trio 2))
+    + relCorr (pol (trio 1)) (pol (trio 2)) = -3 / 2 := by
+  simp only [trio, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons, corr_pol]
+  have h1 : 2 * (0 - π / 3) = -(π - π / 3) := by ring
+  have h2 : 2 * (0 - 2 * π / 3) = -(π / 3 + π) := by ring
+  have h3 : 2 * (π / 3 - 2 * π / 3) = -(π - π / 3) := by ring
+  rw [h1, h2, h3, Real.cos_neg, Real.cos_neg, Real.cos_pi_sub, Real.cos_add_pi, Real.cos_pi_div_three]
+  ring
+
+/-- **Different settings agree a quarter of the time**, `cos² 60°`, below the third that local models need. -/
+theorem trio_agree : ((1 + relCorr (pol (trio 0)) (pol (trio 1))) / 2 + (1 + relCorr (pol (trio 0)) (pol (trio 2))) / 2
+    + (1 + relCorr (pol (trio 1)) (pol (trio 2))) / 2) / 3 = 1 / 4 := by
+  have := trio_corr
+  linarith
+
+/-- **No local model gives the relational correlation at three settings**: equal settings agree, so it would need
+different settings to agree a third of the time, and the relation gives a quarter. -/
+theorem no_local_three {Λ : Type*} [Fintype Λ] (m : LocalModel Λ (Fin 3) (Fin 3)) :
+    ¬ (∀ i j, m.corr i j = relCorr (pol (trio i)) (pol (trio j))) := by
+  intro h
+  have heq : ∀ i, m.corr i i = 1 := fun i => by rw [h, corr_pol, sub_self, mul_zero, Real.cos_zero]
+  have hl := local_three_ge m heq
+  rw [h, h, h] at hl
+  linarith [trio_corr]
 
 /-- **Only relative sign, at the level of outcomes**: flipping both results leaves the joint distribution. -/
 theorem relJoint_flip (a b : ℂ) (x y : Bool) : relJoint a b (!x) (!y) = relJoint a b x y := by

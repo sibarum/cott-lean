@@ -110,6 +110,8 @@ A card model gives every pair a value at the emitter, and each detector turns it
 
 The geometric reason: with sharp pass/block boundaries and cards spread evenly, the cards on which two detectors disagree form slivers that widen in proportion to the angle. The correlation is a straight line. The quantum cosine is flat at its minimum, so entangled pairs stay locked together near 0° far more tightly than any shared card allows.
 
+**With three settings.** Bell's first argument, in Mermin's form, gives each end the same three polarizers, at 0°, 60° and 120°, chosen at random. Equal settings always agree, so a card must carry an answer for all three, the same at both ends. Two of three two-valued answers are equal: on a 3–0 card different settings agree on all three pairs, and on a 2–1 card on one. Every card model therefore agrees at least a third of the time when the settings differ, or 5/9 counting equal settings (`local_three_ge`, `local_three_agree`). The relation gives cos² 60° = 1/4, or 1/2 overall (`trio_corr`, `trio_agree`), so no such model gives it (`no_local_three`). The proof does not assume cards. It starts from the same local models as CHSH, with results or their means in [−1, 1], and agreement at equal settings forces them to be ±1 and equal at both ends. This test needs perfect agreement at equal settings, which CHSH does not, and its margin, 1/4 against 1/3, is smaller than 2.83 against 2. In return, both ends use the same three fixed angles and the bound comes from counting.
+
 Bell’s bound rests on four assumptions. Breaking any one allows the cosine:
 
 1. Locality: each result depends only on the card and its own setting.
@@ -795,7 +797,7 @@ An earlier run weighted the extra term by (1 − |Q|²)/32 and found 0.003; the 
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-213 theorems,
+221 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -833,6 +835,10 @@ An earlier run weighted the extra term by (1 − |Q|²)/32 and found 0.003; the 
   (`sign_gauge`).
 - Malus’s law applied at each detector alone gives half strength, ½ cos 2(α − β) (`malus_local_corr`), and 3/4
   agreement at equal settings (`malus_local_agree`).
+- Three settings at each end, 0°, 60° and 120°: a local model whose equal settings always agree has its three pairs of
+  different settings correlate at least −1 in sum (`local_three_ge`), so it agrees at least a third of the time
+  (`local_three_agree`). The relation correlates −1/2 at each pair (`trio_corr`) and agrees a quarter of the time
+  (`trio_agree`), so no local model gives it (`no_local_three`).
 
 **Against quantum mechanics:**
 

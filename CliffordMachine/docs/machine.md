@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 213 theorems, W states included; the rule and no signalling derived from totality at each end; noncontextuality and coins derived with polarization and path, from detectors that read their own amplitude | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, Mermin's three settings, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 221 theorems, W states included; the rule and no signalling derived from totality at each end; noncontextuality and coins derived with polarization and path, from detectors that read their own amplitude | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -613,6 +613,11 @@ transform above, and the costs and depths above.
   (`frame_iff_balanced`); the trine is three orthonormal rows on one extra path (`trine_path_reading`). The plane's
   last assumptions follow. Open: detector locality from the rotor algebra, and Naimark's completion in Lean
   (`Rotors.lean`, now 213 theorems).
+* **2026-12-20.** Three settings per end, Bell's first argument in Mermin's form: polarizers at 0°, 60° and 120° at
+  both ends. Any local model whose equal settings always agree agrees at least a third of the time at different
+  settings (`local_three_ge`, `local_three_agree`). Agreement at equal settings forces ±1 results, so the cards are
+  derived, not assumed. The relation gives cos² 60° = 1/4 (`trio_corr`, `trio_agree`), so no local model gives it
+  (`no_local_three`) (`Rotors.lean`, now 221 theorems).
 
 ## Sources
 
