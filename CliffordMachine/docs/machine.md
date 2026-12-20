@@ -539,6 +539,10 @@ transform above, and the costs and depths above.
   is set at the meeting by the rotor rule against the steered direction, exactly quantum for GHZ on n records; Mermin's
   polynomial reaches 2ⁿ⁻¹ against at most 2^(n/2) for local values (`Rotors.lean`, now 140 theorems;
   `tools/GhzNBench.java`, n = 2 to 8).
+* **2026-12-20.** What local means here: the rotor model meets no signalling, relativistic causality and setting
+  independence, and fails Bell's factorization only for results located at the detectors; the relation is an event at
+  the meeting of the records, in the common future of the detections, so the model is local by the light-cone
+  standard ([rotors-and-bell.md](rotors-and-bell.md)).
 
 ## Sources
 

@@ -309,6 +309,48 @@ number coming from the local record alone. Model D of `RotorBellBench` takes its
 correct. The state (|00⟩ + |11⟩)/√2 with spin settings has correlation cos(φ₁ + φ₂) in the plane. That is the
 polarization picture's cos 2(α − β) with one end mirrored.
 
+## What local means here
+
+“Locality” names several different conditions, and the model meets some of them and not others. Which result counts
+as nonlocal depends on which one is meant.
+
+| Condition | Statement | The model |
+|---|---|---|
+| No signalling | No list depends on a far setting | Meets it: every proper subset of the ends has a distribution independent of the other settings (`relJoint_marg_left`, `n_local`) |
+| Relativistic causality | Every event depends only on what lies in its past light cone | Meets it: a local click depends on its own setting and photon; the relation depends on records that reach the meeting no faster than light |
+| Setting independence | The source does not depend on the settings | Meets it: the photons are drawn before and apart from any setting |
+| Bell's factorization | Given the shared variables, the joint probability of the results is the product of each detector's own | Fails, and must (`local_chsh_le`, `mermin_local`, `mermin_n_local`), if the results are facts at the detectors |
+
+**Where the outcome is.** Bell's factorization concerns results located at the detectors. Its derivation assumes
+that every detector's result is a definite fact there, at the time it fires (the third assumption of “Why card models
+stop at 2”). The model does not locate them so. All but one of the results in a run are facts at their own
+detectors. The relation that fixes the last one is an event at the meeting of the records, and that meeting lies in
+the common future of the detections. Every event in the model, the meeting included, depends only on what lies in its
+own past light cone. By the light-cone standard the model is local. It is consistent with Bell's theorem because it
+does not put every result at its detector, not because something crosses between the detectors.
+
+**Why the outcome can be put there.** In the plane this follows from the algebra, not from a choice of words. Only
+relative sign exists: p and −p are one emission, and replacing one by the other flips the sign of a single record
+(`gauge_alice`, `gauge_bob`), so a single click's sign is not gauge invariant (`sign_gauge`). Bell's factorization
+asks for a joint distribution built from single-detector signs, a quantity that is physical only up to that gauge.
+Only the comparison, (ap)(pb) = ab, is invariant (`gauge_compare`). Off the plane the argument is weaker: a half turn
+no longer flips the local click, which is Malus's law against the record's axis part. There the support is the
+structure itself: n − 1 ends local, one relation set at the meeting, exactly quantum (`n_meeting`).
+
+**What this does not claim.** It does not deny that the correlations violate Bell's inequality; they do, and any
+model of them has to give up one of its premises. The premise given up here is that each result is a definite fact at
+its detector, relative to every other, when it fires. The objection to expect is that Bob's detector fires at a place
+and a time, and what it shows looks like a fact there; on that view the model gives up single definite outcomes, not
+locality. The model's answer is in “What a click is”: Bob's click is definite in Bob's own sign convention, that
+convention is tied to Alice's only through the photon, and their relation is a fact only when the records meet. This
+is the position of relational quantum mechanics (Smerlak and Rovelli's “Relational EPR”), of Deutsch and Hayden's
+Everettian account and of Brassard and Raymond-Robichaud's “parallel lives”, each of which calls itself local on the
+same ground.
+
+**The claim, worded to stand.** A local model: no event depends on anything outside its past light cone, and nothing
+acts faster than light or backward in time. It is consistent with Bell's theorem because the relation between the
+results is an event at the meeting of the records, not a fact at each detector.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -565,5 +607,8 @@ Still open:
   photons are when the state has no such symmetry group.
 - A meeting number symmetric in the records. The one used sums the local ends' residuals, so it names which end is
   set; any such choice gives the same statistics, but no symmetric one with a uniform distribution is written down.
+- What a result at one end is, off the plane. In the plane a single click's sign is a gauge, which is why its value
+  relative to the other ends can wait for the meeting (What local means here); off the plane the local click is not
+  flipped by the half turn, and the corresponding statement is not yet made precise.
 - Whether any experiment could tell the deterministic meeting from other readings with the same statistics. None is
   known: every reading in this family predicts the same numbers.
