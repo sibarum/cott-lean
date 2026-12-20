@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 201 theorems, W states included; the rule and no signalling derived from totality at each end, noncontextuality from a coin between devices; coin consistency beyond polarizers taken | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 213 theorems, W states included; the rule and no signalling derived from totality at each end; noncontextuality and coins derived with polarization and path, from detectors that read their own amplitude | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -605,6 +605,14 @@ transform above, and the costs and depths above.
   polarizers have third moment 0 and the trine 1 (`trine_not_polarCoin`), and on coins of polarizers any complementary
   rule is total (`polarCoin_total`). Open: why a device built from interfering paths reads as the coin of its list
   (`Rotors.lean`, now 201 theorems).
+* **2026-12-20.** Polarization and path together. The photon on two polarization modes, devices as orthonormal rows
+  over polarization and empty paths, each detector reading its own amplitude with sign a gauge. Totality on three modes
+  and with an empty path forces the square (`path_born`), with no continuity. A detector then reads its list entry
+  alone, whatever its row holds on the paths (`path_reads_entry`, `path_noncontextual`), which is the rotor reading
+  (`path_rotor`); a coin is a beam splitter scaling readings (`path_coin`); rows exist exactly for balanced lists
+  (`frame_iff_balanced`); the trine is three orthonormal rows on one extra path (`trine_path_reading`). The plane's
+  last assumptions follow. Open: detector locality from the rotor algebra, and Naimark's completion in Lean
+  (`Rotors.lean`, now 213 theorems).
 
 ## Sources
 

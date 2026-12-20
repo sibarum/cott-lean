@@ -62,6 +62,12 @@ angle `α` is the unit vector at `2α` (`pol`).
   (`labelBlind_of_records`, `relational_of_records`), but consistency with coins is not given by that (`ctx_not_mix`)
   and picks the rotor rule (`rotor_mix`); it only matters for devices beyond coins of polarizers, such as the trine
   (`trine_not_polarCoin`, `polarCoin_total`).
+* **Polarization and path together**: detectors that read their own amplitude, sign a gauge, adding to `1` on three
+  modes and with an empty path, read the square (`path_born`). A detector then reads a function of its list entry
+  alone, whatever its row holds on the paths (`path_reads_entry`, `path_noncontextual`), the rotor reading
+  (`path_rotor`); a coin is a beam splitter and scales readings (`path_coin`); rows exist exactly for balanced lists
+  (`frame_iff_balanced`); the trine is three orthonormal rows on one extra path (`trineRow_orthonormal`,
+  `trine_path_reading`).
 
 ## The bounds
 
@@ -1273,6 +1279,251 @@ theorem trine_not_polarCoin : ¬ PolarCoin 3 (fun _ => 1 / 3) ![1, ω3, ω3 ^ 2]
   have := polarCoin_m3 h
   rw [trine_m3] at this
   exact one_ne_zero this
+
+/-! ### Polarization and path together
+
+The plane has polarization only, and the devices that force the rule are not coins of polarizers. In optics they are
+built from polarization and path: the photon enters on two polarization modes, interferes with empty paths, and each
+output mode ends in a detector. Here the photon's state is a real unit vector `ψ` over modes, its linear polarization
+`g` (the half-angle, `p = g²`) on the first two and nothing on the rest, and a device is an orthonormal set of rows,
+one per detector; the amplitude at detector `k` is `amp (u k) ψ`.
+
+* **Detectors are local.** A detector sees only the amplitude that reaches it, so it clicks with chance `G(z)` of its
+  own amplitude, the same `G` for every detector. An amplitude's sign is a gauge, `G(−z) = G(z)`, as only relative sign
+  exists (`gauge_alice`).
+* **The path rule is forced** (`path_born`): if the clicks add to `1` for every state, on three modes and on four
+  (an empty path added), then `G z = z²`. Three modes alone leave `G(x) = αx² + (1 − α)/3`; the empty path, a detector
+  nothing reaches, fixes `α = 1`. No continuity is assumed: `G ≥ 0` makes the rule monotone, and that suffices.
+* **A device reads as its list** (`path_reads_entry`): detector `k`, whose row has polarization part `c` and anything
+  at all on the paths, reads `(|c²| + ⟨conj(c²) p⟩₀)/2`, a function of `c² = 2 t_k a_k` alone. The paths the photon does
+  not enter cannot reach its amplitude. With `t = |c|²/2` and `a = c²/|c|²` that is the rotor reading
+  `t(1 + ⟨a p⟩₀)` (`path_rotor`). Two detectors with the same entry read alike in any devices (`path_noncontextual`).
+* **A coin is a beam splitter** (`path_coin`): sending the photon to a device with amplitude `√q` scales every one of
+  its detectors' readings by `q`, which is `MixConsistent`, now derived.
+* **Rows exist exactly for balanced lists**: the polarization parts of a device are the first two rows of an orthogonal
+  matrix, orthonormal, iff `Σ |c_k|² = 2` and `Σ c_k² = 0` (`frame_iff_balanced`), which is `Σ t_k = 1`,
+  `Σ t_k a_k = 0`. Naimark's theorem then completes them (not formalized here).
+* **The trine with one extra path** (`trineRow_orthonormal`, `trine_path_reading`): three rows on two polarization
+  modes and one path, orthonormal, read the trine's list, `⅓(1 + ⟨a_k p⟩₀)`. -/
+
+/-- The amplitude a detector with row `u` receives from state `ψ`. -/
+def amp {N : ℕ} (u ψ : Fin N → ℝ) : ℝ := ∑ j, u j * ψ j
+
+/-- Detectors reading `G` of their own amplitude add to `1` for every state. -/
+def PathTotal (G : ℝ → ℝ) : Prop := ∀ (N : ℕ) (ψ : Fin N → ℝ), ∑ j, ψ j ^ 2 = 1 → ∑ j, G (ψ j) = 1
+
+/-- **The path rule from totality and an empty path.** -/
+theorem path_born {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ z, G (-z) = G z) (hpos : ∀ z, 0 ≤ G z)
+    {z : ℝ} (hz : |z| ≤ 1) : G z = z ^ 2 := by
+  set g : ℝ → ℝ := fun x => G (Real.sqrt x) with hg
+  have eq3 : ∀ x y, 0 ≤ x → 0 ≤ y → x + y ≤ 1 → g x + g y + g (1 - x - y) = 1 := by
+    intro x y hx hy hxy
+    have := hG 3 ![Real.sqrt x, Real.sqrt y, Real.sqrt (1 - x - y)] (by
+      simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Matrix.cons_val_two, Matrix.tail_cons]
+      rw [Real.sq_sqrt hx, Real.sq_sqrt hy, Real.sq_sqrt (by linarith)]; ring)
+    simpa only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Matrix.cons_val_two, Matrix.tail_cons, hg] using this
+  have h3 := hG 3 ![1, 0, 0] (by simp [Fin.sum_univ_three])
+  have h4 := hG 4 ![1, 0, 0, 0] (by simp [Fin.sum_univ_four])
+  simp only [Fin.sum_univ_three, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three] at h3 h4
+  have G0 : G 0 = 0 := by linarith
+  have g0 : g 0 = 0 := by simp only [hg, Real.sqrt_zero, G0]
+  have add : ∀ x y, 0 ≤ x → 0 ≤ y → x + y ≤ 1 → g (x + y) = g x + g y := by
+    intro x y hx hy hxy
+    have e1 := eq3 x y hx hy hxy
+    have e2 := eq3 (x + y) 0 (by linarith) le_rfl (by linarith)
+    rw [g0, show 1 - (x + y) - 0 = 1 - x - y by ring] at e2
+    linarith
+  have mono : ∀ x y, 0 ≤ x → x ≤ y → y ≤ 1 → g x ≤ g y := by
+    intro x y hx hxy hy
+    have e := add x (y - x) hx (by linarith) (by linarith)
+    rw [show x + (y - x) = y by ring] at e
+    have : 0 ≤ g (y - x) := hpos _
+    linarith
+  have g1 : g 1 = 1 := by
+    have e := eq3 1 0 (by norm_num) le_rfl (by norm_num)
+    rw [g0, show (1 : ℝ) - 1 - 0 = 0 by ring, g0] at e; linarith
+  have frac : ∀ n : ℕ, 0 < n → ∀ k : ℕ, k ≤ n → g (k / n) = k / n := by
+    intro n hn
+    have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+    have step : ∀ k : ℕ, k ≤ n → g (k / n) = k * g (1 / n) := by
+      intro k
+      induction k with
+      | zero => intro _; simp [g0]
+      | succ k ih =>
+        intro hk
+        have hk' : (k : ℝ) + 1 ≤ n := by exact_mod_cast hk
+        have e := add (k / n) (1 / n) (by positivity) (by positivity)
+          (by rw [← add_div, div_le_one hn']; exact hk')
+        rw [show ((k + 1 : ℕ) : ℝ) / n = k / n + 1 / n by push_cast; ring, e, ih (by omega)]
+        push_cast; ring
+    have hone : g (1 / n) = 1 / n := by
+      have e := step n le_rfl
+      rw [div_self hn'.ne', g1] at e
+      field_simp; linarith
+    intro k hk; rw [step k hk, hone]; ring
+  have key : ∀ x, 0 ≤ x → x ≤ 1 → g x = x := by
+    intro x hx0 hx1
+    rcases hx1.lt_or_eq with hx1 | hx1
+    swap
+    · rw [hx1, g1]
+    by_contra hne
+    have hd : 0 < |g x - x| := abs_pos.mpr (sub_ne_zero.mpr hne)
+    obtain ⟨n, hn⟩ := exists_nat_gt (1 / |g x - x|)
+    have hnr : (0 : ℝ) < n := lt_trans (by positivity) hn
+    have hn0 : 0 < n := by exact_mod_cast hnr
+    set m := ⌊(n : ℝ) * x⌋₊ with hmdef
+    have hm1 : (m : ℝ) ≤ n * x := Nat.floor_le (by positivity)
+    have hm2 : (n : ℝ) * x < m + 1 := Nat.lt_floor_add_one _
+    have hmn : m + 1 ≤ n := by
+      have : (m : ℝ) < n := by nlinarith
+      exact_mod_cast this
+    have lo : (m : ℝ) / n ≤ x := by rw [div_le_iff₀ hnr]; linarith
+    have hi : x ≤ ((m + 1 : ℕ) : ℝ) / n := by rw [le_div_iff₀ hnr]; push_cast; linarith
+    have glo := mono _ _ (by positivity) lo hx1.le
+    have ghi := mono _ _ hx0 hi (by rw [div_le_one hnr]; exact_mod_cast hmn)
+    rw [frac n hn0 m (by omega)] at glo
+    rw [frac n hn0 (m + 1) hmn] at ghi
+    push_cast at hi ghi
+    have hb : |g x - x| ≤ 1 / n := by
+      rw [abs_sub_le_iff]; constructor
+      · have : ((m : ℝ) + 1) / n - m / n = 1 / n := by field_simp; ring
+        linarith
+      · have : ((m : ℝ) + 1) / n - m / n = 1 / n := by field_simp; ring
+        linarith
+    have : 1 / (n : ℝ) < |g x - x| := by rw [div_lt_iff₀ hnr]; rw [div_lt_iff₀ hd] at hn; linarith
+    linarith
+  have habs : G z = G |z| := by
+    rcases le_total 0 z with h | h
+    · rw [abs_of_nonneg h]
+    · rw [abs_of_nonpos h, heven]
+  rw [habs, ← Real.sqrt_sq_eq_abs]
+  exact key _ (sq_nonneg z) (by rw [sq_le_one_iff_abs_le_one]; exact hz)
+
+/-- A detector whose row has polarization part `c` and path part `w`, on a photon of linear polarization `g`. -/
+theorem path_amp {M : ℕ} (c g : ℂ) (w : Fin M → ℝ) :
+    amp (Fin.append ![c.re, c.im] w) (Fin.append ![g.re, g.im] (fun _ : Fin M => (0 : ℝ))) = (conj c * g).re := by
+  simp [amp, Fin.sum_univ_add, Fin.sum_univ_two, mul_re]
+
+theorem amp_sq {c g : ℂ} (hg : ‖g‖ = 1) :
+    (conj c * g).re ^ 2 = (‖c ^ 2‖ + (conj (c ^ 2) * g ^ 2).re) / 2 := by
+  have hu : g.re ^ 2 + g.im ^ 2 = 1 := by
+    have := normSq_of_norm hg; rw [normSq_apply] at this; nlinarith [this]
+  rw [norm_pow, Complex.sq_norm, normSq_apply]
+  simp only [pow_two, mul_re, mul_im, conj_re, conj_im]
+  linear_combination ((c.re * c.re + c.im * c.im) / 2) * hu
+
+/-- **A device reads as its list.** Whatever the row holds on the paths, detector `k` reads a function of the list
+entry `c² = 2 t_k a_k` alone. -/
+theorem path_reads_entry {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ z, G (-z) = G z) (hpos : ∀ z, 0 ≤ G z)
+    {M : ℕ} (c : ℂ) (w : Fin M → ℝ) {g : ℂ} (hc : ‖c‖ ≤ 1) (hg : ‖g‖ = 1) :
+    G (amp (Fin.append ![c.re, c.im] w) (Fin.append ![g.re, g.im] (fun _ : Fin M => (0 : ℝ)))) =
+      (‖c ^ 2‖ + (conj (c ^ 2) * g ^ 2).re) / 2 := by
+  rw [path_amp, path_born hG heven hpos, amp_sq hg]
+  calc |(conj c * g).re| ≤ ‖conj c * g‖ := Complex.abs_re_le_norm _
+    _ = ‖c‖ := by rw [norm_mul, norm_conj, hg, mul_one]
+    _ ≤ 1 := hc
+
+/-- **Noncontextual, derived**: two detectors with the same list entry read alike, whatever devices they belong to and
+whatever their rows hold on the paths. -/
+theorem path_noncontextual {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ z, G (-z) = G z) (hpos : ∀ z, 0 ≤ G z)
+    {M M' : ℕ} {c c' : ℂ} (w : Fin M → ℝ) (w' : Fin M' → ℝ) {g : ℂ} (hc : ‖c‖ ≤ 1) (hc' : ‖c'‖ ≤ 1)
+    (hg : ‖g‖ = 1) (h : c ^ 2 = c' ^ 2) :
+    G (amp (Fin.append ![c.re, c.im] w) (Fin.append ![g.re, g.im] (fun _ : Fin M => (0 : ℝ)))) =
+      G (amp (Fin.append ![c'.re, c'.im] w') (Fin.append ![g.re, g.im] (fun _ : Fin M' => (0 : ℝ)))) := by
+  rw [path_reads_entry hG heven hpos c w hc hg, path_reads_entry hG heven hpos c' w' hc' hg, h]
+
+/-- **The rotor reading, in paths**: with `t = |c|²/2` and `a = c²/|c|²`, the entry reads `t(1 + ⟨a p⟩₀)`, `p = g²`. -/
+theorem path_rotor {c g : ℂ} (hc : c ≠ 0) :
+    (‖c ^ 2‖ + (conj (c ^ 2) * g ^ 2).re) / 2 =
+      normSq c / 2 * (1 + (gp (c ^ 2 / (normSq c : ℂ)) (g ^ 2)).re) := by
+  have hn : normSq c ≠ 0 := by rwa [Ne, normSq_eq_zero]
+  rw [norm_pow, Complex.sq_norm, gp, map_div₀, conj_ofReal,
+    show conj (c ^ 2) / (normSq c : ℂ) * g ^ 2 = (conj (c ^ 2) * g ^ 2) / (normSq c : ℂ) by ring, div_ofReal_re]
+  field_simp
+
+/-- **A coin is a beam splitter.** Sending the photon to a device with amplitude `√q` multiplies the list entry, and
+so every reading, by `q`. -/
+theorem path_coin {q : ℝ} (hq : 0 ≤ q) (c g : ℂ) :
+    (‖((Real.sqrt q : ℂ) * c) ^ 2‖ + (conj (((Real.sqrt q : ℂ) * c) ^ 2) * g ^ 2).re) / 2 =
+      q * ((‖c ^ 2‖ + (conj (c ^ 2) * g ^ 2).re) / 2) := by
+  have e : ((Real.sqrt q : ℂ) * c) ^ 2 = (q : ℂ) * c ^ 2 := by
+    rw [mul_pow, ← ofReal_pow, Real.sq_sqrt hq]
+  rw [e, norm_mul, norm_real, Real.norm_of_nonneg hq, map_mul, conj_ofReal, mul_assoc, re_ofReal_mul]
+  ring
+
+/-- **Rows exist exactly for balanced lists.** The polarization parts are orthonormal rows iff `Σ |c_k|² = 2` and
+`Σ c_k² = 0`. -/
+theorem frame_iff_balanced {n : ℕ} (c : Fin n → ℂ) :
+    (∑ k, (c k).re ^ 2 = 1 ∧ ∑ k, (c k).im ^ 2 = 1 ∧ ∑ k, (c k).re * (c k).im = 0) ↔
+      (∑ k, normSq (c k) = 2 ∧ ∑ k, c k ^ 2 = 0) := by
+  have hn : ∑ k, normSq (c k) = ∑ k, (c k).re ^ 2 + ∑ k, (c k).im ^ 2 := by
+    rw [← Finset.sum_add_distrib]; simp only [normSq_apply, pow_two]
+  have hre : (∑ k, c k ^ 2).re = ∑ k, (c k).re ^ 2 - ∑ k, (c k).im ^ 2 := by
+    rw [Complex.re_sum, ← Finset.sum_sub_distrib]; simp only [pow_two, mul_re]
+  have him : (∑ k, c k ^ 2).im = 2 * ∑ k, (c k).re * (c k).im := by
+    rw [Complex.im_sum, Finset.mul_sum]; simp only [pow_two, mul_im]
+    exact Finset.sum_congr rfl (fun k _ => by ring)
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    refine ⟨by rw [hn, h1, h2]; norm_num, Complex.ext ?_ ?_⟩
+    · rw [hre, h1, h2, zero_re]; ring
+    · rw [him, h3, zero_im]; ring
+  · rintro ⟨h1, h2⟩
+    have a := congrArg Complex.re h2
+    have b := congrArg Complex.im h2
+    rw [hre, zero_re] at a
+    rw [him, zero_im] at b
+    refine ⟨by linarith, by linarith, by linarith⟩
+
+/-- The trine's polarization parts: `√(2/3)` times the half-angles `1, ω, ω²`. -/
+noncomputable def trinePol (k : Fin 3) : ℂ := (Real.sqrt (2 / 3) : ℂ) * ![1, ω3, ω3 ^ 2] k
+
+/-- The trine's rows: two polarization modes and one path. -/
+noncomputable def trineRow (k : Fin 3) : Fin (2 + 1) → ℝ :=
+  Fin.append ![(trinePol k).re, (trinePol k).im] ![Real.sqrt (1 / 3)]
+
+theorem ω3_re : ω3.re = -1 / 2 := rfl
+theorem ω3_im : ω3.im = Real.sqrt 3 / 2 := rfl
+
+/-- **The trine is a device** with one extra path: its rows are orthonormal. -/
+theorem trineRow_orthonormal (k l : Fin 3) :
+    ∑ j, trineRow k j * trineRow l j = if k = l then 1 else 0 := by
+  have hs : Real.sqrt (2 / 3) * Real.sqrt (2 / 3) = 2 / 3 := Real.mul_self_sqrt (by norm_num)
+  have hr : Real.sqrt (1 / 3) * Real.sqrt (1 / 3) = 1 / 3 := Real.mul_self_sqrt (by norm_num)
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have row : ∑ j, trineRow k j * trineRow l j =
+      2 / 3 * (conj (![1, ω3, ω3 ^ 2] k) * ![1, ω3, ω3 ^ 2] l).re + 1 / 3 := by
+    rw [trineRow, trineRow, Fin.sum_univ_add]
+    simp only [Fin.sum_univ_two, Fin.sum_univ_one, Fin.append_left, Fin.append_right, Matrix.cons_val_zero,
+      Matrix.cons_val_one, trinePol, mul_re, mul_im, ofReal_re, ofReal_im, conj_re, conj_im]
+    linear_combination ((![1, ω3, ω3 ^ 2] k).re * (![1, ω3, ω3 ^ 2] l).re +
+      (![1, ω3, ω3 ^ 2] k).im * (![1, ω3, ω3 ^ 2] l).im) * hs + hr
+  rw [row]
+  fin_cases k <;> fin_cases l <;> simp [ω3_sq, ω3_re, ω3_im, mul_re, conj_re, conj_im] <;> nlinarith [h3]
+
+/-- **The trine, read in paths**: each detector reads `⅓(1 + ⟨a_k p⟩₀)` with `a_k` the square of its half-angle. -/
+theorem trine_path_reading {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ z, G (-z) = G z) (hpos : ∀ z, 0 ≤ G z)
+    (k : Fin 3) {g : ℂ} (hg : ‖g‖ = 1) :
+    G (amp (trineRow k) (Fin.append ![g.re, g.im] (fun _ : Fin 1 => (0 : ℝ)))) =
+      1 / 3 * (1 + (gp ((![1, ω3, ω3 ^ 2] k) ^ 2) (g ^ 2)).re) := by
+  have hω : ‖ω3‖ = 1 := by
+    have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    apply norm_of_normSq
+    rw [normSq_apply, ω3_re, ω3_im]; nlinarith [h3]
+  have hh : ‖![1, ω3, ω3 ^ 2] k‖ = 1 := by fin_cases k <;> simp [hω]
+  have hs : Real.sqrt (2 / 3) ^ 2 = 2 / 3 := Real.sq_sqrt (by norm_num)
+  have hc : ‖trinePol k‖ ≤ 1 := by
+    rw [trinePol, norm_mul, hh, mul_one, norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+    rw [Real.sqrt_le_one]; norm_num
+  rw [trineRow, path_reads_entry hG heven hpos _ _ hc hg]
+  have e : trinePol k ^ 2 = ((2 / 3 : ℝ) : ℂ) * (![1, ω3, ω3 ^ 2] k) ^ 2 := by
+    rw [trinePol, mul_pow, ← ofReal_pow, hs]
+  rw [e, norm_mul, norm_real, Real.norm_of_nonneg (by norm_num), norm_pow, hh, one_pow, map_mul, conj_ofReal,
+    mul_assoc, re_ofReal_mul, gp]
+  ring
 end Plane
 
 /-! ## Three records: GHZ

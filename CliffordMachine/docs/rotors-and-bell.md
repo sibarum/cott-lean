@@ -561,6 +561,48 @@ local. That would need a local model of W's two-particle state, ⅓|00⟩⟨00| 
 measurements. That state breaks no CHSH inequality, and an LP search over two and three settings per end found no
 Bell inequality it breaks. Whether such a model exists is not settled here.
 
+## Polarization and path together
+
+The devices that force the rule, like the trine, are not coins of polarizers (`trine_not_polarCoin`). In optics they
+are built from polarization and path. The photon enters on two polarization modes and meets beam splitters, wave plates
+and empty paths, and each output mode ends in a detector. The model here keeps that shape:
+
+- **The state** is a real unit vector over modes. The photon's linear polarization is the half-angle g (p = g²) on the
+  first two modes, with nothing on the paths. Real amplitudes suffice for linear polarization.
+- **A device** is an orthonormal set of rows, one per detector. Detector k receives the amplitude z_k = u_k · ψ.
+- **Detectors are local.** A detector sees only the amplitude that reaches it, so it clicks with chance G(z_k), the
+  same G for every detector.
+- **An amplitude's sign is a gauge**, G(−z) = G(z), as only relative sign exists.
+
+What follows (all in [`Rotors.lean`](../Rotors.lean)):
+
+- **The rule is forced** (`path_born`). If the clicks add to 1 for every state on three modes, and on four (an empty
+  path added), then G(z) = z². Three modes alone leave G(z) = αz² + (1 − α)/3. The empty path, a detector nothing
+  reaches, fixes α = 1. No continuity is assumed: G ≥ 0 makes the rule monotone, which squeezes it onto z². This is
+  Gleason's three dimensions, met with paths, for detectors that read their own amplitude.
+- **A device reads as its list** (`path_reads_entry`). Let detector k's row have polarization part c (a complex number)
+  and anything at all on the paths. Its amplitude is ⟨c̄ g⟩₀, because the photon is not on the paths. It reads
+  (|c²| + ⟨c̄² p⟩₀)/2, a function of the list entry c² = 2t_k a_k alone. With t = |c|²/2 and a = c²/|c|² that is the
+  rotor reading t(1 + ⟨a p⟩₀) (`path_rotor`), and it is the plane's ⟨R⟩₀² rule seen one level down: the amplitude is
+  the scalar part of the half-angle relation.
+- **Noncontextuality is derived** (`path_noncontextual`). Two detectors with the same entry read alike, in any devices,
+  whatever their rows hold on the paths. What the plane had to assume follows here from the locality of detectors and
+  from the photon not being on the paths.
+- **A coin is a beam splitter** (`path_coin`). Sending the photon to a device with amplitude √q multiplies its entries,
+  and so every reading, by q. That is `MixConsistent`, now derived, and the coin's device is the mixed list.
+- **Devices exist exactly for balanced lists** (`frame_iff_balanced`). The polarization parts of the rows are the
+  first two rows of an orthogonal matrix, so they must be orthonormal, which holds iff Σ|c_k|² = 2 and Σ c_k² = 0,
+  that is, Σ t_k = 1 and Σ t_k a_k = 0. Naimark's theorem completes any such pair of rows to a device with n − 2 paths
+  (standard, not formalized here).
+- **The trine with one extra path** (`trineRow_orthonormal`, `trine_path_reading`). The rows
+  (√(2/3)·h_k, √(1/3)) with half-angles h_k = 1, ω, ω² (ω = e^{2πi/3}) are orthonormal, and each detector reads
+  ⅓(1 + ⟨a_k p⟩₀) with a_k = h_k², the trine. The polarizers at 0°, 120° and 240° are those at 0°, 60° and 120°.
+
+So the chain from the plane closes. Its last assumptions, that an outcome reads only its own entry and that a coin's
+device is the mixed list, are now consequences of what a detector is. What is taken instead is plainer: a detector
+reads its own amplitude (locality), the sign of an amplitude is a gauge, and detectors add to 1 on three modes and with
+an empty path.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -753,7 +795,7 @@ An earlier run weighted the extra term by (1 − |Q|²)/32 and found 0.003; the 
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-201 theorems,
+213 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -963,13 +1005,19 @@ Answered in this document:
   (`labelBlind_of_records`). Consistency with coins is not, and it is what picks the rotor rule among readings from
   records (`ctx_not_mix`, `rotor_mix`). It only matters for devices that are not coins of polarizers, such as the
   trine (`trine_not_polarCoin`, `polarCoin_total`).
+- Consistency with coins for devices beyond polarizers: with polarization and path together, detectors that read
+  their own amplitude read the square (`path_born`), a detector reads its list entry alone (`path_noncontextual`), a
+  coin is a beam splitter (`path_coin`), and the trine is a device on one extra path (`trine_path_reading`)
+  (Polarization and path together).
 
 Still open:
 
-- Consistency with coins for devices beyond polarizers. A device like the trine is built, in optics, from polarization
-  and path interfering, not from a coin. Why it reads as the coin of the same list would, which is Spekkens's
-  measurement noncontextuality, needs a model of polarization and path together. The plane has only polarization,
-  where coins of polarizers force nothing.
+- Locality of detectors in the rotor algebra. The path model takes a detector to read its own amplitude, with
+  amplitudes as real components. How a path amplitude is a record, a product of directions as in the plane, so that
+  the meeting principle gives this locality, is not written down. Nor is the path model's own Bell pair: two photons
+  each with paths, and whether the middle still drops out.
+- Naimark's completion in Lean. That every balanced list has a device (`frame_iff_balanced` gives the condition) is
+  the standard theorem, not formalized here.
 - Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of
   local readings makes them agree, as D and E agree on the fact, is open.
 - A natural local reading for three outcomes. The arcs of model T work, and so does any rule that gives outcome k a
