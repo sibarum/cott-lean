@@ -8,7 +8,7 @@ disagree, this one is right, and the reason is under [Changes from the handoff](
 [Memory: tableau vs. state vector](representation.md) compares the sizes from 8 to 1,000 qubits, and says why a tableau can
 replace the state vector for these circuits.
 
-Last change 2026-12-16.
+Last change 2026-12-20.
 
 ## Where it stands
 
@@ -32,6 +32,7 @@ Last change 2026-12-16.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 147 theorems; the meeting's linearity and W states open | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -546,6 +547,10 @@ transform above, and the costs and depths above.
 * **2026-12-20.** A result at one end, off the plane: the statistics are a branch part, local facts that factorize
   given the branch, plus a plane relation of all the ends that no proper set of ends sees and whose sign at one end is
   a gauge; the set end reads the branch through the others (`Rotors.lean`, now 147 theorems; `GhzNBench`, Part 4).
+* **2026-12-20.** The meeting is the comparison: a correlation is in neither list and exists only when the records
+  are brought together, so the meeting is the ordinary comparison of records in the common future of the detections;
+  it carries the correlation because each click is definite only in its own convention. The null zigzag through the
+  source is kept only as the reading forced on clicks that are absolute facts ([rotors-and-bell.md](rotors-and-bell.md)).
 
 ## Sources
 
