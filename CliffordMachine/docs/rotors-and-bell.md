@@ -198,6 +198,21 @@ p and −p are one emission: the half comes from the symmetry, not from a coin.
   measurement only through its own weight and direction, the same h whatever else the measurement contains. That is
   noncontextuality, the assumption under Gleason's and Busch's theorems, and for a set end with only two outcomes it is
   what carries the rule over from the measurements with more.
+- Noncontextuality, from a coin, not from the algebra. The algebra alone does not give it. The reading
+  R_k = t_k(1 + ⟨a_k p⟩₀) + λ t_k Re((a_k² − Q) p̄²), with Q = Σ t_l a_l² the list's second moment and λ = (1 − |Q|²)/32,
+  is built from the algebra's own operations and is turned with the setup and blind to p → −p. It adds to 1 (the extra
+  terms sum to Σ t_k a_k² − Q = 0), and it is nonnegative: λ ≤ (1 − |Q|)/16 is enough, by a quadratic in |sin θ| near
+  p = −a_k. It is the rotor rule on every polarizer, where a_k² = Q, and it is unchanged when an outcome is split in two
+  and added back. Yet the outcome (¼, polarizer 0) reads 0.003 apart on two lists (bench, part 5). What rules it out
+  is a coin. A coin choosing device M with chance q, else M′, is itself a device: its list is M's weights times q
+  beside M′'s times 1 − q (`mixW`, `balanced_mix`), and it reads as the chosen device scaled by the coin
+  (`MixConsistent`). A device is nothing but its list, so two outcomes with equal weight and direction on one list read
+  alike (`LabelBlind`). Toss a fair coin between any two devices that share an outcome: the two copies of that outcome
+  on the coin's list read alike, and they read as half each device's. So an outcome reads the same on every list
+  (`noncontextual`). The same coin makes the reading linear in the weight, 2t_k times its polarizer rule
+  (`reading_form`, using that no outcome of a balanced measurement weighs more than ½, `weight_le_half`). With
+  totality that gives the rotor rule (`born_of_mixing`). The contextual reading fails exactly here: it reads the coin's
+  list by the mixed Q, not by the chosen device's.
 - Deterministic: the records carry the photon’s phase as well as the relation. Read from both,
   u = frac((arg(ap) − arg(pb))/2π) = frac((2φ_p − φ_a − φ_b)/2π) is uniform over the source, unchanged by p → −p
   and the same from either end. “Same” iff u < ⟨R⟩₀². With this rule model D has no random draw anywhere but the
@@ -703,10 +718,26 @@ search found no Bell violation with only trines at Alice, against polarizers or 
 at best, two and three settings per end), so a local model is not ruled out there. The arcs are a choice: any local
 rule giving outcome k a fraction t_k and leaving the phase within it uniform does the same.
 
+### A contextual reading and the coin (`tools/MultiOutcomeBench.java`, part 5, 2026-12-20)
+
+The reading R_k = t_k(1 + ⟨a_k p⟩₀) + λ t_k Re((a_k² − Q) p̄²), Q = Σ t_l a_l², λ = (1 − |Q|²)/32, was tried on the
+trine, the two-outcome measurement, the {M, conj M, −1} family, 2000 random triangles and 500 coins between random
+triangles, at 400 photons each:
+
+- It adds to 1 to 7e-16. Its smallest probability is 2e-9, never negative. On every polarizer it differs from the
+  rotor rule by at most 2e-16.
+- Splitting a trine outcome into two halves and adding them back changes nothing (0).
+- A coin choosing the trine or a polarizer reads up to 0.0033 away from the chosen device's reading halved. The outcome
+  (¼, polarizer 0) reads 0.0029 apart on {coin: trine | polarizer} and on {coin: polarizer | polarizer}. The coin
+  between two polarizers keeps it exactly.
+
+The size of the effect is set by λ, kept small so that nonnegativity is proved and not just sampled. Larger λ (up to
+1/4) gives up to 0.026 and still sampled nonnegative.
+
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-180 theorems,
+186 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -908,13 +939,17 @@ Answered in this document:
 - Why the set end reads by the photon rule: it must give some outcome for every direction it can be steered to, which
   is every unit vector, so its rule meets the same totality as a photon reading, and that has one solution
   (`total_reading_unique`, `no_signal_of_set_total`).
+- Whether the algebra gives noncontextuality: it does not. A reading built from its operations can see the rest of
+  the list through Q = Σ t_l a_l² and still be total, nonnegative and the rotor rule on polarizers (bench, part 5).
+  A coin choosing between devices does give it, with a device read as its list (`noncontextual`, `reading_form`,
+  `born_of_mixing`).
 
 Still open:
 
-- Noncontextuality of the reading. At both ends an outcome's probability is taken to depend on the measurement only
-  through that outcome's weight and direction, 2t_k g(a_k d), the same g in every measurement. That is the one
-  assumption left under the rule and under no signalling. In quantum mechanics it is that a probability depends only
-  on the effect; in the rotor model it is not yet derived from the algebra.
+- That a device is nothing but its list. Noncontextuality now rests on it (`LabelBlind`, with `MixConsistent`). In
+  the rotor model a device is given as its weights and directions and nothing else, so it holds by construction. What
+  is not derived is why a physical device, a coin and two devices included, should leave no trace in the reading
+  beyond its list. That is Spekkens's measurement noncontextuality, an operational principle, not the algebra.
 - Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of
   local readings makes them agree, as D and E agree on the fact, is open.
 - A natural local reading for three outcomes. The arcs of model T work, and so does any rule that gives outcome k a

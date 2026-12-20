@@ -35,7 +35,10 @@ import java.util.*;
  * against quantum mechanics and under the gauge p -> -p, and against each other pair by pair.
  * U reads Bob by his record's gauge-invariant angle and sets the three-outcome result at the meeting; T and U are gauge
  * invariant, S is not, because it reads Bob by the gauge-odd sign. Part 4 checks one end alone: does a reading of one
- * photon add to 1 for every photon?
+ * photon add to 1 for every photon? Part 5 builds a reading from the algebra that sees the rest of the list (through
+ * Q = sum t_l a_l^2): total, nonnegative (lam <= (1 - |Q|)/16 is enough), consistent when an outcome is split, and the
+ * rotor rule on every polarizer, yet the same outcome reads differently on two lists; a coin choosing between devices,
+ * read as the device of the mixed list, catches it (Lean: noncontextual, born_of_mixing).
  *
  * Run: java tools/MultiOutcomeBench.java [samples per setting, default 400000]
  */
@@ -362,5 +365,77 @@ public class MultiOutcomeBench {
         }
       System.out.printf("  %-8s %.4f%n", g == ROTOR ? "rotor" : "linear", worst);
     }
+
+    System.out.println();
+    System.out.println("Part 5: a contextual reading built from the algebra, and the coin that rules it out");
+    System.out.println("  R_k = t_k (1 + a_k.p) + lam t_k Re((a_k^2 - Q) conj(p)^2), Q = sum t_l a_l^2, lam = (1 - |Q|^2)/32");
+    List<Measurement> pool = new ArrayList<>(ms);
+    for (int s = 0; s < 2000; s++) pool.add(randomTriangle(rng));
+    for (int s = 0; s < 500; s++) pool.add(mix(0.5, randomTriangle(rng), randomTriangle(rng)));
+    double tot = 0, low = Double.MAX_VALUE, pol = 0;
+    for (Measurement m : pool)
+      for (int s = 0; s < 400; s++) {
+        double phi = 2 * Math.PI * rng.nextDouble();
+        Vec p = new Vec(Math.cos(phi), Math.sin(phi));
+        double[] r = contextual(m, p);
+        double sum = 0;
+        for (double v : r) { sum += v; low = Math.min(low, v); }
+        tot = Math.max(tot, Math.abs(sum - 1));
+        if (m.n() == 2) pol = Math.max(pol, Math.abs(r[0] - 2 * m.t()[0] * ROTOR.same(m.a()[0].mul(p))));
+      }
+    System.out.printf("  largest |total - 1|: %.1e   smallest probability: %.2e   largest change from the rotor rule on a polarizer: %.1e%n",
+        tot, low, pol);
+    Measurement tr = trine(), pz = new Measurement("polarizer 0", new Vec[]{Vec.polarizer(0), Vec.polarizer(90)},
+        new double[]{0.5, 0.5});
+    Measurement split = new Measurement("trine, outcome 0 split",
+        new Vec[]{tr.a()[0], tr.a()[0], tr.a()[1], tr.a()[2]}, new double[]{1 / 6.0, 1 / 6.0, 1 / 3.0, 1 / 3.0});
+    Measurement coinTP = mix(0.5, tr, pz), coinPP = mix(0.5, pz, pz);
+    double merge = 0, coin = 0, ctx = 0, base = 0;
+    for (int s = 0; s < 20000; s++) {
+      double phi = 2 * Math.PI * rng.nextDouble();
+      Vec p = new Vec(Math.cos(phi), Math.sin(phi));
+      double[] rt = contextual(tr, p), rs = contextual(split, p), rp = contextual(pz, p);
+      double[] rTP = contextual(coinTP, p), rPP = contextual(coinPP, p);
+      merge = Math.max(merge, Math.abs(rs[0] + rs[1] - rt[0]));
+      for (int k = 0; k < 3; k++) coin = Math.max(coin, Math.abs(rTP[k] - 0.5 * rt[k]));
+      for (int k = 0; k < 2; k++) coin = Math.max(coin, Math.abs(rTP[3 + k] - 0.5 * rp[k]));
+      // the same outcome, weight 1/4 along polarizer 0, on two lists
+      ctx = Math.max(ctx, Math.abs(rTP[3] - rPP[0]));
+      base = Math.max(base, Math.abs(rPP[0] - 0.5 * rp[0]));
+    }
+    System.out.printf("  splitting an outcome in two and adding back: %.1e (consistent)%n", merge);
+    System.out.printf("  a coin choosing trine or polarizer, against the chosen device's reading halved: %.4f%n", coin);
+    System.out.printf("  outcome (1/4, polarizer 0) read on {coin: trine | polarizer} and on {coin: polarizer | polarizer}: %.4f apart%n", ctx);
+    System.out.printf("  (the coin between two polarizers keeps it: %.1e)%n", base);
+  }
+
+  /** Measurement m with weights times q beside m' with weights times 1 - q: the device a coin makes. */
+  static Measurement mix(double q, Measurement m, Measurement m2) {
+    int n = m.n(), k2 = m2.n();
+    Vec[] a = new Vec[n + k2];
+    double[] t = new double[n + k2];
+    for (int k = 0; k < n; k++) { a[k] = m.a()[k]; t[k] = q * m.t()[k]; }
+    for (int k = 0; k < k2; k++) { a[n + k] = m2.a()[k]; t[n + k] = (1 - q) * m2.t()[k]; }
+    return new Measurement("coin", a, t);
+  }
+
+  /** A total reading that sees the rest of the list, through Q = sum t_l a_l^2 (complex squares on the circle). */
+  static double[] contextual(Measurement m, Vec p) {
+    double qx = 0, qy = 0;
+    for (int k = 0; k < m.n(); k++) {
+      Vec a = m.a()[k];
+      qx += m.t()[k] * (a.x() * a.x() - a.y() * a.y());
+      qy += m.t()[k] * (2 * a.x() * a.y());
+    }
+    double lam = (1 - (qx * qx + qy * qy)) / 32;
+    double cx = p.x() * p.x() - p.y() * p.y(), cy = -2 * p.x() * p.y(); // conj(p)^2
+    double[] r = new double[m.n()];
+    for (int k = 0; k < m.n(); k++) {
+      Vec a = m.a()[k];
+      double dx = a.x() * a.x() - a.y() * a.y() - qx, dy = 2 * a.x() * a.y() - qy;
+      double re = dx * cx - dy * cy;
+      r[k] = m.t()[k] * (1 + a.x() * p.x() + a.y() * p.y()) + lam * m.t()[k] * re;
+    }
+    return r;
   }
 }

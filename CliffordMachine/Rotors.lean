@@ -54,6 +54,10 @@ angle `α` is the unit vector at `2α` (`pol`).
   which is every unit vector (`steered_all`), so it meets the same totality as a photon reading (`TotalReading`),
   which has one solution (`total_reading_unique`, `pSame_total`). Bob's list is local from that alone
   (`no_signal_of_set_total`).
+* **Noncontextuality from a coin**: a coin choosing between devices is the device of the mixed list, reading as the
+  chosen one scaled (`MixConsistent`), and equal entries of one list read alike (`LabelBlind`). Then an outcome reads
+  the same on every list (`noncontextual`), linearly in its weight (`reading_form`), and totality gives the rotor rule
+  (`born_of_mixing`).
 
 ## The bounds
 
@@ -945,6 +949,149 @@ theorem no_signal_of_set_total {h : ℂ → ℝ} (hh : TotalReading h) (hrh : �
     ∑ k, t k * h (gp (a k) b) = ∑ k, t' k * h (gp (a' k) b) :=
   no_signal_of_local_total h hh hrh h1h a t a' t' ha ha' hb hs hz hs' hz'
 
+
+/-! ### Noncontextuality from mixing
+
+The rule above takes one assumption: an outcome's probability depends on its own weight and direction only, not on
+the rest of the measurement. Readings built from the algebra alone need not do so (the bench's part 5 has a total,
+nonnegative, merge-consistent one that agrees with every polarizer yet shifts the trine's outcomes by what else is on
+the list). What forces it is a coin. A coin choosing device `M` with chance `q`, else `M'`, is a device too, whose list
+is `M`'s weights times `q` beside `M'`'s times `1 − q` (`mixW`, `balanced_mix`), and its readings are the chosen
+device's scaled by the coin (`MixConsistent`). A device is nothing but its list, so two outcomes with the same weight
+and direction on one list read alike (`LabelBlind`). Then an outcome reads the same on every list
+(`noncontextual`), the reading is linear in the weight (`reading_form`), and with totality the rotor rule follows
+(`born_of_mixing`). -/
+
+/-- A measurement on one photon: unit directions, nonnegative weights adding to `1`, unbiased. -/
+def Balanced {n : ℕ} (t : Fin n → ℝ) (a : Fin n → ℂ) : Prop :=
+  (∀ k, ‖a k‖ = 1) ∧ (∀ k, 0 ≤ t k) ∧ ∑ k, t k = 1 ∧ ∑ k, (t k : ℂ) * a k = 0
+
+/-- The weights of the device a coin makes: `M`'s times `q`, then `M'`'s times `1 − q`. -/
+def mixW {n m : ℕ} (q : ℝ) (t : Fin n → ℝ) (t' : Fin m → ℝ) : Fin (n + m) → ℝ :=
+  Fin.append (fun k => q * t k) (fun k => (1 - q) * t' k)
+
+theorem balanced_mix {n m : ℕ} {q : ℝ} {t : Fin n → ℝ} {a : Fin n → ℂ} {t' : Fin m → ℝ} {a' : Fin m → ℂ}
+    (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (h : Balanced t a) (h' : Balanced t' a') :
+    Balanced (mixW q t t') (Fin.append a a') := by
+  obtain ⟨ha, ht, hs, hz⟩ := h
+  obtain ⟨ha', ht', hs', hz'⟩ := h'
+  refine ⟨fun k => ?_, fun k => ?_, ?_, ?_⟩
+  · refine Fin.addCases (fun i => ?_) (fun j => ?_) k <;> simp [ha, ha']
+  · refine Fin.addCases (fun i => ?_) (fun j => ?_) k
+    · simp only [mixW, Fin.append_left]; exact mul_nonneg hq0 (ht i)
+    · simp only [mixW, Fin.append_right]; exact mul_nonneg (by linarith) (ht' j)
+  · simp only [mixW, Fin.sum_univ_add, Fin.append_left, Fin.append_right, ← Finset.mul_sum, hs, hs']; ring
+  · simp only [mixW, Fin.sum_univ_add, Fin.append_left, Fin.append_right, ofReal_mul, mul_assoc,
+      ← Finset.mul_sum, hz, hz', mul_zero, add_zero]
+
+/-- A reading of measurement `(t, a)` on photon `p`: outcome `k`'s probability. -/
+abbrev Reading := (n : ℕ) → (Fin n → ℝ) → (Fin n → ℂ) → ℂ → Fin n → ℝ
+
+/-- A device is its list: outcomes with equal weight and direction read alike. -/
+def LabelBlind (R : Reading) : Prop :=
+  ∀ (n : ℕ) (t : Fin n → ℝ) (a : Fin n → ℂ) (p : ℂ), Balanced t a → ‖p‖ = 1 →
+    ∀ i j, t i = t j → a i = a j → R n t a p i = R n t a p j
+
+/-- A coin choosing between devices: the made device reads as the chosen one, scaled by the coin. -/
+def MixConsistent (R : Reading) : Prop :=
+  ∀ (n m : ℕ) (t : Fin n → ℝ) (a : Fin n → ℂ) (t' : Fin m → ℝ) (a' : Fin m → ℂ) (p : ℂ) (r : ℝ),
+    Balanced t a → Balanced t' a' → ‖p‖ = 1 → 0 < r → r < 1 →
+    (∀ i, R (n + m) (mixW r t t') (Fin.append a a') p (Fin.castAdd m i) = r * R n t a p i) ∧
+    (∀ j, R (n + m) (mixW r t t') (Fin.append a a') p (Fin.natAdd n j) = (1 - r) * R m t' a' p j)
+
+/-- The reading depends on the relations only: turning photon and device together changes nothing. -/
+def Relational (R : Reading) : Prop :=
+  ∀ (n : ℕ) (t : Fin n → ℝ) (a : Fin n → ℂ) (p u : ℂ), Balanced t a → ‖u‖ = 1 →
+    ∀ k, R n t (fun l => u * a l) (u * p) k = R n t a p k
+
+/-- **Noncontextual, from the coin.** An outcome with the same weight and direction reads the same on any two
+lists. -/
+theorem noncontextual {R : Reading} (hL : LabelBlind R) (hM : MixConsistent R) {n m : ℕ}
+    {t : Fin n → ℝ} {a : Fin n → ℂ} {t' : Fin m → ℝ} {a' : Fin m → ℂ} {p : ℂ}
+    (h : Balanced t a) (h' : Balanced t' a') (hp : ‖p‖ = 1) {i : Fin n} {j : Fin m}
+    (hti : t i = t' j) (hai : a i = a' j) : R n t a p i = R m t' a' p j := by
+  have e := hL (n + m) (mixW (1 / 2) t t') (Fin.append a a') p
+    (balanced_mix (by norm_num) (by norm_num) h h') hp (Fin.castAdd m i) (Fin.natAdd n j)
+    (by simp only [mixW, Fin.append_left, Fin.append_right, hti]; ring)
+    (by simp only [Fin.append_left, Fin.append_right, hai])
+  rw [(hM n m t a t' a' p (1 / 2) h h' hp (by norm_num) (by norm_num)).1 i,
+    (hM n m t a t' a' p (1 / 2) h h' hp (by norm_num) (by norm_num)).2 j] at e
+  linarith
+
+/-- No outcome of a balanced measurement carries more than half the weight. -/
+theorem weight_le_half {n : ℕ} {t : Fin n → ℝ} {a : Fin n → ℂ} (h : Balanced t a) (k : Fin n) : t k ≤ 1 / 2 := by
+  obtain ⟨ha, ht, hs, hz⟩ := h
+  have hz2 := Finset.add_sum_erase Finset.univ (fun l => (t l : ℂ) * a l) (Finset.mem_univ k)
+  have hs2 := Finset.add_sum_erase Finset.univ t (Finset.mem_univ k)
+  rw [hz] at hz2
+  rw [hs] at hs2
+  have hk : ‖(t k : ℂ) * a k‖ = t k := by rw [norm_mul, ha k, mul_one, norm_real, Real.norm_of_nonneg (ht k)]
+  have hneg : (t k : ℂ) * a k = -∑ l ∈ Finset.univ.erase k, (t l : ℂ) * a l := by
+    linear_combination hz2
+  have hle : ‖∑ l ∈ Finset.univ.erase k, (t l : ℂ) * a l‖ ≤ ∑ l ∈ Finset.univ.erase k, t l := by
+    refine (norm_sum_le _ _).trans (le_of_eq (Finset.sum_congr rfl (fun l _ => ?_)))
+    rw [norm_mul, ha l, mul_one, norm_real, Real.norm_of_nonneg (ht l)]
+  rw [hneg, norm_neg] at hk
+  linarith
+
+/-- The rule a reading gives a polarizer: outcome `+` of `{½ conj M, ½ (−conj M)}` on the photon `1`. -/
+noncomputable def pairRule (R : Reading) (M : ℂ) : ℝ := R 2 (fun _ => 1 / 2) ![conj M, -conj M] 1 0
+
+theorem balanced_polar {c : ℂ} (hc : ‖c‖ = 1) : Balanced (fun _ : Fin 2 => (1 / 2 : ℝ)) ![c, -c] := by
+  refine ⟨fun k => ?_, fun _ => by norm_num, ?_, ?_⟩
+  · fin_cases k <;> simp [hc]
+  · norm_num [Fin.sum_univ_two]
+  · simp [Fin.sum_univ_two]
+
+/-- **Linear in the weight.** A label-blind, mix-consistent, relational reading is `2 t_k` times its polarizer rule
+of the outcome's record. -/
+theorem reading_form {R : Reading} (hL : LabelBlind R) (hM : MixConsistent R) (hRel : Relational R)
+    {n : ℕ} {t : Fin n → ℝ} {a : Fin n → ℂ} {p : ℂ} (h : Balanced t a) (hp : ‖p‖ = 1) (k : Fin n) :
+    R n t a p k = 2 * t k * pairRule R (gp (a k) p) := by
+  have hak := h.1 k
+  have hN := balanced_polar hak
+  have hpol : R 2 (fun _ => 1 / 2) ![a k, -a k] p 0 = pairRule R (gp (a k) p) := by
+    have hu : ‖conj p‖ = 1 := by rw [norm_conj, hp]
+    rw [← hRel 2 _ _ p (conj p) hN hu 0]
+    have h1 : conj p * p = 1 := by
+      rw [Complex.conj_mul', hp]; norm_num
+    have h2 : (fun l => conj p * ![a k, -a k] l) = ![conj (gp (a k) p), -conj (gp (a k) p)] := by
+      ext l; fin_cases l <;> simp [gp] <;> ring
+    rw [h1, h2]; rfl
+  rcases (h.2.1 k).eq_or_lt with h0 | hpos
+  · -- weight `0`: the coin with itself halves it and leaves it
+    have hW := balanced_mix (q := 1 / 2) (by norm_num) (by norm_num) h h
+    have e := noncontextual hL hM h hW hp (i := k) (j := Fin.castAdd n k)
+      (by simp only [mixW, Fin.append_left, ← h0]; ring) (by simp only [Fin.append_left])
+    rw [(hM n n t a t a p (1 / 2) h h hp (by norm_num) (by norm_num)).1 k] at e
+    rw [← h0]; linarith
+  rcases (weight_le_half h k).lt_or_eq with hlt | hhalf
+  · -- `0 < t_k < ½`: a coin of chance `2 t_k` on the polarizer
+    have hW := balanced_mix (q := 2 * t k) (by linarith) (by linarith) hN hN
+    have e := noncontextual hL hM h hW hp (i := k) (j := Fin.castAdd 2 0)
+      (by simp only [mixW, Fin.append_left]; ring) (by rw [Fin.append_left]; rfl)
+    rw [(hM 2 2 _ _ _ _ p (2 * t k) hN hN hp (by linarith) (by linarith)).1 0, hpol] at e
+    exact e
+  · -- `t_k = ½`: the polarizer itself
+    have e := noncontextual hL hM h hN hp (i := k) (j := 0) (by simp [hhalf]) (by simp)
+    rw [e, hpol, hhalf]; ring
+
+/-- **The rule from totality and the coin.** A reading that is label-blind, consistent with coins, relational and
+total, whose polarizer rule is unchanged by reversing the record and passes a photon along the polarizer, is the rotor
+rule `t_k (1 + ⟨a_k p⟩₀)`: noncontextuality is not assumed. -/
+theorem born_of_mixing {R : Reading} (hL : LabelBlind R) (hM : MixConsistent R) (hRel : Relational R)
+    (hTot : ∀ (n : ℕ) (t : Fin n → ℝ) (a : Fin n → ℂ) (p : ℂ), Balanced t a → ‖p‖ = 1 → ∑ k, R n t a p k = 1)
+    (hrev : ∀ M, pairRule R (conj M) = pairRule R M) (hone : pairRule R 1 = 1)
+    {n : ℕ} {t : Fin n → ℝ} {a : Fin n → ℂ} {p : ℂ} (h : Balanced t a) (hp : ‖p‖ = 1) (k : Fin n) :
+    R n t a p k = t k * (1 + (gp (a k) p).re) := by
+  have hT : TotalReading (pairRule R) := by
+    intro n a t p ha hp ht hs hz
+    have hb : Balanced t a := ⟨ha, ht, hs, hz⟩
+    rw [← hTot n t a p hb hp]
+    exact Finset.sum_congr rfl (fun k _ => (reading_form hL hM hRel hb hp k).symm)
+  rw [reading_form hL hM hRel h hp k,
+    born_of_local_total _ hT hrev hone (normSq_gp (h.1 k) hp)]
+  ring
 end Plane
 
 /-! ## Three records: GHZ
