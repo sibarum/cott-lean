@@ -535,6 +535,10 @@ transform above, and the costs and depths above.
   whole distribution from the records, two clicks are Malus's law against their own records and the product is set
   by the rotor rule against the steered direction; the plane meeting is the case z = 0 (`Rotors.lean`, now 127
   theorems; `tools/GhzSphereBench.java`, eight settings).
+* **2026-12-20.** n records: all ends but one are read locally by Malus's law against their own records and the last
+  is set at the meeting by the rotor rule against the steered direction, exactly quantum for GHZ on n records; Mermin's
+  polynomial reaches 2ⁿ⁻¹ against at most 2^(n/2) for local values (`Rotors.lean`, now 140 theorems;
+  `tools/GhzNBench.java`, n = 2 to 8).
 
 ## Sources
 

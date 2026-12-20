@@ -66,7 +66,9 @@ read alone, the fact set by comparing, Mermin certain for every emission, and an
 (section *A deterministic meeting for three records*). With settings anywhere on the sphere the pairs
 correlate along the axis, the photons are a symmetry of the relation, and the same meeting, two clicks by Malus's law
 against their own records and the product set by the rotor rule against the steered direction, gives the quantum
-distribution (section *GHZ with settings out of the plane*). On
+distribution (section *GHZ with settings out of the plane*). On n records all ends but one can be local and the
+last is set at the meeting by the same rule, Mermin's polynomial reaching 2^(n−1) against at most 2^(n/2) for
+local values (section *n records*). On
 quaternions the settings may point anywhere in space, and the rule is spin-1/2's `cos²(θ/2)`, still bounded by
 `2√2` (section *In space*).
 -/
@@ -1097,6 +1099,207 @@ theorem sph_axis_agree {x₁ x₂ x₃ : ℝ} (hx₁ : x₁ = 1 ∨ x₁ = -1) (
   rcases hx₁ with rfl | rfl <;> rcases hx₂ with rfl | rfl <;> rcases hx₃ with rfl | rfl <;> norm_num
 
 end GHZSphere
+
+/-! ## n records
+
+GHZ on `n` records, `(|0…0⟩ + |1…1⟩)/√2`, with settings anywhere on the sphere. The quantum prediction is read on
+the state's two corners (`nQuantum`); for three records it is `sphJoint` (`nQuantum_three`), and splitting off the
+last record gives `nJoint` (`nQuantum_snoc`).
+
+* **The meeting reads the distribution from the records**: the photons, rotations about the axis whose product is
+  `1`, drop out of the plane product (`n_compare`), and the half turn of all swaps the two corners and leaves the
+  distribution (`n_records`).
+* **All records but one can be local**: Malus's law against each record's own axis part, with the half turn shared,
+  gives the quantum distribution of any `n` of `n + 1` ends (`n_local`).
+* **The last is set at the meeting**: the local distribution times the rule `nFact` for the product is the quantum
+  joint (`n_meeting`); the rule is the rotor rule against a unit vector (`n_steer_unit`), so a probability
+  (`n_fact_bound`); in the plane it is the rotor rule of the comparison (`n_plane`).
+* **Mermin's polynomial**: on local values it is `Re ∏ (aₖ + bₖ i)` (`mermin_n_expand`) and so at most `2^(n/2)`
+  (`mermin_n_local`), while in the meeting every one of its terms is certain.
+-/
+section GHZn
+
+open Complex ComplexConjugate
+
+variable {n : ℕ}
+
+/-- The quantum prediction for GHZ on `n` records: the state has only the two corners `|0…0⟩` and `|1…1⟩`, so a
+product of projectors `(1 + xₖ nₖ · σ)/2` is read on their four corner entries. -/
+noncomputable def nQuantum (w : Fin n → ℂ) (z x : Fin n → ℝ) : ℝ :=
+  (∏ k, ((1 + x k * z k) / 2) + ∏ k, ((1 - x k * z k) / 2)) / 2 + (∏ k, (((x k / 2 : ℝ) : ℂ) * w k)).re
+
+theorem nQuantum_three (w₁ w₂ w₃ : ℂ) (z₁ z₂ z₃ x₁ x₂ x₃ : ℝ) :
+    nQuantum ![w₁, w₂, w₃] ![z₁, z₂, z₃] ![x₁, x₂, x₃] = sphJoint w₁ w₂ w₃ z₁ z₂ z₃ x₁ x₂ x₃ := by
+  have h : ∏ k, (((![x₁, x₂, x₃] k / 2 : ℝ) : ℂ) * ![w₁, w₂, w₃] k) =
+      ((x₁ * x₂ * x₃ / 8 : ℝ) : ℂ) * (w₁ * w₂ * w₃) := by
+    simp [Fin.prod_univ_three]; ring
+  rw [nQuantum, h, re_ofReal_mul]
+  simp [Fin.prod_univ_three, sphJoint]; ring
+
+/-- The joint distribution of `n` local records and one more, the last. -/
+noncomputable def nJoint (w : Fin n → ℂ) (z x : Fin n → ℝ) (wl : ℂ) (zl xl : ℝ) : ℝ :=
+  ((∏ k, (1 + x k * z k)) * (1 + xl * zl) + (∏ k, (1 - x k * z k)) * (1 - xl * zl)) / 2 ^ (n + 2) +
+    (∏ k, x k) * xl * ((∏ k, w k) * wl).re / 2 ^ (n + 1)
+
+theorem nQuantum_snoc (w : Fin n → ℂ) (z x : Fin n → ℝ) (wl : ℂ) (zl xl : ℝ) :
+    nQuantum (Fin.snoc w wl : Fin (n + 1) → ℂ) (Fin.snoc z zl : Fin (n + 1) → ℝ) (Fin.snoc x xl : Fin (n + 1) → ℝ) = nJoint w z x wl zl xl := by
+  have h : ∏ k, ((((Fin.snoc x xl : Fin (n + 1) → ℝ) k / 2 : ℝ) : ℂ) * (Fin.snoc w wl : Fin (n + 1) → ℂ) k) =
+      (((∏ k, x k) * xl / 2 ^ (n + 1) : ℝ) : ℂ) * ((∏ k, w k) * wl) := by
+    rw [Fin.prod_univ_castSucc]
+    simp only [Fin.snoc_castSucc, Fin.snoc_last, Finset.prod_mul_distrib, ← ofReal_prod, Finset.prod_div_distrib,
+      Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    push_cast; ring
+  rw [nQuantum, h, re_ofReal_mul, nJoint, Fin.prod_univ_castSucc, Fin.prod_univ_castSucc]
+  simp only [Fin.snoc_castSucc, Fin.snoc_last, Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ,
+    Fintype.card_fin]
+  field_simp; ring
+
+theorem prod_pm {ι : Type*} (s : Finset ι) (x : ι → ℝ) (hx : ∀ k, x k = 1 ∨ x k = -1) :
+    ∏ k ∈ s, x k = 1 ∨ ∏ k ∈ s, x k = -1 := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha]
+    rcases hx a with h | h <;> rcases ih with h' | h' <;> simp [h, h']
+
+/-- **The middle drops out of `n` records**: the photons, whose product is `1`, leave the plane product. -/
+theorem n_compare (lam : Bool) (t : Fin n → ℂ) (tl : ℂ) (ht : (∏ k, t k) * tl = 1) (w : Fin n → ℂ) (wl : ℂ) :
+    ((∏ k, sphRec lam (t k) (w k)) * sphRec lam tl wl).re = ((∏ k, w k) * wl).re := by
+  cases lam
+  · simp only [sphRec, Bool.false_eq_true, if_false, Finset.prod_mul_distrib, ← map_prod]
+    rw [show (∏ k, t k) * conj (∏ k, w k) * (tl * conj wl) = ((∏ k, t k) * tl) * conj ((∏ k, w k) * wl) by
+      rw [map_mul]; ring, ht, one_mul, conj_re]
+  · simp only [sphRec, if_true, Finset.prod_mul_distrib]
+    rw [show (∏ k, t k) * (∏ k, w k) * (tl * wl) = ((∏ k, t k) * tl) * ((∏ k, w k) * wl) by ring, ht, one_mul]
+
+/-- **The meeting reads the distribution from the records**, whatever the photons. -/
+theorem n_records (lam : Bool) (t : Fin n → ℂ) (tl : ℂ) (ht : (∏ k, t k) * tl = 1) (w : Fin n → ℂ) (wl : ℂ)
+    (z x : Fin n → ℝ) (zl xl : ℝ) :
+    nJoint (fun k => sphRec lam (t k) (w k)) (fun k => sphAxis lam (z k)) x (sphRec lam tl wl) (sphAxis lam zl) xl =
+      nJoint w z x wl zl xl := by
+  unfold nJoint
+  rw [n_compare lam t tl ht]
+  cases lam
+  · simp only [sphAxis, Bool.false_eq_true, if_false, mul_neg, ← sub_eq_add_neg, sub_neg_eq_add]; ring
+  · simp only [sphAxis, if_true]
+
+/-- **`n` clicks can be local**: Malus's law against each record's own axis part, the half turn shared, gives the
+quantum distribution of the `n` local ends. -/
+theorem n_local (w : Fin n → ℂ) (z x : Fin n → ℝ) (wl : ℂ) (zl : ℝ) :
+    (1 / 2) * ∏ k, ((1 + x k * sphAxis true (z k)) / 2) + (1 / 2) * ∏ k, ((1 + x k * sphAxis false (z k)) / 2) =
+      nJoint w z x wl zl 1 + nJoint w z x wl zl (-1) := by
+  simp only [sphAxis, if_true, Bool.false_eq_true, if_false, mul_neg, ← sub_eq_add_neg, Finset.prod_div_distrib,
+    Finset.prod_const, Finset.card_univ, Fintype.card_fin, nJoint]
+  field_simp; ring
+
+/-- The meeting's rule: the probability that the product of all the clicks is `+1`, given the local ones. -/
+noncomputable def nFact (w : Fin n → ℂ) (z x : Fin n → ℝ) (wl : ℂ) (zl : ℝ) : ℝ :=
+  (1 + (zl * (∏ k, x k) * (∏ k, (1 + x k * z k) - ∏ k, (1 - x k * z k)) + 2 * ((∏ k, w k) * wl).re) /
+    (∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k))) / 2
+
+/-- **The meeting gives quantum mechanics on `n + 1` records.** -/
+theorem n_meeting {w : Fin n → ℂ} {z x : Fin n → ℝ} {wl : ℂ} {zl : ℝ} (hx : ∀ k, x k = 1 ∨ x k = -1)
+    (hd : ∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k) ≠ 0) (xl : ℝ) (hxl : xl = 1 ∨ xl = -1) :
+    (∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k)) / 2 ^ (n + 1) *
+        (if (∏ k, x k) * xl = 1 then nFact w z x wl zl else 1 - nFact w z x wl zl) = nJoint w z x wl zl xl := by
+  have hs := prod_pm Finset.univ x hx
+  unfold nFact nJoint
+  generalize ∏ k, x k = s at hs ⊢
+  generalize ∏ k, (1 + x k * z k) = A at hd ⊢
+  generalize ∏ k, (1 - x k * z k) = B at hd ⊢
+  generalize ((∏ k, w k) * wl).re = R
+  rw [pow_succ 2 (n + 1)]
+  rcases hs with rfl | rfl <;> rcases hxl with rfl | rfl <;> norm_num <;> field_simp <;> ring
+
+/-- **The steered direction is a unit vector**: `(A − B)² + 4 |∏ w|² = (A + B)²`. -/
+theorem n_steer_unit {w : Fin n → ℂ} {z x : Fin n → ℝ} (hw : ∀ k, normSq (w k) + z k ^ 2 = 1)
+    (hx : ∀ k, x k = 1 ∨ x k = -1) :
+    (∏ k, (1 + x k * z k) - ∏ k, (1 - x k * z k)) ^ 2 + 4 * normSq (∏ k, w k) =
+      (∏ k, (1 + x k * z k) + ∏ k, (1 - x k * z k)) ^ 2 := by
+  have hAB : (∏ k, (1 + x k * z k)) * ∏ k, (1 - x k * z k) = normSq (∏ k, w k) := by
+    rw [← Finset.prod_mul_distrib, map_prod]
+    refine Finset.prod_congr rfl fun k _ => ?_
+    have := hw k
+    rcases hx k with h | h <;> rw [h] <;> linarith
+  nlinarith [hAB]
+
+theorem one_add_mul_nonneg {x z : ℝ} (hx : x = 1 ∨ x = -1) (hz : z ^ 2 ≤ 1) : 0 ≤ 1 + x * z ∧ 0 ≤ 1 - x * z := by
+  rcases hx with rfl | rfl <;> constructor <;> nlinarith [sq_nonneg (z - 1), sq_nonneg (z + 1)]
+
+/-- **The rule is a probability.** -/
+theorem n_fact_bound {w : Fin n → ℂ} {z x : Fin n → ℝ} {wl : ℂ} {zl : ℝ} (hw : ∀ k, normSq (w k) + z k ^ 2 = 1)
+    (hl : normSq wl + zl ^ 2 = 1) (hx : ∀ k, x k = 1 ∨ x k = -1) :
+    0 ≤ nFact w z x wl zl ∧ nFact w z x wl zl ≤ 1 := by
+  have hunit := n_steer_unit hw hx
+  have hz : ∀ k, z k ^ 2 ≤ 1 := fun k => by nlinarith [hw k, normSq_nonneg (w k)]
+  have hA : 0 ≤ ∏ k, (1 + x k * z k) := Finset.prod_nonneg fun k _ => (one_add_mul_nonneg (hx k) (hz k)).1
+  have hB : 0 ≤ ∏ k, (1 - x k * z k) := Finset.prod_nonneg fun k _ => (one_add_mul_nonneg (hx k) (hz k)).2
+  have hs := prod_pm Finset.univ x hx
+  unfold nFact
+  rw [mul_re] at *
+  generalize ∏ k, x k = s at hs ⊢
+  generalize ∏ k, (1 + x k * z k) = A at hA hunit ⊢
+  generalize ∏ k, (1 - x k * z k) = B at hB hunit ⊢
+  rw [normSq_apply] at hunit hl
+  generalize (∏ k, w k).re = Q at hunit ⊢
+  generalize (∏ k, w k).im = S at hunit ⊢
+  have hss : s * s = 1 := by rcases hs with rfl | rfl <;> norm_num
+  set P := s * (A - B)
+  have hP : P ^ 2 = (A - B) ^ 2 := by simp only [P]; nlinarith [hss]
+  set D := A + B
+  set N := zl * s * (A - B) + 2 * (Q * wl.re - S * wl.im)
+  have hNN : N ^ 2 ≤ D ^ 2 := by
+    have : N = zl * P + wl.re * (2 * Q) + wl.im * (-(2 * S)) := by simp only [N, P]; ring
+    rw [this]
+    have hD : D ^ 2 = P ^ 2 + (2 * Q) ^ 2 + (-(2 * S)) ^ 2 := by simp only [D]; nlinarith [hP, hunit]
+    rw [hD]
+    nlinarith [sq_nonneg (zl * (2 * Q) - wl.re * P), sq_nonneg (zl * (-(2 * S)) - wl.im * P),
+      sq_nonneg (wl.re * (-(2 * S)) - wl.im * (2 * Q))]
+  have hD0 : 0 ≤ D := by simp only [D]; linarith
+  rcases hD0.eq_or_lt with h0 | hpos
+  · rw [← h0]; norm_num
+  · have hlo : -D ≤ N := by nlinarith
+    have hhi : N ≤ D := by nlinarith
+    constructor
+    · have : -1 ≤ N / D := by rw [le_div_iff₀ hpos]; linarith
+      linarith
+    · have : N / D ≤ 1 := by rw [div_le_one hpos]; exact hhi
+      linarith
+
+/-- **In the plane** the rule is the rotor rule of the comparison, and the joint is the plane one. -/
+theorem n_plane (w : Fin n → ℂ) (x : Fin n → ℝ) (wl : ℂ) (xl : ℝ) :
+    nFact w 0 x wl 0 = (1 + ((∏ k, w k) * wl).re) / 2 ∧
+      nJoint w 0 x wl 0 xl = (1 + (∏ k, x k) * xl * ((∏ k, w k) * wl).re) / 2 ^ (n + 1) := by
+  constructor
+  · simp [nFact]; ring
+  · simp only [nJoint, Pi.zero_apply, mul_zero, add_zero, sub_zero, Finset.prod_const_one, one_mul]
+    rw [pow_succ 2 (n + 1)]; field_simp; ring
+
+/-- **Mermin's polynomial of local values** is the real part of `∏ (aₖ + bₖ i)`: each subset `S` of ends set to the
+second setting contributes `Re(i^|S|) ∏_S b ∏_{not S} a`, the coefficients `(−1)^m` on `|S| = 2m` and `0` on odd
+sizes. -/
+theorem mermin_n_expand (a b : Fin n → ℝ) :
+    (∏ k, ((a k : ℂ) + b k * I)).re =
+      ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset, (I ^ S.card).re * (∏ k ∈ S, b k) * ∏ k ∈ Finset.univ \ S, a k := by
+  simp_rw [add_comm (a _ : ℂ)]
+  rw [Finset.prod_add, re_sum]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  rw [Finset.prod_mul_distrib, Finset.prod_const, ← ofReal_prod, ← ofReal_prod]
+  rw [show (↑(∏ k ∈ S, b k) : ℂ) * I ^ S.card * ↑(∏ k ∈ Finset.univ \ S, a k) =
+      ↑((∏ k ∈ S, b k) * ∏ k ∈ Finset.univ \ S, a k) * I ^ S.card by push_cast; ring, re_ofReal_mul]
+  ring
+
+/-- **Local values stop at `2^(n/2)`**, while the meeting gives `2^(n−1)` (every term certain). -/
+theorem mermin_n_local (a b : Fin n → ℝ) (ha : ∀ k, a k = 1 ∨ a k = -1) (hb : ∀ k, b k = 1 ∨ b k = -1) :
+    |(∏ k, ((a k : ℂ) + b k * I)).re| ≤ √2 ^ n := by
+  refine (abs_re_le_norm _).trans (le_of_eq ?_)
+  rw [norm_prod]
+  rw [Finset.prod_congr rfl (g := fun _ => √2) fun k _ => ?_, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [show (a k : ℂ) + b k * I = ⟨a k, b k⟩ by apply Complex.ext <;> simp, norm_def, normSq_mk]
+  rcases ha k with h | h <;> rcases hb k with h' | h' <;> simp [h, h'] <;> norm_num
+
+end GHZn
 
 /-! ## In space: spin-1/2 on quaternions
 

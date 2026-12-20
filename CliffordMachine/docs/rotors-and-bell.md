@@ -263,6 +263,52 @@ The local pair's distribution times this rule is the quantum joint (`sph_meeting
   state's symmetries; the local clicks are Malus's law against the clicker's own record; and the rule is the rotor
   rule against the steered direction.
 
+## n records
+
+The meeting extends from three records to any number n of them.
+
+**What quantum mechanics asks.** For (|0…0⟩ + |1…1⟩)/√2 with settings nₖ = (wₖ, zₖ) anywhere on the sphere,
+
+P(x) = (∏(1 + xₖzₖ) + ∏(1 − xₖzₖ))/2ⁿ⁺¹ + (∏xₖ) Re(w₁⋯wₙ)/2ⁿ.
+
+The state has only its two corners, |0…0⟩ and |1…1⟩, so a product of projectors is read on their four corner
+entries (`nQuantum`; for three records it is the earlier formula, `nQuantum_three`).
+- **Diagonal part.** The two products are a classical mixture of "all along +z" and "all along −z".
+- **Corner part.** The last term is the plane relation, the product of all n plane parts.
+
+**The meeting reads it from the records.** As before, the photons are rotations about the axis whose product is 1,
+plus a shared half turn of all n. These photons drop out of the plane product (`n_compare`). The half turn swaps the
+two corner products and leaves the distribution unchanged (`n_records`). What the meeting uses from the axis parts are
+products of an even number of them, which the half turn does not change.
+
+**All ends but one can be local.** Drop any one record. The remaining n − 1 ends' quantum distribution is exactly the
+classical mixture: Malus's law against each record's own axis part, with the half turn shared (`n_local`). The corner
+term averages out over the dropped end's result. So n − 1 clicks are read locally, each from its own record, as for
+three. This is possible because every proper subset of GHZ's ends is classically correlated.
+
+**The last end is set at the meeting.**
+- **The rule.** Write a = xₖzₖ′ over the local ends, A = ∏(1 + a), B = ∏(1 − a) and s = ∏xₖ. Then
+  P(product of all = +1) = ½ (1 + (z′ s (A − B) + 2 Re(w₁′⋯wₙ′))/(A + B)), with z′ the set end's axis part.
+- **The last click.** It is s times the fact. The meeting's number is the sum of the n − 1 local residuals, mod 1.
+- **Exactness.** The local distribution times this rule is the quantum joint (`n_meeting`).
+- **It is the rotor rule.** The rule is the rotor rule against the direction the local clicks steer the last photon
+  to, times s. That direction is a unit vector, since (A − B)² + 4|w₁⋯wₙ₋₁|² = (A + B)² (`n_steer_unit`), so the rule
+  is a probability (`n_fact_bound`).
+- **Special cases.** In the plane the rule is the rotor rule of the comparison (`n_plane`). For n = 3 it is the
+  earlier meeting.
+
+**Mermin's polynomial.** Put every end at X or Y, and sum (−1)^m ⟨x₁⋯xₙ⟩ over the settings with 2m ends at Y.
+- **The meeting.** Every term is certain, so the sum is 2ⁿ⁻¹.
+- **Local values.** If every result is a local ±1 value (aₖ at X, bₖ at Y), the sum is exactly Re ∏(aₖ + bₖ i)
+  (`mermin_n_expand`). Each factor has length √2, so the sum is at most 2^(n/2) (`mermin_n_local`); the known sharp
+  bound is 2^⌊n/2⌋.
+- **The gap.** It grows exponentially: 4 against 2 for three records, 128 against 16 for eight.
+
+**For two records.** With n = 2 the rule gives a two-record meeting that reads one click and sets the other, the
+number coming from the local record alone. Model D of `RotorBellBench` takes its number from both records; both are
+correct. The state (|00⟩ + |11⟩)/√2 with spin settings has correlation cos(φ₁ + φ₂) in the plane. That is the
+polarization picture's cos 2(α − β) with one end mirrored.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -344,9 +390,26 @@ photon at −(t₁ + t₂). The target is computed from spinor amplitudes, not f
 - **Plane reduction.** In the plane with λ = +1, all three clicks equal those of `GhzMeetBench` in 100,000 of
   100,000 draws.
 
+### n records (`tools/GhzNBench.java`, 2026-12-20)
+
+The meeting of “n records”, for n = 2 to 8. The target is computed from each outcome's spinor amplitudes on the state.
+
+- **Records.** Quantum probabilities sum to 1 within 1.6e-15, and the meeting reads Re(w₁⋯wₙ) from the records to
+  1.6e-15.
+- **Joint distribution.** The distribution of all n clicks was tested at five random settings per n, with the set end
+  chosen at random, and 400,000 samples each. Its total variation distance from quantum mechanics is 0.0014 (n = 2)
+  to 0.0065 (n = 8, 256 cells). The sampling noise is 0.0013 to 0.0066, estimated from two independent quantum
+  samples of the same size. The largest single cell error is 0.0017.
+- **Mermin's polynomial.** Over 20,000 samples per term, the polynomial is exactly 2ⁿ⁻¹ for every n from 2 to 8,
+  with no product off its certain value. Clicks each read alone, with no meeting, stay within the local bound
+  2^⌊n/2⌋ (for example 6.9 against 16 at n = 8).
+- **The axis.** With every setting on it, all n clicks agree in 100,000 of 100,000 samples for each n, half the time
+  all +1.
+
 ## What is proved (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-127 theorems,
+140 theorems,
+
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
 
@@ -427,6 +490,20 @@ u < ⟨R⟩₀² with u read from the doubled phases of A and B; the third click
   rule is the rotor rule against the steered direction, which is a unit vector, so the rule is a probability
   (`sph_steer_unit`, `sph_fact_eq`, `sph_fact_bound`). In the plane it is the plane meeting (`sph_plane`).
 
+**n records.** GHZ on n records with settings anywhere:
+
+- **Quantum mechanics.** It is read on the state's two corners (`nQuantum`). For three records it is the earlier
+  formula (`nQuantum_three`), and splitting off the last record gives `nJoint` (`nQuantum_snoc`).
+- **The records.** The photons drop out of the plane product, and the half turn leaves the distribution (`n_compare`,
+  `n_records`).
+- **Local ends.** Malus's law against each record's own axis part, with the half turn shared, gives the quantum
+  distribution of any n of n + 1 ends (`n_local`).
+- **The meeting.** The local distribution times the meeting's rule is the quantum joint (`n_meeting`). The rule is the
+  rotor rule against a unit vector, so a probability (`n_steer_unit`, `n_fact_bound`). In the plane it is the rotor
+  rule of the comparison (`n_plane`).
+- **Mermin.** On local values Mermin's polynomial is Re ∏(aₖ + bₖ i) and so at most 2^(n/2) (`mermin_n_expand`,
+  `mermin_n_local`).
+
 **In space (spin-1/2).** Vectors as pure quaternions, uv = −(u·v as quaternions), so settings may point anywhere:
 
 - The middle drops out (`compare3`), the probability is (1 + a·b)/2 = cos²(θ/2) for Bloch directions θ apart
@@ -441,8 +518,8 @@ equal settings agree, is (1 + ⟨M⟩₀)/2 (`born_of_mixture`, `born_forced`; t
 bench, not proved. For three records the structure is proved (gauge, product, Mermin, evenness), but that the
 meeting’s number is uniform over a continuous source, which turns the evenness into the quantum distribution, is
 checked by the bench only. The same holds off the plane: the algebra of the meeting is proved, and the uniformity of
-the local residuals and of the meeting's number over a continuous source is checked by the bench. Only three records
-are done.
+the local residuals and of the meeting's number over a continuous source is checked by the bench, for three
+records and for n.
 
 ## Qubits run on the same mechanism
 
@@ -475,6 +552,8 @@ Answered in this document:
 - GHZ with settings out of the plane: the pairs correlate along the axis, the photons are the state's symmetries, two
   clicks are Malus's law against their own records, and the product is set by the rotor rule against the steered
   direction (GHZ with settings out of the plane).
+- n records: all ends but one are local and the last is set by the same rotor rule, and Mermin's polynomial reaches
+  2ⁿ⁻¹ against at most 2^(n/2) for local values (n records).
 - Consistency when a relation is split into finer pieces, in the form of mixtures: a relation given as a mixture is
   read as the mixture, and this forces the rule.
 
@@ -482,9 +561,9 @@ Still open:
 
 - Why the meeting reads mixtures linearly. It is assumed in `born_of_mixture`, as the statement that the relation is
   all there is; it is not derived from the algebra.
-- n records: whether n − 1 clicks are always local with one set at the meeting, as for GHZ in and out of the plane,
-  and states whose pair marginals are entangled (W), where two local clicks may not be possible.
-- A meeting number symmetric in the three records. The one used names A and B; any function of the doubled phases
-  gives the same statistics, but no symmetric one with a uniform distribution is written down.
+- States other than GHZ, whose marginals are entangled (W), where n − 1 local clicks may not be possible, and what the
+  photons are when the state has no such symmetry group.
+- A meeting number symmetric in the records. The one used sums the local ends' residuals, so it names which end is
+  set; any such choice gives the same statistics, but no symmetric one with a uniform distribution is written down.
 - Whether any experiment could tell the deterministic meeting from other readings with the same statistics. None is
   known: every reading in this family predicts the same numbers.
