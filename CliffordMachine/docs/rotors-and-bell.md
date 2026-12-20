@@ -172,12 +172,20 @@ p and −p are one emission: the half comes from the symmetry, not from a coin.
   (`meetJoint`), and Bob's list comes out at Σ t_k f(a_k b) (`meet_bob`). Read Bob locally instead, by Malus against
   his own record, and his list is 1/2 (`bob_local`). Asking the two to agree for every balanced measurement, so that
   Bob's list is one his own record could give, forces the rotor rule (`born_of_local_list`). That request is no
-  signalling. For two outcomes it comes free, because which end is local is a gauge there (models D and E agree pair
-  by pair). For three outcomes it does not: a three-outcome result has no partner under p → −p, so it is a fact, not a
-  convention, and it must be read at its own end (More outcomes, deterministic). So for three outcomes no signalling is
-  asked, not derived. With the rotor rule the meeting's joint distribution, outcome by outcome, is the quantum one for the
+  signalling; the next item derives it. With the rotor rule the meeting's joint distribution, outcome by outcome, is the quantum one for the
   measurement with effects t_k(1 + a_k·σ) on Φ⁺ (`meet_quantum`), and those effects add to the identity exactly when
   the measurement is balanced (`effect_sum`): the reading and quantum mechanics have the same measurements.
+- What makes Bob's list local: one end's totality and one rule. Let one end read its photon with a rule g of its
+  record, outcome k with probability 2t_k g(a_k p). A measurement on one photon has to give probabilities adding to 1,
+  whatever the photon; asked of every balanced measurement, that forces g to be Malus's law, the rotor rule
+  (`born_of_local_total`). Nothing about a second end enters. The middle drops out, so the relation a set end holds to
+  the far outcome, (a_k p)(p b) = a_k b, has the same form as its relation to a photon, and the end reads it with the
+  same rule. Then Bob's list, Σ t_k g(a_k b), is the same for every balanced measurement Alice makes
+  (`no_signal_of_local_total`): no signalling is derived, not asked. The other way round, Bob read at his own end and
+  Alice set at the meeting, Alice's weights 2t_k g(±a_k b) add to 1 for either of Bob's results (`set_end_total`), so
+  either end can be local. The rule linear in the angle fails at the first step: a trine read with it adds to
+  1 ± 1/9 depending on the photon (bench, part 4). What is still taken: that a set end reads the steered relation by
+  the rule it reads a photon with, and the form 2t_k g.
 - Deterministic: the records carry the photon’s phase as well as the relation. Read from both,
   u = frac((arg(ap) − arg(pb))/2π) = frac((2φ_p − φ_a − φ_b)/2π) is uniform over the source, unchanged by p → −p
   and the same from either end. “Same” iff u < ⟨R⟩₀². With this rule model D has no random draw anywhere but the
@@ -669,19 +677,24 @@ invariant angle on the meeting's number.
   It also matches quantum mechanics (0.0002 to 0.0017), but its pair changes under p → −p for every photon: Bob's
   click flips with the gauge, as in E, and a three-outcome result has no partner to flip with it. T and S give the same
   pair for only 12% to 43% of photons.
+- **Model U: Bob read at his end by his record's gauge-invariant angle**, v = frac(arg(pb)/π), "+" on the first half;
+  Alice's outcome set at the meeting by the weights 2t_k⟨R_k⟩₀² at the phase within Bob's half. It matches quantum
+  mechanics (0.0003 to 0.0014), its pair is unchanged by p → −p for every photon, and its weights add to 1 to 7e-16.
+  With the rule linear in the angle they miss 1 by up to 1/9.
 
-So with three outcomes, which end is local is not a gauge. With two, the local click is a convention and either end
-can hold it; a three-outcome result is a fact, unchanged by the gauge, and only a reading at its own end keeps the
-pair gauge invariant. The meeting then sets only Bob, by the photon's phase within Alice's arc. Two consequences.
-First, the derivation of the rule through Bob's local list (`born_of_local_list`) cannot lean on the end swap for
-three outcomes: that Bob's list is one his own record could give is no signalling, asked. Second, the arcs are a
-choice: any local rule giving outcome k a fraction t_k and leaving the phase within it uniform does the same, and
-none is singled out.
+So S fails only because it reads Bob by the gauge-odd sign. Read by the invariant angle, either end can be the local
+one for three outcomes too, and the pair stays gauge invariant (an earlier entry here said the opposite, from model S
+alone). What is different from two outcomes is pair by pair: T and U give the same pair for 0% to 55% of photons, while
+D and E agree on the fact for every photon. For two outcomes the difference sits in the conventions; for three the
+whole pair is invariant and nothing absorbs it. Whether some choice of local readings makes them agree is open: an LP
+search found no Bell violation with only trines at Alice, against polarizers or trines at Bob (critical visibility 1
+at best, two and three settings per end), so a local model is not ruled out there. The arcs are a choice: any local
+rule giving outcome k a fraction t_k and leaving the phase within it uniform does the same.
 
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-173 theorems,
+176 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -874,17 +887,21 @@ Answered in this document:
   (`reading_total_iff`), which is also when its effects add to the identity (`effect_sum`). Asking Bob's list to be
   one his own record could give forces the rotor rule on unit relations, with no linearity, no non-unit relations and
   no continuity (`born_of_local_list`, through `born_of_steering`). What remains is below.
-- A deterministic three-outcome meeting: the three-outcome result read at its own end by arcs of its record's
-  gauge-invariant angle, Bob set by the photon's phase within the arc. It matches quantum mechanics and is gauge
-  invariant pair by pair; setting the three-outcome result at the meeting instead is not (More outcomes,
-  deterministic).
+- A deterministic three-outcome meeting, from either end: each local end read by its record's gauge-invariant
+  angle, the set end by the phase within the local arc. Both match quantum mechanics and are gauge invariant pair by
+  pair; reading Bob by the gauge-odd sign instead is not (More outcomes, deterministic).
+- What makes Bob's list local when Alice measures three outcomes: a reading of one photon must add to 1 whatever the
+  photon, which forces Malus's law (`born_of_local_total`), and a set end reads the steered relation by the same rule,
+  since the middle drops out. Then Bob's list does not depend on Alice's choice (`no_signal_of_local_total`).
 
 Still open:
 
-- No signalling for three outcomes. For two outcomes it is the gauge of which end is local; for three that gauge does
-  not exist, since the three-outcome result must be read at its own end, so `born_of_local_list` asks Bob's list to be
-  one his own record could give rather than deriving it. Also asked: that the meeting set Bob by a rule of the steered
-  relation alone. What in the algebra makes Bob's list local when the far measurement has three outcomes is open.
+- One rule for photon and steered relation. The derivation of no signalling takes it that a set end reads the
+  relation to the far outcome by the rule it reads a photon with, and that a reading has the form 2t_k g. The first is
+  suggested by the middle dropping out, (a_k p)(p b) = a_k b having the form of a relation to a photon, but it is not
+  derived.
+- Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of
+  local readings makes them agree, as D and E agree on the fact, is open.
 - A natural local reading for three outcomes. The arcs of model T work, and so does any rule that gives outcome k a
   fraction t_k and leaves the phase within it uniform; none is singled out, unlike the sign of the record for two.
 - Whether W's two-particle state has a local model for all measurements. That would let two ends be local, with

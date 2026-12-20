@@ -46,6 +46,10 @@ angle `α` is the unit vector at `2α` (`pol`).
   list in the meeting with Alice local must be a list his own record could give (no signalling), and that forces the
   rotor rule (`born_of_local_list`); with it the meeting is the quantum measurement with effects
   `t_k (1 + a_k·σ)` (`meet_quantum`, `effect_sum`).
+* **What makes Bob's list local**: a reading of one photon must add to `1` whatever the photon, and asked of every
+  balanced measurement that forces Malus's law (`born_of_local_total`). The middle drops out, so a set end reads the
+  far outcome by the same rule, and Bob's list is then the same for every balanced measurement at Alice
+  (`no_signal_of_local_total`). Either end can be the local one (`set_end_total`).
 
 ## The bounds
 
@@ -695,10 +699,8 @@ A local end with two outcomes applies Malus's law against its own record: `+` wi
 The meeting then sets Bob as it does for two outcomes, by a rule `f` of the steered relation `a_k b` (`meetJoint`),
 and Bob's list comes out at `∑ t_k f(a_k b)` (`meet_bob`). Read Bob locally instead, by Malus against his own record,
 and his list is `1/2` (`bob_local`). Asking the two to agree for every balanced measurement, that is, asking Bob's
-list to be one his own record could give, forces the rotor rule (`born_of_local_list`). This is no signalling, and it
-is asked, not derived. For two outcomes it comes free, since which end is local is a gauge there (models D and E of
-the bench); for three it does not, since a three-outcome result has no partner under `p ↦ −p` and must be read at its
-own end (`tools/MultiOutcomeBench.java`, part 3). With the rotor rule the joint distribution is the quantum one for the measurement with
+list to be one his own record could give, forces the rotor rule (`born_of_local_list`). This is no signalling, asked
+here; it is derived below from one end's totality (`no_signal_of_local_total`). With the rotor rule the joint distribution is the quantum one for the measurement with
 effects `t_k (1 + a_k·σ)` on `Φ⁺` (`meet_quantum`), and those effects add to the identity exactly when the directions
 are balanced (`effect_sum`). -/
 
@@ -833,6 +835,67 @@ theorem meet_quantum {a b : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (t : ℝ)
   cases y <;>
     simp [quantumPovm, effect, bobProj, sgn, phiPlus, dotProduct, Matrix.mulVec, Matrix.kronecker,
       Matrix.kroneckerMap, Fintype.sum_prod_type, Fin.sum_univ_two, gp] <;> ring
+
+/-! ### What makes Bob's list local
+
+Let a single end read its photon with a rule `g` of its record: outcome `k` with probability `2 t_k g(a_k p)`; two
+outcomes are `g` itself. A measurement on one photon must give probabilities adding to `1`, whatever the photon. Asked
+of every balanced measurement, that alone forces `g` to be the rotor rule, Malus's law (`born_of_local_total`): no
+second end, no steering, no signalling enters. The middle drops out, so the relation a set end holds to the far
+outcome, `(a_k p)(p b) = a_k b`, has the same form as its relation to a photon, and the end reads it with the same
+rule. Then **Bob's list is the same for every balanced measurement at Alice** (`no_signal_of_local_total`): no
+signalling is derived from one end's totality and one rule. Read the other way round, with Bob local and Alice set at
+the meeting, Alice's reading of the direction Bob's result steers her to adds to `1` for either result
+(`set_end_total`), so either end can be the local one. -/
+
+/-- **One end's totality forces the rule.** If a measurement on one photon, read by `g` of the record as
+`2 t_k g(a_k p)`, gives probabilities adding to `1` for every photon and every balanced measurement, and `g` is
+unchanged by reversing the record and passes a photon along the polarizer, then `g` is the rotor rule. -/
+theorem born_of_local_total (g : ℂ → ℝ)
+    (htot : ∀ (n : ℕ) (a : Fin n → ℂ) (t : Fin n → ℝ) (p : ℂ), (∀ k, ‖a k‖ = 1) → ‖p‖ = 1 → (∀ k, 0 ≤ t k) →
+      ∑ k, t k = 1 → ∑ k, (t k : ℂ) * a k = 0 → ∑ k, 2 * t k * g (gp (a k) p) = 1)
+    (hrev : ∀ M, g (conj M) = g M) (hone : g 1 = 1) {M : ℂ} (hM : normSq M = 1) :
+    g M = (1 + M.re) / 2 := by
+  apply born_of_steering g _ hrev hone hM
+  intro n N t hN ht hs hz
+  have hza : ∑ k, (t k : ℂ) * conj (N k) = 0 := by
+    have : ∑ k, (t k : ℂ) * conj (N k) = conj (∑ k, (t k : ℂ) * N k) := by simp [map_sum, conj_ofReal]
+    rw [this, hz, map_zero]
+  have h := htot n (fun k => conj (N k)) t 1 (fun k => by rw [norm_conj]; exact norm_of_normSq (hN k)) (by simp)
+    ht hs hza
+  simp only [gp, Complex.conj_conj, mul_one] at h
+  have e : ∑ k, 2 * t k * g (N k) = 2 * ∑ k, t k * g (N k) := by rw [Finset.mul_sum]; congr 1; ext k; ring
+  linarith
+
+/-- **No signalling, derived.** With `g` forced by one end's totality and read by the set end on the steered
+relation, Bob's list is the same whichever balanced measurement Alice makes. -/
+theorem no_signal_of_local_total (g : ℂ → ℝ)
+    (htot : ∀ (n : ℕ) (a : Fin n → ℂ) (t : Fin n → ℝ) (p : ℂ), (∀ k, ‖a k‖ = 1) → ‖p‖ = 1 → (∀ k, 0 ≤ t k) →
+      ∑ k, t k = 1 → ∑ k, (t k : ℂ) * a k = 0 → ∑ k, 2 * t k * g (gp (a k) p) = 1)
+    (hrev : ∀ M, g (conj M) = g M) (hone : g 1 = 1) {n m : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ)
+    (a' : Fin m → ℂ) (t' : Fin m → ℝ) {b : ℂ} (ha : ∀ k, ‖a k‖ = 1) (ha' : ∀ k, ‖a' k‖ = 1) (hb : ‖b‖ = 1)
+    (hs : ∑ k, t k = 1) (hz : ∑ k, (t k : ℂ) * a k = 0) (hs' : ∑ k, t' k = 1) (hz' : ∑ k, (t' k : ℂ) * a' k = 0) :
+    ∑ k, t k * g (gp (a k) b) = ∑ k, t' k * g (gp (a' k) b) := by
+  have hg : ∀ M, normSq M = 1 → g M = pSame M := fun M hM => by
+    rw [born_of_local_total g htot hrev hone hM, pSame_eq hM]
+  have side : ∀ {r : ℕ} (c : Fin r → ℂ) (w : Fin r → ℝ), (∀ k, ‖c k‖ = 1) → ∑ k, w k = 1 →
+      ∑ k, (w k : ℂ) * c k = 0 → ∑ k, w k * g (gp (c k) b) = 1 / 2 := by
+    intro r c w hc hw hcz
+    rw [Finset.sum_congr rfl (fun k _ => by rw [hg _ (normSq_gp (hc k) hb)])]
+    exact rotor_balanced _ _ (fun k => normSq_gp (hc k) hb) hw (by rw [steer_sum, hcz]; simp [gp])
+  rw [side a t ha hs hz, side a' t' ha' hs' hz']
+
+/-- **Either end can be local.** With Bob read at his end, result `y`, Alice's outcome set at the meeting by the
+rotor rule against the steered direction `±b` is a probability: the weights add to `1` for either result. -/
+theorem set_end_total {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) {b : ℂ} (ha : ∀ k, ‖a k‖ = 1) (hb : ‖b‖ = 1)
+    (hs : ∑ k, t k = 1) (hz : ∑ k, (t k : ℂ) * a k = 0) (y : Bool) :
+    ∑ k, 2 * t k * pSame (gp (a k) (if y then b else -b)) = 1 := by
+  have hb' : ‖(if y then b else -b)‖ = 1 := by cases y <;> simp [hb]
+  have h := rotor_balanced (fun k => gp (a k) (if y then b else -b)) t (fun k => normSq_gp (ha k) hb') hs
+    (by rw [steer_sum, hz]; simp [gp])
+  have e : ∑ k, 2 * t k * pSame (gp (a k) (if y then b else -b)) =
+      2 * ∑ k, t k * pSame (gp (a k) (if y then b else -b)) := by rw [Finset.mul_sum]; congr 1; ext k; ring
+  rw [e, h]; norm_num
 
 end Plane
 

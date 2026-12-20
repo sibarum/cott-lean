@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the linearity derived from no signalling under steering, which the end swap gives for two outcomes but not three; a deterministic three-outcome meeting run | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 173 theorems, W states included; the linearity derived from one end's totality, with no signalling following; the set end reading by the photon rule taken | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
@@ -574,9 +574,17 @@ transform above, and the costs and depths above.
   gauge-invariant angle, with Bob set by the photon's phase within the arc, the three-outcome result matches quantum
   mechanics and the pair is unchanged by p → −p for every photon. Set at the meeting instead, with Bob local, it
   matches in distribution but the pair changes under the gauge for every photon. So for three outcomes which end is
-  local is not a gauge, and the entry above overstated: `born_of_gauge`, renamed `born_of_local_list`, asks no
+  local is not a gauge (corrected below), and the entry above overstated: `born_of_gauge`, renamed `born_of_local_list`, asks no
   signalling rather than deriving it. Open: what makes Bob's list local when the far measurement has three outcomes,
   and a natural local reading for three outcomes (`tools/MultiOutcomeBench.java`, part 3).
+* **2026-12-20.** What makes Bob's list local. A reading of one photon must add to 1 whatever the photon; asked of
+  every balanced measurement, that forces Malus's law (`born_of_local_total`). The middle drops out, so a set end reads
+  the far outcome by the same rule, and Bob's list is then the same for every balanced measurement at Alice
+  (`no_signal_of_local_total`): no signalling derived, from one end and one rule. And the entry above was wrong in turn:
+  Bob read by his record's gauge-invariant angle, not its sign, can be the local end, gauge invariant pair by pair
+  (`set_end_total`; bench part 3, model U). What differs from two outcomes is pair-by-pair agreement of the two
+  readings, 0% to 55%. Open: why a set end reads the steered relation by the photon rule (`Rotors.lean`, now 176
+  theorems).
 
 ## Sources
 

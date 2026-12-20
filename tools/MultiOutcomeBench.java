@@ -30,10 +30,12 @@ import java.util.*;
  * each other; Bob's list in A (should be 1/2 whatever Alice measures) and Alice's list in B (should be t_k). For the
  * linear rule also: how far the set end's probabilities in B are from adding to 1 (they are renormalized to sample).
  *
- * Part 3 runs two deterministic meetings, nothing drawn but the source: T reads the three-outcome result at its own end
- * and sets Bob at the meeting, S reads Bob at his end and sets the three-outcome result at the meeting. Both are checked
- * against quantum mechanics and under the gauge p -> -p, and against each other pair by pair. Only T is gauge invariant:
- * with three outcomes, which end is local is not a gauge.
+ * Part 3 runs three deterministic meetings, nothing drawn but the source: T reads the three-outcome result at its own end
+ * and sets Bob at the meeting, S reads Bob by the sign of his record and sets the three-outcome result at the meeting. All are checked
+ * against quantum mechanics and under the gauge p -> -p, and against each other pair by pair.
+ * U reads Bob by his record's gauge-invariant angle and sets the three-outcome result at the meeting; T and U are gauge
+ * invariant, S is not, because it reads Bob by the gauge-odd sign. Part 4 checks one end alone: does a reading of one
+ * photon add to 1 for every photon?
  *
  * Run: java tools/MultiOutcomeBench.java [samples per setting, default 400000]
  */
@@ -234,6 +236,27 @@ public class MultiOutcomeBench {
     return new int[]{k, y};
   }
 
+  /**
+   * Model U: Bob read at his own end by his record's gauge-invariant angle, v = frac(arg(p b) / pi), unchanged by
+   * p -> -p: "+" on the first half of [0, 1). Alice's outcome is set at the meeting by the weights 2 t_k f(y (a_k p)(p b))
+   * at the phase within Bob's half. Returns {k, y}; the weights' total is in DEFECT[0] (largest |total - 1| so far).
+   */
+  static final double[] DEFECT = {0};
+
+  static int[] modelU(Measurement m, Vec b, Vec p, Rule f) {
+    Rotor bobRec = p.mul(b);
+    double v = frac(arg(bobRec) / Math.PI);
+    int y = v < 0.5 ? 0 : 1;
+    double u = y == 0 ? v / 0.5 : (v - 0.5) / 0.5, sign = y == 0 ? 1 : -1, total = 0;
+    double[] w = new double[m.n()];
+    for (int j = 0; j < m.n(); j++) { w[j] = 2 * m.t()[j] * f.same(m.a()[j].mul(p).mul(bobRec).scale(sign)); total += w[j]; }
+    DEFECT[0] = Math.max(DEFECT[0], Math.abs(total - 1));
+    double c = 0;
+    int k = m.n() - 1;
+    for (int j = 0; j < m.n(); j++) { c += w[j] / total; if (u < c) { k = j; break; } }
+    return new int[]{k, y};
+  }
+
   interface Det { int[] at(Measurement m, Vec b, Vec p, Rule f); }
 
   /** Joint distribution of a deterministic model over the source, and the fraction of photons whose pair changes under p -> -p. */
@@ -249,12 +272,12 @@ public class MultiOutcomeBench {
     return new double[]{(double) changed / samples};
   }
 
-  static double detAgree(Measurement m, Vec b, int samples, Random rng) {
+  static double detAgree(Det x, Det z, Measurement m, Vec b, int samples, Random rng) {
     long same = 0;
     for (int s = 0; s < samples; s++) {
       double phi = 2 * Math.PI * rng.nextDouble();
       Vec p = new Vec(Math.cos(phi), Math.sin(phi));
-      int[] r = modelT(m, b, p, ROTOR), q = modelS(m, b, p, ROTOR);
+      int[] r = x.at(m, b, p, ROTOR), q = z.at(m, b, p, ROTOR);
       if (r[0] == q[0] && r[1] == q[1]) same++;
     }
     return (double) same / samples;
@@ -296,18 +319,48 @@ public class MultiOutcomeBench {
     System.out.println();
     System.out.println("Part 3: deterministic meetings with the rotor rule, nothing drawn but the source");
     System.out.println("  T: Alice's outcome from her own record, Bob set at the meeting");
-    System.out.println("  S: Bob's click from his own record, Alice's outcome set at the meeting");
-    System.out.println("  measurement                          Bob   T-QM    S-QM    T changed by p->-p  S changed by p->-p  T = S");
+    System.out.println("  S: Bob's click from the sign of his own record, Alice's outcome set at the meeting");
+    System.out.println("  U: Bob's click from his own record's gauge-invariant angle, Alice's outcome set at the meeting");
+    System.out.println("  measurement                          Bob   T-QM    S-QM    U-QM    changed by p->-p: T     S       U       T = S   T = U");
     for (Measurement m : ms.subList(1, ms.size())) {
       for (double bd : bobDeg) {
         Vec b = Vec.polarizer(bd);
         double[][] q = quantum(m, b);
-        double[][] jt = new double[m.n()][2], js = new double[m.n()][2];
+        double[][] jt = new double[m.n()][2], js = new double[m.n()][2], ju = new double[m.n()][2];
         double ct = detRun(MultiOutcomeBench::modelT, m, b, samples, rng, jt)[0];
         double cs = detRun(MultiOutcomeBench::modelS, m, b, samples, rng, js)[0];
-        System.out.printf("  %-36s %5.1f  %.4f  %.4f  %.4f              %.4f              %.4f%n", m.name(), bd,
-            maxDiff(jt, q), maxDiff(js, q), ct, cs, detAgree(m, b, samples, rng));
+        double cu = detRun(MultiOutcomeBench::modelU, m, b, samples, rng, ju)[0];
+        System.out.printf("  %-36s %5.1f  %.4f  %.4f  %.4f                    %.4f  %.4f  %.4f  %.4f  %.4f%n", m.name(), bd,
+            maxDiff(jt, q), maxDiff(js, q), maxDiff(ju, q), ct, cs, cu,
+            detAgree(MultiOutcomeBench::modelT, MultiOutcomeBench::modelS, m, b, samples, rng),
+            detAgree(MultiOutcomeBench::modelT, MultiOutcomeBench::modelU, m, b, samples, rng));
       }
+    }
+    System.out.printf("  U's set-end weights, largest |total - 1| with the rotor rule: %.1e%n", DEFECT[0]);
+    DEFECT[0] = 0;
+    for (Measurement m : ms.subList(1, ms.size()))
+      for (double bd : bobDeg) {
+        Vec b = Vec.polarizer(bd);
+        for (int s = 0; s < 20000; s++) {
+          double phi = 2 * Math.PI * rng.nextDouble();
+          modelU(m, b, new Vec(Math.cos(phi), Math.sin(phi)), LINEAR);
+        }
+      }
+    System.out.printf("  U's set-end weights, largest |total - 1| with the linear rule: %.4f%n", DEFECT[0]);
+
+    System.out.println();
+    System.out.println("Part 4: one end alone. A local reading 2 t_k g(a_k p) of one photon, largest |total - 1| over photons");
+    for (Rule g : List.of(ROTOR, LINEAR)) {
+      double worst = 0;
+      for (Measurement m : ms)
+        for (int s = 0; s < 20000; s++) {
+          double phi = 2 * Math.PI * rng.nextDouble();
+          Vec p = new Vec(Math.cos(phi), Math.sin(phi));
+          double total = 0;
+          for (int k = 0; k < m.n(); k++) total += 2 * m.t()[k] * g.same(m.a()[k].mul(p));
+          worst = Math.max(worst, Math.abs(total - 1));
+        }
+      System.out.printf("  %-8s %.4f%n", g == ROTOR ? "rotor" : "linear", worst);
     }
   }
 }
