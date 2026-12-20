@@ -152,6 +152,18 @@ p and −p are one emission: the half comes from the symmetry, not from a coin.
   `gp_neg_right`), and equal settings always agree. Then the probability is (1 + ⟨M⟩₀)/2, the rotor rule
   (`born_of_mixture`, `born_forced`). The cosine is not chosen; it is the only rule a relation can have if the
   relation is all there is.
+- Forced without assuming linearity: the mixture condition above asks for a probability at relations that are not
+  unit, which no pair of settings has. Steering needs none. Alice measures with outcomes of frequency t_k and
+  directions a_k; given outcome k the middle drops out and Bob's relation is a_k b. Unread, her measurement leaves
+  Bob the weighted sum, the relation of Σ t_k a_k (`steer_sum`), and since Bob's relation alone averages to zero,
+  a measurement that changes nothing at his end has its directions balanced, Σ t_k a_k = 0 (`steer_unread`). Ask
+  his statistics to be unchanged as well: every balanced ensemble of unit relations reads 1/2 on average. That, with
+  the swap of the ends and agreement at equal settings, forces (1 + ⟨M⟩₀)/2 on every unit relation, with no
+  continuity assumed (`born_of_steering`, `born_steered`), and the rotor rule passes (`rotor_balanced`). The
+  90° condition is now derived: it is the two-outcome measurement {M, −M}. One three-outcome family, {M, M̄, −1}
+  with weights 1/(2 + 2⟨M⟩₀), 1/(2 + 2⟨M⟩₀) and ⟨M⟩₀/(1 + ⟨M⟩₀), does the rest. The correlation linear in the
+  angle, which the textbook local model gives, fails the three-outcome test: the three relations at 1 and at ±120°
+  have correlations 1, −1/3, −1/3, which sum to 1/3, not 0.
 - Deterministic: the records carry the photon’s phase as well as the relation. Read from both,
   u = frac((arg(ap) − arg(pb))/2π) = frac((2φ_p − φ_a − φ_b)/2π) is uniform over the source, unchanged by p → −p
   and the same from either end. “Same” iff u < ⟨R⟩₀². With this rule model D has no random draw anywhere but the
@@ -586,7 +598,7 @@ The meeting of “n records”, for n = 2 to 8. The target is computed from each
   variation of 0.0005, against noise of about 0.0010.
 
 
-### W states (`tools/WStateBench.java`, 2026-12-21)
+### W states (`tools/WStateBench.java`, 2026-12-20)
 
 The meeting of “W states”: the source draws one angle shared by all three, one end is read locally and two are set
 together. The target is computed from spinor amplitudes.
@@ -606,7 +618,7 @@ together. The target is computed from spinor amplitudes.
 ## What is proved
  (`CliffordMachine/Rotors.lean`, 2026-12-20)
 
-157 theorems,
+162 theorems,
 
  using only Lean’s standard axioms. Names in `code` are theorems in
 [`Rotors.lean`](../Rotors.lean).
@@ -733,6 +745,12 @@ mixture, is unchanged by swapping the two ends, swaps “same” and “differen
 equal settings agree, is (1 + ⟨M⟩₀)/2 (`born_of_mixture`, `born_forced`; the symmetries are `gp_swap` and
 `gp_neg_right`).
 
+**Without assuming linearity.** Alice's unread measurement leaves Bob the relation of her weighted directions
+(`steer_sum`), zero exactly when they are balanced (`steer_unread`). Any probability of unit relations alone that
+reads every balanced ensemble as 1/2 on average, is unchanged by swapping the ends and makes equal settings agree is
+(1 + ⟨M⟩₀)/2, with no continuity assumed and nothing asked of non-unit relations (`born_of_steering`,
+`born_steered`); the rotor rule reads every balanced ensemble as 1/2 (`rotor_balanced`).
+
 **Not proved in Lean.** That the two-record deterministic meeting reproduces the distribution is checked by the
 bench, not proved. For three records the structure is proved (gauge, product, Mermin, evenness), but that the
 meeting’s number is uniform over a continuous source, which turns the evenness into the quantum distribution, is
@@ -780,11 +798,19 @@ Answered in this document:
   off the plane).
 - Consistency when a relation is split into finer pieces, in the form of mixtures: a relation given as a mixture is
   read as the mixture, and this forces the rule.
+- Why the meeting reads mixtures linearly, in part: it need not be assumed. In the algebra a measurement that
+  changes nothing at the other end is balanced (`steer_unread`); asking the statistics there to be unchanged too
+  forces the rotor rule on unit relations, with no linearity, no non-unit relations and no continuity
+  (`born_of_steering`). What remains is below.
 
 Still open:
 
-- Why the meeting reads mixtures linearly. It is assumed in `born_of_mixture`, as the statement that the relation is
-  all there is; it is not derived from the algebra.
+- Measurements with more than two outcomes as rotor readings. The derivation uses three-outcome measurements, and
+  takes it that Alice can make any balanced one, that given outcome k Bob's relation is a_k b, and that Bob's
+  statistics do not move with her choice. The algebra gives the middle step and the balance; the model has only
+  defined two-outcome clicks, so the other two are conditions on the reading, not yet facts of the model. Quantum
+  mechanics has all three (every balanced set of Bloch directions is a measurement), so they cost nothing against
+  experiment; they are what a rotor reading of a three-outcome measurement would have to supply.
 - Whether W's two-particle state has a local model for all measurements. That would let two ends be local, with
   hidden variables beyond W's symmetries. Also general states, where the symmetries may be fewer still.
 - A meeting number symmetric in the records. The one used sums the local ends' residuals, so it names which end is

@@ -37,6 +37,10 @@ angle `α` is the unit vector at `2α` (`pol`).
 * **The rule is forced**: any probability of "same" that depends on the relation alone, reads a mixture of relations
   as the same mixture, is unchanged by swapping the ends (`gp_swap`), swaps "same" and "different" when one polarizer
   turns `90°` (`gp_neg_right`), and makes equal settings agree, is `(1 + ⟨M⟩₀)/2` (`born_of_mixture`, `born_forced`).
+* **Without assuming linearity**: Alice's unread measurement leaves Bob the relation of her weighted directions
+  (`steer_sum`), zero exactly when they are balanced (`steer_unread`). Any rule on unit relations that reads every
+  balanced ensemble as `1/2`, with the swap and equal settings, is the rotor rule (`born_of_steering`,
+  `born_steered`), and the rotor rule passes (`rotor_balanced`). No continuity is assumed.
 
 ## The bounds
 
@@ -592,6 +596,87 @@ theorem born_forced (P : ℂ → ℝ)
     (hrev : ∀ M, P (conj M) = P M) (hport : ∀ M, P (-M) = 1 - P M) (hone : P 1 = 1) {M : ℂ}
     (hM : normSq M = 1) : P M = pSame M := by
   rw [born_of_mixture P hmix hrev hport hone, pSame_eq hM]
+
+/-! ### Linearity from steering
+
+`born_of_mixture` assumes that the reading is affine on every relation, unit or not. What follows needs it nowhere.
+Alice measures with outcomes `k` of frequency `t k`, each outcome a direction `a k`. Given outcome `k`, the middle
+drops out and Bob's relation is `gp (a k) b`. Unread, her measurement leaves Bob the weighted sum, which is
+`gp (∑ t a) b` (`steer_sum`); Bob's relation alone averages to zero (`bob_mean_zero`), so a measurement that
+changes nothing at the other end has its directions balanced, `∑ t a = 0` (`steer_unread`). Asking Bob's
+statistics to be unchanged too, every balanced ensemble of unit relations is read as `1/2` on average, and that
+alone, with the swap of the ends and agreement at equal settings, forces the rotor rule (`born_of_steering`). The
+rotor rule passes the test (`rotor_balanced`). Antipodal pairs are the two-outcome measurements, so `hport` is
+derived, not assumed; one three-outcome family, `{M, conj M, −1}`, does the rest. -/
+
+/-- Unread, a measurement at Alice leaves Bob the weighted sum of the steered relations, the relation of the
+weighted sum of her directions. -/
+theorem steer_sum {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) (b : ℂ) :
+    ∑ k, (t k : ℂ) * gp (a k) b = gp (∑ k, (t k : ℂ) * a k) b := by
+  simp only [gp, map_sum, map_mul, conj_ofReal, Finset.sum_mul, mul_assoc]
+
+/-- **No signalling in the algebra.** Alice's unread measurement leaves Bob's averaged relation at zero, as it is
+with no measurement, exactly when her directions are balanced. -/
+theorem steer_unread {n : ℕ} (a : Fin n → ℂ) (t : Fin n → ℝ) {b : ℂ} (hb : b ≠ 0) :
+    ∑ k, (t k : ℂ) * gp (a k) b = 0 ↔ ∑ k, (t k : ℂ) * a k = 0 := by
+  rw [steer_sum]; simp only [gp, mul_eq_zero, hb, or_false, map_eq_zero]
+
+/-- **The probability rule from steering.** Let the probability of "same" be any function `f` of a unit relation
+such that every balanced ensemble of unit relations (weights summing to `1`, relations summing to `0`: what Alice
+can steer Bob into without signalling) reads `1/2` on average, swapping the ends changes nothing, and equal settings
+agree. Then `f M = (1 + ⟨M⟩₀)/2`. Nothing is asked of non-unit relations, and no continuity. -/
+theorem born_of_steering (f : ℂ → ℝ)
+    (hbal : ∀ (n : ℕ) (M : Fin n → ℂ) (t : Fin n → ℝ), (∀ k, normSq (M k) = 1) → (∀ k, 0 ≤ t k) →
+      ∑ k, t k = 1 → ∑ k, (t k : ℂ) * M k = 0 → ∑ k, t k * f (M k) = 1 / 2)
+    (hrev : ∀ M, f (conj M) = f M) (hone : f 1 = 1) {M : ℂ} (hM : normSq M = 1) :
+    f M = (1 + M.re) / 2 := by
+  have hanti : ∀ N, normSq N = 1 → f (-N) = 1 - f N := by
+    intro N hN
+    have h := hbal 2 ![N, -N] ![1 / 2, 1 / 2] (by intro k; fin_cases k <;> simp [hN])
+      (by intro k; fin_cases k <;> norm_num) (by simp [Fin.sum_univ_two]; norm_num)
+      (by simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]; push_cast; ring)
+    simp [Fin.sum_univ_two] at h; linarith
+  have hm1 : f (-1) = 0 := by rw [hanti 1 (by simp), hone]; ring
+  have key : ∀ N, normSq N = 1 → 0 ≤ N.re → f N = (1 + N.re) / 2 := by
+    intro N hN hx
+    have h1 : 0 < 1 + N.re := by linarith
+    have h := hbal 3 ![N, conj N, -1] ![1 / (2 + 2 * N.re), 1 / (2 + 2 * N.re), N.re / (1 + N.re)]
+      (by intro k; fin_cases k <;> simp [hN])
+      (by intro k; fin_cases k <;> simp <;> positivity)
+      (by simp [Fin.sum_univ_three]; field_simp; ring)
+      (by
+        simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+          Matrix.tail_cons, Matrix.head_cons]
+        rw [← mul_add, add_conj]
+        have r : 1 / (2 + 2 * N.re) * (2 * N.re) - N.re / (1 + N.re) = 0 := by field_simp; ring
+        have r' := congrArg (fun r : ℝ => (r : ℂ)) r
+        push_cast at r' ⊢
+        linear_combination r')
+    simp [Fin.sum_univ_three, hrev, hm1] at h
+    field_simp at h; linarith
+  rcases le_or_gt 0 M.re with hx | hx
+  · exact key M hM hx
+  · have hn : normSq (-M) = 1 := by simpa using hM
+    have h := key (-M) hn (by simp; linarith)
+    have h2 := hanti (-M) hn
+    rw [neg_neg] at h2; simp at h; linarith
+
+/-- The rotor rule reads every balanced ensemble of unit relations as `1/2`, so it meets `born_of_steering`. -/
+theorem rotor_balanced {n : ℕ} (M : Fin n → ℂ) (t : Fin n → ℝ) (hM : ∀ k, normSq (M k) = 1)
+    (ht : ∑ k, t k = 1) (hz : ∑ k, (t k : ℂ) * M k = 0) : ∑ k, t k * pSame (M k) = 1 / 2 := by
+  have hre : ∑ k, t k * (M k).re = 0 := by
+    have := congrArg re hz; simpa [re_sum] using this
+  simp_rw [pSame_eq (hM _)]
+  have : ∑ k, t k * ((1 + (M k).re) / 2) = (∑ k, t k + ∑ k, t k * (M k).re) / 2 := by
+    rw [← Finset.sum_add_distrib, Finset.sum_div]; congr 1; ext k; ring
+  rw [this, ht, hre]; norm_num
+
+/-- So on unit relations **any rule that steering cannot signal through is the rotor rule**. -/
+theorem born_steered (f : ℂ → ℝ)
+    (hbal : ∀ (n : ℕ) (M : Fin n → ℂ) (t : Fin n → ℝ), (∀ k, normSq (M k) = 1) → (∀ k, 0 ≤ t k) →
+      ∑ k, t k = 1 → ∑ k, (t k : ℂ) * M k = 0 → ∑ k, t k * f (M k) = 1 / 2)
+    (hrev : ∀ M, f (conj M) = f M) (hone : f 1 = 1) {M : ℂ} (hM : normSq M = 1) : f M = pSame M := by
+  rw [born_of_steering f hbal hrev hone hM, pSame_eq hM]
 
 end Plane
 
