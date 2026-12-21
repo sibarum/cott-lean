@@ -722,6 +722,38 @@ what a polarization rotator does to the polarization modes, so a path's phase is
 So the phase gauge that `complex_born` assumed is a consequence here, and complex numbers are notation for a plane per
 path. The rule rests on the real path rule throughout.
 
+## Aharonov–Bohm: the loop is the comparison
+
+The puzzle: an electron goes round a solenoid by two arms, which meet at a detector. The magnetic field is zero on both
+arms, yet the fringe moves with the flux inside. The potential seems to act where the field does not.
+
+This document began from the potential: it has no absolute value, so only differences are physical (Why
+distinctions are directional). Taken at its word, that resolves the puzzle. A potential here is a set of link
+relations: a unit complex number U between neighbouring sites, the phase a path picks up on that link. A site has no
+phase of its own. Each site picks its own reference g, and a link then reads g U ḡ′, the reference at its start
+times the relation times the conjugate of the reference at its end. That freedom is the gauge, as the photon's sign
+is in the Bell meeting. What follows is in [`AharonovBohm.lean`](../AharonovBohm.lean).
+
+- **The middle drops out** (`transport_regauge`). Along a path the interior sites' references cancel, ḡ g = 1, and
+  only the ends' remain. This is (a p)(p b) = a b with a site in place of the photon.
+- **An open path carries nothing** (`open_pure_gauge`). Every arm alone can be gauged to links of 1. Nothing on one
+  arm is a fact.
+- **A loop carries one number** (`loop_regauge`, `loop_pure_iff`). Round a closed loop the two ends are one site, so
+  the transport is gauge invariant, and the loop can be gauged away exactly when its transport is 1.
+- **The fringe is the loop's rotor rule** (`ab_fringe`). The two arms' transports P and Q share their ends, and the
+  detector reads the two histories added, |(P + Q)/2|². That is ⟨R⟩₀² of the relation Q̄ P, the loop out along one
+  arm and back along the other: the same rule as the Bell meeting. With Q̄ P = e^{iΦ} it reads (1 + cos Φ)/2.
+- **Only the loop is seen** (`ab_gauge`, `ab_loop_gauge`, `ab_arms_pure_iff`). The detector's reading and the loop are
+  gauge invariant, and both arms can be gauged to 1 at once, with their shared ends, exactly when the loop is 1.
+
+So the flux is not on either arm, and nothing acts at a distance from it. It is the relation between the two arms'
+records, which no single arm holds and which is seen only where they meet. Bell's correlation and the Aharonov–Bohm
+phase are the same kind of fact: a relation readable only in a comparison.
+
+This is the standard holonomy reading of the effect, in lattice gauge theory's terms; what is added is that it is the
+same structure as the rotor meeting. Not modelled: why the loop's transport equals the enclosed flux (Stokes's theorem,
+with plaquettes for the field), and the electron's own dynamics; the arms' transports are given.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -1145,6 +1177,9 @@ Answered in this document:
 - Phase as real modes: with two real modes per path a complex amplitude is two real ones and a phase is a rotation of
   the path's plane; a detector on a path reads |z|² by the real rule alone, and blindness to phase follows
   (`amp_two_modes`, `orthogonal_two_modes`, `two_modes_born`, `two_modes_phase`) (Phase as real modes).
+- Aharonov–Bohm: the potential as link relations whose site references cancel in the middle; each arm alone is pure
+  gauge, and the fringe is the rotor rule of the loop, seen only where the arms meet (`transport_regauge`,
+  `open_pure_gauge`, `ab_fringe`, `ab_arms_pure_iff`) (Aharonov–Bohm: the loop is the comparison).
 
 Still open:
 
@@ -1155,6 +1190,8 @@ Still open:
   s = 1, and nothing here fixes it.
 - The pair as given. The pair state is (|HH⟩ + |VV⟩)/√2 on polarization, or (|A a⟩ + |B b⟩)/√2 on paths for the
   eraser; no source that emits it is written down.
+- Flux from field. In the Aharonov–Bohm model the loop's transport is given; that it is the enclosed flux needs
+  plaquettes and Stokes's theorem, not written down.
 - A path's plane. A path carries two real modes, so its phase is a rotation of real modes (`two_modes_born`), but why
   a path has a plane, as the photon's polarization does, is not derived. And a detector on a path is taken to click
   for either of its modes, which is a merge of two real detectors, not a new kind of detector.

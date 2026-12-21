@@ -641,6 +641,11 @@ transform above, and the costs and depths above.
   path's plane. A detector clicking for either mode of its path reads |z|² by the real rule alone
   (`two_modes_born`), and blindness to phase is derived (`two_modes_phase`, `eraser_two_modes`). Left: why a path has a
   plane (`Rotors.lean`, now 253 theorems).
+* **2026-12-20.** Aharonov–Bohm, in its own file. A potential is a set of link relations, each site with its own
+  reference. Along a path the interior references cancel (`transport_regauge`), so every open arm is pure gauge
+  (`open_pure_gauge`) and a loop carries one gauge-invariant number (`loop_pure_iff`). The detector reads the two arms
+  added, ⟨R⟩₀² of the loop Q̄ P (`ab_fringe`), gauge invariant (`ab_gauge`), and both arms are pure gauge together
+  exactly when the loop is 1 (`ab_arms_pure_iff`). Left: the loop as enclosed flux (`AharonovBohm.lean`, 11 theorems).
 
 ## Sources
 
