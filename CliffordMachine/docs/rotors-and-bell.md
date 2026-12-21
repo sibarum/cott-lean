@@ -666,7 +666,7 @@ polarization. The signal ends at a balanced splitter with phase e between its pa
 it lands. The idler is read on any device, and a device row (α, β) over a and b says how much it reads each.
 
 What follows is in [`Rotors.lean`](../Rotors.lean). A phase needs complex amplitudes, so rows here are complex, and the
-rule is the square of the amplitude's size: the path rule on its two real parts, taken rather than derived again.
+rule is the square of the amplitude's size, derived from the real path rule below (The complex rule).
 
 - **It is the Bell pair on paths** (`eraser_pair`). With real rows the joint amplitude is ⟨c̄ d⟩₀/√2, the relation
   between the two rows, so the middle drops out as for polarization.
@@ -687,6 +687,21 @@ again, with paths in place of polarization.
 The visibility 2|α||β| and the path knowledge ||α|² − |β|²| satisfy V² + D² = 1 for a unit row: how much the idler's
 reading names the path is exactly how much fringe it cannot sort out. That is the standard complementarity relation,
 here a property of the idler's row alone.
+
+### The complex rule
+
+The path rule was forced for real amplitudes. A phase between paths makes amplitudes complex, and the rule for them
+follows without a new assumption.
+
+Only relative phase exists. Turning the whole state by a phase u, |u| = 1, turns every amplitude by u, and nothing
+can tell, so a reading of one amplitude is unchanged by any phase. The sign gauge of real amplitudes is the phase −1,
+so this is that gauge with the whole circle in place of two signs.
+
+- **The complex rule is the real one** (`complex_born`). A rule for complex amplitudes that is total on real states,
+  nonnegative and blind to phase is |z|². A phase takes any amplitude to its size, which is real, and there the path
+  rule is already forced (`path_born`). No totality on complex states is assumed, and |z|² has it.
+- **The eraser's rule, derived** (`eraser_born`). The joint amplitude of unit rows is at most 1 (`eraserAmp_le`), so
+  such a reading of it is the eraser's chance.
 
 ## Simulation results
 
@@ -1106,6 +1121,8 @@ Answered in this document:
 - The delayed-choice eraser: the pair is the Bell pair on paths (`eraser_pair`), the signal alone is flat whatever the
   idler meets (`eraser_signal`), and the fringe appears only in the comparison with the idler's records
   (`eraser_sorted`, `eraser_which_path`, `eraser_fringe`). No time order enters (The delayed-choice eraser).
+- The rule for complex amplitudes: the real path rule and the phase gauge give |z|², with no totality on complex
+  states assumed (`complex_born`, `eraser_born`) (The complex rule).
 
 Still open:
 
@@ -1116,8 +1133,8 @@ Still open:
   s = 1, and nothing here fixes it.
 - The pair as given. The pair state is (|HH⟩ + |VV⟩)/√2 on polarization, or (|A a⟩ + |B b⟩)/√2 on paths for the
   eraser; no source that emits it is written down.
-- Complex amplitudes. The eraser needs a phase, so its rows are complex and its rule is the square of the amplitude's
-  size; the path rule was forced for real amplitudes only.
+- Complex amplitudes. The rule |z|² is derived (`complex_born`), but that a phase between paths is a complex number,
+  rather than a rotation of real modes as polarization is, is taken.
 - Naimark's completion in Lean. That every balanced list has a device (`frame_iff_balanced` gives the condition) is
   the standard theorem, not formalized here.
 - Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of

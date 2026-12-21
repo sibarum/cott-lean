@@ -631,6 +631,11 @@ transform above, and the costs and depths above.
   reads (|α|² + |β|² + 2s⟨e ᾱ β⟩₀)/4 (`eraser_sorted`), flat for which path (`eraser_which_path`) and a fringe and its
   complement for (a ± b)/√2 (`eraser_fringe`). No time order enters: the fringe is in the comparison, not the signal's
   records. Taken: complex rows with the rule |z|² (`Rotors.lean`, now 244 theorems).
+* **2026-12-20.** The complex rule derived. Only relative phase exists, so a reading of one amplitude is blind to
+  phase; the sign gauge is the phase −1. A rule that is the path rule on real amplitudes, nonnegative and blind to
+  phase is |z|² (`complex_born`): a phase takes any amplitude to its size. No totality on complex states is assumed.
+  The eraser's rule follows (`eraser_born`). Left: that a phase between paths is a complex number at all
+  (`Rotors.lean`, now 247 theorems).
 
 ## Sources
 

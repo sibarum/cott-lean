@@ -81,6 +81,9 @@ angle `α` is the unit vector at `2α` (`pol`).
   meets (`eraser_signal`); sorted by the idler's records it shows a fringe of visibility `2|α||β|` (`eraser_sorted`),
   none for which path (`eraser_which_path`), a fringe and its complement for `(a ± b)/√2` (`eraser_fringe`). No time
   order enters.
+* **The complex rule**: a rule for complex amplitudes that is the path rule on real ones, nonnegative and blind to
+  phase, is `|z|²` (`complex_born`), since a phase takes any amplitude to its size; the eraser's rule follows
+  (`eraser_born`).
 
 ## The bounds
 
@@ -1864,7 +1867,7 @@ The signal photon takes path `A` or `B` and the idler is left on `a` or `b` to m
 `(|A a⟩ + |B b⟩)/√2`, the Bell pair on paths. The signal ends at a balanced splitter with phase `e` between its
 paths, and its record there is fixed when it lands. The idler is read later, on any device: on `a` and `b`, which
 names the signal's path, or on `(a ± b)/√2`, which does not. A phase needs complex amplitudes, so rows here are
-complex, and the rule is the square of the amplitude's size, the path rule on its two real parts.
+complex, and the rule is the square of the amplitude's size, derived from the path rule below (`eraser_born`).
 
 * **It is the Bell pair on paths** (`eraser_pair`): with real rows the joint amplitude is `⟨c̄ d⟩₀/√2`, the relation
   between the two rows, so the middle drops out as for polarization.
@@ -1945,6 +1948,59 @@ theorem eraser_fringe {e : ℂ} (he : ‖e‖ = 1) {s : ℝ} (hs : s ^ 2 = 1) (t
   rw [eraser_sorted he hs, normSq_ofReal, normSq_ofReal, conj_ofReal]
   simp only [mul_assoc, ← ofReal_mul, re_mul_ofReal, q]
   linear_combination (1 / 8) * ht
+/-! ### The complex rule
+
+The eraser's rows are complex, because a phase between paths is. Its rule need not be taken. Only relative phase
+exists: turning the whole state by a phase `u`, `‖u‖ = 1`, turns every amplitude by `u`, so a reading of one amplitude
+is unchanged by any phase. The sign gauge of real amplitudes is the phase `−1`.
+
+* **The complex rule is the real one** (`complex_born`): a rule for complex amplitudes that is total on real states,
+  nonnegative and blind to phase is `|z|²`. A phase takes any amplitude to its size, which is real, and there the path
+  rule is already forced (`path_born`). No totality on complex states is assumed; `|z|²` has it.
+* **The eraser's rule, derived** (`eraser_born`): the joint amplitude of unit rows is at most `1` (`eraserAmp_le`), so
+  such a reading of it is `eraserP`. -/
+
+/-- **The complex rule from the real one and the phase gauge.** If a rule for complex amplitudes is the path rule on
+real ones (total on every real state), nonnegative, and unchanged by any phase, it is `|z|²`. No totality on complex
+states is assumed. -/
+theorem complex_born {G : ℂ → ℝ} (hT : PathTotal (fun x : ℝ => G x)) (hph : ∀ (u z : ℂ), ‖u‖ = 1 → G (u * z) = G z)
+    (hpos : ∀ z, 0 ≤ G z) {z : ℂ} (hz : ‖z‖ ≤ 1) : G z = normSq z := by
+  set g : ℝ → ℝ := fun x => G (x : ℂ) with hg
+  have heven : ∀ x, g (-x) = g x := by
+    intro x
+    have := hph (-1) (x : ℂ) (by simp)
+    simpa [hg] using this
+  have hreal : G z = g ‖z‖ := by
+    rcases eq_or_ne z 0 with h | h
+    · simp [h, hg]
+    · have hn : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr h
+      have hu : ‖z / (‖z‖ : ℂ)‖ = 1 := by
+        rw [norm_div, norm_real, Real.norm_of_nonneg (norm_nonneg _), div_self (norm_ne_zero_iff.mpr h)]
+      have e : z = z / (‖z‖ : ℂ) * (‖z‖ : ℂ) := by field_simp
+      conv_lhs => rw [e]
+      rw [hph _ _ hu]
+  rw [hreal, path_born hT heven (fun x => hpos _) (by rw [abs_of_nonneg (norm_nonneg _)]; exact hz),
+    Complex.sq_norm]
+
+/-- The eraser's amplitude is at most `1` for unit rows. -/
+theorem eraserAmp_le {u v : Fin 2 → ℂ} (hu : ‖u 0‖ ^ 2 + ‖u 1‖ ^ 2 = 1) (hv : ‖v 0‖ ^ 2 + ‖v 1‖ ^ 2 = 1) :
+    ‖eraserAmp u v‖ ≤ 1 := by
+  have h1 : 1 ≤ √2 := by rw [Real.one_le_sqrt]; norm_num
+  have tri : ‖conj (u 0) * conj (v 0) + conj (u 1) * conj (v 1)‖ ≤ ‖u 0‖ * ‖v 0‖ + ‖u 1‖ * ‖v 1‖ := by
+    calc _ ≤ ‖conj (u 0) * conj (v 0)‖ + ‖conj (u 1) * conj (v 1)‖ := norm_add_le _ _
+      _ = _ := by simp only [norm_mul, norm_conj]
+  have cs : ‖u 0‖ * ‖v 0‖ + ‖u 1‖ * ‖v 1‖ ≤ 1 := by
+    nlinarith [sq_nonneg (‖u 0‖ * ‖v 1‖ - ‖u 1‖ * ‖v 0‖), sq_nonneg (‖u 0‖ * ‖v 0‖ + ‖u 1‖ * ‖v 1‖ - 1),
+      norm_nonneg (u 0), norm_nonneg (u 1), norm_nonneg (v 0), norm_nonneg (v 1)]
+  rw [eraserAmp, norm_div, norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), div_le_one (by positivity)]
+  linarith
+
+/-- **The eraser's rule, derived**: a total, nonnegative, phase-blind reading of the joint amplitude is `eraserP`. -/
+theorem eraser_born {G : ℂ → ℝ} (hT : PathTotal (fun x : ℝ => G x)) (hph : ∀ (u z : ℂ), ‖u‖ = 1 → G (u * z) = G z)
+    (hpos : ∀ z, 0 ≤ G z) {u v : Fin 2 → ℂ} (hu : ‖u 0‖ ^ 2 + ‖u 1‖ ^ 2 = 1)
+    (hv : ‖v 0‖ ^ 2 + ‖v 1‖ ^ 2 = 1) : G (eraserAmp u v) = eraserP u v :=
+  complex_born hT hph hpos (eraserAmp_le hu hv)
+
 end Plane
 
 /-! ## Three records: GHZ
