@@ -22,7 +22,7 @@ library proves the tableau's rules, and the kernels in [`kernels/`](kernels) fol
 
 ## Status
 
-Last change 2026-12-16.
+Last change 2026-12-20.
 
 **Proved**, for every number of qubits: the Pauli encoding and its phases; the row rules of `H`, `S`, `X`, `Y`, `Z`,
 `CZ` and `CNOT`, against their matrices; that `CZ` is `CNOT` between two `H` on the target; that the diagonal layer commutes; `rowsum`; the tableau's invariants through
@@ -71,8 +71,22 @@ Ising's. Without a pinning term its minimum can lie below every bit string. With
 Ising ground state is a ground state of the phases, but every bit string is then a local minimum. No local readout of
 hidden phases gives Bell's cosine.
 
+**Proved about rotors and Bell correlations** (the new direction, `Rotors.lean` and `AharonovBohm.lean`, 2026-12-20):
+in any Clifford algebra the photon drops out of the comparison, `(ap)(pb) = ab`, so each record alone is random, the
+comparison depends on the settings alone, and one end's sign is a gauge. The probability of matching is the rotor's
+scalar part squared: Malus's law, the correlation `cos 2(α − β)`, CHSH up to `2√2` and no more, against `2` for every
+local model, and Mermin's three settings at `1/4` against local agreement of at least `1/3`. The rule is forced by
+consistency under mixing and by steering that cannot signal, without assuming linearity, and it holds for
+measurements of any number of outcomes. GHZ comes out on any number of records with a deterministic meeting, in and
+out of the plane, and W states with one end local and two set at the meeting. With polarization and path together the
+same meeting gives Hong–Ou–Mandel, the delayed-choice eraser, and the complex rule `|z|²` from the real one. The
+Aharonov–Bohm phase is the same kind of fact: a potential is a set of link relations, each arm alone is pure gauge,
+and the detector reads the rotor rule of the loop between the arms. The interpretation and the runs are in
+[docs/rotors-and-bell.md](docs/rotors-and-bell.md).
+
 **Open:** whether the dynamics finds a ground state, the kernels' validation against Stim and their scaling, and how the oscillator picture holds `H` and `T`. They are listed
-in [docs/machine.md](docs/machine.md).
+in [docs/machine.md](docs/machine.md). The rotor direction's open questions, among them the loop's transport as the
+enclosed flux, are at the end of [docs/rotors-and-bell.md](docs/rotors-and-bell.md).
 
 ## From CottLean
 

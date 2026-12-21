@@ -1,5 +1,9 @@
 # Bell Correlations as Macro Entanglement
 
+> **Superseded (2026-12-20).** This note is kept as history. The working theory is now
+> [Clifford machines: distinction, rotors and Bell correlations](../../CliffordMachine/docs/rotors-and-bell.md), which
+> starts fresh and takes none of the assumptions below.
+
 A working note that maps my intuition about Bell correlations onto standard physics terminology. It marks clearly which parts are established physics and which parts are my interpretation. Names in `code` are theorems in [`Bell.lean`](../Bell.lean).
 
 ---

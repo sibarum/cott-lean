@@ -3,6 +3,11 @@
 An experiment beside `CottLean`. See [Experiments](../docs/experiments.md) for how experiments are laid
 out.
 
+**No longer the working theory (2026-12-20).** The rotor direction in `CliffordMachine`,
+[Clifford machines: distinction, rotors and Bell correlations](../CliffordMachine/docs/rotors-and-bell.md), with its
+proofs in `CliffordMachine/Rotors.lean`, replaces this experiment's interpretation and carries none of its assumptions
+over. What is proved below stays proved, as standard quantum mechanics; the working note is kept as history.
+
 **Two pages, kept apart.** This one says what is proved. The working note,
 [Bell Correlations as Macro Entanglement](docs/bell-correlations.md), holds the interpretation: the *probability bond*,
 how it maps onto standard terms, the experiments, the neighbouring interpretations and the questions still open.

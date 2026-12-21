@@ -35,7 +35,7 @@ with the Lean statuses and decisions recorded here.
 
 ## Status
 
-Last change 2026-12-18.
+Last change 2026-12-20.
 
 ### Space and spacetime: the tessarine as a spinor
 
@@ -299,8 +299,9 @@ particle at rest it is §3c's clock.
   cancellation. Endpoints as shadows (the sign of the leading coefficient). Every engine prototype. The
   test plan is Section 11 of the hypothesis.
 
-The Bell correlations work that began here is now an experiment of its own,
-[`BellCorrelations`](../BellCorrelations/README.md).
+The Bell correlations work that began here became an experiment of its own,
+[`BellCorrelations`](../BellCorrelations/README.md), and its working theory is now the rotor direction in
+[`CliffordMachine`](../CliffordMachine/docs/rotors-and-bell.md).
 
 ## From CottLean
 

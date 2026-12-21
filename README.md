@@ -53,15 +53,61 @@ symbols are new, start with [Reading the notation](#reading-the-notation), then 
 
 The experiment [`AlgebraicPhysics`](AlgebraicPhysics/README.md) has its own pages:
 [Where 3(B − L) comes from](AlgebraicPhysics/docs/charges.md) and
-[Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md), the walk-throughs of its results,
-and the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md). The experiment
+[Tessarines, spinors and spacetime](AlgebraicPhysics/docs/tessarines.md), the walk-throughs of its results;
+the [hypothesis document](AlgebraicPhysics/docs/hypothesis.md); [Particles on the lattice](AlgebraicPhysics/docs/particles.md), the particle sketch, with its
+[probes](AlgebraicPhysics/docs/particle-probes.md);
+[The step is units; particles are readings](AlgebraicPhysics/docs/units-and-readings.md), which holds the ledger of
+unforced bits and the walks on `ℤ[ζ₁₂]`; and [The baseline](AlgebraicPhysics/docs/baseline.md), known physics on
+qubits as a ladder of quantum walks. The experiment
 [`BellCorrelations`](BellCorrelations/README.md) keeps its results apart from its interpretation, which is in a
-[working note](BellCorrelations/docs/bell-correlations.md). The experiment [`CliffordMachine`](CliffordMachine/README.md) has its
-[living design document](CliffordMachine/docs/machine.md) and
-[Memory: tableau vs. state vector](CliffordMachine/docs/representation.md). The experiment
+[working note](BellCorrelations/docs/bell-correlations.md), now kept as history. The experiment [`CliffordMachine`](CliffordMachine/README.md) has its
+[living design document](CliffordMachine/docs/machine.md),
+[Memory: tableau vs. state vector](CliffordMachine/docs/representation.md), and the new direction that replaces
+`BellCorrelations` as the working theory,
+[Clifford machines: distinction, rotors and Bell correlations](CliffordMachine/docs/rotors-and-bell.md). The experiment
 [`FlatGravity`](FlatGravity/README.md) has a [working note](FlatGravity/docs/flat-gravity.md) for its interpretation.
 
 ## Latest
+
+**Bell correlations as one rotor** (`CliffordMachine/Rotors.lean`, `CliffordMachine/AharonovBohm.lean`, 2026-12-20). A
+new direction, which replaces `BellCorrelations` as the working theory and takes none of its assumptions: an entangled
+pair is one rotor, a relation, and the correlation is that rotor's scalar part squared.
+
+- In any Clifford algebra the photon drops out of the comparison, `(ap)(pb) = ab` (`middle_drops`). Each record alone is
+  random, the comparison depends on the settings alone, and one end's sign is a gauge (`gauge_compare`).
+- That gives Malus's law and the correlation `cos 2(α − β)`, CHSH up to `2√2` and no more, against `2` for any local
+  model (`chsh_le`, `local_chsh_le`). The rule is forced by consistency under mixing and by steering that cannot signal.
+- GHZ on any number of records and W states come out with a deterministic meeting, some ends read locally and the rest
+  set when the records are compared. With polarization and path together the same meeting gives Hong–Ou–Mandel, the
+  delayed-choice eraser and the complex rule `|z|²` from the real one.
+- Aharonov–Bohm is the same kind of fact: each arm alone is pure gauge, and the detector reads the rotor rule of the
+  loop between them (`ab_fringe`).
+
+The note, [Clifford machines: distinction, rotors and Bell correlations](CliffordMachine/docs/rotors-and-bell.md), has
+the interpretation, the runs in `tools/` and the list of what is proved.
+
+**Walks with their sites in ℤ[ζ₁₂]** (`AlgebraicPhysics/Z12Walk.lean`, `AlgebraicPhysics/TwistWalk.lean`,
+2026-12-19 to 2026-12-20). A hop along a unit `d` projects the spin with `[1, d̄; d, 1]`, so sites and amplitudes share
+one ring. The walk is a correct, isotropic 2 + 1D Weyl particle in the view its amplitudes are read in, and inert in
+the perpendicular view at long wavelengths. Twisting the hop by the Galois map `ζ ↦ ζ⁵` gives three anticommuting
+reflections and a velocity of rank 3, but every isotropic choice leaves an exactly flat line of zeros along the fourth
+direction: a third axis, not yet a 3 + 1D Weyl particle. [The step is units; particles are
+readings](AlgebraicPhysics/docs/units-and-readings.md) has the runs and the verdicts.
+
+**Known physics on qubits, as a ladder** (`AlgebraicPhysics`, 2026-12-18 to 2026-12-19). Before asking the project's
+own algebra to account for anything, [the baseline](AlgebraicPhysics/docs/baseline.md) runs known physics exactly:
+the free Dirac walk (`DiracWalk.lean`), many fermions as matchgate circuits in 1 + 1D and 3 + 1D (`FermionWalk.lean`,
+`WeylWalk.lean`, `FermionWeyl.lean`) and the Thirring interaction (`ThirringWalk.lean`). With the lower band filled,
+the walk is Aleiner's Bethe-solvable fSim circuit, and on rings up to 2146 qubits its breathers come out at
+sine-Gordon's masses with no fitted constant. The ladder is paused at rung 1, and its step is tested against the
+tessarines (`TessWalk.lean`): motion is translation by the halves, the mass is the flip `j ↦ −j`, forced, and the
+coin is forced up to the mass angle.
+
+**Orientation algebras** (`OrientationAlgebras`, 2026-12-18). The four-integer algebras that reach every orientation
+of 3D space without a singularity: the twisted pairs `i² = a`, `j² = b`, `ij = −ji`, which turns each makes exact,
+and the icosians over `ℤ[φ]`, whose 120 units are all of them and turn space as the icosahedron, making the fifth
+turns exact where no rational algebra can. The classical charts, Rodrigues and Euler, are quotients that add the
+singularities. The [OrientationAlgebras README](OrientationAlgebras/README.md) has every result.
 
 **Where the second half of light bending comes from** (`FlatGravity/Bending.lean`, 2026-12-17). Around a mass that does not
 spin, general relativity can be written with space exactly flat: free fall has a velocity `w` with `w² = 2M/r`, and
@@ -80,7 +126,8 @@ This is general relativity to leading order in `M`, in other coordinates, and pr
 
 **Bell correlations as a map carried along a path** (`BellCorrelations/Bell.lean`, 2026-12-17). The correlation of an
 entangled pair of spins is `−cos(a − b)`, which no local model gives (`no_local_cosine` in
-`CliffordMachine/Kuramoto.lean`).
+`CliffordMachine/Kuramoto.lean`). Its interpretation has since been replaced by the rotor direction above; the
+results stay proved.
 
 - A correlation that is linear in each setting direction, `−1` at equal settings and at most `1` in size has to be that
   cosine (`cosine_of_linear`).
@@ -310,11 +357,11 @@ the specification's settled choices, and without changing what the engine cites.
 
 | experiment | what it explores | README |
 |---|---|---|
-| `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆; the tessarine as a spinor, up to Weyl spinors, the Clifford relation and lattice gauge fields with an exact overlap index in 2D and 4D | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md) |
-| `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels, with the kernels beside it: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, its equality with the full state vector, the Walsh–Hadamard transform read off the tableau, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy | [`CliffordMachine/README.md`](CliffordMachine/README.md); [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md) |
-| `BellCorrelations` | the correlation of two entangled spins: what forces the cosine, what allows the violation, the singlet as a map carried along a path, paths that turn the halves, and how a record of one half weakens the violation with no threshold and gains exactly what the bond loses, and two bonds joined at a junction into one | [`BellCorrelations/README.md`](BellCorrelations/README.md); [working note](BellCorrelations/docs/bell-correlations.md) |
+| `AlgebraicPhysics` | one algebra of unquotiented pairs for every kind of 2D motion, with a derivative layer; the electromagnetic charge side through the Eisenstein ℤ₆, with `3(B − L)` derived from anomaly cancellation and mass; the tessarine as a spinor, up to Weyl spinors, the Clifford relation and lattice gauge fields with doublers, Ginsparg–Wilson and the overlap index in a gauge field (exact in 2D and 4D); a baseline of known physics on qubits, quantum walks from the free Dirac walk to many fermions in 3 + 1D and the Thirring interaction, whose breathers match sine-Gordon's by Bethe ansatz; rung 1's step tested against the tessarines; and walks with their sites in ℤ[ζ₁₂], planar and Galois-twisted | [`AlgebraicPhysics/README.md`](AlgebraicPhysics/README.md); [the baseline](AlgebraicPhysics/docs/baseline.md); [units and readings](AlgebraicPhysics/docs/units-and-readings.md) |
+| `CliffordMachine` | a stabilizer tableau for Clifford gates and measurement, proved as the specification for GPU kernels, with the kernels beside it: the row rules against their matrices, the invariants, measurement and its outcomes, `CZ` as an Ising coupling, the cost and depth bounds that make it Gottesman–Knill, its equality with the full state vector, the Walsh–Hadamard transform read off the tableau, the spectra of Hamiltonians with H₂ solved and H₄ certified, and the Kuramoto dynamics with its Ising energy; and a new direction, an entangled pair as one rotor, with the middle dropping out of the comparison and Bell, GHZ, W states, Hong–Ou–Mandel, the delayed-choice eraser and Aharonov–Bohm read as comparisons of records | [`CliffordMachine/README.md`](CliffordMachine/README.md); [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md); [rotors and Bell correlations](CliffordMachine/docs/rotors-and-bell.md) |
+| `BellCorrelations` | no longer the working theory, which is now the rotor direction in `CliffordMachine`; the correlation of two entangled spins: what forces the cosine, what allows the violation, the singlet as a map carried along a path, paths that turn the halves, and how a record of one half weakens the violation with no threshold and gains exactly what the bond loses, and two bonds joined at a junction into one | [`BellCorrelations/README.md`](BellCorrelations/README.md); [working note](BellCorrelations/docs/bell-correlations.md) (history) |
 | `FlatGravity` | gravity with space exactly flat, carried by slow clocks and boosts: where the second half of light bending comes from, why the two halves are equal, and the same turn round an orbit | [`FlatGravity/README.md`](FlatGravity/README.md); [working note](FlatGravity/docs/flat-gravity.md) |
-| `OrientationAlgebras` | four-integer algebras that chart every orientation of 3D space without singularities, as alternatives to the quaternions: the twisted pairs `i² = a`, `j² = b`, `ij = −ji`, their turns `q·v·q̄` with the scale kept, why the definite members have no singular element and the split one does, and which turns each makes exact | [`OrientationAlgebras/README.md`](OrientationAlgebras/README.md) |
+| `OrientationAlgebras` | four-integer algebras that chart every orientation of 3D space without singularities, as alternatives to the quaternions: the twisted pairs `i² = a`, `j² = b`, `ij = −ji`, their turns `q·v·q̄` with the scale kept, why the definite members have no singular element and the split one does, and which turns each makes exact; the icosians over `ℤ[φ]`, whose 120 units of norm 1 are all of them and turn space as the icosahedron; and the classical charts, Rodrigues and Euler, as quotients that add the singularities (half turns, gimbal lock) the pairs do not have | [`OrientationAlgebras/README.md`](OrientationAlgebras/README.md) |
 
 ## Building
 

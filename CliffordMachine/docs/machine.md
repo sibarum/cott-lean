@@ -32,7 +32,7 @@ Last change 2026-12-20.
 | 5 | SupirVast `measureZ`: neither row-major nor transpose, see below | **done** | `kernels/` |
 | 6 | Validation on random circuits | against two simulators of our own; **not yet Stim** | `kernels/src/test` |
 | 7 | Scaling: gates per second against Stim, up to the memory limit | first timings only, no comparison | `Timing.java` |
-| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, Mermin's three settings, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 221 theorems, W states included; the rule and no signalling derived from totality at each end; noncontextuality and coins derived with polarization and path, from detectors that read their own amplitude | `Rotors.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
+| 8 | Rotors and Bell correlations: the middle drops out, CHSH to `2√2`, Mermin's three settings, GHZ on `n` records, the meeting as the comparison of records (a new direction, added here) | **proved**, 253 theorems in `Rotors.lean` and 11 in `AharonovBohm.lean`, W states included; the rule and no signalling derived from totality at each end; noncontextuality and coins derived with polarization and path, from detectors that read their own amplitude; two photons with paths, Hong–Ou–Mandel, the delayed-choice eraser, the complex rule from the real one, and Aharonov–Bohm as the loop between two arms | `Rotors.lean`, `AharonovBohm.lean`, [rotors-and-bell.md](rotors-and-bell.md) |
 
 ## Goal
 
