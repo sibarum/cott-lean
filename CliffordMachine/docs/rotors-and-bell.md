@@ -605,6 +605,55 @@ device is the mixed list, are now consequences of what a detector is. What is ta
 reads its own amplitude (locality), the sign of an amplitude is a gauge, and detectors add to 1 on three modes and with
 an empty path.
 
+## Two photons, each with paths
+
+The path model above has one photon. The Bell pair needs two, each with its own polarization modes and paths, and a
+detector at either end with any row at all. The pair is (|HH⟩ + |VV⟩)/√2 on the polarization modes, with nothing on
+the paths, written as photon g at both ends plus photon ig at both ends, over √2. What follows is in
+[`Rotors.lean`](../Rotors.lean).
+
+- **An amplitude is the scalar part of a record** (`amp_row`). A detector with polarization part c receives ⟨c̄ g⟩₀,
+  the agreement part of the half-angle relation between its row and the photon. In any number of modes the amplitude
+  u · ψ is the symmetric part of the geometric product uψ by definition. The photon is not on the paths, so its record
+  is the polarization part alone.
+- **The middle drops out with paths** (`pair_records`, `pair_middle`, `pair_indep`). The pair's amplitude at Alice's
+  detector and Bob's together is ⟨(c̄ g)(ḡ d)⟩₀/√2, the scalar part of the compared records, so the photon meets
+  itself as on the plane. What is left is ⟨c̄ d⟩₀/√2, the relation between the two detectors' polarization parts.
+  Neither the photon that names the pair nor anything either row holds on its paths reaches it.
+- **The rule is forced as for one photon** (`pair_born`). The two photons' modes together are modes, and the pair is a
+  unit state over them, so a coincidence that reads G of its joint amplitude and is total on every state reads the
+  square. This is the meeting: the joint amplitude is the compared records, not either detector's own.
+- **It is the plane's meeting** (`pair_sq`, `pair_rotor`, `pair_meet`). In list entries the pair reads
+  t s (1 + ⟨a b⟩₀), with t, a from Alice's entry and s, b from Bob's. Against a polarizer at Bob it is
+  t ⟨R⟩₀² of the relation a b, the left side of `meet_quantum`. Each end reads its entry alone, so both ends are
+  noncontextual at once, which the plane could not give.
+- **No signalling, and total** (`pair_marginal`, `pair_total`). Over any device at Bob, Alice's detector reads |c|²/2,
+  the weight it has on one photon alone, and the pair adds to 1 over any two devices. The trine at both ends is covered.
+
+So the plane's pair survives the larger system: the path model's devices, which force the rule, read the Bell pair
+exactly as polarizers did, and the paths drop out with the photon.
+
+### Two photons at a beam splitter
+
+The same model gives a second experiment with no new parts. Two photons enter a beam splitter from opposite ports, one
+with polarization g and one with h. The splitter is real and orthogonal, with transmission τ and reflection ρ,
+τ² + ρ² = 1. A coincidence leaves one record at each output. Two histories leave the same records: each photon
+transmitted, or each reflected. Records carry no label, as for one device's entries (`labelBlind_of_records`), so the
+meeting cannot tell the histories apart. A detector reads the whole amplitude that reaches it, as with paths, so the
+two add before the square, with a swap sign s, s² = 1.
+
+- **The coincidence** is τ⁴ + ρ⁴ − 2s τ²ρ² ⟨ḡ h⟩₀² (`hom_coinc`). The cross term is the two photons' own relation,
+  its scalar part squared. With labels the histories add as chances and give τ⁴ + ρ⁴ whatever the polarizations
+  (`hom_labelled`). Crossed polarizations leave distinct records and give the labelled value too (`hom_crossed`).
+- **Both at one output** is x²y²(1 + s⟨ḡ h⟩₀²) (`hom_bunch`), and coincidences and bunchings add to 1 for either
+  sign (`hom_total`).
+- **Hong–Ou–Mandel** (`hom_balanced`, `hom_dip`). At a balanced splitter, with s = 1, the photons part with chance
+  ½(1 − ⟨R⟩₀²) of the relation between their polarizations: half the complement of Malus's law between the two
+  photons. Identical photons never part. How far they are told apart is how far their relation is from agreement.
+
+The reading does not fix s. Photons take s = 1; s = −1 gives the opposite, photons that always part at a balanced
+splitter with equal polarizations and never share a record. Which sign a kind of particle takes is an input here.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -1015,13 +1064,21 @@ Answered in this document:
   their own amplitude read the square (`path_born`), a detector reads its list entry alone (`path_noncontextual`), a
   coin is a beam splitter (`path_coin`), and the trine is a device on one extra path (`trine_path_reading`)
   (Polarization and path together).
+- The path model's own Bell pair: an amplitude is the scalar part of a record (`amp_row`), the pair's amplitude is the
+  scalar part of the compared records, and the middle drops out with paths (`pair_middle`); the pair reads the plane's
+  meeting with both ends noncontextual and no signalling (`pair_meet`, `pair_marginal`). Two photons at a beam
+  splitter give Hong–Ou–Mandel, the dip set by the photons' own relation (`hom_balanced`) (Two photons, each with
+  paths).
 
 Still open:
 
-- Locality of detectors in the rotor algebra. The path model takes a detector to read its own amplitude, with
-  amplitudes as real components. How a path amplitude is a record, a product of directions as in the plane, so that
-  the meeting principle gives this locality, is not written down. Nor is the path model's own Bell pair: two photons
-  each with paths, and whether the middle still drops out.
+- Locality of detectors, in full. A detector's amplitude is the scalar part of its record (`amp_row`), but that a
+  detector reads only its own amplitude, and that amplitudes reaching one record add before the square, are still
+  taken, not derived from the meeting principle.
+- The swap sign. Two photons at a beam splitter need the sign with which two unlabelled histories add; photons take
+  s = 1, and nothing here fixes it.
+- The pair as given. The pair state is (|HH⟩ + |VV⟩)/√2 on polarization; a source that emits it with paths, and pairs
+  entangled in path rather than polarization, are not written down.
 - Naimark's completion in Lean. That every balanced list has a device (`frame_iff_balanced` gives the condition) is
   the standard theorem, not formalized here.
 - Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of

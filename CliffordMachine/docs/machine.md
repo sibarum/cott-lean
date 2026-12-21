@@ -618,6 +618,14 @@ transform above, and the costs and depths above.
   settings (`local_three_ge`, `local_three_agree`). Agreement at equal settings forces ±1 results, so the cards are
   derived, not assumed. The relation gives cos² 60° = 1/4 (`trio_corr`, `trio_agree`), so no local model gives it
   (`no_local_three`) (`Rotors.lean`, now 221 theorems).
+* **2026-12-20.** Two photons, each with paths. A detector's amplitude is the scalar part of its record (`amp_row`),
+  and the pair's amplitude the scalar part of the compared records, so the middle drops out with paths and nothing on
+  them reaches the pair (`pair_middle`). The square is forced as for one photon (`pair_born`), the pair reads the
+  plane's meeting t s (1 + ⟨a b⟩₀) (`pair_rotor`, `pair_meet`) with both ends noncontextual, and Alice's list is her
+  own whatever Bob's device (`pair_marginal`). At a beam splitter the two unlabelled histories add, and the coincidence
+  is τ⁴ + ρ⁴ − 2sτ²ρ²⟨ḡ h⟩₀² (`hom_coinc`, against `hom_labelled`), total for either sign (`hom_total`); at a balanced
+  splitter identical photons never part, Hong–Ou–Mandel (`hom_dip`). Open: the swap sign s is taken, and that a
+  detector reads only its own amplitude is still assumed (`Rotors.lean`, now 239 theorems).
 
 ## Sources
 

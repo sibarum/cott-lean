@@ -68,6 +68,15 @@ angle `α` is the unit vector at `2α` (`pol`).
   (`path_rotor`); a coin is a beam splitter and scales readings (`path_coin`); rows exist exactly for balanced lists
   (`frame_iff_balanced`); the trine is three orthonormal rows on one extra path (`trineRow_orthonormal`,
   `trine_path_reading`).
+* **Two photons, each with paths**: an amplitude is the scalar part of a record (`amp_row`), and the pair's amplitude
+  the scalar part of the compared records (`pair_records`), so the middle drops out with paths and nothing on them
+  reaches the pair (`pair_middle`, `pair_indep`). The square is forced as for one photon (`pair_born`); it is the
+  plane's meeting `t s (1 + ⟨a b⟩₀)` (`pair_rotor`, `pair_meet`), local at Alice whatever Bob's device
+  (`pair_marginal`), and adds to `1` (`pair_total`).
+* **Two photons at a beam splitter**: with no labels on the records the two histories add, and the coincidence's cross
+  term is the photons' own relation, squared (`hom_coinc`, against `hom_labelled`); the records add to `1`
+  (`hom_total`), and at a balanced splitter identical photons never part, Hong–Ou–Mandel (`hom_balanced`,
+  `hom_dip`).
 
 ## The bounds
 
@@ -1628,6 +1637,223 @@ theorem trine_path_reading {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ z, 
   rw [e, norm_mul, norm_real, Real.norm_of_nonneg (by norm_num), norm_pow, hh, one_pow, map_mul, conj_ofReal,
     mul_assoc, re_ofReal_mul, gp]
   ring
+/-! ### Two photons, each with paths
+
+The pair on polarization and path. Each photon has two polarization modes and its own paths, and a detector at either
+end has a row with polarization part `c` (or `d`) and anything on the paths. The pair is photon `g` at both ends plus
+photon `i g` at both ends, over `√2` (`pairAmp`): on the polarization modes that is `(|HH⟩ + |VV⟩)/√2`, nothing on the
+paths.
+
+* **An amplitude is the scalar part of a record** (`amp_row`): a detector receives `⟨c̄ g⟩₀`, the agreement part of
+  the half-angle relation between its row and the photon.
+* **The pair's amplitude is the scalar part of the compared records**, `⟨(c̄ g)(ḡ d)⟩₀/√2` (`pair_records`), so the
+  middle drops out with paths as on the plane: it is `⟨c̄ d⟩₀/√2` (`pair_middle`), whichever photon names the pair
+  (`pair_indep`), and nothing on either end's paths reaches it.
+* **The rule is forced** (`pair_born`): the two photons' modes together are modes, so a coincidence reading `G` of its
+  joint amplitude, total on every state, reads its square.
+* **It is the plane's meeting**: in list entries `t s (1 + ⟨a b⟩₀)` (`pair_sq`, `pair_rotor`), against a polarizer
+  `t ⟨R⟩₀²` (`pair_meet`, which is `meet_quantum`'s left side), Alice's list is her own whatever Bob's device
+  (`pair_marginal`, no signalling) and the pair adds to `1` (`pair_total`). Each end reads its list entry alone, so
+  both ends are noncontextual at once. -/
+
+/-- A photon of linear polarization `g` (the half-angle) on the two polarization modes, nothing on `M` paths. -/
+noncomputable def photon (M : ℕ) (g : ℂ) : Fin (2 + M) → ℝ := Fin.append ![g.re, g.im] (fun _ => 0)
+
+/-- A detector's row: polarization part `c`, anything `w` on the paths. -/
+noncomputable def row {M : ℕ} (c : ℂ) (w : Fin M → ℝ) : Fin (2 + M) → ℝ := Fin.append ![c.re, c.im] w
+
+/-- A detector's amplitude is the scalar part of its record: the half-angle relation `c̄ g`. -/
+theorem amp_row {M : ℕ} (c : ℂ) (w : Fin M → ℝ) (g : ℂ) : amp (row c w) (photon M g) = (gp c g).re :=
+  path_amp c g w
+
+/-- **The pair, each photon with paths**: photon `g` at both ends, and the photon `i g` across it, over `√2`. The
+amplitude at Alice's detector `u` and Bob's detector `v` together. -/
+noncomputable def pairAmp {M M' : ℕ} (u : Fin (2 + M) → ℝ) (v : Fin (2 + M') → ℝ) (g : ℂ) : ℝ :=
+  (amp u (photon M g) * amp v (photon M' g) + amp u (photon M (I * g)) * amp v (photon M' (I * g))) / √2
+
+/-- **The pair's amplitude is the scalar part of the compared records**, `(c̄ g)(ḡ d)`, whatever the paths. -/
+theorem pair_records {M M' : ℕ} (c d : ℂ) (w : Fin M → ℝ) (w' : Fin M' → ℝ) (g : ℂ) :
+    pairAmp (row c w) (row d w') g = (alice c g * bob g d).re / √2 := by
+  rw [pairAmp, amp_row, amp_row, amp_row, amp_row]
+  simp only [gp, alice, bob, mul_re, mul_im, conj_re, conj_im, I_re, I_im]
+  ring
+
+/-- **The middle drops out with paths**: for a unit photon the pair's amplitude is `⟨c̄ d⟩₀/√2`, the relation between
+the two detectors' polarization parts. Neither the photon nor anything on the paths is left. -/
+theorem pair_middle {M M' : ℕ} (c d : ℂ) (w : Fin M → ℝ) (w' : Fin M' → ℝ) {g : ℂ} (hg : ‖g‖ = 1) :
+    pairAmp (row c w) (row d w') g = (gp c d).re / √2 := by
+  rw [pair_records, compare hg]
+
+/-- The pair does not depend on which photon names it. -/
+theorem pair_indep {M M' : ℕ} (c d : ℂ) (w : Fin M → ℝ) (w' : Fin M' → ℝ) {g g' : ℂ} (hg : ‖g‖ = 1)
+    (hg' : ‖g'‖ = 1) : pairAmp (row c w) (row d w') g = pairAmp (row c w) (row d w') g' := by
+  rw [pair_middle c d w w' hg, pair_middle c d w w' hg']
+
+/-- The square of the pair's amplitude, in list entries: `(|c²||d²| + ⟨conj(c²) d²⟩₀)/4`. -/
+theorem pair_sq (c d : ℂ) :
+    ((gp c d).re / √2) ^ 2 = (‖c ^ 2‖ * ‖d ^ 2‖ + (conj (c ^ 2) * d ^ 2).re) / 4 := by
+  have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  rw [norm_pow, norm_pow, Complex.sq_norm, Complex.sq_norm, normSq_apply, normSq_apply, div_pow, h2]
+  simp only [gp, pow_two, mul_re, mul_im, conj_re, conj_im]
+  ring
+
+/-- **The pair's rule is forced**: the two photons' modes together are modes, so a coincidence that reads `G` of
+its joint amplitude, total on every state, reads its square. -/
+theorem pair_born {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ z, G (-z) = G z) (hpos : ∀ z, 0 ≤ G z)
+    {M M' : ℕ} {c d : ℂ} (w : Fin M → ℝ) (w' : Fin M' → ℝ) (hc : ‖c‖ ≤ 1) (hd : ‖d‖ ≤ 1) {g : ℂ}
+    (hg : ‖g‖ = 1) :
+    G (pairAmp (row c w) (row d w') g) = (‖c ^ 2‖ * ‖d ^ 2‖ + (conj (c ^ 2) * d ^ 2).re) / 4 := by
+  rw [pair_middle c d w w' hg, path_born hG heven hpos, pair_sq]
+  have h1 : 1 ≤ √2 := by rw [Real.one_le_sqrt]; norm_num
+  have hr : |(gp c d).re| ≤ 1 := by
+    calc |(gp c d).re| ≤ ‖gp c d‖ := Complex.abs_re_le_norm _
+      _ = ‖c‖ * ‖d‖ := by rw [gp, norm_mul, norm_conj]
+      _ ≤ 1 := by nlinarith [norm_nonneg c, norm_nonneg d]
+  rw [abs_div, abs_of_pos (by positivity : (0 : ℝ) < √2), div_le_one (by positivity)]
+  linarith
+
+/-- **The rotor reading at both ends**: with `t = |c|²/2`, `a = c²/|c|²` at Alice and `s`, `b` likewise at Bob, the
+pair reads `t s (1 + ⟨a b⟩₀)`. -/
+theorem pair_rotor {c d : ℂ} (hc : c ≠ 0) (hd : d ≠ 0) :
+    (‖c ^ 2‖ * ‖d ^ 2‖ + (conj (c ^ 2) * d ^ 2).re) / 4 =
+      normSq c / 2 * (normSq d / 2) *
+        (1 + (gp (c ^ 2 / (normSq c : ℂ)) (d ^ 2 / (normSq d : ℂ))).re) := by
+  have hn : normSq c ≠ 0 := by rwa [Ne, normSq_eq_zero]
+  have hn' : normSq d ≠ 0 := by rwa [Ne, normSq_eq_zero]
+  rw [norm_pow, norm_pow, Complex.sq_norm, Complex.sq_norm, gp, map_div₀, conj_ofReal,
+    show conj (c ^ 2) / (normSq c : ℂ) * (d ^ 2 / (normSq d : ℂ)) =
+      (conj (c ^ 2) * d ^ 2) / ((normSq c * normSq d : ℝ) : ℂ) by push_cast; ring, div_ofReal_re]
+  field_simp
+  ring
+
+/-- **Against a polarizer at Bob it is the plane's meeting**: an entry `c² = 2 t a` at Alice and a polarizer outcome
+`d` (`|d| = 1`) at Bob read `t · ⟨R⟩₀²` of the relation `a d²`, which is `meet_quantum`'s left side. -/
+theorem pair_meet {c d a : ℂ} {t : ℝ} (ht : 0 ≤ t) (ha : ‖a‖ = 1) (hc : c ^ 2 = (2 * t : ℝ) * a)
+    (hd : ‖d‖ = 1) :
+    (‖c ^ 2‖ * ‖d ^ 2‖ + (conj (c ^ 2) * d ^ 2).re) / 4 = t * pSame (gp a (d ^ 2)) := by
+  have hd2 : ‖d ^ 2‖ = 1 := by rw [norm_pow, hd, one_pow]
+  rw [pSame_eq (normSq_gp ha hd2), hc, hd2, norm_mul, norm_real, Real.norm_of_nonneg (by positivity), ha,
+    map_mul, conj_ofReal]
+  simp only [mul_assoc ((2 * t : ℝ) : ℂ), re_ofReal_mul, gp]
+  ring
+
+/-- **No signalling with paths**: over any device at Bob, Alice's detector reads its own weight `|c|²/2`, the weight
+it has on a photon alone, whatever Bob's paths. -/
+theorem pair_marginal {n : ℕ} (c : ℂ) (d : Fin n → ℂ) (h1 : ∑ l, normSq (d l) = 2) (h2 : ∑ l, d l ^ 2 = 0) :
+    ∑ l, (‖c ^ 2‖ * ‖d l ^ 2‖ + (conj (c ^ 2) * d l ^ 2).re) / 4 = normSq c / 2 := by
+  have e : ∑ l, (conj (c ^ 2) * d l ^ 2).re = 0 := by
+    rw [← Complex.re_sum, ← Finset.mul_sum, h2, mul_zero, zero_re]
+  simp only [norm_pow, Complex.sq_norm] at *
+  rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.mul_sum, h1, e]
+  ring
+
+/-- **The pair adds to `1`** over any two devices. -/
+theorem pair_total {n m : ℕ} (c : Fin n → ℂ) (d : Fin m → ℂ) (hc : ∑ k, normSq (c k) = 2)
+    (h1 : ∑ l, normSq (d l) = 2) (h2 : ∑ l, d l ^ 2 = 0) :
+    ∑ k, ∑ l, (‖c k ^ 2‖ * ‖d l ^ 2‖ + (conj (c k ^ 2) * d l ^ 2).re) / 4 = 1 := by
+  simp only [pair_marginal _ d h1 h2, ← Finset.sum_div, hc]; norm_num
+
+/-! ### Two photons at a beam splitter
+
+Two photons enter a beam splitter from opposite ports, `a` with polarization `g` and `b` with `h`. The splitter is
+real and orthogonal: transmission `τ`, reflection `ρ`, `τ² + ρ² = 1`, outputs `c = τ a + ρ b` and `d = ρ a − τ b`.
+A coincidence leaves one record at `c` with polarization `p` and one at `d` with `q`. Two histories leave those
+records: the photon from `a` at `c` and the one from `b` at `d`, amplitude `τ g_p · (−τ) h_q`, or the other way
+round, `ρ h_p · ρ g_q`. Records carry no label, as for one device's entries (`labelBlind_of_records`), so the
+meeting cannot tell the histories apart, and a detector reads the whole amplitude that reaches it, as with paths: the
+two add, with a swap sign `s`, `s² = 1`. The reading does not fix `s`; photons take `s = 1`, and `s = −1` is the
+other sign the swap allows.
+
+* **The coincidence** is `τ⁴ + ρ⁴ − 2 s τ² ρ² ⟨ḡ h⟩₀²` (`hom_coinc`): the cross term is the scalar part of the two
+  photons' own relation, squared. With labels the histories add as chances and give `τ⁴ + ρ⁴` whatever the
+  polarizations (`hom_labelled`); crossed polarizations leave distinct records and give the same (`hom_crossed`).
+* **Both at one output** is `x² y² (1 + s ⟨ḡ h⟩₀²)` (`hom_bunch`), and coincidences and bunchings add to `1` for
+  either sign (`hom_total`).
+* **Hong–Ou–Mandel**: at a balanced splitter photons part with chance `½(1 − ⟨R⟩₀²)` of the relation between their
+  polarizations (`hom_balanced`), half the complement of Malus's law between the two photons, and identical photons
+  never part (`hom_dip`). -/
+
+/-- A polarization as two real components. -/
+def pv (g : ℂ) : Fin 2 → ℝ := ![g.re, g.im]
+
+/-- The coincidence amplitude at `(c, p)` and `(d, q)`: the two histories added with swap sign `s`. -/
+def homAmp (τ ρ s : ℝ) (g h : ℂ) (p q : Fin 2) : ℝ :=
+  -(τ ^ 2) * (pv g p * pv h q) + s * ρ ^ 2 * (pv h p * pv g q)
+
+/-- The chance of a coincidence, one photon at each output, summed over polarizations. -/
+def homCoinc (τ ρ s : ℝ) (g h : ℂ) : ℝ := ∑ p, ∑ q, homAmp τ ρ s g h p q ^ 2
+
+/-- With labels, histories are told apart and their chances add instead. -/
+def homLabelled (τ ρ : ℝ) (g h : ℂ) : ℝ := ∑ p, ∑ q, ((τ ^ 2 * (pv g p * pv h q)) ^ 2 + (ρ ^ 2 * (pv h p * pv g q)) ^ 2)
+
+/-- Both photons at one output: `x y` are the two amplitudes into it (`τ, ρ` at `c`, `ρ, −τ` at `d`). Each unordered
+pair of records is counted once; a repeated record has both histories in one term. -/
+noncomputable def homBunch (x y s : ℝ) (g h : ℂ) : ℝ := (1 / 2) * ∑ p, ∑ q, (x * y * (pv g p * pv h q + s * pv g q * pv h p)) ^ 2
+
+theorem unit_re_im {g : ℂ} (hg : ‖g‖ = 1) : g.re ^ 2 + g.im ^ 2 = 1 := by
+  have := normSq_of_norm hg; rw [normSq_apply] at this; nlinarith [this]
+
+/-- **The coincidence**: `τ⁴ + ρ⁴ − 2 s τ² ρ² ⟨ḡ h⟩₀²`, the cross term the scalar part of the photons' own relation,
+squared. -/
+theorem hom_coinc {τ ρ s : ℝ} (hs : s ^ 2 = 1) {g h : ℂ} (hg : ‖g‖ = 1) (hh : ‖h‖ = 1) :
+    homCoinc τ ρ s g h = τ ^ 4 + ρ ^ 4 - 2 * s * τ ^ 2 * ρ ^ 2 * (gp g h).re ^ 2 := by
+  have ug := unit_re_im hg
+  have uh := unit_re_im hh
+  simp only [homCoinc, homAmp, pv, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+    gp, mul_re, conj_re, conj_im]
+  linear_combination (τ ^ 4 + ρ ^ 4 * s ^ 2) * (h.re ^ 2 + h.im ^ 2) * ug + (τ ^ 4 + ρ ^ 4 * s ^ 2) * uh + ρ ^ 4 * hs
+
+/-- **With labels the photons pass independently**: `τ⁴ + ρ⁴`, whatever their polarizations. -/
+theorem hom_labelled {τ ρ : ℝ} {g h : ℂ} (hg : ‖g‖ = 1) (hh : ‖h‖ = 1) :
+    homLabelled τ ρ g h = τ ^ 4 + ρ ^ 4 := by
+  have ug := unit_re_im hg
+  have uh := unit_re_im hh
+  simp only [homLabelled, pv, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+  linear_combination (τ ^ 4 + ρ ^ 4) * (h.re ^ 2 + h.im ^ 2) * ug + (τ ^ 4 + ρ ^ 4) * uh
+
+/-- **Both at one output**: `x² y² (1 + s ⟨ḡ h⟩₀²)`. -/
+theorem hom_bunch {x y s : ℝ} (hs : s ^ 2 = 1) {g h : ℂ} (hg : ‖g‖ = 1) (hh : ‖h‖ = 1) :
+    homBunch x y s g h = x ^ 2 * y ^ 2 * (1 + s * (gp g h).re ^ 2) := by
+  have ug := unit_re_im hg
+  have uh := unit_re_im hh
+  simp only [homBunch, pv, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, gp, mul_re, conj_re,
+    conj_im]
+  linear_combination (1 / 2 * x ^ 2 * y ^ 2 * (1 + s ^ 2) * (h.re ^ 2 + h.im ^ 2)) * ug +
+    (1 / 2 * x ^ 2 * y ^ 2 * (1 + s ^ 2)) * uh + (1 / 2 * x ^ 2 * y ^ 2) * hs
+
+/-- **The records add to `1`**: coincidences and both bunchings, for either swap sign. -/
+theorem hom_total {τ ρ s : ℝ} (hτρ : τ ^ 2 + ρ ^ 2 = 1) (hs : s ^ 2 = 1) {g h : ℂ} (hg : ‖g‖ = 1)
+    (hh : ‖h‖ = 1) :
+    homCoinc τ ρ s g h + homBunch τ ρ s g h + homBunch ρ (-τ) s g h = 1 := by
+  rw [hom_coinc hs hg hh, hom_bunch hs hg hh, hom_bunch hs hg hh]
+  linear_combination (τ ^ 2 + ρ ^ 2 + 1) * hτρ
+
+/-- **Hong–Ou–Mandel**: at a balanced splitter, photons (`s = 1`) meet in coincidence with chance
+`½(1 − ⟨R⟩₀²)` of the relation between their polarizations, `ḡ² h²`: half Malus's law's complement. -/
+theorem hom_balanced {τ ρ : ℝ} (hτ : τ ^ 2 = 1 / 2) (hρ : ρ ^ 2 = 1 / 2) {g h : ℂ} (hg : ‖g‖ = 1)
+    (hh : ‖h‖ = 1) :
+    homCoinc τ ρ 1 g h = (1 - pSame (gp (g ^ 2) (h ^ 2))) / 2 := by
+  have g2 : ‖g ^ 2‖ = 1 := by rw [norm_pow, hg, one_pow]
+  have h2 : ‖h ^ 2‖ = 1 := by rw [norm_pow, hh, one_pow]
+  rw [hom_coinc (by norm_num) hg hh, pSame_eq (normSq_gp g2 h2),
+    show τ ^ 4 = (τ ^ 2) ^ 2 by ring, show ρ ^ 4 = (ρ ^ 2) ^ 2 by ring, hτ, hρ]
+  have ug := unit_re_im hg
+  have uh := unit_re_im hh
+  simp only [gp, pow_two, mul_re, mul_im, conj_re, conj_im]
+  linear_combination (-(1 / 4) * (h.re * h.re + h.im * h.im)) * ug - (1 / 4) * uh
+
+/-- **Identical photons never part**: same polarization at a balanced splitter, no coincidence at all. -/
+theorem hom_dip {τ ρ : ℝ} (hτ : τ ^ 2 = 1 / 2) (hρ : ρ ^ 2 = 1 / 2) {g : ℂ} (hg : ‖g‖ = 1) :
+    homCoinc τ ρ 1 g g = 0 := by
+  rw [hom_coinc (by norm_num) hg hg, gp_self, normSq_of_norm hg, ofReal_one, one_re,
+    show τ ^ 4 = (τ ^ 2) ^ 2 by ring, show ρ ^ 4 = (ρ ^ 2) ^ 2 by ring, hτ, hρ]
+  norm_num
+
+/-- **Crossed polarizations are told apart**: the photons pass as if labelled. -/
+theorem hom_crossed {τ ρ s : ℝ} (hs : s ^ 2 = 1) {g h : ℂ} (hg : ‖g‖ = 1) (hh : ‖h‖ = 1)
+    (hx : (gp g h).re = 0) : homCoinc τ ρ s g h = homLabelled τ ρ g h := by
+  rw [hom_coinc hs hg hh, hom_labelled hg hh, hx]; ring
+
 end Plane
 
 /-! ## Three records: GHZ
