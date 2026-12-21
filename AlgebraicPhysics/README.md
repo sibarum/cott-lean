@@ -35,7 +35,7 @@ with the Lean statuses and decisions recorded here.
 
 ## Status
 
-Last change 2026-12-20.
+Last change 2026-12-21.
 
 ### Space and spacetime: the tessarine as a spinor
 
@@ -211,6 +211,19 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
 * **Input, not result:** the matter content, anomaly cancellation, and that the charge is exact on massive
   fermions.
 
+### Tessarines and a null pair: Cl(4,1)
+
+* **Proved (2026-12-21):** the conformal algebra (`Conformal.lean`, [note](docs/conformal.md)), from Cl(4,1)'s
+  fifteen generator relations in any ring, with the Clifford algebra as a nontrivial model. The tessarines sit
+  inside as `i = e₁e₂e₃e₊e₋` (central), `j = e₊e₋`, `k = e₁e₂e₃`, and `Tess` maps in as a ring map. `j` is the null
+  pair's commutator over four and the halves `(1 ± j)/2` are its products, `−n̄n/4` and `−nn̄/4`; the nulls carry
+  one half to the other, so tessarines plus the null pair are the 2 × 2 complex matrices, and space's rotors commute
+  with all of it. Points `p/q` are `q²n̄ + 2qp + |p|²n`, null, comparing by `−4|rp − qs|²`; translation is the
+  unquotiented pair sum and dilation by `b/a` is `(a + b) + (a − b)j`. With `γ⁰ = e₊`, `γᵏ = eₖe₊`,
+  `iγ⁰γ¹γ²γ³ = −j`, `Clifford.lean`'s sign: `j` is the chirality again.
+* **Derived:** the tessarine layer is the part fixing the origin and infinity; the null pair is the second axis
+  that `TwoAxes.lean` found missing.
+
 ### Under space: ℤ[ζ₁₂] seen twice
 
 The working picture: a cellular automaton runs on the whole rank-4 lattice `ℤ[ζ₁₂]`, and physical space is its view
@@ -362,12 +375,14 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `TessWalk.lean` | rung 0 in the tessarines, the algebra tested against the baseline: `rp`, `rm`, `ext_halves`, `U`, `rp_U`, `rm_U`, `rp_j`, `rm_j`, `jflip`, `jflipHom`, `plus_jflip`, `minus_jflip`, `jflip_i`, `im`, `coinT`, `coinT_halves`, `pair`, `coinT_massCoin`, `no_mult_mass`, `coinT_charge`, `tstep`, `step_eq`, `sq_eq_one`, `U_eq`, `decomp`, `aut_fix_i`, `coin_forced`, `sketchCoin`, `sketchCoin_dirac`, `sketch_not_linear`, `sketch_charge`, `sketch_rest`, `massCoin_mat`, `mat_diagonal` |
 | `Z12Walk.lean` | question 0, a Weyl walk with its sites in ℤ[ζ₁₂]: `proj`, `proj_sq`, `proj_orth`, `proj_orth'`, `proj_add`, `proj_herm`, `Field`, `hop`, `unhop`, `hop_inv`, `zeta_hops_unit`, `firstOrder`, `firstOrder_views` |
 | `TwistWalk.lean` | question 0 with a third axis, the Galois-twisted hop on ℤ[ζ₁₂]: `sig5`, `sig5_add`, `sig5_mul`, `sig5_sig5`, `sig5Hom`, `sig5_i`, `sig5_omega`, `rt3`, `rt3_sq`, `sig5_sqrt3`, `sig5_rt3`, `zeta_sub_zeta5`, `act`, `tmul`, `act_tmul`, `tw_sq`, `clifford_triple`, `axes_four`, `axes_twelve`, `star_anticomm` |
+| `Conformal.lean` | tessarines and a null pair as Cl(4,1), in any ring satisfying its relations (`CGA`): `E_sq`, `I3_sq`, `I5_sq`, `I3_mul_E`, `I5_comm_*`, `ofTess`, `ofTess_mul`; `n_sq`, `nb_sq`, `nb_mul_n`, `n_mul_nb`, `n_nb_anticomm`, `n_nb_comm`, `E_mul_n`, `n_mul_E`, `E_mul_nb`, `nb_mul_E`, `I3_anticomm_*`; `E_comm_e*`, `b*_comm_*`, `f_comm_ep`, `f_comm_em`, `f_sq`, `f_anticomm`, `f123`; `point`, `point_null`, `point_inner`, `transl_rev`, `transl_point`, `dil_rev`, `dil_point`; `gamma_sq`, `gamma_anticomm`, `gamma_anticomm_E`, `gamma0123`, `gamma5`, `n_eq_gamma`, `nb_eq_gamma`; `model`, `model_nontrivial` |
 | `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results, rung 1's so far and its next steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |
 | `docs/units-and-readings.md` | the reframe of 2026-12-18: the step built from translations, ring units and scaled unitaries only; the sketch's readings and what descends to them; its rules for motion and meetings set aside as targets; questions 0–4 and the ledger of unforced bits |
 | `docs/particle-probes.md` | the working list of what to probe next in the particle sketch, each entry marked proof, model or numeric |
 | `docs/tessarines.md` | the tessarine work explained stage by stage: the split, rotations and boosts, two axes, light rays and events, orders and shadows, Weyl spinors, the Clifford relation, its covariance, the Dirac current, the lattice gauge coupling with `Z4` and `Z12` phases, the axial charge, the doublers and Ginsparg–Wilson, with each stage's theorems |
+| `docs/conformal.md` | tessarines plus Cl(4,1)'s null pair: where `i`, `j`, `k` sit, `j` as the null pair's commutator, the 2 × 2 structure, points with the quotient deferred, the Dirac reading, unforced bits and open hypotheses |
 | `docs/hypothesis.md` | the hypothesis document: purpose, representation, motion classes, unit algebra, engine design, the electromagnetism problem and the test plan |
 | `docs/physics-map.html` | the physics map, a self-contained page: the commitments, the three lanes (space, charge, particles) with each piece's status, the physics it matches and its theorems, a particle as two light rays to boost and turn, the charge wheel, Clifford against magic, the mirror as Compton backscatter, one fermion per site, and what is open or at risk. Exported from a claude.ai artifact; update it when a lane changes |
 
