@@ -84,6 +84,10 @@ angle `α` is the unit vector at `2α` (`pol`).
 * **The complex rule**: a rule for complex amplitudes that is the path rule on real ones, nonnegative and blind to
   phase, is `|z|²` (`complex_born`), since a phase takes any amplitude to its size; the eraser's rule follows
   (`eraser_born`).
+* **Phase as real modes**: with two real modes per path a complex amplitude is two real ones (`amp_two_modes`),
+  complex devices are real devices (`orthogonal_two_modes`), a phase is a rotation of the path's plane, and a detector
+  on a path reads `|z|²` by the real rule alone (`two_modes_born`), blind to phase as a consequence
+  (`two_modes_phase`, `eraser_two_modes`).
 
 ## The bounds
 
@@ -2000,6 +2004,73 @@ theorem eraser_born {G : ℂ → ℝ} (hT : PathTotal (fun x : ℝ => G x)) (hph
     (hpos : ∀ z, 0 ≤ G z) {u v : Fin 2 → ℂ} (hu : ‖u 0‖ ^ 2 + ‖u 1‖ ^ 2 = 1)
     (hv : ‖v 0‖ ^ 2 + ‖v 1‖ ^ 2 = 1) : G (eraserAmp u v) = eraserP u v :=
   complex_born hT hph hpos (eraserAmp_le hu hv)
+
+/-! ### Phase as real modes
+
+The complex rule above takes a phase between paths to be a complex number. It need not be: give each path two real
+modes, as the photon has two polarization modes, and a complex amplitude is the pair of real amplitudes on them. The
+phase `e` then turns each path's pair by its angle, a rotation of that path's plane, with `i` the quarter turn
+`e₁₂` (`gp_e12`): what a polarization rotator does to the polarization modes.
+
+* **A complex amplitude is two real ones** (`amp_two_modes`): `⟨u, ψ⟩` has real part the real amplitude of row `u`
+  and imaginary part that of row `i u`, the same row turned a quarter in each path's plane.
+* **Complex devices are real devices** (`orthogonal_two_modes`, `rinner_self_two_modes`): complex rows are orthonormal
+  exactly when their real rows `u`, `i u` are, so every complex device is a device of the real path model.
+* **A detector on a path reads both its modes** (`two_modes_born`): it clicks for either of the path's two modes,
+  whose clicks exclude each other, so by the real path rule it reads `G(Re z) + G(Im z) = |z|²`.
+* **Phase-blindness is derived** (`two_modes_phase`): a phase turns the pair, and what the detector reads is the
+  pair's length. The eraser's chances follow from the real rule alone (`eraser_two_modes`). -/
+
+/-- The real inner product of two rows, each path's amplitude read as its two real modes. -/
+def rinner {n : ℕ} (u v : Fin n → ℂ) : ℝ := ∑ j, ((u j).re * (v j).re + (u j).im * (v j).im)
+
+/-- **A complex amplitude is two real ones**: `⟨u, ψ⟩` has real part the real amplitude of row `u` and imaginary part
+that of row `i u`, the same row turned a quarter in each path's plane. -/
+theorem amp_two_modes {n : ℕ} (u ψ : Fin n → ℂ) :
+    ∑ j, conj (u j) * ψ j = ⟨rinner u ψ, rinner (fun j => I * u j) ψ⟩ := by
+  apply Complex.ext
+  · simp only [rinner, re_sum, mul_re, conj_re, conj_im]
+    exact Finset.sum_congr rfl (fun j _ => by ring)
+  · simp only [rinner, im_sum, mul_re, mul_im, conj_re, conj_im, I_re, I_im]
+    exact Finset.sum_congr rfl (fun j _ => by ring)
+
+/-- **Complex devices are real devices**: two complex rows are orthogonal exactly when each real row of the one is
+orthogonal to both real rows of the other, `v` and `i v`. -/
+theorem orthogonal_two_modes {n : ℕ} (u v : Fin n → ℂ) :
+    ∑ j, conj (u j) * v j = 0 ↔ rinner u v = 0 ∧ rinner (fun j => I * u j) v = 0 := by
+  rw [amp_two_modes, Complex.ext_iff]
+  simp
+
+/-- A row's two real rows have the same length, its complex length, and are orthogonal to each other. -/
+theorem rinner_self_two_modes {n : ℕ} (u : Fin n → ℂ) :
+    rinner u u = ∑ j, normSq (u j) ∧ rinner (fun j => I * u j) (fun j => I * u j) = ∑ j, normSq (u j) ∧
+      rinner u (fun j => I * u j) = 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [rinner, normSq_apply]
+  · simp only [rinner, normSq_apply, mul_re, mul_im, I_re, I_im]
+    exact Finset.sum_congr rfl (fun j _ => by ring)
+  · simp only [rinner, mul_re, mul_im, I_re, I_im]
+    exact Finset.sum_eq_zero (fun j _ => by ring)
+
+/-- **A detector on a path reads both its modes**: by the real path rule, `G(Re z) + G(Im z) = |z|²`. -/
+theorem two_modes_born {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ x, G (-x) = G x) (hpos : ∀ x, 0 ≤ G x)
+    {z : ℂ} (hz : ‖z‖ ≤ 1) : G z.re + G z.im = normSq z := by
+  rw [path_born hG heven hpos (le_trans (abs_re_le_norm z) hz),
+    path_born hG heven hpos (le_trans (abs_im_le_norm z) hz), normSq_apply]
+  ring
+
+/-- **Phase-blindness, derived**: turning a path's modes by a phase leaves what its detector reads. -/
+theorem two_modes_phase {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ x, G (-x) = G x) (hpos : ∀ x, 0 ≤ G x)
+    {e z : ℂ} (he : ‖e‖ = 1) (hz : ‖z‖ ≤ 1) : G (e * z).re + G (e * z).im = G z.re + G z.im := by
+  have hez : ‖e * z‖ ≤ 1 := by rw [norm_mul, he, one_mul]; exact hz
+  rw [two_modes_born hG heven hpos hez, two_modes_born hG heven hpos hz, map_mul, normSq_of_norm he, one_mul]
+
+/-- **The eraser on real modes**: its detectors read both modes of their paths by the real rule, which gives
+`eraserP`, with no complex rule taken. -/
+theorem eraser_two_modes {G : ℝ → ℝ} (hG : PathTotal G) (heven : ∀ x, G (-x) = G x) (hpos : ∀ x, 0 ≤ G x)
+    {u v : Fin 2 → ℂ} (hu : ‖u 0‖ ^ 2 + ‖u 1‖ ^ 2 = 1) (hv : ‖v 0‖ ^ 2 + ‖v 1‖ ^ 2 = 1) :
+    G (eraserAmp u v).re + G (eraserAmp u v).im = eraserP u v :=
+  two_modes_born hG heven hpos (eraserAmp_le hu hv)
 
 end Plane
 

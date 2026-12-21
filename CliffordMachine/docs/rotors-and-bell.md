@@ -703,6 +703,25 @@ so this is that gauge with the whole circle in place of two signs.
 - **The eraser's rule, derived** (`eraser_born`). The joint amplitude of unit rows is at most 1 (`eraserAmp_le`), so
   such a reading of it is the eraser's chance.
 
+### Phase as real modes
+
+That still takes a phase between paths to be a complex number. It need not be one. Give each path two real modes, as
+the photon has two polarization modes, and a complex amplitude is just the pair of real amplitudes on them. A phase e
+turns each path's pair by its angle: a rotation of that path's plane, with i the quarter turn e₁₂ (`gp_e12`). That is
+what a polarization rotator does to the polarization modes, so a path's phase is built from the same parts.
+
+- **A complex amplitude is two real ones** (`amp_two_modes`). ⟨u, ψ⟩ has real part the real amplitude of row u and
+  imaginary part that of row iu, the same row turned a quarter in each path's plane.
+- **Complex devices are real devices** (`orthogonal_two_modes`, `rinner_self_two_modes`). Complex rows are
+  orthonormal exactly when their real rows u and iu are, so every complex device is a device of the real path model.
+- **A detector on a path reads both its modes** (`two_modes_born`). It clicks for either of the path's two modes,
+  whose clicks exclude each other, so by the real path rule it reads G(Re z) + G(Im z) = |z|².
+- **Phase-blindness is derived** (`two_modes_phase`). A phase turns the pair, and the detector reads the pair's
+  length. The eraser's chances follow from the real rule alone (`eraser_two_modes`).
+
+So the phase gauge that `complex_born` assumed is a consequence here, and complex numbers are notation for a plane per
+path. The rule rests on the real path rule throughout.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -1123,6 +1142,9 @@ Answered in this document:
   (`eraser_sorted`, `eraser_which_path`, `eraser_fringe`). No time order enters (The delayed-choice eraser).
 - The rule for complex amplitudes: the real path rule and the phase gauge give |z|², with no totality on complex
   states assumed (`complex_born`, `eraser_born`) (The complex rule).
+- Phase as real modes: with two real modes per path a complex amplitude is two real ones and a phase is a rotation of
+  the path's plane; a detector on a path reads |z|² by the real rule alone, and blindness to phase follows
+  (`amp_two_modes`, `orthogonal_two_modes`, `two_modes_born`, `two_modes_phase`) (Phase as real modes).
 
 Still open:
 
@@ -1133,8 +1155,9 @@ Still open:
   s = 1, and nothing here fixes it.
 - The pair as given. The pair state is (|HH⟩ + |VV⟩)/√2 on polarization, or (|A a⟩ + |B b⟩)/√2 on paths for the
   eraser; no source that emits it is written down.
-- Complex amplitudes. The rule |z|² is derived (`complex_born`), but that a phase between paths is a complex number,
-  rather than a rotation of real modes as polarization is, is taken.
+- A path's plane. A path carries two real modes, so its phase is a rotation of real modes (`two_modes_born`), but why
+  a path has a plane, as the photon's polarization does, is not derived. And a detector on a path is taken to click
+  for either of its modes, which is a merge of two real detectors, not a new kind of detector.
 - Naimark's completion in Lean. That every balanced list has a device (`frame_iff_balanced` gives the condition) is
   the standard theorem, not formalized here.
 - Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of

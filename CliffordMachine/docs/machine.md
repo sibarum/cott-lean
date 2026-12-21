@@ -636,6 +636,11 @@ transform above, and the costs and depths above.
   phase is |z|² (`complex_born`): a phase takes any amplitude to its size. No totality on complex states is assumed.
   The eraser's rule follows (`eraser_born`). Left: that a phase between paths is a complex number at all
   (`Rotors.lean`, now 247 theorems).
+* **2026-12-20.** Phase as real modes. With two real modes per path, a complex amplitude is two real ones
+  (`amp_two_modes`), complex devices are real devices (`orthogonal_two_modes`), and a phase is a rotation of the
+  path's plane. A detector clicking for either mode of its path reads |z|² by the real rule alone
+  (`two_modes_born`), and blindness to phase is derived (`two_modes_phase`, `eraser_two_modes`). Left: why a path has a
+  plane (`Rotors.lean`, now 253 theorems).
 
 ## Sources
 
