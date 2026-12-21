@@ -654,6 +654,40 @@ two add before the square, with a swap sign s, s² = 1.
 The reading does not fix s. Photons take s = 1; s = −1 gives the opposite, photons that always part at a balanced
 splitter with equal polarizations and never share a record. Which sign a kind of particle takes is an input here.
 
+## The delayed-choice eraser
+
+The puzzle: a signal photon passes two paths and lands. Its partner, the idler, is read later. If the idler is read
+so that it names the signal's path, the signal shows no interference; if it is read so that it cannot, interference
+appears. The later choice seems to reach back and decide what the signal did.
+
+In this reading nothing reaches back, because the signal never did anything the choice could change. The pair is
+(|A a⟩ + |B b⟩)/√2: signal on path A with the idler on a, or B with b. That is the Bell pair with paths in place of
+polarization. The signal ends at a balanced splitter with phase e between its paths, and its record there is fixed when
+it lands. The idler is read on any device, and a device row (α, β) over a and b says how much it reads each.
+
+What follows is in [`Rotors.lean`](../Rotors.lean). A phase needs complex amplitudes, so rows here are complex, and the
+rule is the square of the amplitude's size: the path rule on its two real parts, taken rather than derived again.
+
+- **It is the Bell pair on paths** (`eraser_pair`). With real rows the joint amplitude is ⟨c̄ d⟩₀/√2, the relation
+  between the two rows, so the middle drops out as for polarization.
+- **The signal alone shows no fringe** (`eraser_signal`). Over the idler's two outcomes, whatever device it meets, the
+  signal detector reads half its weight, the same at every phase. The signal's list is the same whether the idler is
+  read for the path, read to erase it, or never read.
+- **Sorted by the idler's records** the signal reads (|α|² + |β|² + 2s⟨e ᾱ β⟩₀)/4 (`eraser_sorted`): a fringe of
+  visibility 2|α||β|. Read for the path, (α, β) = (1, 0) or (0, 1), the sorted lists are flat, ¼ at every phase
+  (`eraser_which_path`). Read on (a ± b)/√2, they are a fringe and its complement, (1 ± s⟨e⟩₀)/4, which add back to
+  the flat ½ (`eraser_fringe`).
+
+No time order enters any of this: every chance is a function of the two rows, so it makes no difference which record
+was made first. The fringe is not in the signal's records. It is in their comparison with the idler's, and what the
+idler is read on chooses which comparison is made. "Erasing" is sorting: the fringe and the antifringe were in the
+signal's flat list all along, and only the idler's records can split it. This is the meeting is the comparison
+again, with paths in place of polarization.
+
+The visibility 2|α||β| and the path knowledge ||α|² − |β|²| satisfy V² + D² = 1 for a unit row: how much the idler's
+reading names the path is exactly how much fringe it cannot sort out. That is the standard complementarity relation,
+here a property of the idler's row alone.
+
 ## Simulation results
 
 The relational rotor model reproduces the quantum correlation at every angle and reaches a CHSH score of 2.83; the best card model, with spinor half-boundaries chosen at the emitter, is a straight line that tops out at 2.
@@ -1069,6 +1103,9 @@ Answered in this document:
   meeting with both ends noncontextual and no signalling (`pair_meet`, `pair_marginal`). Two photons at a beam
   splitter give Hong–Ou–Mandel, the dip set by the photons' own relation (`hom_balanced`) (Two photons, each with
   paths).
+- The delayed-choice eraser: the pair is the Bell pair on paths (`eraser_pair`), the signal alone is flat whatever the
+  idler meets (`eraser_signal`), and the fringe appears only in the comparison with the idler's records
+  (`eraser_sorted`, `eraser_which_path`, `eraser_fringe`). No time order enters (The delayed-choice eraser).
 
 Still open:
 
@@ -1077,8 +1114,10 @@ Still open:
   taken, not derived from the meeting principle.
 - The swap sign. Two photons at a beam splitter need the sign with which two unlabelled histories add; photons take
   s = 1, and nothing here fixes it.
-- The pair as given. The pair state is (|HH⟩ + |VV⟩)/√2 on polarization; a source that emits it with paths, and pairs
-  entangled in path rather than polarization, are not written down.
+- The pair as given. The pair state is (|HH⟩ + |VV⟩)/√2 on polarization, or (|A a⟩ + |B b⟩)/√2 on paths for the
+  eraser; no source that emits it is written down.
+- Complex amplitudes. The eraser needs a phase, so its rows are complex and its rule is the square of the amplitude's
+  size; the path rule was forced for real amplitudes only.
 - Naimark's completion in Lean. That every balanced list has a device (`frame_iff_balanced` gives the condition) is
   the standard theorem, not formalized here.
 - Agreement pair by pair for three outcomes. T and U agree in distribution, not pair by pair; whether any choice of

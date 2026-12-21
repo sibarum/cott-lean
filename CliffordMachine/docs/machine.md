@@ -626,6 +626,11 @@ transform above, and the costs and depths above.
   is τ⁴ + ρ⁴ − 2sτ²ρ²⟨ḡ h⟩₀² (`hom_coinc`, against `hom_labelled`), total for either sign (`hom_total`); at a balanced
   splitter identical photons never part, Hong–Ou–Mandel (`hom_dip`). Open: the swap sign s is taken, and that a
   detector reads only its own amplitude is still assumed (`Rotors.lean`, now 239 theorems).
+* **2026-12-20.** The delayed-choice eraser. The signal-idler pair is the Bell pair on paths (`eraser_pair`). The
+  signal alone is flat whatever device the idler meets, and whenever (`eraser_signal`); sorted by the idler's records it
+  reads (|α|² + |β|² + 2s⟨e ᾱ β⟩₀)/4 (`eraser_sorted`), flat for which path (`eraser_which_path`) and a fringe and its
+  complement for (a ± b)/√2 (`eraser_fringe`). No time order enters: the fringe is in the comparison, not the signal's
+  records. Taken: complex rows with the rule |z|² (`Rotors.lean`, now 244 theorems).
 
 ## Sources
 

@@ -77,6 +77,10 @@ angle `α` is the unit vector at `2α` (`pol`).
   term is the photons' own relation, squared (`hom_coinc`, against `hom_labelled`); the records add to `1`
   (`hom_total`), and at a balanced splitter identical photons never part, Hong–Ou–Mandel (`hom_balanced`,
   `hom_dip`).
+* **The delayed-choice eraser**: the Bell pair on paths (`eraser_pair`). The signal alone is flat whatever the idler
+  meets (`eraser_signal`); sorted by the idler's records it shows a fringe of visibility `2|α||β|` (`eraser_sorted`),
+  none for which path (`eraser_which_path`), a fringe and its complement for `(a ± b)/√2` (`eraser_fringe`). No time
+  order enters.
 
 ## The bounds
 
@@ -1854,6 +1858,93 @@ theorem hom_crossed {τ ρ s : ℝ} (hs : s ^ 2 = 1) {g h : ℂ} (hg : ‖g‖ =
     (hx : (gp g h).re = 0) : homCoinc τ ρ s g h = homLabelled τ ρ g h := by
   rw [hom_coinc hs hg hh, hom_labelled hg hh, hx]; ring
 
+/-! ### The delayed-choice eraser
+
+The signal photon takes path `A` or `B` and the idler is left on `a` or `b` to match:
+`(|A a⟩ + |B b⟩)/√2`, the Bell pair on paths. The signal ends at a balanced splitter with phase `e` between its
+paths, and its record there is fixed when it lands. The idler is read later, on any device: on `a` and `b`, which
+names the signal's path, or on `(a ± b)/√2`, which does not. A phase needs complex amplitudes, so rows here are
+complex, and the rule is the square of the amplitude's size, the path rule on its two real parts.
+
+* **It is the Bell pair on paths** (`eraser_pair`): with real rows the joint amplitude is `⟨c̄ d⟩₀/√2`, the relation
+  between the two rows, so the middle drops out as for polarization.
+* **The signal alone shows no fringe** (`eraser_signal`): over the idler's two outcomes, whatever device it meets,
+  the signal reads half its weight, the same at every phase.
+* **Sorted by the idler's records** the signal reads `(|α|² + |β|² + 2 s ⟨e ᾱ β⟩₀)/4` (`eraser_sorted`), a fringe of
+  visibility `2|α||β|`. Sorted by which path it is flat, `¼` at every phase (`eraser_which_path`); sorted by
+  `(a ± b)/√2` it is a fringe and its complement, `(1 ± s ⟨e⟩₀)/4`, which add back to the flat `½`
+  (`eraser_fringe`).
+
+No time order enters: every chance is a function of the two rows. The fringe is not in the signal's records but in
+their comparison with the idler's, and what the idler is read on chooses which comparison is made. -/
+
+/-- **The eraser's pair**: signal on path `A` with the idler on `a`, or `B` with `b`, over `√2`. The joint amplitude
+at a signal detector with row `u` and an idler detector with row `v`, each over its two modes. -/
+noncomputable def eraserAmp (u v : Fin 2 → ℂ) : ℂ := (conj (u 0) * conj (v 0) + conj (u 1) * conj (v 1)) / √2
+
+/-- The chance of that pair of records. -/
+noncomputable def eraserP (u v : Fin 2 → ℂ) : ℝ := normSq (eraserAmp u v)
+
+/-- The signal's last splitter, balanced, with phase `e` between the paths; `s = ±1` names the output. -/
+noncomputable def screen (e : ℂ) (s : ℝ) : Fin 2 → ℂ := ![1 / √2, s * e / √2]
+
+/-- **It is the Bell pair on paths**: with real rows the joint amplitude is `⟨c̄ d⟩₀/√2`, the relation between the
+two rows, as for polarization (`pair_middle`). -/
+theorem eraser_pair (c d : ℂ) :
+    eraserAmp ![(c.re : ℂ), c.im] ![(d.re : ℂ), d.im] = (((gp c d).re / √2 : ℝ) : ℂ) := by
+  simp only [eraserAmp, gp, Matrix.cons_val_zero, Matrix.cons_val_one, conj_ofReal, mul_re,
+    conj_re, conj_im]
+  push_cast; ring
+
+/-- **The signal alone shows no fringe**, whatever device the idler meets: over the idler's two outcomes, rows
+`(α, β)` and `(−β̄, ᾱ)`, the signal detector reads half its weight. -/
+theorem eraser_signal (u : Fin 2 → ℂ) (α β : ℂ) :
+    eraserP u ![α, β] + eraserP u ![-conj β, conj α] =
+      (normSq (u 0) + normSq (u 1)) / 2 * (normSq α + normSq β) := by
+  have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  simp only [eraserP, eraserAmp, Matrix.cons_val_zero, Matrix.cons_val_one, map_neg,
+    conj_conj]
+  rw [normSq_div, normSq_div, normSq_ofReal, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  simp only [normSq_apply, mul_re, mul_im, add_re, add_im, neg_re, neg_im, conj_re, conj_im]
+  ring
+
+/-- **Sorted by the idler**: the signal at output `s` with phase `e`, against an idler result with row `(α, β)`,
+reads `(|α|² + |β|² + 2 s ⟨e ᾱ β⟩₀)/4`. -/
+theorem eraser_sorted {e : ℂ} (he : ‖e‖ = 1) {s : ℝ} (hs : s ^ 2 = 1) (α β : ℂ) :
+    eraserP (screen e s) ![α, β] = (normSq α + normSq β + 2 * s * (e * conj α * β).re) / 4 := by
+  have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have ue := normSq_of_norm he
+  rw [normSq_apply] at ue
+  have hA : eraserAmp (screen e s) ![α, β] = (conj α + s * conj e * conj β) / 2 := by
+    simp only [eraserAmp, screen, Matrix.cons_val_zero, Matrix.cons_val_one, map_div₀,
+      map_mul, conj_ofReal, map_one]
+    have this2 : (√2 : ℂ) ^ 2 = 2 := by rw [← ofReal_pow, h2]; norm_num
+    field_simp
+    linear_combination (-1) * (conj α + s * conj e * conj β) * this2
+  rw [eraserP, hA]
+  simp only [normSq_apply, div_re, div_im, add_re, add_im, mul_re, mul_im, conj_re, conj_im, ofReal_re,
+    ofReal_im]
+  norm_num
+  linear_combination (1 / 4 * (β.re ^ 2 + β.im ^ 2)) * ue + (1 / 4 * (β.re ^ 2 + β.im ^ 2) * (e.re ^ 2 + e.im ^ 2)) * hs
+
+/-- **Which path**: an idler read on `a` or `b` leaves the signal flat, `¼` at every phase. -/
+theorem eraser_which_path {e : ℂ} (he : ‖e‖ = 1) {s : ℝ} (hs : s ^ 2 = 1) {α : ℂ} (hα : ‖α‖ = 1) :
+    eraserP (screen e s) ![α, 0] = 1 / 4 ∧ eraserP (screen e s) ![0, α] = 1 / 4 := by
+  have ua := normSq_of_norm hα
+  constructor
+  · rw [eraser_sorted he hs, ua]; simp
+  · rw [eraser_sorted he hs, ua]; simp
+
+/-- **Erased**: an idler read on `(a ± b)/√2` sorts the signal into a fringe and its complement,
+`(1 ± s ⟨e⟩₀)/4`, which add back to the flat `½`. -/
+theorem eraser_fringe {e : ℂ} (he : ‖e‖ = 1) {s : ℝ} (hs : s ^ 2 = 1) (t : ℝ) (ht : t ^ 2 = 1) :
+    eraserP (screen e s) ![((1 / √2 : ℝ) : ℂ), ((t / √2 : ℝ) : ℂ)] = (1 + s * t * e.re) / 4 := by
+  have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have q : ∀ x y : ℝ, x / √2 * (y / √2) = x * y / 2 := by
+    intro x y; rw [div_mul_div_comm, Real.mul_self_sqrt (by norm_num)]
+  rw [eraser_sorted he hs, normSq_ofReal, normSq_ofReal, conj_ofReal]
+  simp only [mul_assoc, ← ofReal_mul, re_mul_ofReal, q]
+  linear_combination (1 / 8) * ht
 end Plane
 
 /-! ## Three records: GHZ
