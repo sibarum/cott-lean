@@ -105,10 +105,92 @@ So one element, `j`, plays three parts: the j-split of the tessarines, the dilat
 the Dirac reading. In the plane of `e₊, e₋`, `j` generates boosts, so in conformal terms **a change of scale is a
 boost in the null plane**.
 
+## 7. Integer forms
+
+**Correction (2026-12-21).** An earlier reading took `a + b j + c n + d n̄`, with `a, b, c, d` Gaussian, as *the* integer
+form of the 8-dimensional piece. It is one of three nested candidates. The algebra's own basis `1, j, e₊, e₋` spans
+more, because `e₊ = (n − n̄)/2` and `e₋ = (n + n̄)/2`. With `j ↦ diag(1, −1)`, `e₊ ↦ [0 1; 1 0]`, `e₋ ↦ [0 −1; 1 0]`
+and the central `i` as the Gaussian `i`:
+
+| name | coordinates | matrices `[p β; γ s]` over ℤ[i] | index in M₂(ℤ[i]) |
+|---|---|---|---|
+| **R** | `a + b j + c n + d n̄` | `β, γ` even, `p ≡ s mod 2` | 64 |
+| **O** | `a + b j + u e₊ + v e₋` | `β ≡ γ mod 2`, `p ≡ s mod 2` | 16 |
+| **M** | any matrix (needs `½`) | any | 1 |
+
+`2M ⊂ R ⊂ O ⊂ M`. **Proved** in `ConformalOrder.lean` (M0.1 below): the matrix map is injective and multiplicative,
+its image is `O`, the null-pair coordinates land exactly on `R`, `R` is closed under the product, and the map into
+any ring with Cl(4,1)'s relations is multiplicative.
+
+**Derived, to be proved in M0.2–M0.3.** In `R` and `O` every element has even trace, so neither has an idempotent
+other than `0` and `1`, and neither has a determinant-1 element of order 3 or 6. On points all three give the same
+maps (a matrix and its double act alike), so any difference lies in the integer arithmetic: units, finite orders,
+what a reversible integer step can be. The unit group of `R`, matrices that are a scalar mod 2, is the level-2
+congruence subgroup of the Picard group up to `±1, ±i`; this is a claim about `R`, not about `O`.
+
+## Research plan
+
+**Question.** Does the integer form of tessarines + null pair permit reversible dynamics that `M₂(ℤ[i])` does not,
+or forbid ones it allows, observably at the same scale? And does any such difference align with known physics?
+Observables must be sensitive to integrality (unit groups, finite orders, orbit periods mod m, reachable sets),
+since on points the forms agree.
+
+### Phase 0: fix the object (Lean)
+
+* **M0.1, the matrix model.** Ring maps from the 8-dimensional piece to `O` and `R`, images characterized,
+  `2M ⊂ R ⊂ O ⊂ M`. *Done 2026-12-21* (`ConformalOrder.lean`).
+* **M0.2, the catalogue.** Involutions as the tessarine conjugations, `adj`, `det = a² − b² + 4cd`, even trace, no
+  nontrivial idempotents.
+* **M0.3, unit groups.** The unit groups of `R` and `O` exactly (condition mod 2 and a unit determinant), and no
+  determinant-1 element of order 3 or 6 in either.
+* **M0.4, choose with reasons.** Which of `O` and `R` is forced: `O` comes from integer generators, `R` from the
+  null pair. Enter the choice in the ledger.
+
+Done when it builds, passes `AxiomCheck`, and this note is updated.
+
+### Phase 1: the units and what they do (exact enumeration)
+
+* **M1.1, generators.** From the literature on congruence subgroups of the Picard group (established, cited),
+  membership checked in Lean.
+* **M1.2, classes and orders.** Enumerate units up to an entry bound (a bench in `tools/`) and tabulate the motion
+  classes and finite orders present in `R`, `O` and `GL₂(ℤ[i])`.
+* **M1.3, what is missing.** Which elements of `GL₂(ℤ[i])` are absent, and whether doubling restores them (as
+  non-units) or nothing does.
+
+Done when the table exists for the three forms at equal bounds.
+
+### Phase 2: the separating test
+
+* **M2.1, the baseline coin.** Is rung 0's coin (`DiracWalk.massCoin`) a unit of `R` or `O`, possibly after a
+  change of basis? If not, the known-physics step is available only doubled, as a non-unitary step: decisive
+  either way.
+* **M2.2, matched walks.** Walks with coins from each form's units, on the same torus, same N, same duration.
+  Compare light cone, orbit periods mod m, conserved integers (`det` is multiplicative), reachable sets.
+* **M2.3, holds over ℤ, fails with ½.** One observable true for every `R`/`O` walk and false for some `M` walk.
+  Candidate: no period-3 local dynamics, from the missing order-3 elements.
+
+**Kill criterion.** If every `R`/`O` walk matches an `M` walk in all M2.2 observables at the same scale, the
+representation carries no dynamical weight for walks: record it, stop this line, keep Phase 0.
+
+### Phase 3: physics alignment (only if Phase 2 finds a difference)
+
+* **M3.1, chirality.** `j` is the chirality and there are no idempotents: are the Weyl halves inseparable in a walk
+  (`Reading.lean`'s hidden half)?
+* **M3.2, the open hypotheses** below: orders of magnitude as the rapidity of `j` (against `Orders.lean`), the null
+  pair as the mass coupling (against `Dirac.lean`).
+* **M3.3, full 3D.** Integer quaternions ⊗ `O` or `R`; Vahlen matrices with the `trace²/det` classification lifted.
+
+### Ground rules
+
+Each claim labelled proved, established, derived or hypothesis. Comparisons at the same scale. The missing order-3
+elements are a candidate, not a result, until M2.3. Every choice in the ledger: `O` or `R`, `γ⁰ = e₊`, which unit
+is `i`.
+
 ## Unforced bits
 
 * **`γ⁰ = e₊`.** The Dirac reading picks `e₊` as time. Any unit vector of square `+1` gives a Dirac set the same
   way; `e₊` is the one that makes `j` the chirality. Nothing in the relations forces it.
+* **Which integer form.** Section 7: the null-pair coordinates `R` are a choice inside the basis coordinates `O`.
 * **Which imaginary unit is `i`.** Swapping `i` and `k` (fixing `j`) is an automorphism of the tessarines. Here
   the central one is called `i` so that it matches `Dirac.lean`'s vector phase.
 

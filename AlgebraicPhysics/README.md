@@ -223,6 +223,12 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
   `iγ⁰γ¹γ²γ³ = −j`, `Clifford.lean`'s sign: `j` is the chirality again.
 * **Derived:** the tessarine layer is the part fixing the origin and infinity; the null pair is the second axis
   that `TwoAxes.lean` found missing.
+* **Proved (2026-12-21), plan step M0.1:** the integer forms (`ConformalOrder.lean`). The 8-dimensional piece as
+  `Cq`, `a + bj + ue₊ + ve₋` over ℤ[i], whose product is the geometric product in every ring with Cl(4,1)'s
+  relations (`toCGA_mul`). Its matrix map is injective and multiplicative with image `O` (diagonal and
+  off-diagonal entries each agree mod 2); the null-pair coordinates `a + bj + cn + dn̄` are a subring whose
+  matrices are `R` (off-diagonal even), and `2M ⊂ R ⊂ O ⊂ M`. The research plan is in the
+  [note](docs/conformal.md).
 
 ### Under space: ℤ[ζ₁₂] seen twice
 
@@ -376,6 +382,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Z12Walk.lean` | question 0, a Weyl walk with its sites in ℤ[ζ₁₂]: `proj`, `proj_sq`, `proj_orth`, `proj_orth'`, `proj_add`, `proj_herm`, `Field`, `hop`, `unhop`, `hop_inv`, `zeta_hops_unit`, `firstOrder`, `firstOrder_views` |
 | `TwistWalk.lean` | question 0 with a third axis, the Galois-twisted hop on ℤ[ζ₁₂]: `sig5`, `sig5_add`, `sig5_mul`, `sig5_sig5`, `sig5Hom`, `sig5_i`, `sig5_omega`, `rt3`, `rt3_sq`, `sig5_sqrt3`, `sig5_rt3`, `zeta_sub_zeta5`, `act`, `tmul`, `act_tmul`, `tw_sq`, `clifford_triple`, `axes_four`, `axes_twelve`, `star_anticomm` |
 | `Conformal.lean` | tessarines and a null pair as Cl(4,1), in any ring satisfying its relations (`CGA`): `E_sq`, `I3_sq`, `I5_sq`, `I3_mul_E`, `I5_comm_*`, `ofTess`, `ofTess_mul`; `n_sq`, `nb_sq`, `nb_mul_n`, `n_mul_nb`, `n_nb_anticomm`, `n_nb_comm`, `E_mul_n`, `n_mul_E`, `E_mul_nb`, `nb_mul_E`, `I3_anticomm_*`; `E_comm_e*`, `b*_comm_*`, `f_comm_ep`, `f_comm_em`, `f_sq`, `f_anticomm`, `f123`; `point`, `point_null`, `point_inner`, `transl_rev`, `transl_point`, `dil_rev`, `dil_point`; `gamma_sq`, `gamma_anticomm`, `gamma_anticomm_E`, `gamma0123`, `gamma5`, `n_eq_gamma`, `nb_eq_gamma`; `model`, `model_nontrivial` |
+| `ConformalOrder.lean` | the integer forms of tessarines + null pair (plan step M0.1): `Cq`, `Cq.mul`, `toCGA`, `toCGA_one`, `toCGA_add`, `toCGA_mul`; `mat`, `mat_one`, `mat_add`, `mat_mul`, `mat_injective`, `O`, `range_mat`; `ofNull`, `toCGA_ofNull`, `mat_ofNull`, `inR`, `range_ofNull`, `inR_mul`, `R`, `mat_inR_iff`, `range_mat_R`; `R_subset_O`, `two_mul_mem_R` |
 | `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results, rung 1's so far and its next steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |
