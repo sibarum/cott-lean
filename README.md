@@ -65,7 +65,9 @@ qubits as a ladder of quantum walks. The experiment
 [Memory: tableau vs. state vector](CliffordMachine/docs/representation.md), and the new direction that replaces
 `BellCorrelations` as the working theory,
 [Clifford machines: distinction, rotors and Bell correlations](CliffordMachine/docs/rotors-and-bell.md). The experiment
-[`FlatGravity`](FlatGravity/README.md) has a [working note](FlatGravity/docs/flat-gravity.md) for its interpretation.
+[`FlatGravity`](FlatGravity/README.md) has a [working note](FlatGravity/docs/flat-gravity.md) for its interpretation. The experiment
+[`Distinctions`](Distinctions/README.md) has a short, readable account of its main results,
+[Arithmetic from one pair](Distinctions/docs/arithmetic-from-one-pair.md).
 
 ## Latest
 
@@ -362,7 +364,7 @@ the specification's settled choices, and without changing what the engine cites.
 | `BellCorrelations` | no longer the working theory, which is now the rotor direction in `CliffordMachine`; the correlation of two entangled spins: what forces the cosine, what allows the violation, the singlet as a map carried along a path, paths that turn the halves, and how a record of one half weakens the violation with no threshold and gains exactly what the bond loses, and two bonds joined at a junction into one | [`BellCorrelations/README.md`](BellCorrelations/README.md); [working note](BellCorrelations/docs/bell-correlations.md) (history) |
 | `FlatGravity` | gravity with space exactly flat, carried by slow clocks and boosts: where the second half of light bending comes from, why the two halves are equal, and the same turn round an orbit | [`FlatGravity/README.md`](FlatGravity/README.md); [working note](FlatGravity/docs/flat-gravity.md) |
 | `OrientationAlgebras` | four-integer algebras that chart every orientation of 3D space without singularities, as alternatives to the quaternions: the twisted pairs `i² = a`, `j² = b`, `ij = −ji`, their turns `q·v·q̄` with the scale kept, why the definite members have no singular element and the split one does, and which turns each makes exact; the icosians over `ℤ[φ]`, whose 120 units of norm 1 are all of them and turn space as the icosahedron; and the classical charts, Rodrigues and Euler, as quotients that add the singularities (half turns, gimbal lock) the pairs do not have | [`OrientationAlgebras/README.md`](OrientationAlgebras/README.md) |
-| `Distinctions` | a graph of binary partitions with no values, where values and the names of the two operations belong to a perspective; the foundation pair `a + b = void`, `a * b = unit`, what it forces (the opening rules, numbers as rounds of `split`) and what it does not (`a * a = -1`, which follows once distributivity and an absorbing void are added) | [`Distinctions/README.md`](Distinctions/README.md) |
+| `Distinctions` | a graph of binary partitions with no values, where values and the names of the two operations belong to a perspective; the foundation, two sides that cancel under both operations with labels that depend on the reading, modelled by a currency trade; what it forces (the opening rules, numbers as rounds of `split`) and what it does not (`a * a = -1`, which needs the same values in both readings); and the natural numbers, integers and rationals built from graphs, with distributivity as the one thing added; and the smallest recipes that open pairs, listed in full, with what swapping `+` and `*` does to them; one relation, a pair and its two closings, whose uses reach exactly the naturals, integers, rationals and square roots; and graphs with a branch node, where distributivity is the rule linking `*` to `+`, and where one graph run with each operation gives the logarithm at every fraction | [`Distinctions/README.md`](Distinctions/README.md) |
 
 ## Building
 

@@ -118,8 +118,8 @@ def foundationPerspective {V : Type*} (A : Reading V) (v u a b : V) (h1 : A.join
   opposite := by
     rintro x p q ⟨rfl | rfl, rfl | rfl⟩ ⟨-, rfl | rfl⟩ <;> simp [foundationWay, Op.other]
 
-/-- A foundation pair is a perspective on the foundation's shape. -/
-def Foundation.perspective {V : Type*} {A : Reading V} {a b : V} (h : Foundation A a b) :
+/-- A value pair is a perspective on the foundation's shape. -/
+def ValuePair.perspective {V : Type*} {A : Reading V} {a b : V} (h : ValuePair A a b) :
     Perspective foundationNet A :=
   foundationPerspective A A.void A.unit a b (h.cancel _) (h.cancel _) (A.neutral_join _ _)
     (A.join_neutral _ _)
@@ -128,13 +128,13 @@ def Foundation.perspective {V : Type*} {A : Reading V} {a b : V} (h : Foundation
 def Cancellative {V : Type*} (A : Reading V) : Prop :=
   ∀ o x y z, A.join o x z = A.join o y z → x = y
 
-/-- **The shape forces the foundation**, when either operation can be undone. A perspective that tells the
+/-- **The shape forces a value pair**, when either operation can be undone. A perspective that tells the
 two shared-pair nodes apart reads them as the two neutral values, and one that tells `a` from `b` as well has
-a foundation pair. Nothing about void, unit or cancelling was put in the graph. -/
-theorem foundation_of_shape {V : Type*} {A : Reading V} (hA : Cancellative A)
+a value pair. `foundation_of_shape` in `Sides.lean` is the general form. Nothing about void, unit or cancelling was put in the graph. -/
+theorem valuePair_of_shape {V : Type*} {A : Reading V} (hA : Cancellative A)
     (P : Perspective foundationNet A) (hvu : P.val .void ≠ P.val .unit) (hab : P.val .a ≠ P.val .b) :
     ∃ o : Op, P.val .void = A.neutral o ∧ P.val .unit = A.neutral o.other ∧
-      Foundation A (P.val .a) (P.val .b) := by
+      ValuePair A (P.val .a) (P.val .b) := by
   have va : foundationNet.opens .void s(.a, .b) := by simp [opens_iff]
   have ua : foundationNet.opens .unit s(.a, .b) := by simp [opens_iff]
   have vv : foundationNet.opens .void s(.void, .unit) := by simp [opens_iff]

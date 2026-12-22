@@ -33,10 +33,10 @@ def single {I V : Type*} [DecidableEq I] (A : Reading V) (a b : V) (i : I) :
   joins := by rintro x p ⟨⟨j, rfl⟩, rfl⟩; simp
   opposite := by rintro x p q ⟨-, rfl⟩ ⟨-, rfl⟩ h; exact absurd rfl h
 
-/-- **Any number of nodes can share a pair meaningfully**: given a foundation pair with void and unit
+/-- **Any number of nodes can share a pair meaningfully**: given a value pair with void and unit
 different, every two nodes of the fan are told apart by some perspective. -/
 theorem fan_meaningful {I V : Type*} {A : Reading V} {a b : V}
-    (h : Foundation A a b) (hvu : A.void ≠ A.unit) : Meaningful (fan I) A := by
+    (h : ValuePair A a b) (hvu : A.void ≠ A.unit) : Meaningful (fan I) A := by
   classical
   have side : ∀ (o : Op), A.join o a b ≠ a ∧ A.join o a b ≠ b := fun o => by
     rw [h.cancel]; exact ⟨(h.ne_neutral o).symm, (h.symm.ne_neutral o).symm⟩
@@ -75,7 +75,7 @@ theorem fan_no_whole_view {I V : Type*} {A : Reading V} (P : Perspective (fan I)
 shows whole. -/
 theorem three_share : Meaningful (fan (Fin 3)) clock ∧
     ∀ P : Perspective (fan (Fin 3)) clock, ¬ Function.Injective P.val :=
-  ⟨fan_meaningful clock_foundation clock_void_ne_unit,
+  ⟨fan_meaningful clock_valuePair clock_void_ne_unit,
     fun P => fan_no_whole_view P (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide)⟩
 
 end Distinctions

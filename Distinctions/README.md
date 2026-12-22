@@ -3,17 +3,19 @@
 An experiment beside `CottLean`. See [Experiments](../docs/experiments.md) for how experiments are laid
 out.
 
+For a short, readable account of the main results, see [Arithmetic from one pair](docs/arithmetic-from-one-pair.md).
+
 ## Question
 
 How much structure comes from drawing distinctions alone? The object is a graph of binary partitions with no
 values on it. Values, and the names of the operations, belong to a perspective, and defining a perspective
-collapses distinctions: different nodes may get the same value. Everything starts from one pair that cancels
-whichever way it is read, `a + b = void` and `a * b = unit`. The experiment asks what that pair forces, and what
+collapses distinctions: different nodes may look the same. Everything starts from one distinction whose two
+sides cancel whichever way they are read, `a + b = void` and `a * b = unit`. The experiment asks what that pair forces, and what
 ordinary arithmetic adds to it.
 
 ## Status
 
-Last change 2026-12-21. Everything under *Proved* is in the Lean files.
+Last change 2026-12-22. Everything under *Proved* is in the Lean files.
 
 ### The definitions (`Graph.lean`)
 
@@ -30,26 +32,118 @@ Last change 2026-12-21. Everything under *Proved* is in the Lean files.
 A `Reading` assumes that each operation is commutative and has a neutral value. It does **not** assume
 associativity, distributivity, `a * void = void`, or any other link between the operations.
 
-### Proved
+### The core (`Core.lean`)
+
+One relation, `Closes A a b s p`: the pair `{a, b}` closes to `s` by `+` and to `p` by `*`. It has no inputs or
+outputs. There are three moves, by which places are known: **close** (from both sides), **complete** (from one closing
+and one side) and **open** (from both closings). A move counts only if its answer is settled, so completing `{0, ?}`
+to `0` by `*` gives nothing. `Reach` is what a set of moves arrives at from void and unit. Proved, with values in a
+field, of characteristic zero from the third row on:
+
+| moves allowed | exactly what is reached |
+|---|---|
+| close | the natural numbers (`reach_close`) |
+| and complete by `+` | the integers (`reach_complete_split`) |
+| and complete by `*` | the rationals (`reach_settled`) |
+| and open | what arithmetic and square roots give, where the roots exist in the field (`reach_all`) |
+
+* **Fractions come only from completing by `*`.** Without it everything reached is integral, and `1/2` never is
+  (`reach_integral`, `half_not_reached`).
+* **Opening settles the pair but not which side is which** (`opening_settled`).
+* The foundation is a pair of different sides closing to void and unit (`valuePair_iff_closes`). In the complex
+  numbers, `i` is one opening away (`reach_I`).
+* Every fraction built from graphs is reached by closing and completing (`fraction_reached`). None of them squares to
+  `2` (`fraction_no_sqrt_two`), and among the real numbers opening reaches one that does (`reach_sqrt_two`).
+* Both operations are given here. The moves say what `+` and `*` reach, not where `*` comes from.
+
+### Graphs with a branch node (`Wires.lean`)
+
+A line joins exactly two places. To use a value twice the graph has a **branch**, a node whose three legs carry the
+same value. So nothing is copied, and sharing is visible. A graph is a constraint on the values at its ends, and any
+graph can be read from the other end. What the `*` node does is left open (`m`), to see what forces it. The setting is
+close to graphical linear algebra. Values are in a commutative ring. Proved:
+
+* **Numbers are graphs of `+` and branch** (`count`), and multiplying them is joining end to end (`count_seq`).
+* **Fractions are `p` forward and `q` backward** (`ratio_eq`). `1/0` and `0/0` are good graphs too: the first holds one
+  end at void, the second says nothing (`one_over_zero`, `zero_over_zero`).
+* **Adding then branching is branching then adding** (`plus_branch`).
+* **`+` and branch cannot multiply two values.** Such graphs keep proportion (`plain_scale`), so none gives `x * x`
+  (`no_plain_square`). One branch and a `*` node do (`square`).
+* **The two kinds of multiplication are one, by the linking rule.** `Linked` says it does not matter whether one closes
+  by `+` or by `*` first. As a graph it needs a branch, and it is distributivity (`linked_iff`). With it, and unit
+  changing nothing, a number fed into the `*` node acts as its graph of `+` and branch (`fed_eq_count`). Without it that
+  fails, even for a commutative and associative `*` with the same unit (`unlinked`).
+* **`i` and a square root of `2` are graphs on two lines, with no `*` node** (`turn_turn`, `halfDouble_twice`,
+  `turns_plain`).
+
+### One graph run both ways, and the logarithm (`Logs.lean`)
+
+A number graph has one kind of joining node besides branch. Here that node is a parameter: `split` puts in `+` and
+`polarize` puts in `*`. Run with `+`, `n` rounds give `n * x` (`rounds_plus`). Run with `*`, they give `x ^ n`
+(`rounds_times`). A `LogRow g x l` is one graph of a fraction run both ways, giving `x` by `*` from the base `g` and
+`l` by `+` from `1`, with `x` positive. Values are real numbers. Proved:
+
+* **A number graph is its own mirror image**, for either operation: exchanging branch with the joining node is reading
+  it from the other end (`mirror_rounds`). This stops at fractions (`mirror_not_fraction`).
+* **Both sides held equal by a branch**, closing to void by `+` leaves only `0` (`equal_sides_plus`), and closing to
+  unit by `*` leaves `1` and `-1` (`equal_sides_times`).
+* **The rows are the logarithm, exactly where it is a fraction** (`logRow_iff_logb`). Every fraction has exactly one row
+  (`logRow_complete`), no value has two logarithms (`logRow_unique`), and multiplying on one side is adding on the
+  other (`logRow_mul`). Which graph is used for a fraction makes no difference (`run_times`).
+* **"Positive" is a choice the graph does not make.** A half allows both square roots (`half_both_signs`).
+* **There are gaps.** In base two the only fractions with a row are the whole powers of two (`two_row_iff`), so `3` has
+  none (`three_no_row`), and the values with rows are not closed under adding (`rows_not_add`). Rows still come as
+  close as one likes to any positive value (`logRow_dense`).
+
+### Logarithms that branch off the counting numbers (`Trunk.lean`)
+
+`Logs.lean` is given its base. Here the base is a count of `+` from unit, so the counting numbers are a trunk and each
+starts a branch on which rounds are run by `*`. Proved:
+
+* **Every logarithm to a counting base grows from one unit line**, which gives both the value and its logarithm
+  (`grown_iff_logRow`). On the branch of `1` nothing grows (`unit_branch`).
+* **Changing the base multiplies the logarithm** by one fixed amount (`logRow_change`).
+* **Two bases share a branch exactly when both are whole powers of one number** (`same_branch_iff`).
+* **Every number from two on is a power of exactly one first base** (`first_unique`), and different first bases never
+  meet (`first_apart`). So the branches sort the trunk, with none left out and none counted twice.
+* **The first bases are more than the primes.** Every prime is one (`prime_first`), and so is `6` (`six_first`).
+
+### The foundation (`Foundation.lean`, `Sides.lean`)
+
+`a` and `b` are the two **sides** of a distinction, and their labels may depend on the reading. `Foundation A l`
+says the labels cancel under each operation. Until 2026-12-22 it asked for the same two values in both readings.
+That is now the special case `ValuePair` (`valuePair_iff`). Rechecked for sides:
+
+| result | for sides |
+|---|---|
+| independent of the operations' names and of the side one stands on | holds (`Foundation.swap`, `Foundation.across`) |
+| the four opening rules | hold, each pair in its own reading (`Foundation.four_rules`) |
+| the sides are neither void nor unit | in any reading that sees the distinction (`Foundation.ne_neutral`) |
+| numbers count rounds of `split` | holds if `split` sees the distinction (`rounds_count`) |
+| the shape forces the foundation | holds if operations can be undone and the shared pair is read oppositely (`foundation_of_shape`) |
+| `a * a = -1` from distributivity | **fails**: every trade is a counterexample (`trade_not_square`) |
+| the integers have none | **changes**: they have foundations, but `polarize` never sees the two sides apart (`int_foundation`, `int_polarize_blind`) |
+
+### Proved for value pairs and in general
 
 * **The names are relative.** Exchanging `split` and `polarize` everywhere keeps the graph, every value and
   consistency (`forget_swap`, `value_swap`, `consistent_swap`). The foundation is unchanged by it too
   (`Foundation.swap`).
 * **Pairs are unordered.** Mirroring every partition keeps consistency (`consistent_mirror`).
-* **The four opening rules follow** (`Foundation.four_rules`): `split(void) = polarize(unit) = {a, b}` and
+* **The four opening rules**: `split(void) = polarize(unit) = {a, b}` and
   `split(unit) = polarize(void) = {void, unit}`. The second pair needs only the neutral values.
-* **`a` and `b` are neither void nor unit** (`Foundation.ne_neutral`). So in `polarize(1) = {-1, 1}` the `1` on
+* **The values are neither void nor unit** (`ValuePair.ne_neutral`). So in `polarize(1) = {-1, 1}` the `1` on
   the right cannot be the unit on the left.
 * **The first distinction that can be seen.** Any `x` opens into itself and a neutral. That shows two different
   values unless `x` is that neutral (`neutralOpening_visible_iff`), and there the foundation supplies `{a, b}`.
 * **Numbers count rounds.** Recursing `split` from void for `n` rounds leaves `n` copies of `a` and `n` of `b`,
   and the whole is still void (`rounds_consistent`, `rounds_count`).
-* **`a * a = -1` does not follow.** On a four-value clock the foundation holds, both operations are associative,
-  and `a * a` is void (`clock_foundation`, `clock_assoc`, `clock_not_square`, `clock_cross`).
+* **`a * a = -1` does not follow.** On a four-value clock there is a value pair, both operations are associative,
+  and `a * a` is void (`clock_valuePair`, `clock_assoc`, `clock_not_square`, `clock_cross`).
 * **What makes it follow.** Distributivity and an absorbing void are enough (`squareIsMinusUnit_of_distrib`), so
   it holds in every commutative ring (`ring_square`). In the Gaussian integers the pair is `{i, -i}`
-  (`gaussian_foundation`): sum zero, product one.
-* **The integers have no foundation pair** (`int_no_foundation`). `-1 + 1 = 0` is only its additive half there.
+  (`gaussian_valuePair`): sum zero, product one.
+* **The integers have no value pair** (`int_no_valuePair`). `-1 + 1 = 0` is only its additive half there.
 * **`~>` and `=>`.** For two different integers, the value of their node determines the operation
   (`int_op_determined`). `{-1, 1} & {0, 1} = 0` has exactly one consistent reading (`int_link`).
 
@@ -65,10 +159,10 @@ of their openings, `{a, b}` and `{void, unit}`. Proved:
 * **Of three nodes sharing a pair, each perspective collapses two** (`Perspective.collapse_of_three`). This limits
   a perspective, not the graph: which two can differ from one perspective to the next.
 * **The shape does not say which node is void**, nor which side is `a` (`foundationNet_symm`).
-* **The shape forces the foundation**, if either operation can be undone (`foundation_of_shape`). A perspective
+* **The shape forces a value pair**, if either operation can be undone (`valuePair_of_shape`). A perspective
   that tells the two sharing nodes apart, and `a` from `b`, reads the two nodes as the two neutral values and
-  `{a, b}` as a foundation pair. Conversely every foundation pair is such a perspective
-  (`Foundation.perspective`).
+  `{a, b}` as a value pair. Conversely every value pair is such a perspective
+  (`ValuePair.perspective`).
 * **In ordinary arithmetic the shape is looser**, because `0 * u = 0` for every `u`. Any `a` gives a perspective:
   void is `0`, the pair is `{a, -a}`, and unit is read as `-(a * a)` (`ringPerspective`). For `{2, -2}` all four
   values differ (`int_two_injective`). For `{-1, 1}`, unit collapses with `-1` (`int_one_collapses`).
@@ -78,10 +172,137 @@ of their openings, `{a, b}` and `{void, unit}`. Proved:
 A collapse is relative to the perspective that makes it. So a graph is `Meaningful` in a reading if every two of
 its nodes are told apart by *some* perspective. Proved:
 
-* **Any number of nodes can share one pair meaningfully**, given a foundation pair with void and unit different
+* **Any number of nodes can share one pair meaningfully**, given a value pair with void and unit different
   (`fan_meaningful`). For each node there is a perspective that singles it out.
 * **With three or more, no single perspective shows the whole graph** (`fan_no_whole_view`). `three_share` has both
   at once on the clock.
+
+### A perspective as a place to stand (`Standing.lean`)
+
+The working definition since 2026-12-22. The files above give a node only the value its pair closes to, so nodes
+collapse whenever there are too few values. Their theorems hold for such value-only perspectives. Here there
+are no values: two nodes are `Alike` from `x` if a rearrangement of the graph that leaves `x` in place carries one
+to the other. Proved:
+
+* Where one stands is told apart from everything else (`alike_self`).
+* From one of several nodes sharing a pair, all the others look alike (`fan_others_alike`, `fan_self_apart`). So
+  what collapses changes with the standpoint.
+* **The foundation's two distinctions are seen from different places.** From outside, neither is seen
+  (`foundation_outside`). From void, void is told from unit but not `a` from `b` (`foundation_from_void`). From `a`
+  it is the reverse (`foundation_from_a`).
+
+### The bank (`Bank.lean`)
+
+A classical model. A transaction's entries over all accounts add to zero, and an account sees only its own. An
+account `Knows` a fact if any two transactions that look the same to it agree on that fact. Proved:
+
+* What everyone else gains, together, is the negative of what lands here, and the account knows it
+  (`rest_eq_neg`, `knows_rest`).
+* With a third account, it does not know any one other account's entry (`not_knows_other`), and being paid looks
+  the same whoever paid (`payer_hidden`).
+* One transaction is `m` on one side and `-m` on the other, and paying `m` one way is paying `-m` the other way
+  (`two_sides`, `transfer_reverse`).
+
+This is ordinary missing information throughout: the whole ledger exists, and each account sees part of it.
+
+### Currency exchange (`Exchange.lean`)
+
+One trade of `d` dollars for `e` euros, with two sides. Read as movement (`split`), the dollars are `-d` and `d`.
+Read as a rate (`polarize`), what each side gets for what it gives is `e/d` and `d/e`. Proved:
+
+* **The same two sides cancel both ways**, to void as movement and to unit as rates (`Trade.foundation`). So the
+  foundation is the pair of sides, and its numbers belong to the reading.
+* Each side knows the other's label in either reading (`Trade.knows_other`).
+* **The readings differ in what they ignore.** Movement grows with the size of the trade and the rate does not
+  see it (`Trade.scale_split`, `Trade.scale_polarize`). Neither gives the other (`Trade.rate_hides_size`,
+  `Trade.size_hides_rate`). Both together give the whole trade (`Trade.both_determine`).
+* No trade has the same numbers in both readings (`Trade.labels_differ`), so no trade is a value
+  pair.
+* A trade is always seen as movement (`Trade.sees_split`). It is seen as a rate exactly when the two amounts
+  differ (`Trade.sees_polarize_iff`): at an even rate `polarize` cannot tell the sides apart.
+
+### Arithmetic from graphs (`Naturals.lean`, `TwoSided.lean`, `Rationals.lean`)
+
+In the other files numbers are borrowed, because they are not what is being tested. Here they are, so the
+definitions use only graphs. What is still borrowed is that a `Graph` is finitely built, which is where
+induction comes from. Proved:
+
+* **Natural numbers are graphs.** A `Count` is void, or one more round of `split`. Adding continues one number's
+  rounds where the other's stop (`Graph.graft`). Multiplying puts a copy of one number in place of each round of
+  the other (`Graph.copies`). The Peano axioms hold (`Count.succ_ne_zero`, `Count.succ_injective`, `Count.ind`),
+  and so do the laws of arithmetic.
+* **Distributivity is the same thing as copying.** It is a theorem for copying (`Count.add_mul'`), and any
+  operation that distributes and leaves a number alone at one round is copying (`Count.eq_mul_of_distrib`).
+* **Copying is a choice.** `Count.twisted` has the same numbers, adding, void and unit, and a `polarize` that does
+  not distribute (`Count.twisted_not_distrib`). So the graph supplies counting and adding, and ordinary
+  arithmetic adds one thing: that `polarize` closes counts by copying.
+* **Integers and fractions are one construction.** Put a number on each side. Two pairs are the same if crossing
+  them agrees (`SameClosing`). With `+` that gives the net and negatives (`Balance`), with `*` the rate and
+  reciprocals (`Rate`). In each, the *other* operation has to be carried across, and that is where distributivity
+  is used: the sign rule and the addition of fractions are the same step.
+* **Pooling is not adding.** Throwing two trades together depends on their sizes, so it is not an operation on
+  rates (`pool_sees_size`).
+* **The result is the rationals.** Rates of counts, on two sides, are a field (`fraction_isField`), and `ℚ` maps
+  onto it one to one, keeping both operations (`rat_bijective`). A trade between counts is a foundation there
+  (`trade_foundation`).
+
+### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
+
+Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
+few closings, and at the smallest sizes *every* recipe is listed, not only the good ones. The names given to
+results in the lists (`Double`, `Four`) are their real forms by the standard classification, through the signs of
+`s² - 4p` and `twist`. That classification is not proved here. The counts of the lists are.
+
+**Open one pair with sum `s` and product `p`.** From `0` and `1` there are four recipes, all proved:
+
+| sum, product | result | size of `x + y a` (`Opening.size`) |
+|---|---|---|
+| 0, 1 | quarter turn, Gaussian integers (`quarter_turn`) | `x² + y²` |
+| 1, 1 | sixth of a turn, Eisenstein integers (`sixth_turn`) | `x² + xy + y²` |
+| 1, 0 | split numbers, two separate worlds (`separate`) | `x (x + y)` |
+| 0, 0 | dual numbers, a null value (`null`) | `x²` |
+
+* The two turns together give a twelfth of a turn, so `ℤ[ζ₁₂]` (`twelfth_turn`).
+* **Open a second, commuting pair**: 64 recipes, of which 34 give the tessarines (`doubles_count`).
+* **Open a second pair that need not commute**, with the product `a * b` as a side of a third pair whose sum is
+  chosen (`Coupled`): 32 recipes, 8 quaternions, 15 two by two matrices, 9 degenerate (`fours_count`). The
+  recipe fixes the square of `a b - b a` (`twist_sq`). Quaternion units are `(0,1), (0,1)`, third sum `0`
+  (`quaternion_anticommute`). A fermion is `(0,0), (0,0)`, third sum `1` (`fermion_iff`). With a third sum of `2`,
+  `(0,1), (1,1)` generates `SL(2, ℤ)` (`modular_generates`).
+
+**Open every node into its neighbours.**
+
+* In a chain, the result closes after six steps, by either operation (`chain_six`, `chain_six_add`).
+* In a grid with both openings read alike, it holds every sum of a left-moving and a right-moving shape
+  (`wave_add`). That these are all the solutions is not proved.
+* In a grid with the openings read opposite ways, `{a, b} & {c, d} = x` with the same choice at every node, every value is its own opposite
+  (`crossed_self_opposite`). The integers allow only zeros (`crossed_int`). Bits allow a grid that is not all zeros
+  (`bitGrid_crossed`), and four values allow one with no zeros (`turnGrid_crossed`).
+
+**Swap `+` and `*`.**
+
+| structure | under the swap |
+|---|---|
+| any ring with more than one element | never the same (`ring_not_flippable`) |
+| logic, "or" and "and" | the same, through "not" (`logic_flippable`) |
+| chains | the same, by one proof |
+| crossed grids | the same, turned on their side (`crossed_flip`) |
+| one opening, exchanging its two closings | quarter turn becomes split numbers, which are different (`quarter_flip_ne`); `(0,0)` and `(1,1)` stay |
+
+### Choosing once, or at every node (`Choices.lean`)
+
+`{a, b} & {c, d} = x` says one node opens two ways and the two are opposite, not which is which. On a grid the choice
+can be made once for all nodes (`Crossed`) or separately at each (`Loose`).
+
+* **Once.** This is `+` along one direction and `*` along the other, with one unknown name for the whole grid. One
+  node that reads only one way settles it (`Crossed.anchored`). Among numbers where only `0` divides `0`, a grid that
+  is not empty always has such a node (`crossed_one_way`), so it needs no separate anchor.
+* **At every node.** The limit to bits is gone: every number but `0` appears on some grid (`loose_any`). Two equal
+  columns can stand alone among zeros (`strip_loose`, `ones_loose`). On the strip the row must close by `+`, just
+  outside it by `*` (`strip_forces`), so the strip is where the reading changes.
+* **Nothing starts or stops.** On a loose grid the values that are not `0` go on for ever (`loose_unending`).
+* Counted by a script, not proved: on wrapped grids of 4 by 4 and 5 by 4 with values `0, 1`, and 3 by 3 and 3 by 4 with
+  values `-1, 0, 1`, the only loose grids are the empty one and single straight strips.
 
 ### Found while formalizing
 
@@ -93,12 +314,27 @@ its nodes are told apart by *some* perspective. Proved:
 
 ### Open
 
+* The trade tells `split` from `polarize` by scaling. Is there a form of that with no numbers in it?
+* Join `Standing.lean` and `Bank.lean`: a graph whose openings are transactions, where standing on a node shows
+  its own entry and closing fixes the total of the rest.
+* With standing instead of values, "sharing a pair forces opposite readings" (`way_of_shared`) no longer follows.
+  How `split` and `polarize` are told apart has to be found again.
 * Is undoing an operation (`Cancellative`) part of the algebra? `split` and `polarize` are openings, and the
   shape forces the foundation only if closing loses nothing. It excludes ordinary multiplication by `0`.
 * Numbers as rounds of `split` are still stated on the tree. On a `Net` they should be walks round the loop.
 * What carries over between two perspectives on one graph, beyond the graph and its links?
-* Fractions. Recursing `split` gives counts. `1/n` as the partner of `n` under `polarize` is not derived.
-* Whether distributivity can be stated as a collapse, by identifying copies of a node.
+* Copying identifies nodes: `c` is one node before and many after. Can the choice of copying be stated as a
+  collapse, and does anything about perspectives favour it over `Count.twisted`?
+* Which rules on the two closings force `*` to be ordinary multiplication? Distributivity with a neutral round is enough.
+  `Wires.lean` states it as "the order of closing does not matter". Can that be derived rather than assumed?
+* `Core.lean` describes opening inside a field that already has the answers. `Wires.lean` builds two cases as graphs on
+  two lines. Do the same for any sum and product.
+* One base for each prime should give every positive fraction an exact address, with no limits. Only base two is done.
+* No finite graph of `+`, `*` and branch should be the whole real logarithm, by the Tarski-Seidenberg theorem. Not proved here.
+* The rows allow both signs of a root. Can those signs serve as weights that cancel?
+* Do strips on a loose grid ever turn, cross or meet on larger grids?
+* Larger recipes: three openings, and couplings under the swap. What are the smallest recipes for four-dimensional
+  spacetime and for a field of fermions, and how many unwanted structures are as small?
 * Whether any graph has readings that cannot be merged into one, which is what a quantum-like version needs.
 
 ## From CottLean
@@ -111,10 +347,26 @@ is not assumed to absorb, and no law links the two operations.
 | file | what it proves |
 |---|---|
 | `Graph.lean` | operations, readings, graphs and labelled graphs; the names of the operations are relative and pairs are unordered |
-| `Foundation.lean` | the foundation pair; the four opening rules; `a`, `b` are not neutral; when an opening can be seen; numbers as rounds of `split` |
+| `Foundation.lean` | the foundation as two sides, and value pairs as its special case; the four opening rules; the sides are not neutral; when an opening can be seen; numbers as rounds of `split` |
 | `Models.lean` | the clock, where `a * a = -1` fails; ordinary arithmetic, where it holds; no foundation pair in the integers; when a value determines the operation |
 | `Shared.lean` | graphs with shared nodes and perspectives on them; sharing a pair forces opposite readings; the foundation as a shape, what it forces when operations can be undone, and how ordinary arithmetic loosens it |
 | `Meaningful.lean` | a graph judged by all its perspectives: any number of nodes can share a pair with every distinction seen from somewhere, though from three on no one perspective shows them all |
+| `Standing.lean` | a perspective as a node to stand on; what looks alike from there; which of the foundation's two distinctions each standpoint sees |
+| `Bank.lean` | transactions that add to zero; what an account sees, what it can be sure of, and what stays hidden |
+| `Exchange.lean` | a trade read as movement and as a rate; the same two sides cancel both ways; what each reading shows and hides |
+| `Sides.lean` | the earlier results asked again for sides: the integers, `a * a = -1`, and what the shape forces |
+| `Naturals.lean` | natural numbers as graphs, with nothing borrowed but finite construction; the Peano axioms and laws; distributivity is copying, and copying is a choice |
+| `TwoSided.lean` | numbers on two sides, closed by `+` or by `*`: negatives and reciprocals as one construction |
+| `Rationals.lean` | the integers and rationals built from graphs; the field; pooling against adding; the comparison with `ℚ` |
+| `Core.lean` | one relation, a pair and its two closings, used three ways: closing, completing, opening; exactly what each reaches from void and unit |
+| `Wires.lean` | graphs of `+`, `*` and branch; numbers, fractions, `i` and a square root of `2` without `*`; what links `*` to `+` |
+| `Logs.lean` | one graph run with `+` and with `*`; the mirror; the logarithm at every fraction, its law, and its gaps in base two |
+| `Trunk.lean` | bases counted out from unit; which bases share a branch; one first base for every number |
+| `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
+| `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
+| `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |
+| `Flip.lean` | swapping `+` and `*`: rings never survive it, logic does, and quarter turns become split numbers |
+| `Choices.lean` | on a grid, choosing which opening is `+` once or at every node; anchors; strips |
 
 ## Building
 

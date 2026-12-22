@@ -5,12 +5,14 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 
 /-!
-# Models: what the foundation does and does not force
+# Models of a value pair: what it does and does not force
 
-* `clock`: four values, void, a, unit, b at 0, 1, 2, 3. The foundation holds and `a * a = -1` fails.
-* `ring R`: ordinary arithmetic. In the Gaussian integers the foundation is `{i, -i}`, and `a * a = -1`
-  holds. In the integers there is no foundation pair.
-* So `a * a = -1` is independent of the foundation. Distributivity and an absorbing void give it.
+A `ValuePair` is the special case of the foundation with the same values in both readings.
+
+* `clock`: four values, void, a, unit, b at 0, 1, 2, 3. `{a, b}` is a value pair and `a * a = -1` fails.
+* `ring R`: ordinary arithmetic. In the Gaussian integers a value pair is `{i, -i}`, and `a * a = -1`
+  holds. In the integers there is no value pair.
+* So `a * a = -1` is independent of having a value pair. Distributivity and an absorbing void give it.
 -/
 
 namespace Distinctions
@@ -19,8 +21,8 @@ namespace Distinctions
 def SquareIsMinusUnit {V : Type*} (A : Reading V) (a : V) : Prop :=
   A.join .split (A.join .polarize a a) A.unit = A.void
 
-/-- Distributivity and an absorbing void are enough to bring `a * a = -1` out of the foundation. -/
-theorem squareIsMinusUnit_of_distrib {V : Type*} {A : Reading V} {a b : V} (h : Foundation A a b)
+/-- Distributivity and an absorbing void are enough to bring `a * a = -1` out of a value pair. -/
+theorem squareIsMinusUnit_of_distrib {V : Type*} {A : Reading V} {a b : V} (h : ValuePair A a b)
     (distrib : ∀ x y z, A.join .polarize x (A.join .split y z) =
       A.join .split (A.join .polarize x y) (A.join .polarize x z))
     (absorb : ∀ x, A.join .polarize x A.void = A.void) : SquareIsMinusUnit A a := by
@@ -41,7 +43,7 @@ def clock : Reading (ZMod 4) where
   join_comm o x y := by cases o <;> simp [add_comm]
   neutral_join o := by cases o <;> decide
 
-theorem clock_foundation : Foundation clock 1 3 := ⟨by decide, fun o => by cases o <;> decide⟩
+theorem clock_valuePair : ValuePair clock 1 3 := ⟨by decide, fun o => by cases o <;> decide⟩
 
 theorem clock_void_ne_unit : clock.void ≠ clock.unit := by decide
 
@@ -50,7 +52,7 @@ theorem clock_assoc (o : Op) :
     ∀ x y z, clock.join o (clock.join o x y) z = clock.join o x (clock.join o y z) := by
   cases o <;> decide
 
-/-- **`a * a = -1` does not follow from the foundation.** -/
+/-- **`a * a = -1` does not follow from having a value pair.** -/
 theorem clock_not_square : ¬ SquareIsMinusUnit clock 1 := by unfold SquareIsMinusUnit; decide
 
 /-- On the clock, repeating either operation on `a` crosses to the other's neutral. -/
@@ -70,17 +72,17 @@ def ring (R : Type*) [CommRing R] : Reading R where
   join_comm o x y := by cases o <;> simp [add_comm, mul_comm]
   neutral_join o x := by cases o <;> simp
 
-/-- In the Gaussian integers the foundation pair is `{i, -i}`: sum zero, product one. -/
-theorem gaussian_foundation : Foundation (ring GaussianInt) ⟨0, 1⟩ ⟨0, -1⟩ :=
+/-- In the Gaussian integers `{i, -i}` is a value pair: sum zero, product one. -/
+theorem gaussian_valuePair : ValuePair (ring GaussianInt) ⟨0, 1⟩ ⟨0, -1⟩ :=
   ⟨by decide, fun o => by cases o <;> decide⟩
 
 /-- There, and in any commutative ring, `a * a = -1` does hold. -/
-theorem ring_square {R : Type*} [CommRing R] {a b : R} (h : Foundation (ring R) a b) :
+theorem ring_square {R : Type*} [CommRing R] {a b : R} (h : ValuePair (ring R) a b) :
     SquareIsMinusUnit (ring R) a :=
   squareIsMinusUnit_of_distrib h (fun x y z => mul_add x y z) (fun x => mul_zero x)
 
-/-- The integers have no foundation pair. -/
-theorem int_no_foundation (a b : ℤ) : ¬ Foundation (ring ℤ) a b := by
+/-- The integers have no value pair. -/
+theorem int_no_valuePair (a b : ℤ) : ¬ ValuePair (ring ℤ) a b := by
   intro h
   have h1 : a + b = 0 := h.cancel .split
   have h2 : a * b = 1 := h.cancel .polarize
