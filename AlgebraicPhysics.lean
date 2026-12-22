@@ -41,3 +41,4 @@ import AlgebraicPhysics.Z12Walk
 import AlgebraicPhysics.TwistWalk
 import AlgebraicPhysics.Conformal
 import AlgebraicPhysics.ConformalOrder
+import AlgebraicPhysics.ConformalCatalogue

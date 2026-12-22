@@ -122,11 +122,30 @@ and the central `i` as the Gaussian `i`:
 its image is `O`, the null-pair coordinates land exactly on `R`, `R` is closed under the product, and the map into
 any ring with Cl(4,1)'s relations is multiplicative.
 
-**Derived, to be proved in M0.2–M0.3.** In `R` and `O` every element has even trace, so neither has an idempotent
-other than `0` and `1`, and neither has a determinant-1 element of order 3 or 6. On points all three give the same
-maps (a matrix and its double act alike), so any difference lies in the integer arithmetic: units, finite orders,
-what a reversible integer step can be. The unit group of `R`, matrices that are a scalar mod 2, is the level-2
-congruence subgroup of the Picard group up to `±1, ±i`; this is a claim about `R`, not about `O`.
+**Proved** in `ConformalCatalogue.lean` (M0.2 below), for every element of `O` and so of `R`:
+
+* Every trace is even (`trace_mat`), so the only idempotents are `0` and `1` (`idempotent_iff`). `M` has `diag(1, 0)`.
+* `det = a² − b² − u² + v²`, which is `a² − b² + 4cd` in null-pair coordinates (`det_ofNull`), is multiplicative, and
+  `x · adj x = det x` (`mul_adj`).
+* The motion class of `x` is read from `(4a², det x)` (`inv_mat`): `1 + n` is parabolic, `n` the hole, `1 + j` on the
+  null cone (`null_classes`).
+* Cl(4,1)'s own three involutions restrict to the 8-dimensional piece, and on the tessarines they are the three
+  conjugations:
+
+| involution | `i` | `j` | `n`, `n̄` | products | on the tessarines |
+|---|---|---|---|---|---|
+| grade involution, `grade` | `−` | `+` | `−` | kept | `conjI` |
+| reversion, `rev` | `+` | `−` | `+` | reversed | `conjJ` |
+| Clifford conjugation, `cliff` | `−` | `−` | `−` | reversed | `conjIJ` |
+| adjugate, `adj` (not one of the three) | `+` | `−` | `−` | reversed | `conjJ` |
+
+  `rev` and `adj` agree on the tessarines and part on the null pair, so it is the null pair that tells them apart.
+
+**Derived, to be proved in M0.3.** Neither `R` nor `O` has a determinant-1 element of order 3 or 6, since that needs
+trace `±1`. On points all three forms give the same maps (a matrix and its double act alike), so any difference lies in
+the integer arithmetic: units, finite orders, what a reversible integer step can be. The unit group of `R`, matrices
+that are a scalar mod 2, is the level-2 congruence subgroup of the Picard group up to `±1, ±i`; this is a claim about
+`R`, not about `O`.
 
 ## Research plan
 
@@ -140,7 +159,7 @@ since on points the forms agree.
 * **M0.1, the matrix model.** Ring maps from the 8-dimensional piece to `O` and `R`, images characterized,
   `2M ⊂ R ⊂ O ⊂ M`. *Done 2026-12-21* (`ConformalOrder.lean`).
 * **M0.2, the catalogue.** Involutions as the tessarine conjugations, `adj`, `det = a² − b² + 4cd`, even trace, no
-  nontrivial idempotents.
+  nontrivial idempotents. *Done 2026-12-21* (`ConformalCatalogue.lean`).
 * **M0.3, unit groups.** The unit groups of `R` and `O` exactly (condition mod 2 and a unit determinant), and no
   determinant-1 element of order 3 or 6 in either.
 * **M0.4, choose with reasons.** Which of `O` and `R` is forced: `O` comes from integer generators, `R` from the
