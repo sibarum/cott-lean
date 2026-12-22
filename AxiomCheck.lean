@@ -4,6 +4,7 @@ import CliffordMachine
 import BellCorrelations
 import FlatGravity
 import OrientationAlgebras
+import Distinctions
 
 /-!
 # Every declaration uses only the standard axioms
@@ -49,3 +50,4 @@ elab "#check_axioms_under " pfx:ident : command => do
 #check_axioms_under BellCorrelations
 #check_axioms_under FlatGravity
 #check_axioms_under OrientationAlgebras
+#check_axioms_under Distinctions

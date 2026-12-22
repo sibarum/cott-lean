@@ -1,7 +1,7 @@
 name = "CottLean"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["CottLean", "AlgebraicPhysics", "CliffordMachine", "BellCorrelations", "FlatGravity", "OrientationAlgebras"]
+defaultTargets = ["CottLean", "AlgebraicPhysics", "CliffordMachine", "BellCorrelations", "FlatGravity", "OrientationAlgebras", "Distinctions"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -38,3 +38,7 @@ name = "FlatGravity"
 # An experiment: see OrientationAlgebras/README.md and docs/experiments.md.
 [[lean_lib]]
 name = "OrientationAlgebras"
+
+# An experiment: see Distinctions/README.md and docs/experiments.md.
+[[lean_lib]]
+name = "Distinctions"
