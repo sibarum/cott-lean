@@ -113,7 +113,31 @@ One idea in five steps, from 2026-12-23. The first is nearly proved. The rest is
     So all the ways to settle one set of debts differ only by what circles, and that is where the choice is.
   - *Found:* neighbours are enough. If each link carries a fixed share of the difference between its ends, over and over, the total
     closes in on the gradient flow, and no step circles. The rule was put in by hand, so this is a way to move and not yet a reason.
-  - **Next:** links that turn a sign or scale, which is what real `+` and `×` nodes do.
+  - **Links that flip a sign**: *built*, and *tested* on random graphs. A loop with an odd number of flips changes what can settle.
+    - *In halves, every debt there settles*, with no partner. A lone 1 sends a half round, which comes home as minus a half.
+      The liar, `x = 1 - x`, is one such loop with a 1 in it, and has the same half as its answer.
+    - *In wholes, only odd or even is left.* A whole amount through a flip changes the total by twice as much, so a 2 settles
+      and a 1 never does. Flips that are not on such a loop change nothing but the signs used to count.
+    - *A whole 1 that keeps going round needs a counter.* Home tells only odd from even, and the flow of two rounds is
+      nothing. So the sign is the value, and the number of rounds is the residue. A drift shows its count in the value, and
+      this hides it. `1^n` loses its count in the same way (*hunch*: the same counter would hold it).
+  - **Links that multiply by any fraction**: *built*, and *tested* against the ledger. On a loop that multiplies by `g`, sending
+    `1/(1 - g)` settles a lone 1, and that is the answer to `x = 1 + g·x`. So one formula holds them all:
+
+    | loop | chased for ever | what settles it |
+    |---|---|---|
+    | halves | `1 + 1/2 + 1/4 + …` | `2` |
+    | doubles | `1 + 2 + 4 + …` | `-1`: borrow instead of sending |
+    | flips, the liar | `1 - 1 + 1 - …` | `1/2` |
+    | changes nothing, a drift | `1 + 1 + 1 + …`, the counter | `1/0`: nothing |
+
+    The chase and the answer are tied exactly: what has been sent, less the answer, is `g` to the rounds, times the same
+    amount for all rounds. *Known* (the geometric series); reading the four as one kind of loop is ours. On any graph, a debt can be
+    stuck only where every loop comes home unchanged, and which part is stuck is then one number for each connected part.
+    - *The neighbours' rule finds the borrowing*, though chasing forwards runs away.
+    - *In whole amounts*, a loop by a whole `g` keeps the remainder by `1 - g`: nothing for 2, odd or even for -1 and for 3. *By hand.*
+    - A link by `0` is refused, since it forgets.
+  - **Next:** let a real graph of `+` and `×` nodes make its own links, so that the debts of an undrawn distinction move in it.
 
 ### Predict, then look
 
