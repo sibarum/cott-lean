@@ -154,6 +154,24 @@ From [H12](docs/hypotheses.md). Both operations are left open, with void and uni
 * **`1` goes from unit to void** when `*` takes the place of `+` (`one_changes_role`). Exchanging the two keeps them apart
   and starts the towers one step earlier (`exchanged_tower`), but leaves no two values as sides (`exchanged_no_sides`).
 
+### Directions and full turns (`Spiral.lean`)
+
+From [H7](docs/hypotheses.md). A direction is a pair that is not reduced, and nothing in the file uses `π`, an angle or a
+transcendental function. Proved:
+
+* **The powers of `1/1` lie on a spiral that never repeats** (`spiral_injective`), while their directions repeat every
+  eight (`spiral_sameWay`). Reducing the pair throws away one `16` for each full turn (`spiral_eq`).
+* **Two separate counts agree** (`walk_agrees`): the `16`s left in the pair, and how often a walk by eighth turns passes the
+  starting direction, found by signs alone. A walk that comes back is the number `16 ^ turns` (`walk_closes`).
+* **Full turns belong to the loop.** No labels on its nodes count them (`ring_no_count`), though they do with any one link
+  left out (`ring_but_one`). So a node needs two numbers and not three.
+* **The square root twists** (`roots_twist`). Four plain values round zero have two roots each, and no choice keeps every
+  neighbour near. With one link left out a choice exists (`roots_but_one`), as it does on a loop that misses zero
+  (`roots_settle`).
+* **The spiral is not a general notation.** `3/4` is nowhere on it (`three_four_off`) and is no fraction of a turn
+  (`three_four_never_back`). Turning back must be done by the inverse, since `1/1` and its mirror image both reach `16`
+  (`mirrored_eight`).
+
 ### The foundation (`Foundation.lean`, `Sides.lean`)
 
 `a` and `b` are the two **sides** of a distinction, and their labels may depend on the reading. `Foundation A l`
@@ -415,6 +433,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Pairs.lean` | graphs run with any pair of operations; carrying across; power sums, the logarithm's base, `max`, the geometric mean and the quadratic products |
 | `Mirror.lean` | `+` with the parallel sum: every positive fraction; multiplication as a graph, negatives and void included; what that relies on |
 | `Powers.lean` | two related operations as one structure; the graphs with `*` and `^`; void and unit exchanged |
+| `Spiral.lean` | directions as unreduced pairs; the spiral of `1/1`; full turns counted two ways; the twist of the square root round zero |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |

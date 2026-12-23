@@ -25,3 +25,4 @@ import Distinctions.Steps
 import Distinctions.Pairs
 import Distinctions.Mirror
 import Distinctions.Powers
+import Distinctions.Spiral

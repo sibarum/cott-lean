@@ -127,11 +127,19 @@ C do not give the one from A to C. The relation itself does.
 Follow orientation facts round a loop of entries. If they come back unchanged, all is consistent. If not, it is either
 a contradiction or a twist that belongs to the loop and to no single entry.
 
-- **Status:** hypothesis. In physics this is how gauge fields work (established).
-- **Test:** build a loop whose facts multiply to something other than `1`, in a reading that has no contradiction.
-- **Caution:** when orientations are computed from values, every loop closes and there is no twist. A twist is possible
-  only if the relations come first. Whether the ledger ever *produces* one, rather than being given one, is the real
-  question.
+- **Status:** the twist is proved for known cases (`Spiral.lean`, 2026-12-22), and is open for the ledger.
+  - *Produced, not given:* take four plain values round zero and link each root to the nearer root of its neighbour. No
+    choice of roots meets every link (`roots_twist`), though a choice exists with one left out (`roots_but_one`) or on a
+    loop that misses zero (`roots_settle`). Only values and order went in.
+  - *The same for full turns:* no labels on the nodes count them all the way round (`ring_no_count`).
+  - This is known mathematics (winding numbers, and the two sheets of the square root). It is a check with a known
+    answer, and not a new result. In physics, gauge fields work this way (established).
+- **Test:** give the ledger the same two loops with links stored first. It should report one turn round zero and none
+  beside it. Then try loops where the answer is not known.
+- **Notation:** a node holds an unreduced pair and a link holds a whole number of turns. `π` and angles belong to
+  measurement only.
+- **Caution:** when orientations are computed from values, every loop closes and there is no twist. In the square root
+  the values do close. What twists is the choice of root, which the values leave open.
 
 ## H8. Comparison ends, if equality has a chosen precision
 
