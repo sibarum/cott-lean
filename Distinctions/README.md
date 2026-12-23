@@ -109,6 +109,51 @@ starts a branch on which rounds are run by `*`. Proved:
   meet (`first_apart`). So the branches sort the trunk, with none left out and none counted twice.
 * **The first bases are more than the primes.** Every prime is one (`prime_first`), and so is `6` (`six_first`).
 
+### Three small results (`NullPair.lean`, `Order.lean`, `Steps.lean`)
+
+From the [hypotheses](docs/hypotheses.md), where they are H3, H9 and H10. Proved:
+
+* **One null pair opens every whole sum and product** (`NullPair.opens`), in any ring, and nothing collapses if the
+  ring is not trivial and has no torsion (`NullPair.independent`). A quarter turn, a second root of one, an idempotent
+  and the golden ratio are examples (`quarter`, `root_of_one`, `idempotent`, `golden`). This is expected, since such a
+  pair makes the two by two matrices.
+* **Powers of counting numbers are ordered by counting** (`lt_iff_count`): `√5` comes before `2 ^ (7/6)` because `125`
+  comes before `128` (`sqrt_five_lt`).
+* **Among the real numbers, order is whether `x + z * z = y` can be completed** (`atMost_real`). Among the complex
+  numbers it always can (`atMost_complex`).
+* **Induction can start at any node**, if the moves can be undone (`induction_from`, `int_induction_from`).
+* **The linking rule is needed only for single steps**, on any carrier that the steps reach (`linked_of_steps`). On the
+  integers one step is enough, and gives ordinary multiplication (`int_linked_of_step`). For fractions a step of `1` is
+  not enough: rounding down passes it (`rat_step_not_enough`).
+
+### One graph, other operation pairs (`Pairs.lean`, `Mirror.lean`, `Powers.lean`)
+
+From [H12](docs/hypotheses.md). Both operations are left open, with void and unit. Proved:
+
+* **Every graph is carried with its nodes** (`runs_carry`). If a one-to-one map carries one pair of operations to another,
+  no graph can tell them apart. Power sums are ordinary `+` in this sense (`power_carries`), the parallel sum among them.
+  The count `n` then reads as `n^(1/k)` (`power_count`).
+* **The base of a logarithm is a unit** (`logRow_iff_units`): the rows are one graph run in two pairs, each from its own
+  unit. That base is never the present pair's void or unit (`base_new`).
+* **The power chooses the foundation's root.** The sides of a pair satisfy `aᵏ = i` or `-i` (`power_sides`).
+* **`max` and the geometric mean are different**, though `*` distributes over both (`greater_linked`, `geometric_linked`):
+  `x + x = x` holds in no ring but the trivial one (`idempotent_not_ring`), and by `max` all counts from one up are the same
+  (`greater_count`).
+* **`+`, the parallel sum and unit build multiplication**, with no `*` node: on positive values (`mirrored_product`), and
+  with void and negatives in every commutative ring where doubling loses nothing (`mirroredAll_product`). The second graph
+  meets the parallel sum only where the sum is unit, so no division by zero arises (`product_of_unit_sums`).
+* **It needs unit, and the right mirror.** Without unit no graph multiplies (`unitless_no_product`,
+  `unitlessAll_no_product`), and `+` with unit alone never squares (`sumOnly_no_square`). With the mirror taken through `-x`,
+  the same graph gives one half whatever goes in (`negMirrored_product`).
+* **Two related operations are one structure** (`OpPair`): values that join, and numbers that act on them. `+` with `*` and
+  `*` with `^` are both cases, and choosing a base turns either into ordinary arithmetic (`OpPair.base_carries`).
+* **With `*` and `^` in the graph, order appears.** Linking holds with the exponent on one side only (`powers_linked`,
+  `powersBack_not_linked`), rounds are towers and no longer read as fractions (`powers_tower`, `tower_not_seq`), and a
+  foundation of two different sides exists on the complex numbers but its sides cannot change places (`powers_sides`,
+  `powers_sides_ordered`).
+* **`1` goes from unit to void** when `*` takes the place of `+` (`one_changes_role`). Exchanging the two keeps them apart
+  and starts the towers one step earlier (`exchanged_tower`), but leaves no two values as sides (`exchanged_no_sides`).
+
 ### The foundation (`Foundation.lean`, `Sides.lean`)
 
 `a` and `b` are the two **sides** of a distinction, and their labels may depend on the reading. `Foundation A l`
@@ -327,7 +372,8 @@ can be made once for all nodes (`Crossed`) or separately at each (`Loose`).
 * Copying identifies nodes: `c` is one node before and many after. Can the choice of copying be stated as a
   collapse, and does anything about perspectives favour it over `Count.twisted`?
 * Which rules on the two closings force `*` to be ordinary multiplication? Distributivity with a neutral round is enough.
-  `Wires.lean` states it as "the order of closing does not matter". Can that be derived rather than assumed?
+  `Wires.lean` states it as "the order of closing does not matter". `Steps.lean` needs it only for single steps.
+  Can that be derived rather than assumed?
 * `Core.lean` describes opening inside a field that already has the answers. `Wires.lean` builds two cases as graphs on
   two lines. Do the same for any sum and product.
 * One base for each prime should give every positive fraction an exact address, with no limits. Only base two is done.
@@ -363,6 +409,12 @@ is not assumed to absorb, and no law links the two operations.
 | `Wires.lean` | graphs of `+`, `*` and branch; numbers, fractions, `i` and a square root of `2` without `*`; what links `*` to `+` |
 | `Logs.lean` | one graph run with `+` and with `*`; the mirror; the logarithm at every fraction, its law, and its gaps in base two |
 | `Trunk.lean` | bases counted out from unit; which bases share a branch; one first base for every number |
+| `NullPair.lean` | every whole sum and product opened inside one null pair |
+| `Order.lean` | powers ordered by counting; order as a graph that can or cannot be completed |
+| `Steps.lean` | induction from any node; the linking rule from single steps |
+| `Pairs.lean` | graphs run with any pair of operations; carrying across; power sums, the logarithm's base, `max`, the geometric mean and the quadratic products |
+| `Mirror.lean` | `+` with the parallel sum: every positive fraction; multiplication as a graph, negatives and void included; what that relies on |
+| `Powers.lean` | two related operations as one structure; the graphs with `*` and `^`; void and unit exchanged |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |

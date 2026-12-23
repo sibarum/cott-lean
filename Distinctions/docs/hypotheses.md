@@ -62,9 +62,8 @@ Take `a * a = 0`, `b * b = 0` and `a * b + b * a = 1`. Then `m = b * a * s - p *
 | squares to `-1` | `b - a` |
 | golden ratio, `G * G = G + 1` | `a + b + a * b` |
 
-- **Status:** by hand. The table, and the formula for every `s` and `p` from -3 to 3, were also checked by computing with
-  two by two matrices. The pair itself is `fermion_iff` in `Couplings.lean`.
-- **Test:** prove it in Lean, in any ring with such a pair.
+- **Status:** proved (Lean), in any ring with such a pair (`NullPair.lean`: `opens`, `independent`). The pair itself is
+  `fermion_iff` in `Couplings.lean`.
 - **Caution:** this is expected, since the pair generates the two by two matrices. It is a convenience and not evidence
   that the pair is special.
 - **Caution:** it depends on the closing being `1`. The integer form of Cl(4,1)'s own null pair has a different scale,
@@ -161,18 +160,19 @@ precision". That is not equality, since it does not chain, so entries are never 
 - Among the real numbers, `a ≤ b` exactly when `a + y * y = b` can be completed. So order is whether a graph has a
   solution. It disappears once `i` is allowed.
 
-- **Status:** by hand.
-- **Test:** prove both in Lean on the graphs of `Logs.lean` and `Wires.lean`.
+- **Status:** proved (Lean), on the graphs of `Logs.lean` and `Wires.lean` (`Order.lean`: `lt_iff_count`,
+  `sqrt_five_lt`, `atMost_real`, `atMost_complex`).
 
 ## H10. The linking rule needs only one step
 
 Take nodes with moves that can be undone, and induction from any starting node in both directions. On the integers,
-asking only that `a * (b + 1) = a * b + a`, with `a * 1 = a`, should give the whole rule
+asking only that `a * (b + 1) = a * b + a`, with `a * 1 = a`, gives the whole rule
 `a * (b + c) = a * b + a * c`.
 
-- **Status:** by hand.
-- **Test:** prove it in Lean, and find which other carriers it holds for.
-- **Against it:** nothing on the integers. The open part is whether the one step can itself be derived.
+- **Status:** proved (Lean), in `Steps.lean`. It holds on any carrier whose steps reach everything (`linked_of_steps`),
+  and the integers are one case (`int_linked_of_step`). A step of `1` does not reach the fractions, and there it is not
+  enough (`rat_step_not_enough`).
+- **Still open:** whether the one step can itself be derived.
 
 ## H11. Undecided signs may cancel
 
@@ -183,9 +183,130 @@ is what separates quantum behaviour from ordinary missing information.
 - **Test:** find a graph where two allowed routes cancel, with the weights coming from the graph.
 - **Against it:** every such graph needs its weights added by hand.
 
+## H12. One graph, other operation pairs
+
+Keep the graph and change what its `+` and `*` nodes do, using any pair where the second distributes over the first.
+What stays the same belongs to the graph. What changes belongs to the reading.
+
+| `+` node | `*` node | void | unit | `n` rounds of `1` | compared with ordinary arithmetic |
+|---|---|---|---|---|---|
+| power sum `(xᵏ + yᵏ)^(1/k)`, `k ≠ 0` | `*` | `0`, or `∞` if `k < 0` | `1` | `n^(1/k)` | the same on positive reals, through `x ↦ xᵏ` |
+| parallel sum `x ∥ y`, which is `k = -1` | `*` | `∞` | `1` | `1/n` | the same, through `x ↦ 1/x` |
+| `max`, or `min` (the limits `k → ±∞`) | `*` | `0`, or `∞` | `1` | `1` | different: `x + x = x`, and nothing completes to void |
+| geometric mean `√(x·y)` | `*` | none | `1` | none | different: no void, and grouping matters |
+| `*` | `g^(log x · log y)`, logs to base `g` | `1` | `g` | `1`; from `g` it is `gⁿ` | the same, through `x ↦ gˣ` |
+| `log(gˣ + gʸ)`, to base `g` | `+` | `-∞` | `0` | `1 + log n`; from `0` it is `log n` | the same, through `x ↦ log x` |
+| mediant `⊕` on integer pairs | each quadratic ring's product | `0ω` | one per product | `n` times the unit, from the unit | different: one `+`, many products |
+| fraction `+`, or `∥`, on unquotiented pairs | `*` | `0/1`, or `1/0` | `1/1` | `n/1`, or `1/n` | distributes only up to a scale |
+
+The power sums, the parallel sum and the products over `⊕` are in CottLean ([rings](../../docs/rings.md),
+`T/PowerSum.lean`, `T/Parallel.lean`). No geometric sum was found there. The table has two candidates for it: the
+geometric mean, and the row where `*` itself takes the place of `+`.
+
+- **Status:** experiments 1, 3 and 6 are proved (Lean), and 2, 4, 5 and 7 in part (`Pairs.lean`, `Mirror.lean`). 8 is
+  open. The row with `log(gˣ + gʸ)` is by hand.
+- **How:** `Nodes` says which values may meet at each node, for `+`, `*`, void and unit, and `Runs` is `Allows` for any
+  nodes. Nodes are relations, so a sum may have several values, and void may be missing.
+
+Experiments, in order:
+
+1. **Carrying across.** Prove once that if a one-to-one map carries one pair of operations to another, every graph
+   allows the matching values. This settles all the "the same" rows together.
+   *Against it:* a graph that tells two such rows apart, which would mean something ordinary was hardcoded.
+   **Proved** (`runs_carry`). If the map is not one-to-one, only one direction holds (`runs_push`).
+2. **What the numbers become.** Run `count`, `fraction` and the logarithm rows on the power sums. Expected: the count
+   `n` reads as `n^(1/k)`, so the same graph gives `√n` at `k = 2`. If fractions are the measuring stick, `k` decides
+   which counts are fractions, although the graphs do not change.
+   **Proved** for counts and fractions, at every `k` but `0` (`power_count`, `power_fraction`). The logarithm rows are not
+   done. *Found on the way:* for a negative `k`, void is `∞` and still absorbs, so `0 * ∞` has to be `∞`
+   (`parallel_zero_top`).
+3. **Completing and the foundation.** At `k = 2`, completing `{1, ?}` to void asks for `y² = -1`, so the negative of `1`
+   is `i` or `-i`, and the pair has to be opened. For any whole `k ≥ 1`, sides that cancel both ways satisfy `aᵏ = ±i`.
+   At `k = 2` that is an eighth root of `1`. The power sum then has several values, so state it as the
+   relation `zᵏ = xᵏ + yᵏ`, as `T/PowerSum.lean` does. *Question:* is `k` then a choice of which root the foundation is?
+   **Proved** (`completes_two`, `power_sides`, `power_sides_two`): the sides are exactly those with `aᵏ = ±i`, so `k` does
+   choose the root. *The price:* adding void no longer leaves a value alone. For squares it forgets the sign
+   (`void_forgets`).
+4. **The base is the unit.** In the row where `*` replaces `+`, the unit is `g`, the logarithm's base. So "one graph run
+   with either operation" (`Logs.lean`) may be one step on a ladder of pairs, each `*` becoming the next `+`. Test
+   whether `LogRow` follows from experiment 1, and whether the ladder can be climbed without choosing `g` from outside.
+   This also bears on the hyperoperations listed in [not covered](../../docs/not-covered.md).
+   **Proved** for one step: the rows are one graph run in two pairs, each from its own unit (`logRow_iff_units`). The
+   ladder cannot be climbed on void and unit alone, since the next unit is never either of them (`base_new`). A count,
+   such as `2`, is still possible, as in `Trunk.lean`.
+5. **Where the graph notices.** Run the same graphs on `max` and on the geometric mean, and list which theorems of
+   `Wires.lean`, `Logs.lean` and `Core.lean` fail. Expected on `max`: the linking rule holds, every count from one up is
+   the same, and the exponents can no longer be told apart. This shows which results need more than distributivity.
+   **Proved** as expected (`greater_linked`, `greater_count`, `greater_fraction`). The geometric mean is linked too, but
+   nothing can be its void, and grouping matters (`geometric_linked`, `geometric_no_void`, `geometric_grouping`). What sets
+   both apart is `x + x = x`, which no ring has (`idempotent_not_ring`). The full list of failing theorems is not made.
+6. **Two sums in one graph.** Allow `+` and `∥` together. On positive values `(x + y) * (x ∥ y) = x * y`, and the same
+   holds for the power sums at `k` and `-k`, and for `max` with `min`. So `*` may be derivable from a sum and its mirror.
+   From `1` alone, `+` and `∥` reach every positive fraction, with no completing. *Question:* how far does a sum with
+   its mirror settle `*`? The aim is how the operations are tied, not to remove `*`, which stays fundamental.
+   **Proved on positive values, given unit.** `product` is a graph of `+`, `∥`, branch and unit, with
+   no `*` node, that allows `x`, `y`, `z` exactly when `x * y = z` (`mirrored_product`). Without unit no graph does, however
+   large (`unitless_no_product`). Every positive fraction is reached by joining to `1` alone (`grown_iff`).
+   **Proved with void and negatives too**, in every commutative ring where doubling loses nothing (`mirroredAll_product`),
+   by a shorter graph: `x * x` is `x` less `x ∥ (1 - x)`. It asks for the mirror only at two values whose sum is `1`, so
+   `x ∥ -x` and `0 ∥ 0` never arise, and how they are read makes no difference (`product_of_unit_sums`). At those values the
+   mirror sum *is* the product, since `(x + y) * (x ∥ y) = x * y`.
+   *What it relies on:* unit (`unitlessAll_no_product`), a mirror at all (`sumOnly_no_square`), and the right one. Taken
+   through `-x` instead of `1/x`, the same graph gives one half whatever goes in (`negMirrored_product`).
+   *Reading:* `+` cannot do without a second operation. The reciprocal is what completes a pair to unit by `*`, so `*` is
+   still present inside the mirror.
+7. **One `+`, many products.** On pairs with `⊕`, every product passes the linking rule, so find the smallest graph that
+   separates them. Expected: `x * x = -1` has a solution only at discriminant `-4`, the Gaussian integers.
+   **Proved** for that one equation (`quadratic_neg_one`). It picks out the Gaussian integers and does not separate the
+   others from each other.
+8. **Unquotiented pairs.** Here `z * (x + y)` and `z * x + z * y` differ by the scale `z.q`, and by `z.p` for `∥`. In
+   experiment 6 the extra scale is the numerator of `x + y`. Test whether the ledger can keep that scale as an entry, so
+   that the linking rule holds exactly with its residue, and what a loop of such scales does (H7).
+   **Not started.** The first ledger (`cott-ledger`) keeps residuals as written but does not read them yet, and this needs
+   that reading.
+9. **`*` and `^` in the same graph.** The pair itself is the thing to abstract: values that join, and numbers that act on
+   them, linked by acting on a whole being acting on its parts. Then put `*` and `^` where `+` and `*` were.
+   **Proved** (`Powers.lean`):
+   - *The pair.* `OpPair` holds for `+` with `*` and for `*` with `^`. Acting by a count is that many rounds of joining
+     (`act_count`). Choosing a base matches numbers with values, and then any such pair is ordinary arithmetic
+     (`base_carries`). This is a module in algebra, written without favouring `+`.
+   - *`^` has an order.* The linking rule holds with the exponent on the shared line and fails with it on the other
+     (`powers_linked`, `powersBack_not_linked`). Rounds are towers in the first order and always `1` in the second.
+   - *No fractions.* Rounds of `^` joined end to end do not multiply: two and two is `256`, four is `65536`
+     (`tower_not_seq`). For `+` and `*` they do, which is what lets rounds be read as fractions.
+   - *No numbers of its own.* Counted from unit, everything is `1` (`powers_no_numbers`). The exponents come from the
+     pair below.
+   - *The foundation gets an order.* With void and unit both `1`, positive values have no sides but `1` and `1`. The
+     complex numbers have two different sides with `a * b = 1` and `a ^ b = 1` (`powers_sides`), near `0.152 + 0.213i` and
+     its reciprocal. They never cancel in both orders (`powers_sides_ordered`).
+10. **Void and unit change places with the operations.** `1` is unit for `*`, and void once `*` is in the place of `+`
+    (`one_changes_role`). So exchange them: void `1`, unit `0`.
+    **Proved:** void and unit are different again, and rounds of `^` start one step earlier: `0`, `1`, `x`, `x ^ x`
+    (`exchanged_tower`). But `0` is not neutral for `^`, and no two values are sides (`exchanged_no_sides`), since `0` has
+    no reciprocal.
+    *Not a way out:* `{0, ∞}` would be sides if `0 * ∞` were `1`, but an invertible `0` was tried before and fell apart.
+    *Question:* the exchange may belong between two kinds of thing. The unit of the numbers acting becomes the void of the
+    values joining. Should a foundation then have one side in each?
+11. **The pair in the ledger** (`Counts` in `cott-ledger`). An entry can be a number acting on a value, and a question about
+    values that join is moved one level down, to the numbers. The same code does `3x + 4x = 7x` and `2^3 * 2^4 = 2^7`, each as
+    `3 + 4` of a base.
+    **Tested, not proved.** With several bases, `*` needs only whole numbers that share no factor, found by common divisors.
+    So equality of products of fractional powers is exact with nothing factored. Primes are what the bases come to if
+    every number is in the question.
+    *Open:* questions that need both levels at once, such as `2^√2 + 2^√2` against `2 * 2^√2` asked by `*`.
+
+Caution: experiments 1, 2 and 4 were expected to succeed, since most of the pairs are ordinary arithmetic under another
+name. Building `*` from sums and reciprocals in 6 is a known trick in algebra. What it adds here is that the graph needs
+only the mirror and unit, and the mirror only where the sum is unit.
+
 ## First things to do
 
-1. H3, H9 and H10 are small Lean proofs.
-2. A first ledger tests H1, H2, H4, H5 and H8 together, with the five examples: `x - x`, `x = -1/x`, `x = x + 1`,
-   `√10` against `√2 + √3`, and exchanging sides.
+1. H3, H9 and H10 were small Lean proofs. *Done 2026-12-22.*
+2. A first ledger tests H1, H2, H4, H5 and H8 together. *First version 2026-12-22*, in Java, in the sibling project
+   `cott-ledger`. The five examples pass: `x - x`, `x = -1/x`, `x = x + 1`, `√10` against `√2 + √3`, and exchanging
+   sides on random ledgers. That supports the five and settles none. Its reading is ordinary arithmetic, so the residual
+   `0·x` is kept as written but not yet read. Logarithms were added later (H12, experiment
+   11). Answers do not list what they relied on.
 3. H7 and H11 are the ones that could show something new. Agree on what counts as failure before starting.
+4. H12 is mostly done, 2026-12-22. Next in it: whether a foundation can have one side among the numbers
+   and one among the values (10), and the unquotiented pairs (8), which need the ledger to read its residuals.

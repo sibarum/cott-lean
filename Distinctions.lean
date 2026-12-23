@@ -19,3 +19,9 @@ import Distinctions.Core
 import Distinctions.Wires
 import Distinctions.Logs
 import Distinctions.Trunk
+import Distinctions.NullPair
+import Distinctions.Order
+import Distinctions.Steps
+import Distinctions.Pairs
+import Distinctions.Mirror
+import Distinctions.Powers
