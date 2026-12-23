@@ -26,3 +26,4 @@ import Distinctions.Pairs
 import Distinctions.Mirror
 import Distinctions.Powers
 import Distinctions.Spiral
+import Distinctions.Squares

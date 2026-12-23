@@ -140,8 +140,17 @@ a contradiction or a twist that belongs to the loop and to no single entry.
   choice of square roots.
 - **What the test showed:** with one pair that commutes, the twist can only be the winding round zero. If the directions
   agree round every loop, the nodes can be given values one after another from any start, so links say no more than values
-  and the short way between them. More room needs steps that do not commute, as in `Couplings.lean`, or half turns, which
-  have no short way.
+  and the short way between them.
+- **Where order matters** (`Squares.lean`, and `CoupledLoops` in the ledger, 2026-12-22): two coupled pairs have a twist
+  that one pair cannot. In the square `a`, `b`, back `a`, back `b` of half turns, neither half turn has a short way, so
+  which way it goes is open. The loop is twisted whichever way they go. With one pair the same square always cancels.
+  - The twist needs opposite links to be *the same* step. With four unrelated half turns nothing is settled. So what
+    carries it is a relation between links, which no value on a node records.
+  - Once round is a twist and twice round comes undone, by a chain of loops in the ledger that all fit.
+  - All of this is known: it is how rotations in space lie under the unit quaternions, and is where spin one half comes
+    from.
+  - *Next:* several such squares sharing steps, where each loop is good and no choice of ways meets them all. That is known
+    as a magic square (Mermin, Peres), and would join this to H11.
 - **Notation:** a direction and a step are unreduced pairs, and whole turns are counted round the loop. `π` and angles
   belong to measurement only.
 - **Caution:** when orientations are computed from values, every loop closes and there is no twist. In the square root

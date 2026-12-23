@@ -172,6 +172,17 @@ transcendental function. Proved:
   (`three_four_never_back`). Turning back must be done by the inverse, since `1/1` and its mirror image both reach `16`
   (`mirrored_eight`).
 
+### A twist that one pair cannot have (`Squares.lean`)
+
+An orientation is a step up to any multiple but `0`. Proved:
+
+* **When steps commute, a square cancels** (`square_cancels`): `x`, `y`, back by `x`, back by `y`.
+* **Two half turns from coupled pairs make a square that twists** (`Coupled.square_twists`), whichever way each half turn
+  is taken. So the twist is settled where neither half turn is.
+* **Once round is a twist, and twice round is not** (`once_round`, `twice_round`). The second time round can be tilted until
+  it runs backwards, and every loop on the way closes (`Coupled.tilt`, `tilted`). With one pair a half turn is `a` or `-a`,
+  with nothing between (`no_tilt`).
+
 ### The foundation (`Foundation.lean`, `Sides.lean`)
 
 `a` and `b` are the two **sides** of a distinction, and their labels may depend on the reading. `Foundation A l`
@@ -434,6 +445,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Mirror.lean` | `+` with the parallel sum: every positive fraction; multiplication as a graph, negatives and void included; what that relies on |
 | `Powers.lean` | two related operations as one structure; the graphs with `*` and `^`; void and unit exchanged |
 | `Spiral.lean` | directions as unreduced pairs; the spiral of `1/1`; full turns counted two ways; the twist of the square root round zero |
+| `Squares.lean` | two coupled pairs: a square of half turns twists whichever way they go; once round, twice round, and undoing it |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |
