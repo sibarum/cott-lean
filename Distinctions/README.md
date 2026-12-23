@@ -1,3 +1,5 @@
+| `Laws.lean` | the grid of all expressions, followed without laws; a law that fails, and what is missing from it |
+| `Loops.lean` | the trip round a loop, its code, the drift, starting elsewhere and going backwards; an answer that cannot be reached |
 | `Undrawn.lean` | closings that do not hold, and the distinctions missing from them; the drift of a loop; a dipole |
 # Distinctions
 
@@ -203,9 +205,9 @@ old place, and its other side is what was missing. `2 + 2 = 5` is `{4, 1}` closi
 
 * **Draw the closings that do not hold, and all of them hold, with no value changed** (`undrawn`). A set of closings is
   enough to draw exactly when it has every one that does not hold (`drawn_iff`).
-* **It asks one thing: that a pair can always be completed the way the new distinction closes**
+* **It asks for no law, and for one thing: that a pair can always be completed the way the new distinction closes**
   (`undrawn_iff_completes`). Addition can. Multiplication cannot, since nothing takes `0` to `1`
-  (`not_completes_polarize`). No law links the two operations.
+  (`not_completes_polarize`). The operations are any two functions.
 * If completing has one answer, what is missing is settled (`drawn_unique`), and it is nothing exactly where nothing was
   wrong (`missing_iff`).
 * **`x + c = x` is missing `-c`, whatever `x` is** (`drift`), and once that is drawn `x` can be anything.
@@ -214,6 +216,42 @@ old place, and its other side is what was missing. `2 + 2 = 5` is `{4, 1}` closi
 
 The values are given here. Which values leave fewest closings to draw is not addressed, and neither is the program that
 searches for them.
+
+### A law that fails is an undrawn distinction (`Laws.lean`)
+
+Nothing in a graph is simplified, so nothing needs a law. Here the two operations are any two functions, and every
+expression is a place of its own. Proved:
+
+* **The grid can always be followed**: from any values at the start, there is exactly one way to give every place a value
+  so that every closing holds (`Route.follow_iff`).
+* **A law says that two routes arrive at one place**, which is one more closing, and the only one that can fail
+  (`Route.only_the_meeting`).
+* **Where it fails, drawing the one missing distinction makes the whole grid hold** (`Route.law_drawn`), and a law is true
+  exactly when nothing is ever missing (`Route.law_iff`). This asks only that the new distinction can be completed.
+* Subtraction has neither law. Grouping it the other way is missing `2c` (`Route.sub_grouping`), and turning it round
+  `2(b - a)` (`Route.sub_order`).
+
+A law is therefore what a shortcut needs, and following the graph needs none. The loop codes below are such a shortcut, and
+assume a field.
+
+### What a loop says (`Loops.lean`)
+
+Follow a loop once round from `x`. Each step is a distinction with one place known, so it adds, multiplies, takes from or
+divides into something. Values are in a field. Proved:
+
+* **The whole trip is `x ↦ (a·x + b)/(c·x + d)`** (`goes_trip`). Its code is `[c, d - a, -b]`.
+* **A place comes home exactly when the loop can be followed from it and `c·x² + (d - a)·x - b = 0`** (`home_iff`). Both
+  are needed. The code of `1/(1/x + 1) = x` is answered by `0`, but the way from `0` divides by `0`, and nothing comes home
+  (`blocked`).
+* **A loop is a pair nobody drew**: two different places that come home close to `-(d - a)/c` and `-b/c` (`two_homes`).
+* As the numbers go to `0` there is one answer at most (`one_home`), then a drift, where every trip is off by the same amount
+  and nothing comes home (`drift_off`, `drift_none`), then every place that can be followed (`still_home`).
+* **Where the loop is started does not matter.** The places that come home match one to one (`home_around`), and the code
+  is the same one seen from elsewhere (`form_around`). Backwards, every sign turns, up to scale (`form_back`).
+* **A drift does have a home among unreduced pairs, and it is `1/0`** (`drift_home`, `add_one_home`). That is a pair and
+  not a number.
+
+Loops that use `x` twice, as `x * x = x` does, are not covered, and neither is the program that follows loops.
 
 ### The foundation (`Foundation.lean`, `Sides.lean`)
 

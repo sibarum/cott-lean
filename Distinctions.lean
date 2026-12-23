@@ -29,3 +29,5 @@ import Distinctions.Spiral
 import Distinctions.Squares
 import Distinctions.MagicSquare
 import Distinctions.Undrawn
+import Distinctions.Loops
+import Distinctions.Laws

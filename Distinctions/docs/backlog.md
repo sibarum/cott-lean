@@ -18,8 +18,11 @@ Each idea says how far it has got:
 - **A paradox is an undrawn distinction.** Where two values meet at one place, one is a side of a distinction that closes to
   the other. Draw it, complete it, and everything holds. `2 + 2 = 5` is `{4, 1}` closing to 5.
   *Proved* (`Undrawn.lean`), for any graph and any values. It needs only that `+` can always be completed.
+- **Following the graph needs no law.** Laws are permission to simplify, and nothing is simplified. A law says two routes
+  arrive at one place, so a law that fails is an undrawn distinction too, and what is missing is by how much. *Proved*
+  (`Laws.lean`), for any two operations.
 - **A loop is a question about one unknown.** Follow it round and it says what the unknown is, or that nothing fits and by
-  how much, or that anything does.
+  how much, or that anything does. *Proved* (`Loops.lean`) for loops that use the unknown once.
 - **A graph names its own controls.** What it leaves free is what there is to turn.
 - **Every pair can be opened.** From that rule and a single `1` come `i`, and a click whose direction repeats every 8.
 
@@ -27,12 +30,8 @@ Each idea says how far it has got:
 
 Small, and everything else stands on them.
 
-1. **Prove what a loop says.** For steps that add, take from, multiply or divide by something known, the trip round is
-   `x → (a·x + b)/(c·x + d)`, and coming home is `c·x² + (d - a)·x - b = 0`. Its three numbers are the loop's code. Prove
-   that starting elsewhere keeps the kind, and that going backwards turns every sign. *Tested* on 14 loops. The solver that
-   uses it never ruled out an answer that fits, on 6000 random graphs against brute force.
-2. **See it.** Show the revealed distinction in the window, unlike what the person drew, with a choice of door.
-3. **Make joining undoable.** Joining an open place with one given 3 and parting them leaves both given 3. A system that is
+1. **See it.** Show the revealed distinction in the window, unlike what the person drew, with a choice of door.
+2. **Make joining undoable.** Joining an open place with one given 3 and parting them leaves both given 3. A system that is
    to be reversible cannot do that.
 
 ## Next
@@ -88,7 +87,10 @@ A finished picture with no guess before it explained nothing.
   no values, which is nearer. Can one graph do both?
 - **How much each possibility counts.** A state also weighs its possibilities, and routes can cancel. This is H11, and it is
   still what separates this from ordinary missing information.
-- **Two unknowns in one loop**, and roots of roots. The solver follows one unknown, and writes one root at a time.
+- **Measure an algebra by its missing pieces.** Run the usual laws on an algebra without them and see what is missing:
+  octonions for grouping, coupled pairs for order, unreduced pairs for sharing (H12, experiment 8). Do the missing pieces have
+  a pattern? *Hunch.*
+- **Two unknowns in one loop**, an unknown used twice (proof), and roots of roots. The solver follows one unknown, and writes one root at a time.
 - **Agree on one file** that the Lean, the ledger and the application can all read, so that what is drawn is what was proved.
 
 ## Open questions
@@ -96,8 +98,10 @@ A finished picture with no guess before it explained nothing.
 - `2 × 2 = 5` is missing 1 by `+`, or `5/4` by `×`. Is that one thing or two? The rule uses `+`, because nothing multiplies
   0 into 1 (`not_completes_polarize`).
 - `x + x = x` and `x × 2 = x` have the same code and are different graphs. Should anything tell them apart?
-- The *kind* of a loop does not depend on where it starts, but the *size* of a drift can. What part of the size means
-  something?
+- A drift can look different from elsewhere on its loop: `x + 1 = x` turned over is `1/(1/x + 1) = x`, whose code is `x²`. What
+  stays the same is that nothing comes home. What part of a drift's size means something?
+- A drift comes home at `1/0`, twice over (`drift_home`). Is there a reading in which that is an answer, kept to the loop, that
+  does not make `1 = 0`?
 - When a paradox could be put right in several places, is there a best one? Finding the fewest corrections in a large graph
   can take too long, so none is promised.
 - A choice of signs that no longer matters once the missing distinction is drawn: is it a choice, or only looks like one?
