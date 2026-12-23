@@ -106,7 +106,7 @@ One idea in five steps, from 2026-12-23. The first is nearly proved. The rest is
     `{2, 3}`, and that move has to be kept, or settling is forgetting.
   - *Not decided:* does a debt divide, or does it go in whole pieces, as in the dollar game? See below for the price
     of whole pieces.
-  - **Built** for plain links (`Debts` in `cott-ledger`), and *tested* on random graphs. `2 + 2 = 5 = 3 + 3` only settles, and a drift only
+  - **Built** for plain links (`Debts` in `cott-ledger`), and *tested* on random graphs. `2 + 2 = 5 = 3 + 3`, if a plain link joins its debts, only settles, and a drift only
     circles. A total that is not nothing does neither: it stays, and would need the edge of what is revealed.
   - *Found:* **going in one piece costs a circling part.** Send the 1 straight across the triangle, and that is the gradient flow with
     `1/3` going round. The sizes add as squares, `1 = 2/3 + 1/3`, since the two parts are perpendicular: the right angle below, again.
@@ -137,7 +137,20 @@ One idea in five steps, from 2026-12-23. The first is nearly proved. The rest is
     - *The neighbours' rule finds the borrowing*, though chasing forwards runs away.
     - *In whole amounts*, a loop by a whole `g` keeps the remainder by `1 - g`: nothing for 2, odd or even for -1 and for 3. *By hand.*
     - A link by `0` is refused, since it forgets.
-  - **Next:** let a real graph of `+` and `×` nodes make its own links, so that the debts of an undrawn distinction move in it.
+  - **A graph that makes its own links**: *built* (`DebtGraph` in `cott-ledger`) and *tested*. The *places* are the links and the closings
+    are what they join, since only a change at a place can change a debt.
+    - *Debts meet at `×`.* In `3 × 4` give both sides 1, and 8 lands: 4, 3, and a corner of `1 × 1`. At `+` they pass through
+      each other. One after the other there is no corner, but the second finds the road changed: 4 then 4, or 3 then 5. So
+      the total does not depend on the order, and the shares do.
+    - *A root is a debt that shrinks and never clears.* `x × x = 2` from 1 goes `3/2`, `17/12`, `577/408`, and each round leaves
+      only its own corner. *Known* (Newton). `x × x = -1` never gets nearer than 1 in fractions: the pair has to be opened.
+    - *The dipole is held by its sides.* The first model joined the two debts of `2 + 2 = 5 = 3 + 3` by a plain link, put in by hand.
+      The graph's own link is the 5, and moving it changes both debts the same way. So the gap of 2 stays, as `dipole` says, until
+      the sides may change. In fractions all four then become `5/2`; in wholes, both pairs become `{2, 3}`.
+    - *Links by 0 happen.* At `x = 0` in `x × x = -1` no small change helps, and the debt is stuck there though not elsewhere.
+    - The rule for a round is still put in by hand: the smallest change that leaves least stuck.
+  - **Next:** show debts and rounds in the application, and see whether a debt passed round finds the controls (`Controls`): what
+    circles changes places and no debt, which is what a control does. *Hunch.*
 
 ### Predict, then look
 
