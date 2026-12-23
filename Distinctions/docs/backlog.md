@@ -167,6 +167,20 @@ A finished picture with no guess before it explained nothing.
   of them, or a ring?
 - **What moves.** Undrawn distinctions can sit in several places, and in a closed graph they cannot be got rid of. Physics
   has things like that. A way for them to move is under *Residues that count, owe and travel*. "Particle" is still a *hunch*.
+- **Debts and error-correcting codes.** Asked on 2026-12-23. A debt says that something is wrong and not what, which is what a code calls
+  a failed check, or syndrome. Codes are *known*; the match is *by hand*, and nothing of it is built. The nearest is the toric code
+  (Kitaev), with a qubit on each link of a grid drawn on a torus.
+  - *What matches.* One owed and one to spare are the two ends of a chain of errors, which shows nowhere else. Settling is decoding.
+    Two ways to settle differ only by what circles, as two corrections do. A flip loop, in whole amounts, keeps only odd or even.
+  - *A small code is here already.* The entries of `Bank.lean` total nothing, so one that is lost can be worked out from the rest
+    (`rest_eq_neg`, *proved*). That is a single parity check: it mends one loss, if it is known where.
+  - *The magic square is not a code.* It is made of the same signs and Pauli operators as most quantum codes, but a code needs
+    all its checks to hold together, and the square's `-1` can be moved and never removed.
+  - *What is missing.* A rule for which loops do not matter: with checks at places alone the code is an ordinary one, not a quantum one.
+    Then superposition, two kinds of check that do not disturb each other, and how many errors it survives.
+  - **First test:** `Debts` on a small torus, in odd and even, with loops round single squares made harmless. Two independent
+    loops should be left, one for each way round, and those are the toric code's two stored qubits. Is what circles where the
+    information lives? *Hunch.*
 - **The graph beyond the edge.** A given value comes from a part not revealed. A conflict demands that part, one step of
   it, so contradictions could be one thing that generates the graph on demand. The end is void and unit: if every number
   in `2 + 2 = 5` is built from one shared unit, only `unit = 0` is left. *By hand.*
