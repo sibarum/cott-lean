@@ -4,7 +4,8 @@ An experiment beside `CottLean`. See [Experiments](../docs/experiments.md) for h
 out.
 
 For a short, readable account of the main results, see [Arithmetic from one pair](docs/arithmetic-from-one-pair.md).
-Ideas still to be tested are in [Hypotheses](docs/hypotheses.md).
+Ideas still to be tested are in [Hypotheses](docs/hypotheses.md), and what to do next is in the
+[Backlog](docs/backlog.md).
 
 ## Question
 
