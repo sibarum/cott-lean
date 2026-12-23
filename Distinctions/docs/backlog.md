@@ -203,8 +203,9 @@ A finished picture with no guess before it explained nothing.
   `Z(p, q) = p·0^q` again, found from the other side. *Proved* (`ZeroPower.lean`).
 - **In a value, `x - x` erases**, and the residue remembers. So `+` is safe: values are plain numbers, a zero that counts belongs to the
   residue, and the residue is a list by how many zeros were multiplied. *Proved* (`Erasing.lean`). It also showed that a
-  cancelling carried out keeps more than one written down: `x - x` as written forgets the sign of `x`. Left to do: put this together with the
-  fractions of `ZeroPower.lean`, where a count of zeros may be below `0`; and say what the order of cancelling changes.
+  cancelling carried out keeps more than one written down: `x - x` as written forgets the sign of `x`. Together with
+  fractions, where a count of zeros may be below `0`: *proved* (`Memory.lean`). What cancels goes up one level, at every level but those below
+  `0`. The order of cancelling changes what is remembered and never the value. Left to do: the root of a memory, for opened pairs.
 - **Carry a residue instead of the pair.** `7/7` is the value `1` with the residue `7`: the lowest terms, and what was divided out.
   For any pair but `0/0` that is the same information. Under `×` the values multiply, and so do the residues, times whatever
   newly cancels: `2/3 · 3/2` is `1` with `6`. The residue can stay an unmultiplied list, and nobody has to read it. While the

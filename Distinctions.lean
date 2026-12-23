@@ -36,3 +36,4 @@ import Distinctions.PowerNode
 import Distinctions.Residue
 import Distinctions.ZeroPower
 import Distinctions.Erasing
+import Distinctions.Memory

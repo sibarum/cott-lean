@@ -123,7 +123,25 @@ value is `0`. Proved:
   make it `2` (`if_inverse`). A cancelling goes one way.
 * The list is needed: one zero with `x` and two with `y` are no single term (`needs_a_list`).
 
-Not covered: fractions of these, and in which order cancellings are carried out, which can matter once zeros are multiplied.
+Fractions of these, and the order of cancelling, are next.
+
+### Fractions that remember (`Memory.lean`)
+
+A **memory** is a value and its residue together: amounts in a field, by how many zeros are multiplied into each, and zeros may be
+below. `*` and `/` are the ordinary ones. `+` is `close`: amounts add level by level, and where they cancel, what cancelled goes up
+one level. Proved:
+
+* **A residue never changes a value** (`close_value`, `mul_value`). `7 - 7` is `0` with `7` on one zero (`erase`), and multiplying by a
+  number goes through (`close_scale`).
+* **Closing can be undone** from one side (`close_undo`), and with no zeros below it never leaves nothing (`close_ne_nothing`).
+* **By `*`, there and back is exact** (`there_and_back`), and `21` zeros over `7` zeros was `3` (`zeros_over_zeros`). By `+` the value comes
+  back, with a mark of each `0` passed on the way (`plus_and_back`).
+* **An unordered pair** `{x, -x}` keeps `x` up to its sign (`erase_other_way`), and that is exactly what its other closing says
+  (`pair_remembers`).
+* **Grouping changes what is remembered**, and not the value (`grouping_matters`). So `close` is not associative.
+* **Below zero nothing goes up**, or `(5/0 + 3) - 5/0` would be `8` and not `3` (`past_a_pole`). There cancelling forgets (`below_forgets`).
+
+Not covered: what the root of a memory is, so nothing here is about opening a pair.
 
 ### Graphs with a branch node (`Wires.lean`)
 
@@ -603,6 +621,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Residue.lean` | a value and what cancelled, for fractions and differences; how residues combine; undoing; `^` from one to the other |
 | `ZeroPower.lean` | `0` raised to `0/0`: how it broke before; what bare pairs forget; counting the zeros that were multiplied |
 | `Erasing.lean` | values in which `x - x` erases, beside a list of what cancelled; adding that can be undone; why `2 = 1` does not come back |
+| `Memory.lean` | fractions with zeros above and below, under `+` and `*`; what goes up when amounts cancel; what a pair remembers |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |
