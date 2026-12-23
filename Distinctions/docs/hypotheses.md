@@ -127,7 +127,8 @@ C do not give the one from A to C. The relation itself does.
 Follow orientation facts round a loop of entries. If they come back unchanged, all is consistent. If not, it is either
 a contradiction or a twist that belongs to the loop and to no single entry.
 
-- **Status:** the twist is proved for known cases (`Spiral.lean`, 2026-12-22), and is open for the ledger.
+- **Status:** the twist is proved for known cases (`Spiral.lean`), and the ledger finds it from links alone (`Loops` in
+  `cott-ledger`), both 2026-12-22. Whether there is one that is not already known is open.
   - *Produced, not given:* take four plain values round zero and link each root to the nearer root of its neighbour. No
     choice of roots meets every link (`roots_twist`), though a choice exists with one left out (`roots_but_one`) or on a
     loop that misses zero (`roots_settle`). Only values and order went in.
@@ -135,9 +136,14 @@ a contradiction or a twist that belongs to the loop and to no single entry.
   - This is known mathematics (winding numbers, and the two sheets of the square root). It is a check with a known
     answer, and not a new result. In physics, gauge fields work this way (established).
 - **Test:** give the ledger the same two loops with links stored first. It should report one turn round zero and none
-  beside it. Then try loops where the answer is not known.
-- **Notation:** a node holds an unreduced pair and a link holds a whole number of turns. `π` and angles belong to
-  measurement only.
+  beside it. *Passed*, with no values on the nodes. On random loops it agrees with counting quadrants and with trying every
+  choice of square roots.
+- **What the test showed:** with one pair that commutes, the twist can only be the winding round zero. If the directions
+  agree round every loop, the nodes can be given values one after another from any start, so links say no more than values
+  and the short way between them. More room needs steps that do not commute, as in `Couplings.lean`, or half turns, which
+  have no short way.
+- **Notation:** a direction and a step are unreduced pairs, and whole turns are counted round the loop. `π` and angles
+  belong to measurement only.
 - **Caution:** when orientations are computed from values, every loop closes and there is no twist. In the square root
   the values do close. What twists is the choice of root, which the values leave open.
 
