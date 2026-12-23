@@ -231,6 +231,25 @@ A finished picture with no guess before it explained nothing.
 - **When does a set of joints click?** Couple `a` and `b` by `1`, let `c` commute with `a`, and couple `c` to `b` by `0`: each joint is
   allowed, and together they give `c = -c`. Guess: what `c` does to `a` and `b` must do nothing to what they close to. *By hand.*
 - **Two unknowns in one loop**, an unknown used twice (proof), and roots of roots. The solver follows one unknown, and writes one root at a time.
+- **An automaton that refines the Mandelbrot set.** Asked on 2026-12-23. The rule is `z → z² + c` from `0`, and the question is for
+  which `c` it stays bounded. `c` is the one open place and has two parts, so it fills a floor of values by itself.
+  - **The two largest regions are single distinctions.** `z = z² + c` is the pair `{z, 1 - z}` closing to `1` by `+` and `c` by `×`, and
+    the main region is where one side is smaller than `1/2`. A cycle of two closes to `-1` by `+` and `c + 1` by `×`, and its disc is where
+    that product is smaller than `1/4`. The regions are *known*; reading them as distinctions is *by hand*. Longer cycles soon need
+    the loop itself as the value, as above.
+  - **The cells** are squares of `c`, each *open*, *out* (every orbit from it provably passes size 2) or *in* (all of it provably
+    settles into an attracting cycle). An open cell splits into four. A mark never changes, so the order of updates cannot
+    change the marks. This is H4.
+  - **What neighbours add.** A closed ring of *in* cells fills with *in*, since the set has no holes. A ring of *out* cells that does not
+    go round `0` fills with *out*, since the set is connected. *Known* (Douady and Hubbard). A cell can also hand its cycle to a
+    neighbour as a guess to correct, a debt that shrinks each round.
+  - **What it keeps.** Squaring forgets a sign, so going back costs one bit a step, and those bits record the orbit's path.
+  - **What it costs.** The boundary has dimension 2 (*known*, Shishikura), so open cells may grow nearly fourfold at each split. Whether
+    every inside point has an attracting cycle is a famous open problem, so *open* must never be drawn as *in*. Exact digits double
+    at each step, so cells need bounds rounded outwards. That is measurement, but the marks are still proofs.
+  - **Test:** run it with escape and cycles only, then with the neighbours' rules. No mark may be contradicted, and cells should settle
+    sooner. *Against it:* if neighbours save no work, it is ordinary subdivision and not an automaton. Refining with proofs has
+    been done for Julia sets (*known*, de Figueiredo and others). What may be new is the reading, and the guesses handed on.
 - **Agree on one file** that the Lean, the ledger and the application can all read, so that what is drawn is what was proved.
 
 ## Open questions
