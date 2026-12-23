@@ -198,6 +198,11 @@ A finished picture with no guess before it explained nothing.
   kept as well: `0` as `1 - 1`, and `0 + 0` as `2 - 2`. So let a count be an unreduced difference, with `x^(a - b) = x^a / x^b`.
   `1^x` is `1/1` whatever `x` is, so its count is still lost; see *Residues that count, owe and travel*. The rest is
   *proved* (`Residue.lean`), but for `0/0`.
+- **`0 ^ (0/0)`**, which broke an earlier algebra. It does not break this one, and it says what more to keep: beside the count of
+  zeros that were *added*, the count of zeros that were *multiplied*. So a number as written is `n · 0^k`, and that is the pair
+  `Z(p, q) = p·0^q` again, found from the other side. *Proved* (`ZeroPower.lean`). **To find out:** what `+` does. `0^1` and `0^(-1)`
+  multiply to `1`, so if `x - x` is allowed to be `0^1` with all the usual laws, `2 = 1` comes back. `n · 0^j + m · 0^k` with
+  different counts has no short form, and keeping it as written may be the answer.
 - **Carry a residue instead of the pair.** `7/7` is the value `1` with the residue `7`: the lowest terms, and what was divided out.
   For any pair but `0/0` that is the same information. Under `×` the values multiply, and so do the residues, times whatever
   newly cancels: `2/3 · 3/2` is `1` with `6`. The residue can stay an unmultiplied list, and nobody has to read it. While the

@@ -1,9 +1,3 @@
-| `Residue.lean` | a value and what cancelled, for fractions and differences; how residues combine; undoing; `^` from one to the other |
-| `PowerNode.lean` | `^` as a relation: close, root and log; every root and logarithm; opening comes free |
-| `Minkowski.lean` | three foundations: one time and three of space, events as what does not depend on the sides, and all eight ways to fit three |
-| `Laws.lean` | the grid of all expressions, followed without laws; a law that fails, and what is missing from it |
-| `Loops.lean` | the trip round a loop, its code, the drift, starting elsewhere and going backwards; an answer that cannot be reached |
-| `Undrawn.lean` | closings that do not hold, and the distinctions missing from them; the drift of a loop; a dipole |
 # Distinctions
 
 An experiment beside `CottLean`. See [Experiments](../docs/experiments.md) for how experiments are laid
@@ -94,7 +88,23 @@ Not covered: negative and complex bases, where a root has several answers. Not e
 * `x * 0` keeps `x` when the `0` is written `1 - 1`, and loses it when nothing cancelled in the `0` (`Diff.times_nothing`,
   `Diff.times_bare`). `1^n` keeps nothing of `n` (`one_pow_forgets`).
 
-`1/0` and `0/0` are not covered.
+`1/0` and `0/0` are not covered here. Zeros that are counted are, in the next section.
+
+### `0` raised to `0/0` (`ZeroPower.lean`)
+
+Proved:
+
+* **How it broke before.** If a count takes in whatever is added to it, and `^` turns adding into multiplying, then that power is
+  `0` or every power is `1` (`swallowed`). No whole count does that (`no_count_swallows`): here `0/0` is a place where anything fits.
+* **As bare pairs, a base of `0` forgets.** `0 ^ (2 - 1)` and `0 ^ (1 - 2)` are both `0/0`, and anything fits (`bare_open`).
+* **Counting the zeros that were multiplied repairs it.** A number as written is `n * 0 ^ k`. Pairs of those are values with residues,
+  one to one (`kept`), and the count of a power can be read back as it was written (`power_kept`, `zeroPow_injective`).
+* **`0/0` with counted zeros is an ordinary count**: six zeros over three is `2` (`zeros_over_zeros`), so `0 ^ (0/0)` is
+  `0 ^ 2` there (`six_over_three`).
+* **The count of zeros is a memory and not a number.** No reading that takes `0 ^ 1` to `0` keeps products (`not_a_number`), and
+  reading a number off early forgets (`read_early`). While no count is below `0`, numbers may be read at any time (`fits_mul`).
+
+Not covered: `+` between such numbers, counts that are not whole, and a bare `0` below with nothing counted.
 
 ### Graphs with a branch node (`Wires.lean`)
 
@@ -566,6 +576,13 @@ is not assumed to absorb, and no law links the two operations.
 | `Spiral.lean` | directions as unreduced pairs; the spiral of `1/1`; full turns counted two ways; the twist of the square root round zero |
 | `Squares.lean` | two coupled pairs: a square of half turns twists whichever way they go; once round, twice round, and undoing it |
 | `MagicSquare.lean` | two coupled systems side by side; nine steps in six commuting lines, and no values for all of them |
+| `Undrawn.lean` | closings that do not hold, and the distinctions missing from them; the drift of a loop; a dipole |
+| `Loops.lean` | the trip round a loop, its code, the drift, starting elsewhere and going backwards; an answer that cannot be reached |
+| `Laws.lean` | the grid of all expressions, followed without laws; a law that fails, and what is missing from it |
+| `Minkowski.lean` | three foundations: one time and three of space, events as what does not depend on the sides, and all eight ways to fit three |
+| `PowerNode.lean` | `^` as a relation: close, root and log; every root and logarithm; opening comes free |
+| `Residue.lean` | a value and what cancelled, for fractions and differences; how residues combine; undoing; `^` from one to the other |
+| `ZeroPower.lean` | `0` raised to `0/0`: how it broke before; what bare pairs forget; counting the zeros that were multiplied |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |
