@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Turns and twists</title>
+<meta name="claude:search" content="Interactive visual explainer about directions, full turns and twists in algebra. Drag zero in and out of a loop, unroll an integer spiral, tilt two full turns until they undo themselves, flip half turns in a square, and try to solve the Mermin-Peres magic square. Bold yellow, red and blue pictures with sliders and buttons. Also: winding numbers, square root sheets, belt trick, spin one half, contextuality.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#ffd02b,#1a1710);--plain:light-dark(#ffffff,#242017);--ink:light-dark(#17140d,#fbefc9);--soft:light-dark(#5a4d1e,#c9b98a);--softp:light-dark(#5d584c,#c9b98a);--red:light-dark(#e2231a,#ff5545);--blue:light-dark(#0a4fd6,#57a0ff);--mid:light-dark(#fff6d6,#4a4333);--line:light-dark(#17140d,#fbefc9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--ink);font:17px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+section:nth-of-type(even){background:var(--plain);--soft:var(--softp)}
+.in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px clamp(20px,3vw,48px);align-items:center}
+h1,h2{font-weight:600;line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px)}h2{font-size:clamp(27px,3vw,38px)}
+p{margin:0 0 14px;max-width:62ch}
+canvas{display:block;width:100%;height:clamp(300px,44vw,520px);touch-action:pan-y;cursor:grab}
+canvas:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#plane{touch-action:none;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{font:500 16px Jost,"Century Gothic",sans-serif;min-height:44px;padding:6px 16px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
+button[aria-pressed=true]{background:var(--ink);color:var(--field)}
+label{display:block;font-weight:500;margin:0 0 12px}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ink)}
+input[type=checkbox]{width:22px;height:22px;vertical-align:-5px;margin-right:8px;accent-color:var(--ink)}
+.say{font-size:22px;line-height:1.25;font-weight:600;min-height:2.5em;margin:0 0 14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:500}
+.key i{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:7px}
+small{font-size:15px;color:var(--soft);display:block;line-height:1.4}
+#magic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 62px;gap:8px;max-width:520px;margin:auto;width:100%}
+.tile{aspect-ratio:1;border:0;color:#fff;font-size:clamp(18px,2.6vw,28px);font-weight:600;padding:4px}
+.tile[data-f="0"]{background:var(--red)}.tile[data-f="1"]{background:var(--blue)}
+:root[data-theme=dark] .tile{color:#14110a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile{color:#14110a}}
+.lamp{min-height:52px;padding:0;font-size:15px;border:2px solid var(--line);place-self:center;width:62px}
+.lamp.no{background:var(--ink);color:var(--field)}
+.lamp.off{opacity:.45;border-style:dashed}
+#all{height:auto;aspect-ratio:32/16;cursor:pointer;touch-action:manipulation}
+@media(max-width:820px){.in{grid-template-columns:minmax(0,1fr)}canvas{height:min(78vw,430px)}.two canvas{height:min(52vw,360px)}}
+</style>
+</head>
+<body>
+<section><div class="in">
+<div class="two"><canvas id="plane" tabindex="0" role="img" aria-label="A loop in the plane with a draggable zero point. Arrow keys move zero."></canvas><canvas id="stair" role="img" aria-label="The same loop lifted by how far it has turned round zero."></canvas></div>
+<div><h1>Turns and twists</h1>
+<p>Each arrow is a square root of the point it stands on. Every point has two, facing opposite ways, so follow one of them round the loop. <b>Drag zero</b> in and out.</p>
+<p class="say" id="say1" aria-live="polite"></p>
+<div class="row" id="shapes"><button data-s="ring">Ring</button><button data-s="inner">Loop in a loop</button><button data-s="eight">Figure eight</button><button id="play">Walk it</button></div>
+<label>How far round <input type="range" id="t" min="0" max="1" step="0.002" value="1"></label>
+<div class="key"><span><i style="background:var(--red)"></i>the root you started on</span><span><i style="background:var(--blue)"></i>the other root</span></div>
+</div></div></section>
+
+<section><div class="in">
+<canvas id="spiral" role="img" aria-label="Powers of the pair 1/1 on an integer spiral."></canvas>
+<div><h2>The spiral remembers, the circle forgets</h2>
+<p>Keep multiplying by the pair <b>1/1</b>. Every dot is a pair of whole numbers, drawn as across and up.</p>
+<label>Steps taken: <span id="nn"></span><input type="range" id="n" min="0" max="16" step="1" value="8"></label>
+<label>Reduce the pairs<input type="range" id="flat" min="0" max="1" step="0.01" value="0"></label>
+<p class="say" id="say2" aria-live="polite"></p>
+<small>The view zooms out as the spiral grows. Black dots face the way you started.</small></div>
+</div></section>
+
+<section><div class="in">
+<canvas id="belt" role="img" aria-label="A row of cards, each turned a little more than the last."></canvas>
+<div><h2>Two turns come undone, one does not</h2>
+<p>Each card is turned slightly from its neighbour. The two end cards never move. Slide to tilt the later turning, keeping neighbours close all the way.</p>
+<div class="row" id="rounds"><button data-r="1">One turn</button><button data-r="2">Two turns</button></div>
+<label>Undo it<input type="range" id="tilt" min="0" max="1" step="0.005" value="0"></label>
+<p class="say" id="say3" aria-live="polite"></p>
+<small>Drag the picture to look around. Arrows mark the front of each card.</small></div>
+</div></section>
+
+<section><div class="in">
+<canvas id="square" role="img" aria-label="Four half turns in a row of cards."></canvas>
+<div><h2>Certain about the loop, undecided about the steps</h2>
+<p>Half turn <b>a</b>, half turn <b>b</b>, undo <b>a</b>, undo <b>b</b>. A half turn has no short way, so flip each one as you like.</p>
+<div class="row" id="pairs"><button data-p="1">One pair</button><button data-p="2">Two pairs</button></div>
+<div class="row" id="ways"></div>
+<label><input type="checkbox" id="share" checked>Undoing goes back the way it came</label>
+<p class="say" id="say4" aria-live="polite"></p>
+<small>With one pair, a and b turn about the same axis. With two, they are at right angles.</small></div>
+</div></section>
+
+<section><div class="in">
+<div id="magic"></div>
+<div><h2>Nine steps that cannot all have values</h2>
+<p>Each tile is a step, and its colour is which of its two sides you give it. Click tiles to flip them. A line fits when it has an <b>even</b> number of blue tiles, except the last column, which needs an <b>odd</b> number.</p>
+<p class="say" id="say5" aria-live="polite"></p>
+<div class="row"><button id="undo">Undo</button><button id="reset">Start over</button></div>
+<small>Click a line's lamp to leave that line out. Then the other five can all fit.</small></div>
+</div></section>
+
+<section><div class="in">
+<canvas id="all" role="img" aria-label="All 512 ways to colour the nine tiles, by how many lines fit."></canvas>
+<div><h2>Every possible answer, all at once</h2>
+<p>All 512 ways to colour the nine tiles. The bigger the square, the more lines fit. A full solution would be a <b>red</b> square filling its cell.</p>
+<p class="say" id="say6"></p>
+<small>Click one to load it above. The outlined one is the colouring you have now.</small></div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),TAU=2*Math.PI;   // the screen is the one place angles are allowed
+let C={};
+const colours=()=>{const s=document.createElement('span');document.body.append(s);for(const k of['field','plain','ink','soft','red','blue','mid']){s.style.color=`var(--${k})`;C[k]=getComputedStyle(s).color.match(/[\d.]+/g).slice(0,3).map(Number)}s.remove()};
+const css=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`,mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+const lean=w=>w>=0?mix(C.mid,C.red,Math.min(1,w*1.15)):mix(C.mid,C.blue,Math.min(1,-w*1.15));
+const setup=cv=>{const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}const x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);x.lineCap=x.lineJoin='round';return[x,w,h]};
+const path=(x,ps)=>{x.beginPath();ps.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]))};
+const arrow=(x,a,b,col,w)=>{const d=Math.atan2(b[1]-a[1],b[0]-a[0]),h=w*2.6;x.strokeStyle=x.fillStyle=col;x.lineWidth=w;path(x,[a,[b[0]-Math.cos(d)*h*.7,b[1]-Math.sin(d)*h*.7]]);x.stroke();path(x,[b,[b[0]-Math.cos(d-.5)*h*1.3,b[1]-Math.sin(d-.5)*h*1.3],[b[0]-Math.cos(d+.5)*h*1.3,b[1]-Math.sin(d+.5)*h*1.3]]);x.fill()};
+const text=(x,s,px,py,size=15,col=C.ink,al='center')=>{x.font=`500 ${size}px Jost,"Century Gothic",sans-serif`;x.textAlign=al;x.textBaseline='middle';x.fillStyle=css(col);x.fillText(s,px,py)};
+const press=(box,key,v)=>box.querySelectorAll(`[data-${key}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===String(v)));
+const orbit=(cv,view,draw)=>{let last=null;cv.addEventListener('pointerdown',e=>{last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!last)return;view.yaw+=(e.clientX-last[0])*.008;view.pitch=Math.max(-1.4,Math.min(1.4,view.pitch+(e.clientY-last[1])*.008));last=[e.clientX,e.clientY];draw()});for(const k of['pointerup','pointercancel'])cv.addEventListener(k,()=>last=null)};
+const turnView=(v,[x,y,z])=>{const c=Math.cos(v.yaw),s=Math.sin(v.yaw),X=c*x+s*z,Z=-s*x+c*z,cp=Math.cos(v.pitch),sp=Math.sin(v.pitch);return[X,cp*y-sp*Z,sp*y+cp*Z]};
+
+// ---- 1. round zero ----
+const shapes={ring:[t=>[1.05*Math.cos(TAU*t),.85*Math.sin(TAU*t)],[-.1,.05]],
+  inner:[t=>{const r=.5+Math.cos(TAU*t);return[r*Math.cos(TAU*t)-.62,r*Math.sin(TAU*t)*1.05]},[-.36,0]],
+  eight:[t=>[1.2*Math.sin(TAU*t),.95*Math.sin(2*TAU*t)*.8],[.7,0]]};
+let shape='ring',zero=[...shapes.ring[1]],N=360;
+const stairView={yaw:.55,pitch:.62};
+const walk=()=>{const f=shapes[shape][0],out=[];let th=0,passes=0,prev=null;for(let i=0;i<=N;i++){const p=f(i%N/N),d=[p[0]-zero[0],p[1]-zero[1]];if(prev){const cr=prev[0]*d[1]-prev[1]*d[0];th+=Math.atan2(cr,prev[0]*d[0]+prev[1]*d[1]);if(prev[1]<0&&d[1]>=0&&cr>0)passes++;else if(prev[1]>=0&&d[1]<0&&cr<0)passes--}else out.start=Math.atan2(d[1],d[0]);out.push([p[0],p[1],th]);prev=d}out.turns=passes;return out};
+const planeAt=(w,h)=>{const s=Math.min(w/2.75,h/2.9);return p=>[w/2+p[0]*s,h/2-p[1]*s]};
+function draw1(){
+  const W=walk(),t=+$('t').value,k=Math.round(t*N);
+  {const[x,w,h]=setup($('plane')),at=planeAt(w,h),L=Math.max(19,Math.min(w,h)*.085),fine=w<260;
+   path(x,W.map(at));x.strokeStyle=css(C.ink,.25);x.lineWidth=3;x.stroke();
+   for(let i=1;i<=k;i++){path(x,[at(W[i-1]),at(W[i])]);x.strokeStyle=css(lean(Math.cos(W[i][2]/2)));x.lineWidth=7;x.stroke()}
+   const root=(i,len,wd)=>{const a=(W.start+W[i][2])/2,p=at(W[i]);arrow(x,p,[p[0]+Math.cos(a)*len,p[1]-Math.sin(a)*len],css(lean(Math.cos(W[i][2]/2))),wd)};
+   for(let i=15;i<k-8;i+=fine?30:15)root(i,L,fine?2:3);
+   root(0,L*1.7,fine?4:6);root(k,L*1.7,fine?4:6);
+   const s=at(W[0]);x.beginPath();x.arc(...s,7,0,TAU);x.fillStyle=css(C.ink);x.fill();
+   const e=at(W[k]);x.beginPath();x.arc(...e,7,0,TAU);x.fill();
+   const z=at(zero);x.beginPath();x.arc(...z,17,0,TAU);x.fillStyle=css(C.ink);x.fill();text(x,'0',z[0],z[1]+1,21,C.field)}
+  {const[x,w,h]=setup($('stair')),s=Math.min(w/2.9,h/3.1),hs=W.map(p=>p[2]/TAU),lo=Math.min(...hs),hi=Math.max(...hs),mid=(lo+hi)/2,rise=1.15;
+   const at=(a,b,c)=>{const q=turnView(stairView,[a,(c-mid)*rise,-b]);return[w/2+q[0]*s,h/2-q[1]*s]};
+   const from=Math.floor(lo*24)-1,to=Math.ceil(hi*24)+1;
+   for(let i=from;i<=to;i++){const a=W.start+i/24*TAU,r=1.25;path(x,[at(zero[0],zero[1],i/24),at(zero[0]+r*Math.cos(a),zero[1]+r*Math.sin(a),i/24)]);x.strokeStyle=css(C.ink,.22);x.lineWidth=2;x.stroke()}
+   path(x,[at(...zero,lo-.12),at(...zero,hi+.12)]);x.strokeStyle=css(C.ink);x.lineWidth=5;x.stroke();
+   for(let i=1;i<=k;i++){path(x,[at(W[i-1][0],W[i-1][1],hs[i-1]),at(W[i][0],W[i][1],hs[i])]);x.strokeStyle=css(lean(Math.cos(W[i][2]/2)));x.lineWidth=8;x.stroke()}
+   const a=at(W[0][0],W[0][1],hs[0]),b=at(W[k][0],W[k][1],hs[k]);
+   if(k===N&&W.turns){x.setLineDash([3,9]);path(x,[a,b]);x.strokeStyle=css(C.ink);x.lineWidth=4;x.stroke();x.setLineDash([])}
+   for(const p of[a,b]){x.beginPath();x.arc(...p,8,0,TAU);x.fillStyle=css(C.ink);x.fill()}}
+  const n=W.turns,m=Math.abs(n);
+  $('say1').textContent=k<N?'Still walking…':m===0?'No turns. You come back to the same root, on the same step.':m===1?'One turn. Same place, but the root has flipped and the stair is one floor off.':`${m===2?'Two':m} turns. The root is ${m%2?'flipped':'itself again'}, but the stair is ${m} floors off.`;
+  press($('shapes'),'s',shape)}
+{let hold=false;const cv=$('plane');
+ const put=e=>{const r=cv.getBoundingClientRect(),s=Math.min(r.width/2.75,r.height/2.9);zero=[(e.clientX-r.left-r.width/2)/s,-(e.clientY-r.top-r.height/2)/s];draw1()};
+ cv.addEventListener('pointerdown',e=>{hold=true;cv.setPointerCapture(e.pointerId);put(e)});cv.addEventListener('pointermove',e=>hold&&put(e));for(const k of['pointerup','pointercancel'])cv.addEventListener(k,()=>hold=false);
+ cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-.08,0],ArrowRight:[.08,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(d){e.preventDefault();zero=[zero[0]+d[0],zero[1]+d[1]];draw1()}});
+ orbit($('stair'),stairView,draw1);
+ $('shapes').addEventListener('click',e=>{const s=e.target.dataset.s;if(s){shape=s;zero=[...shapes[s][1]];$('t').value=1;draw1()}});
+ $('t').addEventListener('input',()=>{run=0;draw1()});
+ let run=0;$('play').addEventListener('click',()=>{const id=++run,t0=performance.now();const go=now=>{if(id!==run)return;const t=Math.min(1,(now-t0)/5000);$('t').value=t;draw1();if(t<1)requestAnimationFrame(go)};requestAnimationFrame(go)})}
+
+// ---- 2. the spiral ----
+const powers=[[1,0]];for(let i=0;i<16;i++){const[q,p]=powers[i];powers.push([q-p,q+p])}
+const num=v=>String(v||0).replace("-","−");
+function draw2(){
+  const[x,w,h]=setup($('spiral')),n=+$('n').value,f=+$('flat').value,R=Math.min(w,h)*.4,rad=k=>2**(k/2*(1-f)),s=R/Math.max(rad(n),1),at=k=>{const a=TAU*k/8,r=rad(k)*s;return[w/2+Math.cos(a)*r,h/2-Math.sin(a)*r]};
+  if(f<1){const g=2**Math.max(0,Math.ceil(Math.log2(26/s)));x.strokeStyle=css(C.ink,.13*(1-f));x.lineWidth=1;for(let i=-Math.ceil(w/2/(g*s));i*g*s<w/2;i++){path(x,[[w/2+i*g*s,0],[w/2+i*g*s,h]]);x.stroke()}for(let i=-Math.ceil(h/2/(g*s));i*g*s<h/2;i++){path(x,[[0,h/2+i*g*s],[w,h/2+i*g*s]]);x.stroke()}}
+  path(x,[[w/2,h/2],[w/2+R*1.12,h/2]]);x.strokeStyle=css(C.ink,.5);x.lineWidth=2;x.stroke();
+  path(x,Array.from({length:n*12+1},(_,i)=>at(i/12)));x.strokeStyle=css(C.red);x.lineWidth=6;x.stroke();
+  arrow(x,[w/2,h/2],at(n),css(C.blue),6);
+  const shown=[];for(let k=n;k>=0;k--){const p=at(k),big=k%8===0;x.beginPath();x.arc(...p,big?9:6,0,TAU);x.fillStyle=css(big?C.ink:C.red);x.fill();
+    if(shown.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>46)){shown.push(p);const a=TAU*k/8,[q,u]=powers[k],same=f>.98?[Math.sign(q),Math.sign(u)]:[q,u];if(f<.02||f>.98)text(x,`${num(same[1])}/${num(same[0])}`,p[0]+Math.cos(a)*42+(k%8===0?6:0),p[1]-Math.sin(a)*24-(k%4===0?16:0),17)}}
+  $('nn').textContent=n;const turns=Math.floor(n/8),[q,u]=powers[n];
+  $('say2').textContent=f>.98?`Reduced: ${num(Math.sign(u))}/${num(Math.sign(q))}. ${turns?'You can no longer tell it went round.':'Only the direction is left.'}`:`${num(u)}/${num(q)}. ${n%8===0&&n?`Facing the start again, ${n===8?'16 times bigger: one full turn':'256 times bigger: two full turns'}.`:turns?`${turns===1?'One full turn':'Two full turns'} and ${n%8}/8 more.`:`${n}/8 of a turn.`}`}
+for(const i of['n','flat'])$(i).addEventListener('input',draw2);
+
+// ---- cards turned by unit quaternions ----
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]];
+const about=(n,a)=>[Math.cos(a/2),...n.map(v=>v*Math.sin(a/2))];
+const spin=(q,v)=>mul(mul(q,[0,...v]),[q[0],-q[1],-q[2],-q[3]]).slice(1);
+function cards(id,view,qs,marks){
+  const[x,w,h]=setup($(id)),len=5.4,s=Math.min(w/6.3,h/2.5),n=qs.length,hw=.085,hh=.5;
+  const put=p=>{const q=turnView(view,p),d=1/(1-q[2]*.06);return[w/2+q[0]*s*d,h*.47-q[1]*s*d,q[2]]};
+  const list=qs.map((q,i)=>{const cx=(i/(n-1)-.5)*len,big=i===0||i===n-1,W=big?.15:hw,H=big?.62:hh,v=(a,b)=>{const p=spin(q,[a,b,0]);return put([cx+p[0],p[1],p[2]])},pts=[v(-W,-H),v(W,-H),v(W,H),v(-W,H)],area=pts.reduce((s,p,j)=>{const o=pts[(j+1)%4];return s+p[0]*o[1]-p[1]*o[0]},0);return{i,big,pts,front:area<0,tip:v(0,H*.72),tail:v(0,-H*.5),z:put([cx,0,0])[2],w:q[0]}});
+  path(x,[put([-len/2,0,0]),put([len/2,0,0])]);x.strokeStyle=css(C.ink,.4);x.lineWidth=2;x.stroke();
+  for(const c of list.sort((a,b)=>a.z-b.z)){path(x,c.pts);x.closePath();const col=lean(c.w);x.fillStyle=css(c.front?col:mix(col,C.ink,.28));x.fill();x.strokeStyle=css(C.ink,c.big?1:.55);x.lineWidth=c.big?3.5:1;x.stroke();if(c.front&&(c.big||c.i%2===0))arrow(x,c.tail,c.tip,css(C.ink),c.big?3.5:1.6)}
+  for(const[p,label]of marks){const q=put([(p-.5)*len,-1.0,0]);text(x,label,q[0],Math.min(q[1],h-14),17)}
+}
+
+// ---- 3. once and twice round ----
+let rounds=2;const beltView={yaw:-.42,pitch:.3};
+function draw3(){
+  const v=+$('tilt').value,tilt=Math.min(1,v/.65)*Math.PI,slack=rounds===2?1-Math.max(0,(v-.65)/.35):1,n=[Math.cos(tilt),Math.sin(tilt),0],M=72;
+  const qs=Array.from({length:M+1},(_,i)=>{const s=i/M;if(rounds===1)return about(n,TAU*s);return s<=.5?about([1,0,0],2*TAU*s*slack):mul(about([1,0,0],TAU*slack),about(n,2*TAU*(s-.5)*slack))});
+  cards('belt',beltView,qs,[[0,'start'],[1,'end']]);
+  $('say3').textContent=rounds===1?(v<.02?'One turn: the end card is posed like the start, but blue.':v>.98?'Now it turns once the other way. Still blue, still stuck.':'Tilting. The end card stays blue whatever you do.'):(v<.02?'Two turns: the end card is posed like the start, and red again.':v>.98?'Undone. Every card faces the same way.':v>=.65?'The second turn now runs backwards, so it can be let go.':'Tilting the second turn over…');
+  press($('rounds'),'r',rounds)}
+orbit($('belt'),beltView,draw3);$('tilt').addEventListener('input',draw3);
+$('rounds').addEventListener('click',e=>{if(e.target.dataset.r){rounds=+e.target.dataset.r;$('tilt').value=0;draw3()}});
+
+// ---- 4. the square of half turns ----
+let pairs=2,ways=[1,1,1,1];const squareView={yaw:-.42,pitch:.3};
+const names=['a','b','undo a','undo b'];
+function draw4(){
+  const share=$('share').checked,wy=share?[ways[0],ways[1],ways[0],ways[1]]:ways,axis=[[1,0,0],pairs===2?[0,1,0]:[1,0,0]],K=18,qs=[[1,0,0,0]];let base=[1,0,0,0];
+  for(let k=0;k<4;k++){const sg=wy[k]*(k<2?1:-1),ax=axis[k%2];for(let i=1;i<=K;i++)qs.push(mul(base,about(ax,sg*Math.PI*i/K)));base=qs.at(-1)}
+  cards('square',squareView,qs,names.map((n,i)=>[(i+.5)/4,n]));
+  $('ways').innerHTML=names.map((n,i)=>share&&i>1?'':`<button data-w="${i}">Flip ${n}</button>`).join('');
+  const twist=base[0]<0;
+  $('say4').textContent=share?(twist?'Always blue. The loop is twisted whichever way the steps go.':'Always red. With one pair the loop cancels.'):`${twist?'Blue':'Red'} this time. Untied from each other, the steps can give either.`;
+  press($('pairs'),'p',pairs)}
+orbit($('square'),squareView,draw4);
+$('pairs').addEventListener('click',e=>{if(e.target.dataset.p){pairs=+e.target.dataset.p;draw4()}});
+$('ways').addEventListener('click',e=>{const w=e.target.dataset.w;if(w!==undefined){ways[w]*=-1;draw4();$('ways').querySelector(`[data-w="${w}"]`)?.focus()}});
+$('share').addEventListener('change',()=>{if(!$('share').checked)ways=[ways[0],ways[1],ways[0],ways[1]];draw4()});
+
+// ---- 5 and 6. the magic square ----
+const steps=['a','c','ac','d','b','bd','ad','bc','adbc'],lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
+const fits=(v,l)=>lines[l].reduce((s,i)=>s+(v>>i&1),0)%2===(l===5?1:0),score=v=>lines.filter((_,l)=>fits(v,l)).length;
+let now=0,out=-1,past=[];
+const set=v=>{past.push([now,out]);now=v;draw5()};
+{const cell=(l)=>`<button class="lamp" data-l="${l}"></button>`,tile=i=>`<button class="tile" data-i="${i}">${steps[i]}</button>`;
+ $('magic').innerHTML=[0,1,2].map(r=>[0,1,2].map(c=>tile(r*3+c)).join('')+cell(r)).join('')+[3,4,5].map(cell).join('')}
+function draw5(){
+  $('magic').querySelectorAll('.tile').forEach(b=>{const f=now>>b.dataset.i&1;b.dataset.f=f;b.setAttribute('aria-label',`${steps[b.dataset.i]}, ${f?'blue':'red'}`)});
+  $('magic').querySelectorAll('.lamp').forEach(b=>{const l=+b.dataset.l,ok=fits(now,l);b.className='lamp'+(l===out?' off':ok?'':' no');b.textContent=l===out?'out':ok?'fits':'no';b.setAttribute('aria-label',`${l<3?'Row '+(l+1):'Column '+(l-2)}: ${b.textContent}`)});
+  const n=lines.filter((_,l)=>l!==out&&fits(now,l)).length,of=out<0?6:5;
+  $('say5').textContent=n===of?'All five fit. Put the last line back and one breaks again.':`${n} of ${of} lines fit.${out<0&&n===5?' That is as good as it gets.':''}`;
+  $('undo').disabled=!past.length;draw6()}
+function draw6(){
+  const[x,w,h]=setup($('all')),s=w/32;
+  for(let v=0;v<512;v++){const c=v%32,r=v>>5,n=score(v),k=s*(n===6?1:n===5?.72:n===3?.42:.2);x.fillStyle=css(n===6?C.red:C.ink,n===5?1:.8);x.fillRect((c+.5)*s-k/2,(r+.5)*s-k/2,k,k);if(v===now){x.strokeStyle=css(C.blue);x.lineWidth=Math.max(2.5,s*.12);x.strokeRect(c*s+1.5,r*s+1.5,s-3,s-3)}}
+}
+{const tally={};for(let v=0;v<512;v++)tally[score(v)]=(tally[score(v)]||0)+1;$('say6').textContent=`${tally[5]} fit five lines, ${tally[3]} fit three, ${tally[1]} fit one. ${tally[6]||'None'} fit six.`}
+$('magic').addEventListener('click',e=>{const b=e.target;if(b.dataset.i)set(now^1<<b.dataset.i);else if(b.dataset.l){past.push([now,out]);out=out===+b.dataset.l?-1:+b.dataset.l;draw5()}});
+$('undo').addEventListener('click',()=>{if(past.length){[now,out]=past.pop();draw5()}});
+$('reset').addEventListener('click',()=>{past.push([now,out]);now=0;out=-1;draw5()});
+$('all').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),s=r.width/32,c=Math.floor((e.clientX-r.left)/s),q=Math.floor((e.clientY-r.top)/s);if(c>=0&&c<32&&q>=0&&q<16)set(q*32+c)});
+
+const every=()=>{colours();draw1();draw2();draw3();draw4();draw5()};
+every();
+const sizes=new ResizeObserver(every);sizes.observe(document.body);
+const theme=new MutationObserver(every);theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',every);document.fonts?.ready.then(every);
+}
+</script>
+</body>
+</html>

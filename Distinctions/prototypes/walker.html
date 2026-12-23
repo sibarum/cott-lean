@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walker</title>
+<!--
+  A character on a square lattice. Its state is a whole-number quaternion, and each move multiplies it on the right:
+  right/left 2 ± i, up/down 2 ± j, stay 2 + k. A node is fixed while the character is next to it, as the state the
+  character would have on stepping there. A node shows its relation to the character,
+  conj(node) * character: four parts whose squares, over the whole, add up to 1.
+
+  Every two neighbours are tied: the one to the right should be this one times 2 + i, the one above this one times 2 + j. A
+  tie has no direction. They cannot all hold: every small square owes about 23 degrees. So each turn, after the move, the
+  world takes a round by one of two rules, from what every node was before it:
+
+  waves     next = 2 * now - before + half of (what each neighbour says - now). It can be run backwards by the same sum, and a step
+            back does that: only the moves are kept. Nodes are whole numbers (UNIT is 1), so rounding undoes itself too. A
+            node has a size as well as a direction, and is drawn larger or smaller.
+  settling  every node goes half way to what its neighbours say, but for the one the character stands on. An average, which
+            cannot be run backwards, so the nodes there were are kept.
+
+  The character's own state is exact. It lays new ground and does nothing yet to ground that is there.
+-->
+<style>
+  :root { --m:#e8c547; --i:#d9622b; --j:#1f9e77; --k:#4a9fe0; --bg:#15161f; --panel:#1e2030; --ink:#eceaf4; --dim:#9a9bb0; }
+  * { box-sizing:border-box }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,sans-serif;
+         display:flex; flex-wrap:wrap; gap:16px; justify-content:center; align-items:flex-start; padding:20px }
+  #grid { display:grid; grid-template-columns:repeat(9,1fr); gap:16px; width:min(640px,100%,62vh) }
+  .c { position:relative; aspect-ratio:1 }
+  .t { position:absolute; border-radius:3px; background:var(--m) }
+  .t.r { left:calc(100% + 1px); width:14px; top:calc(50% - 3px); height:6px }
+  .t.u { bottom:calc(100% + 1px); height:14px; left:calc(50% - 3px); width:6px }
+  .t.owes { background:none; border:2px solid #ff6b8b; border-radius:50% }
+  .t.owes.r { width:12px; height:12px; left:calc(100% + 2px); top:calc(50% - 6px) }
+  .t.owes.u { width:12px; height:12px; bottom:calc(100% + 2px); left:calc(50% - 6px) }
+  .n { position:relative; width:100%; height:100%; border-radius:6px; border:1px dashed #2c2e40; background:none; padding:0; overflow:hidden;
+       font:600 14px system-ui; color:#fff; display:flex; flex-direction:column }
+  .n.fixed { border:1px solid #0000; cursor:pointer }
+  .n.fixed:not(.been) { opacity:.6 }
+  .n.sel { outline:2px solid #fff }
+  .f { position:absolute; inset:0; border-radius:6px; overflow:hidden }
+  .n i { display:block; width:100% }
+  .n b { position:absolute; right:3px; bottom:0; font-size:11px; text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000 }
+  .n.me { box-shadow:0 0 0 4px #fff; z-index:1 }
+  aside { flex:1 1 280px; max-width:560px; background:var(--panel); border-radius:10px; padding:16px }
+  h1 { font-size:18px; margin:0 0 4px } h2 { font-size:13px; color:var(--dim); margin:16px 0 4px; font-weight:600 }
+  p { margin:0 0 6px } .num { font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+  .bar { display:grid; grid-template-columns:52px 1fr 48px; gap:8px; align-items:center }
+  .bar span:last-child { text-align:right } .bar div { height:10px; border-radius:3px; background:#2c2e40 } .bar div div { height:100% }
+  .keys { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px }
+  .keys button { background:#2c2e40; color:var(--ink); border:0; border-radius:6px; padding:6px 11px; font:inherit; cursor:pointer }
+  .keys button:hover { background:#3b3e57 } .dim { color:var(--dim) }
+</style>
+<div id="grid"></div>
+<aside>
+  <h1>Walker</h1>
+  <p class="dim">Arrow keys walk, space lets a turn pass, Z takes a turn back. Click a node to follow it. A square's size is how strong the wave is there.</p>
+  <h2>Your state</h2><p id="state" class="num"></p>
+  <h2>Walked</h2><p id="walked" class="num"></p>
+  <h2>Ties between neighbours</h2><p id="ties" class="num"></p>
+  <h2 id="who"></h2><div id="parts" class="num"></div>
+  <div class="keys" id="keys"></div>
+</aside>
+<script>
+const MOVES = {
+  right: { d: [1, 0], q: [2n, 1n, 0n, 0n], s: '→' },
+  left: { d: [-1, 0], q: [2n, -1n, 0n, 0n], s: '←' },
+  up: { d: [0, 1], q: [2n, 0n, 1n, 0n], s: '↑' },
+  down: { d: [0, -1], q: [2n, 0n, -1n, 0n], s: '↓' },
+  stay: { d: [0, 0], q: [2n, 0n, 0n, 1n], s: '·' },
+};
+const NAMES = ['match', 'i', 'j', 'k'], COLORS = ['var(--m)', 'var(--i)', 'var(--j)', 'var(--k)'];
+const mul = ([a, b, c, d], [e, f, g, h]) => [a*e - b*f - c*g - d*h, a*f + b*e + c*h - d*g, a*g - b*h + c*e + d*f, a*h + b*g - c*f + d*e];
+const conj = ([a, b, c, d]) => [a, -b, -c, -d];
+const unit = q => { const s = Math.hypot(...q); return q.map(x => x / s); };
+/** The direction of a whole-number quaternion of any size. */
+function dir(q) {
+  const long = Math.max(...q.map(x => (x < 0n ? -x : x).toString(2).length));
+  return unit(q.map(x => Number(long > 60 ? x / (1n << BigInt(long - 60)) : x)));
+}
+for (const m of Object.values(MOVES)) m.u = dir(m.q);
+const ALONG = ['right', 'left', 'up', 'down'];
+const UNIT = 2 ** 40, whole = q => q.map(x => Math.round(x * UNIT));
+const key = (x, y) => x + ',' + y;
+
+let me, nodes, past, sel, rule = 'waves';
+
+function fixAround() {
+  for (const m of Object.values(MOVES)) {
+    const k = key(me.x + m.d[0], me.y + m.d[1]);
+    if (!nodes.has(k)) { const q = whole(dir(mul(me.q, m.q))); nodes.set(k, { x: me.x + m.d[0], y: me.y + m.d[1], q, was: q, been: 0, born: past.length }); }
+  }
+}
+/** What the neighbours of `n` say it should be. */
+function said(n) {
+  const out = [];
+  for (const name of ALONG) {
+    const m = MOVES[name], b = nodes.get(key(n.x - m.d[0], n.y - m.d[1]));
+    if (b) out.push(mul(b.q, m.u));
+  }
+  return out;
+}
+function settle() {
+  const here = key(me.x, me.y), next = new Map();
+  for (const [k, n] of nodes) {
+    const all = k === here ? [] : said(n).map(unit), q = unit(n.q);
+    next.set(k, all.length ? { ...n, was: n.q, q: whole(unit(q.map((v, i) => v * all.length + all.reduce((s, a) => s + a[i], 0)))) } : { ...n, was: n.q });
+  }
+  nodes = next;
+}
+/** Twice what a node is, pushed by what it owes each neighbour. It depends only on now, so either way in time is a subtraction. */
+function pushed(n) {
+  const all = said(n);
+  return n.q.map((v, i) => 2 * v + Math.round(all.reduce((s, a) => s + a[i] - v, 0) / 2));
+}
+function wave() {
+  const next = new Map();
+  for (const [k, n] of nodes) next.set(k, { ...n, was: n.q, q: pushed(n).map((v, i) => v - n.was[i]) });
+  nodes = next;
+}
+/** The turn before: `was` is now, and what was before that is what `wave` took away. */
+function unwave() {
+  const now = nodes;
+  nodes = new Map([...now].map(([k, n]) => [k, { ...n, q: n.was }]));
+  nodes = new Map([...nodes].map(([k, n]) => [k, { ...n, was: pushed(n).map((v, i) => v - now.get(k).q[i]) }]));
+}
+function start() {
+  past = []; sel = '0,0';
+  me = { x: 0, y: 0, q: [1n, 0n, 0n, 0n] };
+  nodes = new Map([['0,0', { x: 0, y: 0, q: whole(dir(me.q)), was: whole(dir(me.q)), been: 1, born: 0 }]]);
+  fixAround(); draw();
+}
+function go(name) {
+  const m = MOVES[name], was = me;
+  me = { x: me.x + m.d[0], y: me.y + m.d[1], q: mul(me.q, m.q) };
+  past.push({ was, name, rule, nodes: rule === 'waves' ? null : nodes });
+  nodes = new Map(nodes);
+  const k = key(me.x, me.y), n = nodes.get(k);
+  nodes.set(k, { ...n, been: n.been + 1 });
+  fixAround();
+  if (rule === 'waves') wave(); else if (rule === 'settling') settle();
+  draw();
+}
+function back() {
+  const p = past.pop();
+  if (!p) return;
+  if (p.nodes) nodes = p.nodes;
+  else {
+    unwave();
+    const k = key(me.x, me.y), n = nodes.get(k);
+    nodes.set(k, { ...n, been: n.been - 1 });
+    for (const [at, m] of nodes) if (m.born > past.length) nodes.delete(at);
+  }
+  me = p.was;
+  if (!nodes.has(sel)) sel = '0,0';
+  draw();
+}
+/** The four parts, each from -1 to 1. */
+const relation = k => mul(conj(unit(nodes.get(k).q)), dir(me.q));
+/** What the tie from node k by a move owes, in degrees. Undefined when either end is not fixed. */
+function owes(k, name) {
+  const [x, y] = k.split(',').map(Number), m = MOVES[name], a = nodes.get(k), b = nodes.get(key(x + m.d[0], y + m.d[1]));
+  if (!a || !b) return undefined;
+  const r = mul(conj(mul(a.q, m.u)), b.q);
+  return Math.atan2(Math.hypot(r[1], r[2], r[3]), r[0]) * 180 / Math.PI;
+}
+const ties = () => [...nodes.keys()].flatMap(k => [owes(k, 'right'), owes(k, 'up')]).filter(o => o !== undefined);
+const show = v => (Math.abs(v) < .005 ? 0 : v).toFixed(2).replace('-', '−');
+
+const R = 4, grid = document.getElementById('grid');
+const cells = [];
+for (let y = R; y >= -R; y--) for (let x = -R; x <= R; x++) {
+  const c = document.createElement('button');
+  c.tabIndex = -1;
+  c.onclick = () => { const k = key(me.x + x, me.y + y); if (nodes.has(k)) { sel = k; draw(); } };
+  const w = document.createElement('div'), r = document.createElement('span'), u = document.createElement('span');
+  w.className = 'c'; w.append(c, r, u);
+  grid.append(w); cells.push({ c, x, y, r, u });
+}
+function draw() {
+  for (const { c, x, y, r, u } of cells) {
+    for (const [t, name, side, seen] of [[r, 'right', 'r', x < R], [u, 'up', 'u', y < R]]) {
+      const o = seen ? owes(key(me.x + x, me.y + y), name) : undefined;
+      t.className = o === undefined ? '' : 't ' + side + (o >= .5 ? ' owes' : '');
+      t.title = o >= .5 ? 'owes ' + o.toFixed(1) + '°' : 'holds';
+      t.style.transform = o >= .5 ? `scale(${Math.min(1.25, .35 + o / 25)})` : '';
+    }
+    const k = key(me.x + x, me.y + y), n = nodes.get(k);
+    c.className = 'n' + (n ? ' fixed' : '') + (n && n.been ? ' been' : '') + (x || y ? '' : ' me') + (k === sel ? ' sel' : '');
+    if (!n) { c.innerHTML = ''; continue; }
+    const four = relation(k);
+    const big = Math.min(1, .9 * Math.sqrt(Math.hypot(...n.q) / UNIT));
+    c.innerHTML = `<div class="f" style="transform:scale(${big})">` + four.map((v, i) => `<i style="height:${v * v * 100}%;background:${COLORS[i]}"></i>`).join('') + `</div><b>${show(four[0])}</b>`;
+  }
+  const sign = ['', ' i', ' j', ' k'];
+  document.getElementById('state').textContent = me.q.map((v, i) => i ? (v < 0n ? ' − ' : ' + ') + (v < 0n ? -v : v) + sign[i] : String(v).replace('-', '−')).join('');
+  document.getElementById('walked').textContent = past.length + (past.length === 1 ? ' step  ' : ' steps  ') + past.slice(-40).map(p => MOVES[p.name].s).join('');
+  const all = ties();
+  document.getElementById('ties').textContent = `${all.length} ties, owing ${(all.reduce((s, o) => s + o, 0) / all.length).toFixed(1)}° each on average, ${Math.max(...all).toFixed(1)}° at most`;
+  document.getElementById('who').textContent = sel === '0,0' ? 'You and the node you started on' : `You and node (${sel.replace(',', ', ')})`;
+  document.getElementById('parts').innerHTML = relation(sel).map((v, i) =>
+    `<div class="bar"><span>${NAMES[i]}</span><div><div style="width:${v * v * 100}%;background:${COLORS[i]}"></div></div><span>${show(v)}</span></div>`).join('')
+    + '<p class="dim" style="margin-top:6px">Each bar is a share: the four always fill one whole.</p>';
+}
+const KEYS = { ArrowRight: 'right', ArrowLeft: 'left', ArrowUp: 'up', ArrowDown: 'down', ' ': 'stay' };
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (KEYS[e.key]) { e.preventDefault(); go(KEYS[e.key]); } else if (e.key.toLowerCase() === 'z') back();
+});
+for (const [label, f] of [...Object.entries(MOVES).map(([n, m]) => [n === 'stay' ? 'stay' : m.s, () => go(n)]), ['step back', back], ['rule: waves', b => { rule = { waves: 'settling', settling: 'still', still: 'waves' }[rule]; b.textContent = 'rule: ' + rule; }], ['start again', start]]) {
+  const b = document.createElement('button');
+  b.textContent = label; b.onclick = () => { f(b); b.blur(); };
+  document.getElementById('keys').append(b);
+}
+start();
+</script>
+</html>
