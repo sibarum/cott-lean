@@ -82,6 +82,10 @@ list, `x - x` could read as `2√2`. It must read as `0`, because both come from
 - **Test:** `x - x` reads as `0`. `0/0` stays at nothing ruled out. `√2 * √3` against a separately opened `√6` answers
   "equal or opposite", and measuring either sign leaves the rest consistent.
 - **Against it:** keeping the links costs so much that small examples are out of reach.
+- **Limit found** (2026-12-22): with two coupled systems this can fail for a whole graph (H7, the magic square). Every step
+  has possible values and every loop has possible choices, yet no choice covers all of them, and nothing is wrong with the
+  graph. So "nothing fits" must not be read as "contradiction" there. Possibilities belong to a loop of steps that commute,
+  and not always to the whole.
 
 ## H5. Size is absolute, orientation is a relation
 
@@ -149,8 +153,12 @@ a contradiction or a twist that belongs to the loop and to no single entry.
   - Once round is a twist and twice round comes undone, by a chain of loops in the ledger that all fit.
   - All of this is known: it is how rotations in space lie under the unit quaternions, and is where spin one half comes
     from.
-  - *Next:* several such squares sharing steps, where each loop is good and no choice of ways meets them all. That is known
-    as a magic square (Mermin, Peres), and would join this to H11.
+  - **The magic square** (`MagicSquare.lean`, and `Together` in the ledger, 2026-12-22). Two coupled systems side by side
+    have nine steps in six loops. The steps of each loop commute. Every loop can be given values, any five can, and all six
+    cannot. The ledger finds this and names the loops that clash. This is the square of Mermin and Peres, and is known.
+    - What was asked had to be made stricter first. That no choice of *ways* fits several loops is not special, since three
+      half turns about one axis already do it. That no choice of *values* fits is, because one pair always has values.
+    - It needs two systems. In one, steps that commute rest on one pair, so there are always values.
 - **Notation:** a direction and a step are unreduced pairs, and whole turns are counted round the loop. `π` and angles
   belong to measurement only.
 - **Caution:** when orientations are computed from values, every loop closes and there is no twist. In the square root
@@ -205,6 +213,8 @@ is what separates quantum behaviour from ordinary missing information.
 - **Status:** hypothesis, and a long shot.
 - **Test:** find a graph where two allowed routes cancel, with the weights coming from the graph.
 - **Against it:** every such graph needs its weights added by hand.
+- **Not the same as the magic square** (H7). There values cannot all exist together, which already separates it from missing
+  information. But no routes cancel in it and no weights appear, so this is still open.
 
 ## H12. One graph, other operation pairs
 

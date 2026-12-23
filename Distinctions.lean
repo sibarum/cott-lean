@@ -27,3 +27,4 @@ import Distinctions.Mirror
 import Distinctions.Powers
 import Distinctions.Spiral
 import Distinctions.Squares
+import Distinctions.MagicSquare

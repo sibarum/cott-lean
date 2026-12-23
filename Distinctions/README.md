@@ -183,6 +183,16 @@ An orientation is a step up to any multiple but `0`. Proved:
   it runs backwards, and every loop on the way closes (`Coupled.tilt`, `tilted`). With one pair a half turn is `a` or `-a`,
   with nothing between (`no_tilt`).
 
+### Nine steps that cannot all have values (`MagicSquare.lean`)
+
+Two coupled systems side by side, and nine steps made from them in a square. Proved:
+
+* **In every row and column the steps commute** (`MagicSquare.commute`), so order plays no part within a line.
+* **Every line multiplies to `1` but the last column, which gives `-1`** (`MagicSquare.lines`). Such systems exist
+  (`MagicSquare.exists_beside`).
+* **No nine values multiply the same way** (`MagicSquare.no_values`), whatever numbers they are, if they commute and `1` is
+  not `-1`.
+
 ### The foundation (`Foundation.lean`, `Sides.lean`)
 
 `a` and `b` are the two **sides** of a distinction, and their labels may depend on the reading. `Foundation A l`
@@ -446,6 +456,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Powers.lean` | two related operations as one structure; the graphs with `*` and `^`; void and unit exchanged |
 | `Spiral.lean` | directions as unreduced pairs; the spiral of `1/1`; full turns counted two ways; the twist of the square root round zero |
 | `Squares.lean` | two coupled pairs: a square of half turns twists whichever way they go; once round, twice round, and undoing it |
+| `MagicSquare.lean` | two coupled systems side by side; nine steps in six commuting lines, and no values for all of them |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |
