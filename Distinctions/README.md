@@ -104,7 +104,26 @@ Proved:
 * **The count of zeros is a memory and not a number.** No reading that takes `0 ^ 1` to `0` keeps products (`not_a_number`), and
   reading a number off early forgets (`read_early`). While no count is below `0`, numbers may be read at any time (`fits_mul`).
 
-Not covered: `+` between such numbers, counts that are not whole, and a bare `0` below with nothing counted.
+Not covered: counts that are not whole, and a bare `0` below with nothing counted. Adding is next.
+
+### In a value, `x - x` erases (`Erasing.lean`)
+
+A number is written as a difference in which nothing cancels. When a cancelling is carried out, a zero that counts takes its
+place, so `x - x` becomes `x * zero`. What is kept is a list, by how many zeros were multiplied. Here all of a zero is residue: its
+value is `0`. Proved:
+
+* **Every law of `+` and `*` holds, and values never disagree**, whether zeros are counted or written out (`value_unfold`).
+  `(x - x) + 5` has the value `5`, with the `x` beside it (`erased_and_five`).
+* **Adding can be undone** (`add_undo`), and so can multiplying by a zero that counts (`zero_undo`).
+* **`2 = 1` does not come back** (`two_ne_one`): the zero that counts has no inverse (`zero_no_inverse`).
+* **Carrying a cancelling out keeps more than writing it down.** As written, `7 * (1 - 1)` and `-7 * (1 - 1)` are both `7 - 7`
+  (`written_forgets`), and `(x - x) * (y - y)` is `2xy - 2xy`, as if from one zero (`two_zeros_written`). Counted, the sign stays and
+  two zeros stay two (`two_zeros_kept`).
+* **So a counted zero must not be called equal to `1 - 1`**: then two are twice one again (`if_equal`), and an inverse would
+  make it `2` (`if_inverse`). A cancelling goes one way.
+* The list is needed: one zero with `x` and two with `y` are no single term (`needs_a_list`).
+
+Not covered: fractions of these, and in which order cancellings are carried out, which can matter once zeros are multiplied.
 
 ### Graphs with a branch node (`Wires.lean`)
 
@@ -583,6 +602,7 @@ is not assumed to absorb, and no law links the two operations.
 | `PowerNode.lean` | `^` as a relation: close, root and log; every root and logarithm; opening comes free |
 | `Residue.lean` | a value and what cancelled, for fractions and differences; how residues combine; undoing; `^` from one to the other |
 | `ZeroPower.lean` | `0` raised to `0/0`: how it broke before; what bare pairs forget; counting the zeros that were multiplied |
+| `Erasing.lean` | values in which `x - x` erases, beside a list of what cancelled; adding that can be undone; why `2 = 1` does not come back |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |
