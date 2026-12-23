@@ -31,3 +31,6 @@ import Distinctions.MagicSquare
 import Distinctions.Undrawn
 import Distinctions.Loops
 import Distinctions.Laws
+import Distinctions.Minkowski
+import Distinctions.PowerNode
+import Distinctions.Residue

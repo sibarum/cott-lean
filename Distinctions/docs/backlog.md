@@ -21,6 +21,10 @@ Each idea says how far it has got:
 - **Following the graph needs no law.** Laws are permission to simplify, and nothing is simplified. A law says two routes
   arrive at one place, so a law that fails is an undrawn distinction too, and what is missing is by how much. *Proved*
   (`Laws.lean`), for any two operations.
+- **To go back, keep what the move forgot.** A `+` forgets one side, a square forgets which of two, a turn forgets how many times
+  round, and `× 0` forgets everything. Keep just that and the move can be undone. It looks to be the same thing as the
+  control: what is forgotten going one way is what is free going the other. *Known* for computing that can be undone
+  (Landauer, Bennett); the match with controls is *by hand*.
 - **A loop is a question about one unknown.** Follow it round and it says what the unknown is, or that nothing fits and by
   how much, or that anything does. *Proved* (`Loops.lean`) for loops that use the unknown once.
 - **A graph names its own controls.** What it leaves free is what there is to turn.
@@ -31,7 +35,10 @@ Each idea says how far it has got:
 Small, and everything else stands on them.
 
 1. **See it.** Show the revealed distinction in the window, unlike what the person drew, with a choice of door.
-2. **Make joining undoable.** Joining an open place with one given 3 and parting them leaves both given 3. A system that is
+2. **Add `^` to the application.** The node is proved (`PowerNode.lean`): its sides are a base and a count, so completing is a root
+   or a logarithm. Needed there: sides that are told apart, values such as `2^(1/3)` kept exactly (`Counts` in `cott-ledger`
+   compares products of such powers with nothing factored), and "beyond this reading" for the rest.
+3. **Make joining undoable.** Joining an open place with one given 3 and parting them leaves both given 3. A system that is
    to be reversible cannot do that.
 
 ## Next
@@ -90,6 +97,36 @@ A finished picture with no guess before it explained nothing.
 - **Measure an algebra by its missing pieces.** Run the usual laws on an algebra without them and see what is missing:
   octonions for grouping, coupled pairs for order, unreduced pairs for sharing (H12, experiment 8). Do the missing pieces have
   a pattern? *Hunch.*
+- **A right angle is a law that holds.** `(a + b)² = a² + b²` is off by `ab + ba`, kept in that order. Writing it as `2ab` already uses a
+  law. What it is sorts pairs: *Known* (Clifford algebra); reading it as a missing distinction is *by hand*.
+
+  | `ab + ba` | the pair |
+  |---|---|
+  | `0` | perpendicular, as the quaternion units `i` and `j` are (`quaternion_anticommute`), and the law is Pythagoras |
+  | `1`, with both squares `0` | the null pair of H3 (`fermion_iff`): `(a + b)² = 1`, though `a² + b² = 0` |
+  | `2ab` | values that commute, so ordinary numbers are off by nothing only when one of them is `0` |
+
+  So the third rule of the null pair says that what is missing between two nothings is the unit. To do: state it in Lean with
+  `Laws.lean`, and see whether the other recipes in `Couplings.lean` read as well this way.
+- **Spacetime from three foundations.** Two coupled by `0` and one that commutes give one time and three of space, and events are
+  what does not depend on which side is which. *Proved* (`Minkowski.lean`), and *known* as the biquaternions. Two things are
+  still chosen: which pairs commute, and that the mirror reads backwards as well as exchanging sides. Does the graph pick
+  either? Fermions and light rays should be next: a null event is one whose form is `0`.
+- **`x ^ 0 = x/x`, not divided out.** `7^0` is `7/7`: the direction `1/1` with the scale `7`, so the base is kept. It is `x - x = 0·x`
+  one level up. Then `0^0` is `0/0`, and `x^0 · y^0 = (xy)^0` holds as pairs. `x^0 · x^0` is `x²/x²`, which fits only if the count is
+  kept as well: `0` as `1 - 1`, and `0 + 0` as `2 - 2`. So let a count be an unreduced difference, with `x^(a - b) = x^a / x^b`.
+  `1^x` is `1/1` whatever `x` is, so its count is still lost; counting full turns might hold it (*hunch*). The rest is
+  *proved* (`Residue.lean`), but for `0/0`.
+- **Carry a residue instead of the pair.** `7/7` is the value `1` with the residue `7`: the lowest terms, and what was divided out.
+  For any pair but `0/0` that is the same information. Under `×` the values multiply, and so do the residues, times whatever
+  newly cancels: `2/3 · 3/2` is `1` with `6`. The residue can stay an unmultiplied list, and nobody has to read it. While the
+  graph is there it need not be stored at all, since the graph has it. So it is what is paid for folding a graph away. It
+  undoes a cancelling, not a whole product: `6` does not say `2/3 · 3/2` rather than `6^0`. *Proved* (`Residue.lean`), but for the
+  part about folding. To do: use it for folding and for joining and parting in the application.
+- **Let a loop be a value.** For what no move opens, keep the loop itself and name the place by it. `^` covers roots and
+  logarithms and not every loop: `x⁵ - x - 1 = 0` needs this.
+- **When does a set of joints click?** Couple `a` and `b` by `1`, let `c` commute with `a`, and couple `c` to `b` by `0`: each joint is
+  allowed, and together they give `c = -c`. Guess: what `c` does to `a` and `b` must do nothing to what they close to. *By hand.*
 - **Two unknowns in one loop**, an unknown used twice (proof), and roots of roots. The solver follows one unknown, and writes one root at a time.
 - **Agree on one file** that the Lean, the ledger and the application can all read, so that what is drawn is what was proved.
 
@@ -100,6 +137,8 @@ A finished picture with no guess before it explained nothing.
 - `x + x = x` and `x × 2 = x` have the same code and are different graphs. Should anything tell them apart?
 - A drift can look different from elsewhere on its loop: `x + 1 = x` turned over is `1/(1/x + 1) = x`, whose code is `x²`. What
   stays the same is that nothing comes home. What part of a drift's size means something?
+- `x + 1 = x` and `x + 2 = x` both come home only at `1/0`. The path tells them apart, and simplifying loses it. Is keeping the path
+  enough, or should the `1` and the `2` be part of what is said at `1/0`?
 - A drift comes home at `1/0`, twice over (`drift_home`). Is there a reading in which that is an answer, kept to the loop, that
   does not make `1 = 0`?
 - When a paradox could be put right in several places, is there a best one? Finding the fewest corrections in a large graph

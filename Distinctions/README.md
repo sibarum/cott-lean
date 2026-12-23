@@ -1,3 +1,6 @@
+| `Residue.lean` | a value and what cancelled, for fractions and differences; how residues combine; undoing; `^` from one to the other |
+| `PowerNode.lean` | `^` as a relation: close, root and log; every root and logarithm; opening comes free |
+| `Minkowski.lean` | three foundations: one time and three of space, events as what does not depend on the sides, and all eight ways to fit three |
 | `Laws.lean` | the grid of all expressions, followed without laws; a law that fails, and what is missing from it |
 | `Loops.lean` | the trip round a loop, its code, the drift, starting elsewhere and going backwards; an answer that cannot be reached |
 | `Undrawn.lean` | closings that do not hold, and the distinctions missing from them; the drift of a loop; a dipole |
@@ -60,6 +63,38 @@ field, of characteristic zero from the third row on:
 * Every fraction built from graphs is reached by closing and completing (`fraction_reached`). None of them squares to
   `2` (`fraction_no_sqrt_two`), and among the real numbers opening reaches one that does (`reach_sqrt_two`).
 * Both operations are given here. The moves say what `+` and `*` reach, not where `*` comes from.
+
+### A node for `^` (`PowerNode.lean`)
+
+`Raises a b x`: the base `a`, raised to the count `b`, closes to `x`. The sides are not alike, so completing is two moves,
+**root** and **log**. Values are real and the base is positive. Proved:
+
+* Each has one answer (`root_settled`, `log_settled`), but for a count of `0` and a base of `1` (`zero_count`, `one_base`).
+* **Every root and every logarithm is reached** (`Climb.root_nat`, `Climb.logb`), the cube root of `2` among them
+  (`cube_root_two`).
+* **Opening comes free**: among real numbers, the sides of a pair are reached from its two closings by completing alone
+  (`Climb.sides`).
+* `x * (x * x) = y` and `x ^ 3 = y` allow the same values (`cube_iff`).
+* Order and grouping both matter (`no_order`, `no_grouping`).
+
+Not covered: negative and complex bases, where a root has several answers. Not every equation in one unknown is reached
+(`x⁵ - x - 1 = 0` has no answer in roots, which is known; with logarithms too, nothing is claimed).
+
+### A value and what cancelled (`Residue.lean`)
+
+`7/7` is the value `1` with the residue `7`. Whole numbers above and below, and nothing below is `0`. Proved:
+
+* **Nothing is lost**: fractions as written are values with residues, one to one (`Quot.kept`), and so are differences of
+  counting numbers as written (`Diff.kept`).
+* Values combine as numbers do. **Residues multiply for `×` and add for `+` one level down, with whatever newly cancels**
+  (`Quot.residue_mul`, `Quot.residue_add`, `Diff.residue_add`).
+* **A product can be undone** from its value, its residue and one side that is not `0` (`Quot.undo`).
+* **`^` carries one level to the other.** `n^(a - b) = n^a / n^b` takes the value `v` to `n^v` and the residue `r` to `n^r`
+  (`power_value`, `power_residue`). So `n^(k - k)` is `1` with the residue `n^k` (`power_nothing`).
+* `x * 0` keeps `x` when the `0` is written `1 - 1`, and loses it when nothing cancelled in the `0` (`Diff.times_nothing`,
+  `Diff.times_bare`). `1^n` keeps nothing of `n` (`one_pow_forgets`).
+
+`1/0` and `0/0` are not covered.
 
 ### Graphs with a branch node (`Wires.lean`)
 
@@ -414,6 +449,20 @@ results in the lists (`Double`, `Four`) are their real forms by the standard cla
   recipe fixes the square of `a b - b a` (`twist_sq`). Quaternion units are `(0,1), (0,1)`, third sum `0`
   (`quaternion_anticommute`). A fermion is `(0,0), (0,0)`, third sum `1` (`fermion_iff`). With a third sum of `2`,
   `(0,1), (1,1)` generates `SL(2, ℤ)` (`modular_generates`).
+
+**Three foundations** (`Minkowski.lean`). Couple two of them, `a` and `b`, by `0`, and let the third, `c`, commute with both. The
+first two are the quaternions, and `c` with either is the tessarines (`tessarines`).
+
+* `c a`, `c b` and `c a b` square to `1`, and no two commute (`Trio.boosts`). An event `T + X(c a) + Y(c b) + Z(c a b)` times
+  its mirror is `T² - X² - Y² - Z²` (`event_mirror`).
+* **Exchange the sides of all three and read backwards: exactly the events are unchanged** (`Biq.flip_iff`). `A · A†` moves
+  events to events and scales the form (`Biq.move_event`, `Biq.move_form`). `2 + c a b` is a boost (`Biq.boost`).
+* **Of the eight ways to couple three by `0` or let them commute, only the three with one coupled pair have such units**
+  among the products of their sides (`boosts_iff`). With two or three coupled pairs a commuting unit squares to `1`
+  (`two_coupled`, `three_coupled`). Two division rings side by side have no two such units at all (`no_boosts`).
+
+These are the biquaternions, which are known. Exchanging and reading backwards is one of several mirrors. Exchanging alone
+keeps `1`, `a b`, `c a` and `c b`, whose form has two signs of each kind (by hand).
 
 **Open every node into its neighbours.**
 
