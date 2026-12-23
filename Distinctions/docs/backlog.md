@@ -71,6 +71,50 @@ is the height of the ground.
 - **A loop that never comes home is also something to turn.** `+ 1` is the paradox in `x + 1 = x` and a click of a slider.
   Can the code of a loop choose its control? *Hunch.*
 
+### Residues that count, owe and travel
+
+One idea in five steps, from 2026-12-23. The first is nearly proved. The rest is not.
+
+- **Two residues, and both are counts.** `0 + 0 + 0` counts zeros and `1 · 1 · 1` counts ones. If each zero is a `1 - 1`, then
+  `7 - 7` is seven zeros, so the count *is* the residue of differences (`Diff.residue`). `^` turns zeros into ones and keeps the
+  count: `b^(0+0+0) = b^0 · b^0 · b^0`. A bare zero counts none, which is why `x × 0` loses `x` and `x × (1 - 1)` does not
+  (`times_bare`, `times_nothing`). **Ones come in kinds:** `7/7` and `5/5` are both one 1, so they need a counter for each prime,
+  and `6/6` is one 2 and one 3. Repeating a bare one still loses its count. *By hand*, on top of `Residue.lean`. To prove: `^` keeps
+  the count, and the list of ones rebuilds the residue. An address with one base for each prime on the README's open list
+  looks like the same thing.
+- **A count below zero is a debt.** `0(3)` is three distinctions drawn and folded away, and `0(-3)` is three owed. `1/2` with a residue
+  of one 2 is `2/4`, and with minus one 2 it is `½ / 1`, waiting for a 2. An undrawn distinction and the ephemeral `+1` look like the
+  same thing (*hunch*). **Trouble:** `0(3)` meeting `0(-3)` leaves `0(0)`. If one undoes the other, nothing is lost. If they came from
+  different places, their meeting was a cancelling too, with a residue one level up. What tells the two apart, and does it end?
+- **Forgetting a residue is where heat would be paid.** *Known* (Landauer, Bennett) for computing. Whole residues with a
+  counter for each prime are the states of the **primon gas**, where a prime `p` has energy `log p` and the partition function is
+  the zeta function. *Known* (Julia, Spector). They resemble phonons: whole counts, in modes, made and absorbed. Nothing in
+  the graph chose `log p` as an energy, and a debt is not a state of that gas.
+- **They move as guesses.** A node that cannot balance supposes what it needs and hands the debt to a neighbour. In
+  `2 + 2 = 5 = 3 + 3` one side is owed 1 and the other has 1 to spare, so the guess made at one end is made good at the other.
+  Looked at in order it runs backwards, but the graph has no order: the correction always fitted, or, where several fit, a later
+  measurement settles which. *By hand.* A close relation, *known*, is the dollar game on a graph (Baker and Norine): lend or
+  borrow with all neighbours at once, and if the total is at least the number of independent loops, all debt can be cleared.
+- **They follow a gradient, or they circle.** With several neighbours a debt splits, more going where it is steeper. On a triangle with
+  1 spare at one corner and 1 owed at another, `2/3` goes straight and `1/3` the long way, all exact fractions. On plain links
+  every flow is a gradient part and a loop part, in one way only. *Known* (discrete Hodge decomposition). The first is like
+  electric lines, from spare to owed, and `2 + 2 = 5 = 3 + 3` is one. The second is like magnetic lines, which only close, and a
+  drift would be one (*hunch*).
+  - *Not worked out:* our links are not all plain. A sum can turn a debt's sign, and a product rescales it.
+  - *A clash with what is below:* one counter for the whole graph was ruled out, because `+1` here and `-1` there hide each other.
+    `dipole` says the same: they total nothing and the gap stays. So a debt that is settled has moved a 1, turning both sides into
+    `{2, 3}`, and that move has to be kept, or settling is forgetting.
+  - *Not decided:* does a debt divide, or does it go in whole pieces, as in the dollar game? See below for the price
+    of whole pieces.
+  - **Built** for plain links (`Debts` in `cott-ledger`), and *tested* on random graphs. `2 + 2 = 5 = 3 + 3` only settles, and a drift only
+    circles. A total that is not nothing does neither: it stays, and would need the edge of what is revealed.
+  - *Found:* **going in one piece costs a circling part.** Send the 1 straight across the triangle, and that is the gradient flow with
+    `1/3` going round. The sizes add as squares, `1 = 2/3 + 1/3`, since the two parts are perpendicular: the right angle below, again.
+    So all the ways to settle one set of debts differ only by what circles, and that is where the choice is.
+  - *Found:* neighbours are enough. If each link carries a fixed share of the difference between its ends, over and over, the total
+    closes in on the gradient flow, and no step circles. The rule was put in by hand, so this is a way to move and not yet a reason.
+  - **Next:** links that turn a sign or scale, which is what real `+` and `×` nodes do.
+
 ### Predict, then look
 
 Show the rule, hide the computed values, take a guess, and then play the moves. The solver already records their order.
@@ -85,7 +129,7 @@ A finished picture with no guess before it explained nothing.
   same wherever the middle is put. Put on a 2 and on a 3, both sides become `{2, 3}`. *Proved* that the gap does not depend on the middle (`dipole`). What happens with a chain
   of them, or a ring?
 - **What moves.** Undrawn distinctions can sit in several places, and in a closed graph they cannot be got rid of. Physics
-  has things like that. Nothing here moves them yet, so "particle" is a *hunch*.
+  has things like that. A way for them to move is under *Residues that count, owe and travel*. "Particle" is still a *hunch*.
 - **The graph beyond the edge.** A given value comes from a part not revealed. A conflict demands that part, one step of
   it, so contradictions could be one thing that generates the graph on demand. The end is void and unit: if every number
   in `2 + 2 = 5` is built from one shared unit, only `unit = 0` is left. *By hand.*
@@ -115,7 +159,7 @@ A finished picture with no guess before it explained nothing.
 - **`x ^ 0 = x/x`, not divided out.** `7^0` is `7/7`: the direction `1/1` with the scale `7`, so the base is kept. It is `x - x = 0·x`
   one level up. Then `0^0` is `0/0`, and `x^0 · y^0 = (xy)^0` holds as pairs. `x^0 · x^0` is `x²/x²`, which fits only if the count is
   kept as well: `0` as `1 - 1`, and `0 + 0` as `2 - 2`. So let a count be an unreduced difference, with `x^(a - b) = x^a / x^b`.
-  `1^x` is `1/1` whatever `x` is, so its count is still lost; counting full turns might hold it (*hunch*). The rest is
+  `1^x` is `1/1` whatever `x` is, so its count is still lost; see *Residues that count, owe and travel*. The rest is
   *proved* (`Residue.lean`), but for `0/0`.
 - **Carry a residue instead of the pair.** `7/7` is the value `1` with the residue `7`: the lowest terms, and what was divided out.
   For any pair but `0/0` that is the same information. Under `×` the values multiply, and so do the residues, times whatever

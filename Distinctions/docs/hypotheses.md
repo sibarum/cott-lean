@@ -295,7 +295,8 @@ Experiments, in order:
 8. **Unquotiented pairs.** Here `z * (x + y)` and `z * x + z * y` differ by the scale `z.q`, and by `z.p` for `∥`. In
    experiment 6 the extra scale is the numerator of `x + y`. Test whether the ledger can keep that scale as an entry, so
    that the linking rule holds exactly with its residue, and what a loop of such scales does (H7).
-   **Not started.** The first ledger (`cott-ledger`) keeps residuals as written but does not read them yet, and this needs
+   **Half answered** by `Residue.lean` (2026-12-23): the scale is a residue, and it is kept exactly. The linking rule with its
+   residue, and loops of such scales, are not started. The first ledger (`cott-ledger`) keeps residuals as written but does not read them yet, and this needs
    that reading.
 9. **`*` and `^` in the same graph.** The pair itself is the thing to abstract: values that join, and numbers that act on
    them, linked by acting on a whole being acting on its parts. Then put `*` and `^` where `+` and `*` were.
