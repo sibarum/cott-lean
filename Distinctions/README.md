@@ -1,3 +1,4 @@
+| `Undrawn.lean` | closings that do not hold, and the distinctions missing from them; the drift of a loop; a dipole |
 # Distinctions
 
 An experiment beside `CottLean`. See [Experiments](../docs/experiments.md) for how experiments are laid
@@ -17,7 +18,7 @@ ordinary arithmetic adds to it.
 
 ## Status
 
-Last change 2026-12-22. Everything under *Proved* is in the Lean files.
+Last change 2026-12-23. Everything under *Proved* is in the Lean files.
 
 ### The definitions (`Graph.lean`)
 
@@ -193,6 +194,26 @@ Two coupled systems side by side, and nine steps made from them in a square. Pro
   (`MagicSquare.exists_beside`).
 * **No nine values multiply the same way** (`MagicSquare.no_values`), whatever numbers they are, if they commute and `1` is
   not `-1`.
+
+### A paradox is an undrawn distinction (`Undrawn.lean`)
+
+A graph is a family of closings, and every place is given a value, any at all. Where a closing does not hold, two values meet
+at one place. Drawing it takes them for two: what the sides do close to is a side of a new distinction that closes to the
+old place, and its other side is what was missing. `2 + 2 = 5` is `{4, 1}` closing to `5`. Proved:
+
+* **Draw the closings that do not hold, and all of them hold, with no value changed** (`undrawn`). A set of closings is
+  enough to draw exactly when it has every one that does not hold (`drawn_iff`).
+* **It asks one thing: that a pair can always be completed the way the new distinction closes**
+  (`undrawn_iff_completes`). Addition can. Multiplication cannot, since nothing takes `0` to `1`
+  (`not_completes_polarize`). No law links the two operations.
+* If completing has one answer, what is missing is settled (`drawn_unique`), and it is nothing exactly where nothing was
+  wrong (`missing_iff`).
+* **`x + c = x` is missing `-c`, whatever `x` is** (`drift`), and once that is drawn `x` can be anything.
+* **`2 + 2 = 5 = 3 + 3` is a dipole**: it is missing `1` and `-1` (`twosAndThrees_missing`), and the gap between what two
+  closings at one door are missing does not depend on the door (`dipole`).
+
+The values are given here. Which values leave fewest closings to draw is not addressed, and neither is the program that
+searches for them.
 
 ### The foundation (`Foundation.lean`, `Sides.lean`)
 

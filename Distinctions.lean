@@ -28,3 +28,4 @@ import Distinctions.Powers
 import Distinctions.Spiral
 import Distinctions.Squares
 import Distinctions.MagicSquare
+import Distinctions.Undrawn

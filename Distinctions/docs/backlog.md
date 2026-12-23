@@ -17,6 +17,7 @@ Each idea says how far it has got:
 - **A graph is constraints, and it holds still.** A value is an answer to a question put from somewhere.
 - **A paradox is an undrawn distinction.** Where two values meet at one place, one is a side of a distinction that closes to
   the other. Draw it, complete it, and everything holds. `2 + 2 = 5` is `{4, 1}` closing to 5.
+  *Proved* (`Undrawn.lean`), for any graph and any values. It needs only that `+` can always be completed.
 - **A loop is a question about one unknown.** Follow it round and it says what the unknown is, or that nothing fits and by
   how much, or that anything does.
 - **A graph names its own controls.** What it leaves free is what there is to turn.
@@ -26,14 +27,12 @@ Each idea says how far it has got:
 
 Small, and everything else stands on them.
 
-1. **Prove the undrawn distinction.** The Java draws each closing anew at most once, so it always ends with nothing that
-   fails to hold. State that for any graph, and prove it. *Tested* on 3000 random graphs.
-2. **Prove what a loop says.** For steps that add, take from, multiply or divide by something known, the trip round is
+1. **Prove what a loop says.** For steps that add, take from, multiply or divide by something known, the trip round is
    `x → (a·x + b)/(c·x + d)`, and coming home is `c·x² + (d - a)·x - b = 0`. Its three numbers are the loop's code. Prove
    that starting elsewhere keeps the kind, and that going backwards turns every sign. *Tested* on 14 loops. The solver that
    uses it never ruled out an answer that fits, on 6000 random graphs against brute force.
-3. **See it.** Show the revealed distinction in the window, unlike what the person drew, with a choice of door.
-4. **Make joining undoable.** Joining an open place with one given 3 and parting them leaves both given 3. A system that is
+2. **See it.** Show the revealed distinction in the window, unlike what the person drew, with a choice of door.
+3. **Make joining undoable.** Joining an open place with one given 3 and parting them leaves both given 3. A system that is
    to be reversible cannot do that.
 
 ## Next
@@ -77,7 +76,7 @@ A finished picture with no guess before it explained nothing.
   and `y` moves as `x` ticks. *Known* in physics (Page and Wootters, 1983). To find: what every choice of clock agrees on,
   since only that can be called a law.
 - **The dipole.** `2 + 2 = 5 = 3 + 3` is missing `+1` and `-1`. They total nothing and do not cancel: the gap of 2 is the
-  same wherever the middle is put. Put on a 2 and on a 3, both sides become `{2, 3}`. *Tested.* What happens with a chain
+  same wherever the middle is put. Put on a 2 and on a 3, both sides become `{2, 3}`. *Proved* that the gap does not depend on the middle (`dipole`). What happens with a chain
   of them, or a ring?
 - **What moves.** Undrawn distinctions can sit in several places, and in a closed graph they cannot be got rid of. Physics
   has things like that. Nothing here moves them yet, so "particle" is a *hunch*.
@@ -95,7 +94,7 @@ A finished picture with no guess before it explained nothing.
 ## Open questions
 
 - `2 × 2 = 5` is missing 1 by `+`, or `5/4` by `×`. Is that one thing or two? The rule uses `+`, because nothing multiplies
-  0 into 1.
+  0 into 1 (`not_completes_polarize`).
 - `x + x = x` and `x × 2 = x` have the same code and are different graphs. Should anything tell them apart?
 - The *kind* of a loop does not depend on where it starts, but the *size* of a drift can. What part of the size means
   something?
