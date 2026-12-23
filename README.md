@@ -67,7 +67,8 @@ qubits as a ladder of quantum walks. The experiment
 [Clifford machines: distinction, rotors and Bell correlations](CliffordMachine/docs/rotors-and-bell.md). The experiment
 [`FlatGravity`](FlatGravity/README.md) has a [working note](FlatGravity/docs/flat-gravity.md) for its interpretation. The experiment
 [`Distinctions`](Distinctions/README.md) has a short, readable account of its main results,
-[Arithmetic from one pair](Distinctions/docs/arithmetic-from-one-pair.md).
+[Arithmetic from one pair](Distinctions/docs/arithmetic-from-one-pair.md), and a page of
+[hypotheses](Distinctions/docs/hypotheses.md) still to be tested.
 
 ## Latest
 
