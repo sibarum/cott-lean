@@ -254,6 +254,27 @@ How `Counts` in `cott-ledger` compares values it cannot work out: ask how many o
 Not covered: the error the Java allows in its logarithms, sums of bases by `+` that turn out to be related, and questions that need both
 levels at once.
 
+### Powers of negative and imaginary numbers (`HalfTurns.lean`)
+
+`((-1)^2)^(1/2)` is `1`, and `(-1)^1` is `-1`. What goes wrong is that `1` does not say it came by going half way round twice. Proved:
+
+* **As values, the laws clash.** Wherever `1` is not `-1`, a power of a power cannot always be the power by the product (`powers_clash`), and powers
+  cannot always go through products (`products_clash`).
+* **Let a number keep its count of half turns, and every law holds** (`pow_pow`, `mul_pow`, `pow_add`). It is then a size and a count, and a power takes
+  that share of the count. `-2` is size `2` with count `1`, and `i` is size `1` with count `1/2`. Each root is then one number (`root_iff`).
+* **What a value forgets is full turns** (`same_value`), and what then goes wrong is exactly those turns, taken to the power (`off_by_turns`).
+  Two negative numbers are off by one (`product_off`), and with only one of them nothing is off (`product_fine`).
+* **`i^4` has the value `1`, and its fourth root is still `i`** (`quarter_four`). Counted one turn further, `i` has the other square root (`quarter_other`).
+* **A root of anything that can be undone can be kept** (`root_kept`): one new value and a loop `x^n = b`, over any numbers. `b` may be negative, or `i`, or
+  `3 + 4i`, which is no fraction of a turn.
+* **Imaginary exponents** keep the laws as well, if a number is kept as its logarithm (`kept_laws`). They turn turning into size. So `i^i` is a real number, `exp(-π/2)`
+  with no full turns (`i_to_i`), and every other count gives a different one (`i_to_i_apart`).
+
+`π` and `exp` appear only for imaginary exponents, and to show that the complex numbers have room for every fraction of a turn at once
+(`half_turns_exist`).
+
+Not covered: a size and a count for numbers such as `3 + 4i`, whose count is no fraction, and roots of `0`.
+
 ### Links (`Links.lean`, `Turns.lean`)
 
 A link says how the place of one node is turned into the place of the next, and never what a node comes to. `cott-ledger` reads links in three
@@ -831,6 +852,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Divided.lean` | loops that divide by what they ask for; every single loop has an answer |
 | `Measured.lean` | measurements beside a ledger: what can be measured, what then agrees, what is not touched, and how the sides of a pair come to be told apart |
 | `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
+| `HalfTurns.lean` | powers of negative and imaginary numbers; which laws clash, and why none do if turns are counted; `i^i` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
