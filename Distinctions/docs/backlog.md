@@ -225,16 +225,29 @@ A finished picture with no guess before it explained nothing.
   fractions, where a count of zeros may be below `0`: *proved* (`Memory.lean`). Values that cancel leave one zero, and
   zeros that cancel stay, so `0 - 0` is `0` (user, 2026-12-25). The order of cancelling changes what is remembered and never the value. Read in
   `cott-ledger` since 2026-12-25 (`Residues`, `LedgerMemory.lean`). Left to do: the root of a memory, for opened pairs, and what cancels by `*`.
-- **Ones that count** (user, 2026-12-25). `0` and `1` are both units, by `0^0 = 1` and `0^1 = 0`. So `1 * 1 = 0^(0+0) = 0^(2·0)`, and one counter does
-  for both: `1^n` is `0^(n·0)`. The half for `0` is *built* and *proved* (`Residues`, `LedgerMemory.lean`). The half for `1` needs exponents that are
-  memories themselves.
-  - *Proposed for ones that cancel:* `1^m - 1^n = 0^(m/n)`, so `1*1 - 1` is `0^2`. *By hand:* at `m = n` it gives `0`, as it should, the value is right
-    for counts above `0`, and either side can be found from the other and the result.
-  - *An identity taken from itself comes back exactly* (user, 2026-12-25): `0 - 0 = 0`, and so `1/1 = 0^(0-0) = 1`. *Built* and *proved* for `0`, for
-    any amount: `x·0 - x·0 = x·0` (`zeros_stay`). For ones it gives `1^n / 1^n = 1^n`, so `1/1 - 1` is `0`, and dividing equal counts makes no
-    count of `0`.
-  - *Trouble still, by hand:* a count below `0`. `1/(1*1)` is `1^-1`, and less `1` it would be `0^-1`, which is `1/0`, though its value is `0`. Also
-    `1 - 1*1` is `0^(1/2)`, and not the opposite of `1*1 - 1`.
+- **Ones that count** (user, 2026-12-25). `0` and `1` are both units, by `0^0 = 1` and `0^1 = 0`. So `1 * 1 = 0^(0+0) = 0^(2·0)`, and `1^n` is `0^(n·0)`.
+  *Built* (`Residues` in `cott-ledger`), *proved* in two halves (`LedgerMemory.lean` for zeros, `Ones.lean` for ones).
+  - *An identity taken from itself comes back exactly*: `0 - 0 = 0`, for any amount `x·0 - x·0 = x·0` (`zeros_stay`), and `1/1 = 1`.
+  - *Ones that cancel*: `1^m - 1^n = 0^(m/n)`, so `1*1 - 1` is `0^2`.
+  - *Each step is finished before the next*, and dividing takes ones out one at a time but never the last. So `1/1^2` is `1` before anything is taken
+    from it, no count falls below one, and the ratio always gives the value `0`. A finished step is not run backwards: were `1^-1` and `1` the same,
+    `-1·0` would be `1·0`, and `-1` would be `1`.
+  - *Ours, to be checked with the user:* every typed number has one `1`, since `2` is `1 + 1`, so `2 * 3` is `6` with two. Different counts stay apart in a sum,
+    which stands as one number with one `1` where it cancels or divides. On zeros, ones are not counted, since `1 * 0` is `1 - 1`.
+  - *Ones owed*: a division remembers how many ones it asked for and did not find, and multiplying pays them. Nothing else sees it: what owes stands as `1`.
+    `1/1` owes nothing, so `1/1^2` owes one, and one pair of counts is still mixed up, `1/1` and `1^2/1`. Done one at a time, `(1/1)/1` owes nothing.
+- **How much is still forgotten** (*measured*, 2026-12-25). For 2182 left sides made in up to two rounds of steps from `-2` to `3`, and 55 right sides: given the
+  result and the right side, how often is the left side known, memory and all? Its *value* always was.
+
+  | step | left side known | bits forgotten | with values alone | what is forgotten |
+  |---|---|---|---|---|
+  | `+`, `-` | 98.0% | 0.03 | 6.2 | zeros that cancel stay; mixed counts standing as one |
+  | `*` | 85.1% | 0.29 | 6.8 | ones, where multiplied by something with no value |
+  | `/` | 60.1% | 0.71 | 7.0 | a little over half: `1/1` is `1^2/1`; the rest: ones are not kept on zeros |
+
+  Before ones were owed, `/` was 49.6% and 0.91 bits. Dividing did not end for 19% of these pairs, and is not in its row. On random ledgers 2.9% of entries were
+  not settled, all for that. *To do:* ones on zeros, which is all that `*` forgets but for a trace, and quotients that do not end. *Not measured:* opened
+  pairs and loops, which are not read, and `7/7`, whose right side is known here.
 - **Carry a residue instead of the pair.** `7/7` is the value `1` with the residue `7`: the lowest terms, and what was divided out.
   For any pair but `0/0` that is the same information. Under `×` the values multiply, and so do the residues, times whatever
   newly cancels: `2/3 · 3/2` is `1` with `6`. The residue can stay an unmultiplied list, and nobody has to read it. While the

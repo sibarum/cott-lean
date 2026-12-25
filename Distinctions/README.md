@@ -159,6 +159,23 @@ Not covered: what the root of a memory is, so nothing here is about opening a pa
 
 Not covered: opened pairs, and lines that rest on something with zeros below.
 
+### Ones that count (`Ones.lean`)
+
+`1 * 1` is `0^(0 + 0)`, which is `0^(2 * 0)`: one `1` more. A value is kept by how many ones are in each amount, and has at least one. Proved:
+
+* **Dividing takes ones out one at a time, and the last stays** (`takes_eq`), since `1/1` is `1`. So `1/1^n` is `1` (`one_over_ones`), and no count
+  falls below one (`takes_pos`).
+* **What a division did not find is owed** (`over`). `1/1^2` owes a one and still stands as `1` (`over_stands`, `owing_lands`), `1/1` owes nothing
+  (`over_self`), and `1/(1/1^2)` is `1^2` (`over_owing`). So dividing can be undone (`over_paid`), but for one pair: `1/1` and `1^2/1` are the same, as
+  `1/1 = 1` needs (`over_same`).
+* **Multiplying can be undone** (`times_undo`).
+* **`1^m - 1^n` is `0^(m/n)`**, always on some zeros (`lands_pos`), and exactly `0` when the counts are the same (`lands_self`). Either count is known from
+  the other and where it lands (`lands_left`, `lands_right`). With each step finished first, `1/1^2 - 1` is `0` (`finished_example`).
+* Swapping the sides turns the count over (`lands_swap`), so it is not the opposite, and one `1` more on both sides moves it (`lands_moves`).
+* Neither adding nor dividing by ones disturbs values (`total_add`, `total_takes`, `total_over`).
+
+Not covered: ones and zeros in one memory. `Residues` has them together, and there it is tested and not proved that values are the ordinary ones.
+
 ### The ledger (`Ledger.lean`)
 
 A book of entries kept as written, as in `cott-ledger`. Each line says how a value is asked for: a whole number, a closing, a completion, a number
@@ -936,6 +953,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Memory.lean` | fractions with zeros above and below, under `+` and `*`; what is left when amounts cancel; what a pair remembers |
 | `Ledger.lean` | entries kept as written, and answers as what fits the lines they rest on; contradictions stay put; growing; exchanging sides; books that cannot fail |
 | `LedgerMemory.lean` | the ledger read with memories: the values are the ordinary ones, and `x - x` keeps `x` |
+| `Ones.lean` | ones that count: dividing one at a time, where ones that cancel land, and what can be undone |
 | `Opened.lean` | a new pair disturbs nothing and says no more than its closings; every book without division or a round of definitions fits; what no numbers repair |
 | `Kept.lean` | a loop of any degree kept as a new value; when it cannot be; telling its values apart, and dividing by them |
 | `Divided.lean` | loops that divide by what they ask for; every single loop has an answer |
