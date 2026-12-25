@@ -233,21 +233,23 @@ A finished picture with no guess before it explained nothing.
     from it, no count falls below one, and the ratio always gives the value `0`. A finished step is not run backwards: were `1^-1` and `1` the same,
     `-1·0` would be `1·0`, and `-1` would be `1`.
   - *Ours, to be checked with the user:* every typed number has one `1`, since `2` is `1 + 1`, so `2 * 3` is `6` with two. Different counts stay apart in a sum,
-    which stands as one number with one `1` where it cancels or divides. On zeros, ones are not counted, since `1 * 0` is `1 - 1`.
+    which stands as one number with one `1` where it cancels or divides.
   - *Ones owed*: a division remembers how many ones it asked for and did not find, and multiplying pays them. Nothing else sees it: what owes stands as `1`.
     `1/1` owes nothing, so `1/1^2` owes one, and one pair of counts is still mixed up, `1/1` and `1^2/1`. Done one at a time, `(1/1)/1` owes nothing.
-- **How much is still forgotten** (*measured*, 2026-12-25). For 2182 left sides made in up to two rounds of steps from `-2` to `3`, and 55 right sides: given the
+  - *Zeros keep their ones* (user, 2026-12-25). A typed `0` has none, and neither has `1 - 1`, which is still exactly `0`. So `5 * 0` has a one and `5 - 5` has
+    none, and `2 * 0` is no longer the same as `0 + 0`: they have the same amounts. A number still goes through a closing in amounts, and not in ones.
+- **How much is still forgotten** (*measured*, 2026-12-25). For 3170 left sides made in up to two rounds of steps from `-2` to `3`, and 62 right sides: given the
   result and the right side, how often is the left side known, memory and all? Its *value* always was.
 
   | step | left side known | bits forgotten | with values alone | what is forgotten |
   |---|---|---|---|---|
-  | `+`, `-` | 98.0% | 0.03 | 6.2 | zeros that cancel stay; mixed counts standing as one |
-  | `*` | 85.1% | 0.29 | 6.8 | ones, where multiplied by something with no value |
-  | `/` | 60.1% | 0.71 | 7.0 | a little over half: `1/1` is `1^2/1`; the rest: ones are not kept on zeros |
+  | `+`, `-` | 98.4% | 0.02 | 7.1 | zeros that cancel stay; mixed counts standing as one |
+  | `*` | 98.3% | 0.02 | 7.9 | counts of none and one, where a value comes out |
+  | `/` | 83.2% | 0.26 | 8.1 | the same: `1/1` is `1^2/1`, and `0/0` is `(1 * 0)/0` |
 
-  Before ones were owed, `/` was 49.6% and 0.91 bits. Dividing did not end for 19% of these pairs, and is not in its row. On random ledgers 2.9% of entries were
-  not settled, all for that. *To do:* ones on zeros, which is all that `*` forgets but for a trace, and quotients that do not end. *Not measured:* opened
-  pairs and loops, which are not read, and `7/7`, whose right side is known here.
+  Before, `*` was 85.1% and `/` 60.1%, and before ones were owed `/` was 49.6%, with fewer left sides, since fewer could be told apart. Dividing did not end
+  for 17% of these pairs, and is not in its row. On random ledgers 2.9% of entries were not settled, all for that. What `/` still forgets is the price of
+  `1/1 = 1`. *To do:* quotients that do not end. *Not measured:* opened pairs and loops, which are not read, and `7/7`, whose right side is known here.
 - **Carry a residue instead of the pair.** `7/7` is the value `1` with the residue `7`: the lowest terms, and what was divided out.
   For any pair but `0/0` that is the same information. Under `×` the values multiply, and so do the residues, times whatever
   newly cancels: `2/3 · 3/2` is `1` with `6`. The residue can stay an unmultiplied list, and nobody has to read it. While the

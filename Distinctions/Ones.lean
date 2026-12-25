@@ -17,6 +17,7 @@ each amount, and there is always at least one. This is how `Memory` in `cott-led
   (`takes_pos`), `1/1^n` is `1` (`one_over_ones`), and it is finished before anything uses it.
 * **What a division did not find is owed** (`over`): `1/1^2` stands as `1` (`over_stands`) and owes one. So dividing can be undone too
   (`over_paid`), but for one case that `1/1 = 1` costs: `1/1` and `1^2/1` are the same (`over_same`).
+* On zeros counts are plain whole numbers and `0` has none, so nothing is mixed up there (`on_zeros_undo`, `through_zero`).
 * Multiplying can be undone (`times_undo`). Without what is owed, dividing forgets much more (`over_merges`).
 * **`1^m - 1^n` is `0^(m/n)`** (`lands_self`, `lands_pos`): always on some zeros, so its value is `0`, and exactly `0` when `m = n`. From where
   it lands and one count, the other is known (`lands_left`, `lands_right`).
@@ -93,6 +94,26 @@ theorem over_owing : over 1 (over 1 2) = 2 := by decide
 
 /-- A value that owes still lands on `0` when it cancels with `1`, whatever it owes. -/
 theorem owing_lands {k : ℤ} (hk : k < 0) : stands k = 1 := by unfold stands; omega
+
+/-! ### Ones on zeros
+
+A typed `0` has no ones, and neither has `1 - 1`. On zeros none is none, so counts there are plain whole numbers, and nothing is mixed up. -/
+
+/-- **By `0` and back**: what `m` ones were multiplied by `0` has `m` ones on a zero, and over `0` it is a value with `m` ones again. -/
+theorem through_zero {m : ℤ} (hm : m ≠ 0) : counted (m + 0 - 0) = m := by simp [counted, hm]
+
+/-- `0 / 0` is `1`, with one `1`. -/
+theorem zero_over_zero : counted (0 - 0) = 1 := by decide
+
+/-- On zeros **`1 * 0` over `1` is `0`** again, with none. In a value `1/1` keeps one. So only values have the pair that is mixed up. -/
+theorem on_zeros_undo (m n : ℤ) : m + n - n = m := add_sub_cancel_right m n
+
+theorem on_zeros_paid (m n : ℤ) : m - n + n = m := sub_add_cancel m n
+
+/-- Multiplying values can mix up two counts only where a debt was paid to the last one. -/
+theorem times_same {m m' n : ℤ} (h : counted (m + n) = counted (m' + n)) :
+    m = m' ∨ (m = -n ∧ m' = 1 - n) ∨ (m = 1 - n ∧ m' = -n) := by
+  unfold counted at h; split_ifs at h <;> omega
 
 /-! ### Ones that cancel -/
 

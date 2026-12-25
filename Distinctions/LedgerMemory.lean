@@ -5,7 +5,8 @@ import Distinctions.Memory
 # Reading the ledger with memories
 
 Every line comes to a memory: a value, and what cancelled on the way. This is `Residues` in `cott-ledger`. `t - s` is read as
-`t + (-s)`, so that the cancelling is carried out. `Residues` also counts ones, which is in `Ones.lean` and not here.
+`t + (-s)`, so that the cancelling is carried out. `Residues` also counts ones, which is in `Ones.lean` and not here: what is said to be the
+same here has the same amounts there, and `x * 0` has a one that `x - x` has not.
 
 * **The values are the ordinary ones** (`fits_value`): where nothing has zeros below, the values alone fit every line, as the
   ledger reads them.

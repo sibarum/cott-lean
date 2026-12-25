@@ -168,7 +168,9 @@ Not covered: opened pairs, and lines that rest on something with zeros below.
 * **What a division did not find is owed** (`over`). `1/1^2` owes a one and still stands as `1` (`over_stands`, `owing_lands`), `1/1` owes nothing
   (`over_self`), and `1/(1/1^2)` is `1^2` (`over_owing`). So dividing can be undone (`over_paid`), but for one pair: `1/1` and `1^2/1` are the same, as
   `1/1 = 1` needs (`over_same`).
-* **Multiplying can be undone** (`times_undo`).
+* **Multiplying can be undone** (`times_undo`), but for a pair where a debt is paid to the last one (`times_same`).
+* **On zeros counts are plain whole numbers.** A typed `0` has no ones and neither has `1 - 1`, so times `0` and over `0` is where it began
+  (`through_zero`), and nothing is mixed up there (`on_zeros_undo`, `on_zeros_paid`). `x * 0` then has a one that `x - x` has not: one amount, two memories.
 * **`1^m - 1^n` is `0^(m/n)`**, always on some zeros (`lands_pos`), and exactly `0` when the counts are the same (`lands_self`). Either count is known from
   the other and where it lands (`lands_left`, `lands_right`). With each step finished first, `1/1^2 - 1` is `0` (`finished_example`).
 * Swapping the sides turns the count over (`lands_swap`), so it is not the opposite, and one `1` more on both sides moves it (`lands_moves`).
