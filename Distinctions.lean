@@ -46,5 +46,6 @@ import Distinctions.Counts
 import Distinctions.Links
 import Distinctions.Turns
 import Distinctions.Around
+import Distinctions.Finding
 import Distinctions.Kinds
 import Distinctions.Opened

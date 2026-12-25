@@ -251,8 +251,21 @@ matter, and if not, the side is cut in half. Proved, for any polynomial over the
 
 That turning counts zeros is known (the argument principle). For a polynomial it needs no integrals: turning adds up over the factors `x - r`.
 
-Not covered: the exact test for a zero on the loop, dividing out what the top and bottom of a fraction share, dividing out repeats, and that
-`zeros` ends.
+Not covered: the exact test for a zero on the loop, and dividing out what the top and bottom of a fraction share.
+
+### Finding every zero (`Finding.lean`)
+
+`zeros` divides out repeats, doubles a box until every zero is inside, and then cuts boxes in two until each holds one zero and is small enough.
+Proved, for any polynomial but `0` (`zeros_end`):
+
+* **It always ends.** Doubling does (`doubling_ends`). A cut can always be made, since each zero blocks only one place and the code has endless
+  places to try (`shares_end`). And no run of cuts goes on for ever (`search_ends`): each cut makes a box smaller by a fixed share, and zeros that
+  differ are some way apart.
+* **What it ends with is right** (`search_finds`). Every box is small enough and holds one zero, and every zero is in exactly one box.
+* **Where the cuts are made does not matter**, as long as each is between `7/16` and `9/16` of the way and no zero is on it.
+* **Dividing out what a polynomial shares with its slope** leaves the same zeros, each once (`once_roots`).
+
+Not covered: how long it takes, and how often each zero was repeated, which the code counts again at the end.
 
 ### Debts that move (`Debts.lean`, `DebtsNear.lean`, `DebtGraph.lean`)
 
@@ -778,6 +791,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
+| `Finding.lean` | the search that puts every zero in a small box of its own; that it always ends, and misses none |
 | `Debts.lean` | debts on links that can flip or multiply: what can settle, in fractions and in whole amounts; one loop and its value; what runs downhill and what circles |
 | `DebtsNear.lean` | looking only at neighbours, over and over, closes in on the settled state |
 | `DebtGraph.lean` | debts at closings of `+` and `*`; corners; a root as a debt that shrinks and never clears |
