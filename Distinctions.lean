@@ -42,6 +42,10 @@ import Distinctions.DebtsNear
 import Distinctions.DebtGraph
 import Distinctions.Ledger
 import Distinctions.Measured
+import Distinctions.Tables
+import Distinctions.Exact
+import Distinctions.Sturm
+import Distinctions.RealRoots
 import Distinctions.Counts
 import Distinctions.Links
 import Distinctions.Turns

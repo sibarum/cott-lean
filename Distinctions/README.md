@@ -275,6 +275,38 @@ commutative ring unless it says otherwise:
 * **Measuring is what tells two sides apart.** Before, the two roots of `2` have the same answer. After one is measured against `0`, one is
   `√2` and the other `-√2` (`root_told`). The names of lines still carry nothing, if what was measured is renamed too (`measured_rename`).
 
+### Comparing exactly (`Tables.lean`, `Exact.lean`)
+
+`Reals` in `cott-ledger` compares two values by the sign of their difference. It narrows bounds until they leave `0` out, or fall inside the smallest gap the
+value allows, and then says `0`. If that gap were wrong, two different values could be called the same. Proved:
+
+* **The gap is right** (`gap`). A value that is a zero of a polynomial with fractions, and is not `0`, is no nearer to `0` than the first part of it that is not
+  `0`, over itself and the largest part after it.
+* **The polynomial is right.** A value is a zero of the polynomial of its table, under every choice of sides (`table_zero`), and the rounds in the Java
+  work that polynomial out (`rounds_right`). The method is known, from Faddeev and LeVerrier.
+* **The bounds are right.** Each step rounds outwards, so bounds always hold the value, and with more bits they close in on it, for fractions, sums,
+  products, halves, roots and the sides of a pair (`closes_of` to `Closes.side`).
+* **So the comparison always ends, and what it tells is the sign** (`compare_exact`), `0` included. `√2` against any fraction is worked through
+  (`root_two_told`).
+
+For an entry that mentions itself, that the bounds close in is the next section. Not covered: whether the Java builds the right table, or its code does what
+these rules say.
+
+### Finding the real zeros (`Sturm.lean`, `RealRoots.lean`)
+
+An entry that mentions itself is a zero of a polynomial, and `RealRoots` in `cott-ledger` finds the real ones by signs alone. It lists the polynomial, its slope and
+then remainders with their signs turned, and counts how often the sign changes along the list. Proved, for any polynomial with real parts:
+
+* **Between two places the changes drop by the number of zeros there** (`sturm`), a repeated zero counted once. That is Sturm's theorem, which is known.
+  Sizes above `0` do not matter (`rest_step`), and there always is such a list (`chain_exists`).
+* **Going out ends with all the zeros inside** (`far_ends`, `far_all`).
+* **Cutting always ends**, with each zero alone between two places, in order and none missing (`found_ends`, `found_right`). So a zero can be known by its place
+  in the order.
+* **Narrowing keeps the zero** (`round_right`), also where it is repeated and the sign does not change, and the bounds close in on it (`narrowed_closes`).
+* **Together** (`real_roots`): every real zero is found once, with bounds of the kind `compare_exact` needs. So comparing is exact for these entries as well.
+
+Not covered: whether the Java's code does what these rules say.
+
 ### Counting bases (`Counts.lean`)
 
 How `Counts` in `cott-ledger` compares values it cannot work out: ask how many of each base they are. Proved:
@@ -894,6 +926,10 @@ is not assumed to absorb, and no law links the two operations.
 | `Slopes.lean` | one line moved and the others followed as series; that there is exactly one way; the rule for each next part; what happens where two sides meet |
 | `SlopesReal.lean` | the same with real functions: that they exist, and that their derivatives are what the series says |
 | `Measured.lean` | measurements beside a ledger: what can be measured, what then agrees, what is not touched, and how the sides of a pair come to be told apart |
+| `Tables.lean` | the polynomial of a table: that a value is a zero of it, and that the rounds of Faddeev and LeVerrier work it out |
+| `Exact.lean` | comparing exactly: the smallest gap, bounds that round outwards and close in, and that the comparison ends and is right |
+| `Sturm.lean` | Sturm's theorem, for lists of remainders of any size above `0`, repeated zeros included |
+| `RealRoots.lean` | finding every real zero by those signs: going out, cutting and narrowing, that each ends and is right |
 | `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
 | `HalfTurns.lean` | powers of negative and imaginary numbers; which laws clash, and why none do if turns are counted; `i^i` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
