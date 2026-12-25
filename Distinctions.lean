@@ -49,3 +49,5 @@ import Distinctions.Around
 import Distinctions.Finding
 import Distinctions.Kinds
 import Distinctions.Opened
+import Distinctions.Kept
+import Distinctions.Divided

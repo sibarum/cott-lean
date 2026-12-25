@@ -177,6 +177,47 @@ Not covered: roots as powers, and whether the Java finds every answer. This says
   (`division_iff`).
 * A pair was there already exactly when `s² - 4p` is a square (`sides_iff`). Otherwise it has to be new.
 
+### Keeping a loop of any degree (`Kept.lean`)
+
+An unknown defined by lines that mention it is a loop. Follow it round and it says what `x` comes back as. What is *missing* is that, less `x`: a
+polynomial, `x^5 - x - 1` for `x = x^5 - 1`. `cott-ledger` keeps such a loop up to degree two. Proved, for one loop at a time, of sums, products,
+subtraction and whole powers:
+
+* **A loop can be read** (`loop_reads`), and what is read is all there is to know about it (`determined`).
+* **A loop of any degree can be kept, and disturbs nothing** (`loop_kept`), over any numbers, if the number in front of the highest power can be
+  undone. Every other line keeps its value, lines that differed still differ, and from degree two on `x` is none of the old values. In what comes out `1` is
+  not `0`, so the next loop can be kept on top of it.
+* **Two lines are the same exactly when what is missing divides their difference** (`same_iff`). That is one division with remainder, and nothing is
+  solved.
+* **What is kept says no more than the loop** (`kept_least`).
+* **Over the fractions, or any field that has them, there are three cases** (`loop_cases`). Nothing is missing, and `x` can be anything. A number is
+  missing, as in `x = x + 1`, and nothing fits in any larger numbers either. Or the loop can be kept.
+* **Dividing by what a loop makes** works exactly when what the side shares with the loop is in the total too (`divides_iff`). It can be
+  undone when it shares nothing (`undone_iff`). So a loop that comes apart into factors makes values that are not `0` and cannot be divided by.
+
+`x = x^5 - 1` is worked through (`fifth_kept`).
+
+Not covered: an opened pair inside the loop, unknowns defined through each other, and which real number a kept value is. For the last, `zeros` gives
+each root a box (`Finding.lean`). Division inside the loop is next.
+
+### Loops with division in them (`Divided.lean`)
+
+In `x = 1 - 1/x^4` the loop divides by what it is asking for. Each line is then a fraction in `x`. A fit is *sound* if everything the loop divides by
+can be undone. In a field any other fit asks for `0/0` somewhere (`sound_or_zero_over_zero`). Proved, over the fractions or any field that has
+them, for a loop of sums, products, differences, divisions and whole powers:
+
+* **Two polynomials say where it fits** (`sound_iff`): what is missing has to be `0`, and the *bar*, all that must not be `0`, has to be one that can be
+  undone.
+* **Take out of what is missing all it shares with the bar** (`strip`). Common divisors do that, and nothing is factored.
+* **Then every single loop has an answer** (`divided_cases`).
+  1. Nothing is missing, and `x` can be anything at which the bar is not `0`.
+  2. Nothing fits soundly, in any larger numbers either.
+  3. What is left can be kept. It disturbs nothing, is new from degree two on, and maps onto every sound fit, so it says no more than the loop.
+
+`x = 1/(1/(2 * x))` is the warning (`turnedOver_nothing`): cleared of divisions it gives `x = 0`, and that divides by `0` inside, so nothing fits.
+
+Not covered: powers below `0`, which can be written as divisions, and what a loop comes to at `0/0`.
+
 ### Measuring (`Measured.lean`)
 
 A measurement says how one line stands to another, less, the same or greater, and is recorded beside the book. No line changes. An answer then
@@ -786,6 +827,8 @@ is not assumed to absorb, and no law links the two operations.
 | `Memory.lean` | fractions with zeros above and below, under `+` and `*`; what goes up when amounts cancel; what a pair remembers |
 | `Ledger.lean` | entries kept as written, and answers as what fits the lines they rest on; contradictions stay put; growing; exchanging sides; books that cannot fail |
 | `Opened.lean` | a new pair disturbs nothing and says no more than its closings; every book without division or a round of definitions fits; what no numbers repair |
+| `Kept.lean` | a loop of any degree kept as a new value; when it cannot be; telling its values apart, and dividing by them |
+| `Divided.lean` | loops that divide by what they ask for; every single loop has an answer |
 | `Measured.lean` | measurements beside a ledger: what can be measured, what then agrees, what is not touched, and how the sides of a pair come to be told apart |
 | `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |

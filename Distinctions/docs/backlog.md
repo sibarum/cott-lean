@@ -231,7 +231,8 @@ A finished picture with no guess before it explained nothing.
   undoes a cancelling, not a whole product: `6` does not say `2/3 · 3/2` rather than `6^0`. *Proved* (`Residue.lean`), but for the
   part about folding. To do: use it for folding and for joining and parting in the application.
 - **Let a loop be a value.** For what no move opens, keep the loop itself and name the place by it. `^` covers roots and
-  logarithms and not every loop: `x⁵ - x - 1 = 0` needs this.
+  logarithms and not every loop: `x⁵ - x - 1 = 0` needs this. *Proved* that it is safe, for any degree (`Kept.lean`),
+  and with division inside (`Divided.lean`). Not built.
 - **When does a set of joints click?** Couple `a` and `b` by `1`, let `c` commute with `a`, and couple `c` to `b` by `0`: each joint is
   allowed, and together they give `c = -c`. Guess: what `c` does to `a` and `b` must do nothing to what they close to. *By hand.*
 - **Two unknowns in one loop**, an unknown used twice (proof), and roots of roots. The solver follows one unknown, and writes one root at a time.
