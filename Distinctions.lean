@@ -52,4 +52,6 @@ import Distinctions.Opened
 import Distinctions.Kept
 import Distinctions.Divided
 import Distinctions.Mutual
+import Distinctions.Slopes
+import Distinctions.SlopesReal
 import Distinctions.HalfTurns

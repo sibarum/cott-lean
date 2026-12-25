@@ -237,6 +237,27 @@ powers:
 Not covered: division or opened pairs among the definitions, and a way to find whether `1` is made. A Gröbner basis decides it, but that is not proved
 here.
 
+### Slopes (`Slopes.lean`, `SlopesReal.lean`)
+
+Put `x + s` for a line `x`, and every line that rests on it becomes a series in `s`. What stands before `s` is its slope. `Slopes` in `cott-ledger` works
+this out with no limits. Proved, over any numbers that hold the whole numbers apart, unless it says otherwise:
+
+* **What moves simply moves in exactly one way** (`moves`): one series for each line, starting where the line was, with everything still fitting. The lines
+  that do not rest on `x` are held still. A line moves simply (`Simple`) if it is one of these:
+  * a sum, product, difference, whole power, or a division by something that can be undone;
+  * a side of a pair whose two sides differ by something that can be undone;
+  * on a loop that does not follow itself step for step: `1`, less how much its definition follows it, can be undone.
+* **The method in the Java finds it**, one part at a time, for a division (`over_next`), a pair (`side_next`) and a loop (`loop_next`). For a loop, leave
+  the next part out and see by how much the definition misses.
+* **Over the real numbers they are the ordinary derivatives**, of every order (`real_slopes`), for any smooth functions that fit. There are such functions
+  wherever things move simply (`fitting_exists`), by the implicit function theorem, which is known.
+* **Where two sides meet, "not settled" is the right answer.** Nothing fits `y * y = x` moved from `0` (`meet_none`), and two series fit
+  `y * y = x * x` (`meet_two`).
+* Worked through: `y * y = x` at `1` has slope `1/2` on the side `y = 1` (`root_slope`), and `y = x + y * y` from `0` begins `x + x² + 2x³` (`tree_slopes`).
+
+Not covered: a pair or another loop inside a loop, if it rests on the loop's own unknown; unknowns defined through each other; a power whose number moves;
+and whether the Java's code does what these rules say.
+
 ### Measuring (`Measured.lean`)
 
 A measurement says how one line stands to another, less, the same or greater, and is recorded beside the book. No line changes. An answer then
@@ -870,6 +891,8 @@ is not assumed to absorb, and no law links the two operations.
 | `Kept.lean` | a loop of any degree kept as a new value; when it cannot be; telling its values apart, and dividing by them |
 | `Divided.lean` | loops that divide by what they ask for; every single loop has an answer |
 | `Mutual.lean` | unknowns defined through each other; kept exactly when they do not make `1`; the same as having complex values |
+| `Slopes.lean` | one line moved and the others followed as series; that there is exactly one way; the rule for each next part; what happens where two sides meet |
+| `SlopesReal.lean` | the same with real functions: that they exist, and that their derivatives are what the series says |
 | `Measured.lean` | measurements beside a ledger: what can be measured, what then agrees, what is not touched, and how the sides of a pair come to be told apart |
 | `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
 | `HalfTurns.lean` | powers of negative and imaginary numbers; which laws clash, and why none do if turns are counted; `i^i` |
