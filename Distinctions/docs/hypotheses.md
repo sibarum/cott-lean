@@ -26,7 +26,9 @@ As in COTT, `x - x` is kept as `0·x`. Ordinary arithmetic, where it is `0`, is 
 An entry is an expression, a fact with its reasons, or a measurement. Entries may refer to themselves. Laws, such as
 cancelling, belong to a reading and not to the ledger, so a contradiction reaches only the facts that relied on it.
 
-- **Status:** hypothesis.
+- **Status:** the second half is proved (Lean, 2026-12-25, `Ledger.lean`): an answer depends only on the entries it rests on
+  (`possible_local`), so a contradiction does not spread (`contradiction_stays`). That no expression needs a new kind of entry is
+  still a hypothesis.
 - **Test:** put `x = x + 1` in the ledger beside unrelated arithmetic. Every unrelated answer must be unchanged.
 - **Against it:** a contradiction that spreads, or an expression that needs a new kind of entry.
 
@@ -78,7 +80,9 @@ Computing only rules things out.
 The possibilities belong to the graph as a whole, not to each entry. If `x` is `{√2, -√2}` and each entry kept its own
 list, `x - x` could read as `2√2`. It must read as `0`, because both come from one branch.
 
-- **Status:** hypothesis. Close to domain theory and propagator networks (established).
+- **Status:** hypothesis. That computing only rules things out is proved (Lean, 2026-12-25, `grows_rules_out` in `Ledger.lean`). Close
+  to domain theory and propagator networks (established). The test below is proved (Lean, 2026-12-25), its last part in
+  `Measured.lean` (`six_told`, `measured_apart`).
 - **Test:** `x - x` reads as `0`. `0/0` stays at nothing ruled out. `√2 * √3` against a separately opened `√6` answers
   "equal or opposite", and measuring either sign leaves the rest consistent.
 - **Against it:** keeping the links costs so much that small examples are out of reach.
@@ -94,7 +98,8 @@ number that does not depend on which side is which (`Opening.size` in `Openings.
 **orientation**, and it exists only between two entries. So the ledger records "`#8` is opposite to `#7`", never "`#7`
 points up".
 
-- **Status:** the size formula is proved (Lean). The rest is a hypothesis.
+- **Status:** the size formula is proved (Lean), and so is the test below, for every book (2026-12-25, `swap_same` in `Ledger.lean`).
+  Measuring is what tells the sides apart (`root_told` in `Measured.lean`). The rest is a hypothesis.
 - **Test:** exchange the two sides of any opened pair everywhere. No answer may change before a measurement. This can be
   run on random graphs, and it also detects units that were hardcoded.
 - **Known gaps:** with `j`, idempotents and nilpotents, a value that is not zero can have size `0`, and then there is
@@ -145,6 +150,8 @@ a contradiction or a twist that belongs to the loop and to no single entry.
 - **What the test showed:** with one pair that commutes, the twist can only be the winding round zero. If the directions
   agree round every loop, the nodes can be given values one after another from any start, so links say no more than values
   and the short way between them.
+- **In general** (Lean, 2026-12-25, `Links.lean` and `Turns.lean`): places that meet every link exist exactly when the loops allow it, for any
+  steps and any reading, and signs count the turns of any loop. So the ledger's way of reading links is right, and not only on random loops.
 - **Where order matters** (`Squares.lean`, and `CoupledLoops` in the ledger, 2026-12-22): two coupled pairs have a twist
   that one pair cannot. In the square `a`, `b`, back `a`, back `b` of half turns, neither half turn has a short way, so
   which way it goes is open. The loop is twisted whichever way they go. With one pair the same square always cancels.
@@ -324,7 +331,7 @@ Experiments, in order:
 11. **The pair in the ledger** (`Counts` in `cott-ledger`). An entry can be a number acting on a value, and a question about
     values that join is moved one level down, to the numbers. The same code does `3x + 4x = 7x` and `2^3 * 2^4 = 2^7`, each as
     `3 + 4` of a base.
-    **Tested, not proved.** With several bases, `*` needs only whole numbers that share no factor, found by common divisors.
+    **Proved** (Lean, 2026-12-25, `Counts.lean`), but for the bounds on logarithms the Java uses. With several bases, `*` needs only whole numbers that share no factor, found by common divisors.
     So equality of products of fractional powers is exact with nothing factored. Primes are what the bases come to if
     every number is in the question.
     *Open:* questions that need both levels at once, such as `2^√2 + 2^√2` against `2 * 2^√2` asked by `*`.

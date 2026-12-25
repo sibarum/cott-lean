@@ -17,7 +17,7 @@ ordinary arithmetic adds to it.
 
 ## Status
 
-Last change 2026-12-23. Everything under *Proved* is in the Lean files.
+Last change 2026-12-25. Everything under *Proved* is in the Lean files.
 
 ### The definitions (`Graph.lean`)
 
@@ -142,6 +142,110 @@ one level. Proved:
 * **Below zero nothing goes up**, or `(5/0 + 3) - 5/0` would be `8` and not `3` (`past_a_pole`). There cancelling forgets (`below_forgets`).
 
 Not covered: what the root of a memory is, so nothing here is about opening a pair.
+
+### The ledger (`Ledger.lean`)
+
+A book of entries kept as written, as in `cott-ledger`. Each line says how a value is asked for: a whole number, a closing, a completion, a number
+acting on a value, a side of an opened pair, or an unknown with its definition. An answer is every value that fits the lines it
+rests on (`Possible`), in any commutative ring. Proved:
+
+* **An answer depends only on what it rests on** (`possible_local`). So a contradiction stays where it is: with `x = x + 1` beside `2 + 3`,
+  no values fit the whole book, nothing fits `x`, and `2 + 3` is `5` and only `5` (`contradiction_stays`).
+* **Growing only rules things out** (`grows_rules_out`). Writing a line and defining an unknown are the same move, filling a blank. Where
+  an answer rests on no blank it is for good (`grows_same`).
+* **Exchanging the two sides of an opened pair changes no answer**, however much rests on them (`swap_same`), since the names of lines carry
+  nothing (`possible_rename`). Where nothing else mentions the pair, one book answers alike for both sides (`either_side`).
+* **Only division, opening and unknowns can go wrong.** A book of whole numbers, closings and subtraction, each line mentioning only earlier
+  ones, has exactly one set of values (`plain_fits`).
+* The entries arithmetic leaves out: `x - x` reads as `0` (`sub_self_reads`), nothing fits `1/0` (`one_over_zero`), and
+  `0/0` rules nothing out (`zero_over_zero`).
+* `x = -1/x` has no real value, and its complex values are exactly `i` and `-i` (`turned_reads`). `√2 * √3` against a separate `√6` is the same or
+  opposite (`same_or_opposite`).
+
+Not covered: roots as powers, and whether the Java finds every answer. This says what the right answer is.
+
+### Measuring (`Measured.lean`)
+
+A measurement says how one line stands to another, less, the same or greater, and is recorded beside the book. No line changes. An answer then
+has to agree with all that was measured (`Measured`). The measurements are a set, so their order carries nothing. Proved, over any ordered
+commutative ring unless it says otherwise:
+
+* **What was still possible can be measured, and then it is so** (`measured_so`), and what has been measured can still all be met at once
+  (`measured_fits`). What was ruled out cannot be measured, since nothing would fit any more (`ruled_out`).
+* A measurement keeps exactly the possibilities that agree with it (`measured_exact`) and never makes any (`measured_narrows`).
+* **What rests on the same pair then agrees.** Once one side is known to be the greater, both have one value (`pair_told`).
+  Measure that `√2 * √3` is the same as a separate `√6`, and either sign is still possible. Measure the sign of the product, and `√6` has that
+  sign too, and the other can no longer be measured (`six_told`, `six_refuses`, in the reals).
+* **What shares no choice with it is not touched** (`measured_apart`), though the two may share lines that have one value whatever is chosen,
+  such as whole numbers (`measured_apart_whole`). So the ledger may leave such measurements out of a question.
+* **Measuring is what tells two sides apart.** Before, the two roots of `2` have the same answer. After one is measured against `0`, one is
+  `√2` and the other `-√2` (`root_told`). The names of lines still carry nothing, if what was measured is renamed too (`measured_rename`).
+
+### Counting bases (`Counts.lean`)
+
+How `Counts` in `cott-ledger` compares values it cannot work out: ask how many of each base they are. Proved:
+
+* **One method for `+` and for `*`** (`counted_total`), for any related pair (`OpPair` in `Powers.lean`) whose numbers can be subtracted. Joining values adds
+  their numbers, completing takes away, and acting multiplies. So `3 * x + 4 * x` is `7 * x` and `2^3 * 2^4` is `2^7` for one reason,
+  that `3 + 4` is `7` (`same_counts`). The numbers can be any reals.
+* **Nothing has to be factored.** `apart` takes out common divisors until there are none. It always ends, its bases share no factor
+  (`apart_coprime`), and every number there was is made of them (`apart_makes`). `8`, `9` and `648` end as `8` and `9`, not as primes.
+  How often a base divides says how many of it there are (`counted_by_dividing`).
+* **Products of fractional powers of such bases are the same exactly when the numbers are** (`same_iff`), since none but the empty one is `1`
+  (`none_of_each`). `method` puts the steps together, for any positive whole numbers to any fractional powers, so roots and quotients too.
+* **The order.** If all the numbers lean one way so do the values, also for reals and bases below `1` (`leans`). Otherwise it is the side of `0`
+  a sum of logarithms is on (`order_by_logs`). For fractions that differ that sum is not `0` (`logs_ne_zero`), so close enough bounds always tell
+  (`bound_tells`, `bound_enough`).
+
+Not covered: the error the Java allows in its logarithms, sums of bases by `+` that turn out to be related, and questions that need both
+levels at once.
+
+### Links (`Links.lean`, `Turns.lean`)
+
+A link says how the place of one node is turned into the place of the next, and never what a node comes to. `cott-ledger` reads links in three
+ways, by one pair, by two coupled pairs, and for values. Proved:
+
+* **Every link can be met exactly when each node has a place that all loops through it bring back** (`labels_iff`), whatever a place is
+  and however large the graph. Which path was found first does not matter (`first_path`).
+* **Where a place is a step, up to some that are not told apart, every loop has to be one of those** (`labels_mod`). A twist is a loop that is
+  one of them for a coarse reading and not for a finer one. This covers coupled pairs, where order matters.
+* **Signs count full turns, for any steps** (`count_swing`; `Spiral.lean` has it for eighths). The count of a loop is the same from every
+  start (`turns_anywhere`) and in every order (`turns_perm`), and going back undoes it (`count_back`). Half a turn goes the way it is told.
+* **Every node can have a direction and a count exactly when every loop comes back with no turns** (`sheets_iff`), or with a multiple of `k` if the
+  count is kept up to `k`. `k = 2` is a choice of square root and `0` keeps the count in full, as a logarithm does.
+* **Values for steps clash for one reason only** (`together_iff`): some of the loops use every step an even number of times, and an odd
+  number of them get the wrong sign. If no part of such a set clashes, leaving any one loop out makes the rest fit (`clash_least`). The magic
+  square is one such set.
+
+The definitions of the count use signs only. Angles appear in `count_swing` and `turns_swing`, which check it, and in the proofs that rest on them.
+
+Not covered: pairs that never come round, that the search in `Together` finds a smallest set, and that its loops always ask for a product of the right
+size.
+
+### Debts that move (`Debts.lean`, `DebtsNear.lean`, `DebtGraph.lean`)
+
+What nodes have to spare, or are owed, moves along links, and a link delivers what was sent times a rate that can be undone. These are
+the claims `Debts` and `DebtGraph` in `cott-ledger` were tested on. All are for a finite graph, and the first three for one whose nodes
+are all joined. Proved:
+
+* **The loops alone decide what can settle** (`settles_iff`). Bring every debt to one node, each times what the way there does to
+  it. It all settles exactly when that total is made of what loops change: multiples of `g - 1`, where a loop multiplies by `g`. This holds in
+  any commutative ring, so the next two are one theorem.
+  * *In fractions* it is all or nothing. Everything settles exactly when some loop comes home changed (`settles_all_iff`). If none does, one number
+    is stuck, the total (`settles_iff_total`).
+  * *In whole amounts*, with a loop that flips, it settles exactly when the total is even (`settles_int_iff`).
+* **One loop with a lone `1`** is settled by the value of `x = 1 + g * x` (`loop_value`), which is `1/(1 - g)` (`loop_value_eq`), and at
+  `g = 1` by nothing (`drift_no_value`). After `n` rounds of chasing, what was sent misses that by `g ^ n` times it (`chase`).
+* **Every flow is a part that runs downhill and a part that circles, in one way** (`split`), also where links flip or multiply. The parts
+  are perpendicular, so the sizes add as squares (`split_size`), and running downhill is the smallest way to settle
+  (`downhill_least`). For plain links this is the discrete Hodge decomposition, which is known.
+* What is left when all has settled is fixed by what there was (`settled`).
+* **Neighbours are enough** (`neighbours_settle`, `neighbours_share`). If every link carries the ledger's share of how far downhill it
+  runs, over and over, the debts close in on that state. The limit is in the reals.
+* **What lands at a closing** is what comes along the links and, at `*`, a corner of one change times the other (`lands`). A round that
+  clears the links leaves only the corner (`leaves_corner`).
+* **A root is a debt that shrinks and never clears.** At `x * x = a` each round's debt is its own corner (`round_debt`). Once
+  there is some to spare, each round leaves less than a quarter of it (`round_shrinks`), and for `2` no fraction clears it (`never_clears`).
 
 ### Graphs with a branch node (`Wires.lean`)
 
@@ -622,6 +726,14 @@ is not assumed to absorb, and no law links the two operations.
 | `ZeroPower.lean` | `0` raised to `0/0`: how it broke before; what bare pairs forget; counting the zeros that were multiplied |
 | `Erasing.lean` | values in which `x - x` erases, beside a list of what cancelled; adding that can be undone; why `2 = 1` does not come back |
 | `Memory.lean` | fractions with zeros above and below, under `+` and `*`; what goes up when amounts cancel; what a pair remembers |
+| `Ledger.lean` | entries kept as written, and answers as what fits the lines they rest on; contradictions stay put; growing; exchanging sides; books that cannot fail |
+| `Measured.lean` | measurements beside a ledger: what can be measured, what then agrees, what is not touched, and how the sides of a pair come to be told apart |
+| `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
+| `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
+| `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
+| `Debts.lean` | debts on links that can flip or multiply: what can settle, in fractions and in whole amounts; one loop and its value; what runs downhill and what circles |
+| `DebtsNear.lean` | looking only at neighbours, over and over, closes in on the settled state |
+| `DebtGraph.lean` | debts at closings of `+` and `*`; corners; a root as a debt that shrinks and never clears |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |

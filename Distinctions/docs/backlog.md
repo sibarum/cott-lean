@@ -149,6 +149,10 @@ One idea in five steps, from 2026-12-23. The first is nearly proved. The rest is
       the sides may change. In fractions all four then become `5/2`; in wholes, both pairs become `{2, 3}`.
     - *Links by 0 happen.* At `x = 0` in `x × x = -1` no small change helps, and the debt is stuck there though not elsewhere.
     - The rule for a round is still put in by hand: the smallest change that leaves least stuck.
+  - **Proved** (2026-12-25, `Debts.lean`, `DebtsNear.lean`, `DebtGraph.lean`): what can settle, in fractions and in whole amounts; the one
+    formula for a loop; the split, links that flip or multiply included; that neighbours are enough; corners; and that a root of
+    `2` never clears. *Found:* fractions and whole amounts are one theorem. What loops change is an ideal, and a debt settles exactly when its total is in it.
+    Not proved: links by a whole number that cannot be undone, such as `3`, and that the round in `DebtGraph` is the smallest change.
   - **Next:** show debts and rounds in the application, and see whether a debt passed round finds the controls (`Controls`): what
     circles changes places and no debt, which is what a control does. *Hunch.*
 
