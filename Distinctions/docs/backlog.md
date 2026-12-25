@@ -222,8 +222,19 @@ A finished picture with no guess before it explained nothing.
 - **In a value, `x - x` erases**, and the residue remembers. So `+` is safe: values are plain numbers, a zero that counts belongs to the
   residue, and the residue is a list by how many zeros were multiplied. *Proved* (`Erasing.lean`). It also showed that a
   cancelling carried out keeps more than one written down: `x - x` as written forgets the sign of `x`. Together with
-  fractions, where a count of zeros may be below `0`: *proved* (`Memory.lean`). What cancels goes up one level, at every level but those below
-  `0`. The order of cancelling changes what is remembered and never the value. Left to do: the root of a memory, for opened pairs.
+  fractions, where a count of zeros may be below `0`: *proved* (`Memory.lean`). Values that cancel leave one zero, and
+  zeros that cancel stay, so `0 - 0` is `0` (user, 2026-12-25). The order of cancelling changes what is remembered and never the value. Read in
+  `cott-ledger` since 2026-12-25 (`Residues`, `LedgerMemory.lean`). Left to do: the root of a memory, for opened pairs, and what cancels by `*`.
+- **Ones that count** (user, 2026-12-25). `0` and `1` are both units, by `0^0 = 1` and `0^1 = 0`. So `1 * 1 = 0^(0+0) = 0^(2·0)`, and one counter does
+  for both: `1^n` is `0^(n·0)`. The half for `0` is *built* and *proved* (`Residues`, `LedgerMemory.lean`). The half for `1` needs exponents that are
+  memories themselves.
+  - *Proposed for ones that cancel:* `1^m - 1^n = 0^(m/n)`, so `1*1 - 1` is `0^2`. *By hand:* at `m = n` it gives `0`, as it should, the value is right
+    for counts above `0`, and either side can be found from the other and the result.
+  - *An identity taken from itself comes back exactly* (user, 2026-12-25): `0 - 0 = 0`, and so `1/1 = 0^(0-0) = 1`. *Built* and *proved* for `0`, for
+    any amount: `x·0 - x·0 = x·0` (`zeros_stay`). For ones it gives `1^n / 1^n = 1^n`, so `1/1 - 1` is `0`, and dividing equal counts makes no
+    count of `0`.
+  - *Trouble still, by hand:* a count below `0`. `1/(1*1)` is `1^-1`, and less `1` it would be `0^-1`, which is `1/0`, though its value is `0`. Also
+    `1 - 1*1` is `0^(1/2)`, and not the opposite of `1*1 - 1`.
 - **Carry a residue instead of the pair.** `7/7` is the value `1` with the residue `7`: the lowest terms, and what was divided out.
   For any pair but `0/0` that is the same information. Under `×` the values multiply, and so do the residues, times whatever
   newly cancels: `2/3 · 3/2` is `1` with `6`. The residue can stay an unmultiplied list, and nobody has to read it. While the

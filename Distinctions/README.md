@@ -128,20 +128,36 @@ Fractions of these, and the order of cancelling, are next.
 ### Fractions that remember (`Memory.lean`)
 
 A **memory** is a value and its residue together: amounts in a field, by how many zeros are multiplied into each, and zeros may be
-below. `*` and `/` are the ordinary ones. `+` is `close`: amounts add level by level, and where they cancel, what cancelled goes up
-one level. Proved:
+below. `*` and `/` are the ordinary ones. `+` is `close`: amounts add level by level, values that cancel leave what cancelled on one zero, and
+zeros that cancel stay where they are. Proved:
 
 * **A residue never changes a value** (`close_value`, `mul_value`). `7 - 7` is `0` with `7` on one zero (`erase`), and multiplying by a
   number goes through (`close_scale`).
-* **Closing can be undone** from one side (`close_undo`), and with no zeros below it never leaves nothing (`close_ne_nothing`).
+* **The identity comes back exactly**: `0 - 0` is `0`, and `2·0 - 2·0` is `2·0` (`zeros_stay`).
+* **Closing can be undone** from one side unless zeros cancelled (`close_undo`), and the value always can (`close_undo_value`). *The price of
+  `0 - 0 = 0`:* `(0 + 0) - 0` is `0` too, so those two cannot be told apart afterwards (`zeros_merge`).
+* With no zeros below, closing never leaves nothing (`close_ne_nothing`).
 * **By `*`, there and back is exact** (`there_and_back`), and `21` zeros over `7` zeros was `3` (`zeros_over_zeros`). By `+` the value comes
   back, with a mark of each `0` passed on the way (`plus_and_back`).
 * **An unordered pair** `{x, -x}` keeps `x` up to its sign (`erase_other_way`), and that is exactly what its other closing says
   (`pair_remembers`).
 * **Grouping changes what is remembered**, and not the value (`grouping_matters`). So `close` is not associative.
-* **Below zero nothing goes up**, or `(5/0 + 3) - 5/0` would be `8` and not `3` (`past_a_pole`). There cancelling forgets (`below_forgets`).
+* **Below zero, what cancels is gone**, or `(5/0 + 3) - 5/0` would not be `3` (`past_a_pole`). There cancelling forgets (`below_forgets`).
 
 Not covered: what the root of a memory is, so nothing here is about opening a pair.
+
+### The ledger with memories (`LedgerMemory.lean`)
+
+`Residues` in `cott-ledger` reads each line as a memory, with `t - s` as `t + (-s)`. Proved:
+
+* **The values are the ordinary ones** (`fits_value`): where nothing has zeros below, they fit every line as the ledger reads it.
+* **`x - x` keeps the value of `x`**, whatever else `x` remembers (`less_itself`), so for values but `0`, `x - x` and `y - y` tell `x` from `y`
+  (`less_itself_tells`). Read as "what and `x` make `x`" it is a bare `0` and keeps nothing (`completion_forgets`).
+* **A typed `0` is one zero**, `0 ^ 1`, as `1` is `0 ^ 0` (`zero_pow_eq`), and is what `1 - 1` comes to (`one_less_one`). So `0 + 0` is `2 * 0`
+  (`zero_add_zero`), `x * 0` is `x - x` (`times_zero`), and multiplying by any typed number can be undone (`times_typed_undo`). `0` and `2 * 0`
+  are not the same, only their values are (`zero_ne_two_zeros`). `0 - 0` is `0` (`zero_less_zero`).
+
+Not covered: opened pairs, and lines that rest on something with zeros below.
 
 ### The ledger (`Ledger.lean`)
 
@@ -917,8 +933,9 @@ is not assumed to absorb, and no law links the two operations.
 | `Residue.lean` | a value and what cancelled, for fractions and differences; how residues combine; undoing; `^` from one to the other |
 | `ZeroPower.lean` | `0` raised to `0/0`: how it broke before; what bare pairs forget; counting the zeros that were multiplied |
 | `Erasing.lean` | values in which `x - x` erases, beside a list of what cancelled; adding that can be undone; why `2 = 1` does not come back |
-| `Memory.lean` | fractions with zeros above and below, under `+` and `*`; what goes up when amounts cancel; what a pair remembers |
+| `Memory.lean` | fractions with zeros above and below, under `+` and `*`; what is left when amounts cancel; what a pair remembers |
 | `Ledger.lean` | entries kept as written, and answers as what fits the lines they rest on; contradictions stay put; growing; exchanging sides; books that cannot fail |
+| `LedgerMemory.lean` | the ledger read with memories: the values are the ordinary ones, and `x - x` keeps `x` |
 | `Opened.lean` | a new pair disturbs nothing and says no more than its closings; every book without division or a round of definitions fits; what no numbers repair |
 | `Kept.lean` | a loop of any degree kept as a new value; when it cannot be; telling its values apart, and dividing by them |
 | `Divided.lean` | loops that divide by what they ask for; every single loop has an answer |

@@ -306,7 +306,7 @@ Experiments, in order:
    experiment 6 the extra scale is the numerator of `x + y`. Test whether the ledger can keep that scale as an entry, so
    that the linking rule holds exactly with its residue, and what a loop of such scales does (H7).
    **Half answered** by `Residue.lean` (2026-12-23): the scale is a residue, and it is kept exactly. The linking rule with its
-   residue, and loops of such scales, are not started. The first ledger (`cott-ledger`) keeps residuals as written but does not read them yet, and this needs
+   residue, and loops of such scales, are not started. The first ledger (`cott-ledger`) reads what cancels by `+` since 2026-12-25 (`Residues`), but not yet what cancels by `*`, and this needs
    that reading.
 9. **`*` and `^` in the same graph.** The pair itself is the thing to abstract: values that join, and numbers that act on
    them, linked by acting on a whole being acting on its parts. Then put `*` and `^` where `+` and `*` were.
@@ -349,8 +349,8 @@ only the mirror and unit, and the mirror only where the sum is unit.
 2. A first ledger tests H1, H2, H4, H5 and H8 together. *First version 2026-12-22*, in Java, in the sibling project
    `cott-ledger`. The five examples pass: `x - x`, `x = -1/x`, `x = x + 1`, `√10` against `√2 + √3`, and exchanging
    sides on random ledgers. That supports the five and settles none. Its reading is ordinary arithmetic, so the residual
-   `0·x` is kept as written but not yet read. Logarithms were added later (H12, experiment
+   `0·x` is kept as written, and read since 2026-12-25 by a reading of its own (`Residues`). Logarithms were added later (H12, experiment
    11). Answers do not list what they relied on.
 3. H7 and H11 are the ones that could show something new. Agree on what counts as failure before starting.
 4. H12 is mostly done, 2026-12-22. Next in it: whether a foundation can have one side among the numbers
-   and one among the values (10), and the unquotiented pairs (8), which need the ledger to read its residuals.
+   and one among the values (10), and the unquotiented pairs (8), which need the ledger to read what cancels by `*`.
