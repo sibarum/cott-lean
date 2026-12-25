@@ -218,6 +218,25 @@ them, for a loop of sums, products, differences, divisions and whole powers:
 
 Not covered: powers below `0`, which can be written as divisions, and what a loop comes to at `0/0`.
 
+### Unknowns defined through each other (`Mutual.lean`)
+
+`x = y + 1` with `y = x * x` is two loops that go through each other. Follow every definition round, and each says what its unknown comes back as, a
+polynomial in all of them. What is missing is that, less the unknown. Proved, for any number of unknowns, of sums, products, differences and whole
+powers:
+
+* **Several loops can be read at once** (`loops_read`), and what is read is all there is to know (`determined`).
+* **They can all be kept exactly when the missing parts do not make `1`** (`kept_iff`), over the fractions or any field that has them. `1` is made if it
+  is a sum of the missing parts, each times some polynomial.
+  * If `1` is made, nothing fits, in any numbers that count without end (`clash`).
+  * If not, all of them are kept together. The book fits, lines outside the loops keep their values, and the old numbers stay apart (`mutual_kept`).
+* **Kept, they say no more than the loops** (`mutual_least`).
+* **Over the complex numbers keeping is the same as having values** (`values_iff`). That is Hilbert's Nullstellensatz, which is known. So
+  keeping is never safer, or less safe, than the complex numbers.
+* `x = y + 1` with `y = x + 1` makes `2`, so nothing fits wherever `2` can be undone (`twoWay_clash`). Where `2` is `0` it fits (`twoWay_mod_two`).
+
+Not covered: division or opened pairs among the definitions, and a way to find whether `1` is made. A Gröbner basis decides it, but that is not proved
+here.
+
 ### Measuring (`Measured.lean`)
 
 A measurement says how one line stands to another, less, the same or greater, and is recorded beside the book. No line changes. An answer then
@@ -850,6 +869,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Opened.lean` | a new pair disturbs nothing and says no more than its closings; every book without division or a round of definitions fits; what no numbers repair |
 | `Kept.lean` | a loop of any degree kept as a new value; when it cannot be; telling its values apart, and dividing by them |
 | `Divided.lean` | loops that divide by what they ask for; every single loop has an answer |
+| `Mutual.lean` | unknowns defined through each other; kept exactly when they do not make `1`; the same as having complex values |
 | `Measured.lean` | measurements beside a ledger: what can be measured, what then agrees, what is not touched, and how the sides of a pair come to be told apart |
 | `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
 | `HalfTurns.lean` | powers of negative and imaginary numbers; which laws clash, and why none do if turns are counted; `i^i` |

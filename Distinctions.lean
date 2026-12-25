@@ -51,4 +51,5 @@ import Distinctions.Kinds
 import Distinctions.Opened
 import Distinctions.Kept
 import Distinctions.Divided
+import Distinctions.Mutual
 import Distinctions.HalfTurns
