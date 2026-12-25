@@ -46,6 +46,9 @@ A unit appears when an entry has no solution in one reading and is kept anyway.
 Two cases should be kept apart. `i` is **forced**: no ordinary number fits. The nilpotent, the idempotent and `j` are
 **chosen**: `{0, 0}`, `{0, 1}` and `{1, -1}` already fit, and something new appears only if one insists on it.
 
+- **Proved** (Lean, 2026-12-25, `Opened.lean`): an opened pair can always be kept, whatever else is in the book (`opened_fits`, `all_fits`), and is forced
+  to be new exactly when `s² - 4p` is not a square (`sides_iff`). `x = x + 1` and `1/0` cannot be kept in any ring (`never_repaired`), so not
+  every paradox gives a number.
 - **Status:** the table is by hand. That every unit of interest arises this way is a hypothesis.
 - **Test:** give the engine only sums and products. It must find `x * x = -1` for the first entry with no rule that
   names `i`.

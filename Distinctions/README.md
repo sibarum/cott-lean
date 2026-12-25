@@ -164,6 +164,19 @@ rests on (`Possible`), in any commutative ring. Proved:
 
 Not covered: roots as powers, and whether the Java finds every answer. This says what the right answer is.
 
+### Opening never contradicts anything (`Opened.lean`)
+
+`plain_fits` leaves three ways for a book to go wrong: division, opening and unknowns. If new numbers are allowed, opening is not one. Proved:
+
+* **A new pair can be opened in any book that fits, over any numbers, and disturbs nothing** (`opened_fits`). Every other line keeps its value,
+  lines that differed still differ, and neither new side is a value there was. The pair goes on two lines that nothing mentions yet.
+* **The new pair says no more than its two closings** (`says_no_more`). What is the same for it is the same for every pair that closes that way.
+* **Any number can be opened, each resting on others** (`all_fits`). In the complex numbers, or any others where every equation has an answer, a book
+  always fits if it has no division and no powers, and its lines rest on earlier ones. It can go on for ever.
+* **What is left no numbers repair**: `1/0` and `x = x + 1` (`never_repaired`). Division fails only by `0`, and there only if something is divided
+  (`division_iff`).
+* A pair was there already exactly when `s² - 4p` is a square (`sides_iff`). Otherwise it has to be new.
+
 ### Measuring (`Measured.lean`)
 
 A measurement says how one line stands to another, less, the same or greater, and is recorded beside the book. No line changes. An answer then
@@ -221,6 +234,25 @@ The definitions of the count use signs only. Angles appear in `count_swing` and 
 
 Not covered: pairs that never come round, that the search in `Together` finds a smallest set, and that its loops always ask for a product of the right
 size.
+
+### Zeros inside a loop (`Around.lean`)
+
+As `x` goes once round a loop, a polynomial in `x` turns, and how often it turns says how many zeros are inside. `Around` in `cott-ledger` counts
+that without working out any zero. Each straight side of the loop is held by a few points. If they all lie to one side of zero only the ends
+matter, and if not, the side is cut in half. Proved, for any polynomial over the complex numbers:
+
+* **The points hold the curve** (`held_curve`), and going halfway between neighbours gives the points of each half exactly (`net_first`,
+  `net_second`).
+* **Cutting ends exactly when no zero is on the side** (`counted_iff`). So a count that was reached needs no other check.
+* **The count is right** (`turns_eq`). It is how often the loop goes round each zero, added up, each zero as often as it is repeated. The loop
+  may cross itself and go round either way.
+* **In a box it is the number of zeros inside** (`box_count`). Cut the box where no zero is, and the two parts add up (`inside_cut`), so only one of
+  them has to be counted and none is lost. That is how `zeros` finds them all.
+
+That turning counts zeros is known (the argument principle). For a polynomial it needs no integrals: turning adds up over the factors `x - r`.
+
+Not covered: the exact test for a zero on the loop, dividing out what the top and bottom of a fraction share, dividing out repeats, and that
+`zeros` ends.
 
 ### Debts that move (`Debts.lean`, `DebtsNear.lean`, `DebtGraph.lean`)
 
@@ -582,7 +614,7 @@ induction comes from. Proved:
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
 few closings, and at the smallest sizes *every* recipe is listed, not only the good ones. The names given to
 results in the lists (`Double`, `Four`) are their real forms by the standard classification, through the signs of
-`s² - 4p` and `twist`. That classification is not proved here. The counts of the lists are.
+`s² - 4p` and `twist`. For `Four` it is proved (`Kinds.lean`), and for `Double` it is not. The counts of the lists are.
 
 **Open one pair with sum `s` and product `p`.** From `0` and `1` there are four recipes, all proved:
 
@@ -600,6 +632,19 @@ results in the lists (`Double`, `Four`) are their real forms by the standard cla
   recipe fixes the square of `a b - b a` (`twist_sq`). Quaternion units are `(0,1), (0,1)`, third sum `0`
   (`quaternion_anticommute`). A fermion is `(0,0), (0,0)`, third sum `1` (`fermion_iff`). With a third sum of `2`,
   `(0,1), (1,1)` generates `SL(2, ℤ)` (`modular_generates`).
+
+**What any such recipe makes** (`Kinds.lean`). The five closings can be any values, not only `0` and `1`.
+
+* **Every recipe makes something, and nothing collapses** (`Joined`, `coupled`). It has four independent parts, `1`, `a`, `b` and `a * b`, over any
+  commutative ring, and nothing more in it than the recipe says (`lift`).
+* **Sizes multiply** (`size_mul`), and exchanging all sides turns the order round (`mirror_mul`).
+* **Every size but that of `0` is positive exactly when `s² < 4p` and the twist is below `0`** (`positive_iff`), in any ordered field. This is the
+  test `everyDirectionTurns` in `cott-ledger`. What has a size that is not `0` can be undone (`undone`).
+* **Over the real numbers there are three kinds**, and `Four.of` names them rightly for all whole recipes (`named`): the quaternions, the two by two
+  matrices, and, where the twist is `0`, those with a part that is lost between any two of itself. That part is how far `a * b` is from
+  `b * a` (`loses_of`, `gap_eq`). This is known (quaternion algebras).
+* **Over the fractions a recipe can undo more than its name says** (`undone_unturned`). With `a * a = 2`, `b * b = 3` and `a * b = -(b * a)`, not every
+  direction turns, and over the real numbers it makes matrices. Yet every value but `0`, in fractions, can be undone.
 
 **Three foundations** (`Minkowski.lean`). Couple two of them, `a` and `b`, by `0`, and let the third, `c`, commute with both. The
 first two are the quaternions, and `c` with either is the tessarines (`tessarines`).
@@ -727,15 +772,18 @@ is not assumed to absorb, and no law links the two operations.
 | `Erasing.lean` | values in which `x - x` erases, beside a list of what cancelled; adding that can be undone; why `2 = 1` does not come back |
 | `Memory.lean` | fractions with zeros above and below, under `+` and `*`; what goes up when amounts cancel; what a pair remembers |
 | `Ledger.lean` | entries kept as written, and answers as what fits the lines they rest on; contradictions stay put; growing; exchanging sides; books that cannot fail |
+| `Opened.lean` | a new pair disturbs nothing and says no more than its closings; every book without division or a round of definitions fits; what no numbers repair |
 | `Measured.lean` | measurements beside a ledger: what can be measured, what then agrees, what is not touched, and how the sides of a pair come to be told apart |
 | `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
+| `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
 | `Debts.lean` | debts on links that can flip or multiply: what can settle, in fractions and in whole amounts; one loop and its value; what runs downhill and what circles |
 | `DebtsNear.lean` | looking only at neighbours, over and over, closes in on the settled state |
 | `DebtGraph.lean` | debts at closings of `+` and `*`; corners; a root as a debt that shrinks and never clears |
 | `Openings.lean` | one pair opened with a given sum and product; all four recipes from `0` and `1`, and all sixty-four with a second pair |
 | `Couplings.lean` | two pairs that need not commute; quaternions, fermions and `SL(2, ℤ)`; all thirty-two recipes |
+| `Kinds.lean` | what two coupled pairs make, for any closings: the algebra, its size, when everything can be undone, and the three kinds over the real numbers |
 | `Grids.lean` | every node opened into its neighbours: hexagons, waves, and crossed grids, which hold only bits |
 | `Flip.lean` | swapping `+` and `*`: rings never survive it, logic does, and quarter turns become split numbers |
 | `Choices.lean` | on a grid, choosing which opening is `+` once or at every node; anchors; strips |

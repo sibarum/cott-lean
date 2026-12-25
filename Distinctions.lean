@@ -45,3 +45,6 @@ import Distinctions.Measured
 import Distinctions.Counts
 import Distinctions.Links
 import Distinctions.Turns
+import Distinctions.Around
+import Distinctions.Kinds
+import Distinctions.Opened

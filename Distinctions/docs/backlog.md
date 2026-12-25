@@ -53,7 +53,7 @@ is the height of the ground.
   the magnitude and orientation split of H5, and no angle is needed. *By hand.*
 - **Values with two parts need colour.** What is missing then has two parts, so hue says which way and brightness how far.
   Walk a loop and count how often the colour goes round: for sums and products of one unknown, that is how many answers are
-  inside. *Known* (winding numbers).
+  inside. *Known* (winding numbers), and *proved* for one polynomial (`Around.lean`), by signs and halving alone.
 - **The floor shows two dimensions, and what is left over is a control in the hand.**
 - **Use values, never the drawing.** Positions on the canvas come from the layout, and tidying it must not change the
   mathematics.
