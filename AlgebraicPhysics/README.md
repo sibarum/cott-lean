@@ -148,6 +148,18 @@ relation and lattice gauge fields. [docs/tessarines.md](docs/tessarines.md) expl
   charge 1 has signature `(73, 71)`, index `1 = Q₁₂·Q₃₄`; charge `−1` also `+1`, the `q²` of the 4D anomaly; opposite
   flux `−1`; flux in one plane only `0`, so the index needs both planes. Each is a 144-vector certificate over `ℤ[ζ₁₂]` checked in the kernel, one theorem per vector, a few
   minutes each.
+* **Proved (2026-12-26):** a spectral gap for those four fields. Vectors `xⱼ` with `H xⱼ` near `N·eⱼ`, a rounded inverse,
+  bound every eigenvalue away from zero (`eigen_gap`); 144 columns a field are checked in the kernel. No eigenvalue of
+  `H` is nearer to zero than `0.038` with flux in both planes, `0.2175` with flux in one (`gap_4d`, stated for `2H`); in floating
+  point the gaps are `0.0821` and `0.4561`. A Hermitian form within less than the gap has the same signature
+  (`signature_stable`, `index_near`).
+* **Proved (2026-12-26):** a nonzero index for a non-abelian field. With matrix links, changing them by at most `δ_μ` in
+  direction `μ` moves `H` by at most `Σ δ_μ` (`formN_near`, stated for `2H`). So every field within `Σ δ_μ < 0.038` of charges `1` and
+  `−1` on the diagonal of SU(2) has index `2` (`index_two`). One such SU(2) field, `twist`, has two plaquettes at one site
+  that do not commute (`twist_not_commute`), and no unitary gauge transformation makes it diagonal
+  (`twist_not_abelian`).
+* **Open:** the index of a non-abelian field far from any abelian one, and SU(3), which needs the gap of the field with no
+  flux.
 * **Open:** flows `e^(θX)` (not exact over the integers), and complex components over `ε` beyond leading
   terms.
 
@@ -372,6 +384,14 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Index4D.lean` | the 4D `Hop`, `gam_add`, `gam_smul`, `shift`; `form_split`, `bw_fw_point`, `bw_fw`, `dg_herm`, `form_herm`; `signature_of_triangular`; `emb_gam`, `emb_Hop`, `form_emb`, `Hc_emb`; `Hop_eq_row`, `Hop_vecOf`; the gap certificate `rsg`, `rsg_toAbs`, `chkVec`, `signature_of_gaps`, `index_of_gaps`; the `2 × 3 × 2 × 3` torus, `links`, `plaq_same`, `plaq_opp`, `plaq_charge11`, `plaq_one` |
 | `Index4DQ1.lean`, `Index4DQ11.lean`, `Index4DOpp.lean`, `Index4DOne.lean` | the four 4D certificates, generated data with one kernel-checked theorem per vector, and their `index` |
 | `Index4DIndex.lean` | `index_4d`: index 1 for charge 1, `+1` for charge `−1`, `−1` for opposite flux, `0` for flux in one plane |
+| `Gap.lean` | any Hermitian operator: `eigen_gap`, `GapSignature`, `gapSignature_of_eigen`, `signature_stable` |
+| `Bound12.lean` | absolute values in `ℤ[ζ₁₂]` bounded in whole numbers: `oct_spec`, `lin3_spec`, `bd_spec` |
+| `Gap4D.lean` | the column certificate: `col`, `walk_eq`, `resid_eq`, `chkCol`, `gap_of_columns`, `gapSignature_of_gap`, `signature_of_index` |
+| `Gap4DQ1.lean`, `Gap4DQ11.lean`, `Gap4DOpp.lean`, `Gap4DOne.lean` | the four gap certificates, generated data with one kernel-checked theorem per column, and their `gap` and `gapSignature` |
+| `Gap4DIndex.lean` | `gap_4d`, `index_near` |
+| `../tools/GapCert.java` | not in the library: finds the gap certificates in floating point and writes their files |
+| `Colour4D.lean` | matrix links: `HcN`, `formN`, `gapSignature_sum`, `formN_diagonal`, `Small`, `hop_projector`, `fwN_small`, `formN_near`, `index_near_diagonal`; `IndexN`, `indexN_unique` |
+| `NonAbelian4D.lean` | SU(2): `base_mem`, `index_two`, `twist_mem`, `twist_index`, `twist_not_commute`, `twist_not_abelian` |
 | `../tools/IndexRows.lean` | not in the library: writes the gap rows of the four 4D certificates; their vectors come from `certgen/Tri4.java` in [lattice-exact](https://github.com/sibarum/lattice-exact), which regenerates all four byte for byte |
 | `Conservation.lean` | `ev`, `ev_sum`, `ev_injective`; `frame_sum`, `balance_every_frame`, `conserved_every_frame`, `invariant_mass`; the decay `decay_rest`, `decay_boosted`, `decay_masses`; on the torus of `Index4D.lean`, `trans`, `up_up`, `dn_up_comm`, `Hop_trans`, `Hop_trans_const`, `Hop_smul`, `momentum_kept`, `eigen_trans`, `wave_trans`, `wave_kept`; `dinner_slash`, `continuity` |
 | `Particles.lean` | the particle sketch's algebra. 1+1 tessarines: `tnorm`, `mul_conjJ`, `real_norm`, `coupling_parts`, `cayley_balanced_iff`, `turn_keeps_norm`, `cayley_boost`. 3+1 labels: `momentum` (`ψψ† + χχ†`), `mass_eq_coupling`, `massless_iff`, `two_photons_mass`, `rayDot`, `two_photon_mass`, `null_dot_bound`, `lightRay_time_nonneg`, `two_photon_mass_range`, `back_to_back`, `momentum_transform`, `phase_invisible`, `cross`, `photons_interfere`, `interference_sees_phase`. Over any commutative star ring: `nullR`, `momentumR`, `couplingR`, `nullR_det`, `mass_eq_couplingR`, `massless_iffR`, `nullR_mulVec`, `momentumR_transform`, `phase_invisibleR`, `null_eq_nullR`. Over `ℤ[ζ₁₂]`: `zeta_unit`, `phase_invisible12`, `zeta_not_gaussian`, `mass_eq_coupling12`, `momentum_transform12`, `massless_iff12`, `null_gauss`. The field step: `traceless_sq`, `cayley_pair`, `det_one_add`, `field_keeps_mass`. The field of a source: `tl2`, `drift_invariant`, `det_tl2`, `tl2_conj`, `source_covariant`, `coulomb`, `cone_quadratic`, `cone_discriminant`, `null_root_free`. Signs: `fieldOf`, `lorentz_force`, `moving_source`, `electric_push`, `magnetic_turn`, `parallel_currents`. The meeting: `det_add_two`, `adjugate_add_two`, `mirror`, `mirror_sum`, `mirror_det`, `mirror_null`, `mirror_rest`, `mirror_twice`, `absorb_raises_mass`, `compton_backscatter`. Patterns: `collinear_no_magnetic`, `neutral_no_net_push`, `composite_heavier`, `bare_mass_nonneg`, `field_within_mass`, `field_from_coupling`, `null_source_no_field`, `null_scale`, `mirror_raises_height`, `cross_det`, `cross_opposite`, `no_free_emission`, `kick_transverse`, `kicks_telescope`, `field_square`, `null_mink`, `one_ratio`. Charge: `charge_from_type` (`6Q = 3(B − L) + 3s` on both halves), `tOf`, `t_ternary`, `t_is_bit`, `yukawaCheck`, `mass_keeps_charge`. The internal clock: `halves`, `mix`, `mix_keeps_label`, `label_fixes_halves`, `mix_coupling`, `lorentz_commutes`, `tick_unitary`, `tick_det`, `axial_phase`, `one_half_moves`. Chirality: `conjSpinor`, `right_half`, `right_law`, `null_conjSpinor`, `dirac_right`, `dirac_left`, `vector_phase`, `charge_forbids_mixing`. Spin: `spin`, `mink`, `mink_self`, `spin_orthogonal`, `spin_length`, `spin_transform`, `mink_transform`, `tick_unitary'`, `det_real`, `mink_time`, `spatialDot`, `field_keeps_spin_angle`. The clock: `clockW`, `clock_spin`, `clock_turn`, `clock_eigen`, `clock_opposite`. Magic: `pauliX`, `pauliY`, `pauliZ`, `hadamard`, `hadamard_clifford`, `tick5_conj_X`, `tick5_not_clifford`, `eigen_pow`, `toZMod5`, `tick5_never_closes`, `norm_le_one`, `unit_scale_entries` |

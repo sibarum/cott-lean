@@ -195,7 +195,9 @@ gauge field. In 2D this is now exact: on a torus with one flux quantum, a field 
 half the signature of `γ⁵D_W` from certificates checked in the kernel, with no square root (`Index2D.lean`). In 4D it is
 exact too: on a `2 × 3 × 2 × 3` torus with one flux quantum in each of two planes, the index is `q²·Q₁₂Q₃₄` for
 `q = ±1`, the shape of the 4D abelian anomaly, `−1` for opposite flux and `0` for flux in one plane, from
-144-dimensional certificates checked in the kernel (`Index4D.lean`, `Index4DIndex.lean`).
+144-dimensional certificates checked in the kernel (`Index4D.lean`, `Index4DIndex.lean`). Each of those four
+fields also has a proved spectral gap, so its index holds for every Hermitian form near enough (`Gap4DIndex.lean`). That
+reaches a non-abelian SU(2) field, whose index is exactly 2 (`NonAbelian4D.lean`).
 
 ## Tessarines, spinors and spacetime
 

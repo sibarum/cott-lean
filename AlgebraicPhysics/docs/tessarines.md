@@ -306,6 +306,18 @@ planes. The plaquettes are checked (`plaq_same`, `plaq_opp`, `plaq_charge11`, `p
 zero at step 68 in this order, so it has no certificate of this kind; the elimination order is a choice, and the
 plane (3, 4) avoids it.
 
+**The gap** (`Gap.lean`, `Gap4D.lean`, `Gap4DIndex.lean`). If `H xⱼ` is near `N·eⱼ` for every `j`, then `H v = μ v`, read
+where `v` is largest, gives `|μ|·M ≥ N − δ`, with `M` and `δ` the sizes of the `xⱼ` and of the errors. The `xⱼ` are a floating-point
+inverse rounded to 16 bits, and the kernel checks them. For `H` the gap is at least `0.038` with flux in both planes and
+`0.2175` with flux in one (`gap_4d`, stated for `2H`). Every Hermitian form within less than the gap keeps the index
+(`index_near`).
+
+**A non-abelian field** (`Colour4D.lean`, `NonAbelian4D.lean`). With matrix links, changing them by at most `δ_μ` in direction
+`μ` moves `H` by at most `Σ δ_μ` (`formN_near`). Charges `1` and `−1` on the diagonal make an SU(2) field of index `1 + 1 = 2`,
+and every field with `Σ δ_μ < 0.038` of it has index 2 too (`index_two`). `twist` is such an SU(2) field: one link is
+turned by about `1/50`, two of its plaquettes at one site do not commute, and no unitary gauge transformation makes it
+diagonal (`twist_not_abelian`).
+
 ## What is open
 
 - **Flows.** `e^(θX)` is not exact over the integers. Every result is about single elements.

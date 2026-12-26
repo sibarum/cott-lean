@@ -27,6 +27,12 @@ import AlgebraicPhysics.VectorLike
 import AlgebraicPhysics.Index2D
 import AlgebraicPhysics.Index4D
 import AlgebraicPhysics.Index4DIndex
+import AlgebraicPhysics.Gap
+import AlgebraicPhysics.Bound12
+import AlgebraicPhysics.Gap4D
+import AlgebraicPhysics.Gap4DIndex
+import AlgebraicPhysics.Colour4D
+import AlgebraicPhysics.NonAbelian4D
 import AlgebraicPhysics.Conservation
 import AlgebraicPhysics.Particles
 import AlgebraicPhysics.Occupancy
