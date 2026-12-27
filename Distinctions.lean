@@ -44,6 +44,7 @@ import Distinctions.Ledger
 import Distinctions.LedgerMemory
 import Distinctions.Ones
 import Distinctions.Measured
+import Distinctions.Compared
 import Distinctions.Tables
 import Distinctions.Exact
 import Distinctions.Sturm

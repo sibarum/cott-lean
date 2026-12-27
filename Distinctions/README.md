@@ -17,7 +17,7 @@ ordinary arithmetic adds to it.
 
 ## Status
 
-Last change 2026-12-25. Everything under *Proved* is in the Lean files.
+Last change 2026-12-26. Everything under *Proved* is in the Lean files.
 
 ### The definitions (`Graph.lean`)
 
@@ -309,6 +309,22 @@ commutative ring unless it says otherwise:
   such as whole numbers (`measured_apart_whole`). So the ledger may leave such measurements out of a question.
 * **Measuring is what tells two sides apart.** Before, the two roots of `2` have the same answer. After one is measured against `0`, one is
   `√2` and the other `-√2` (`root_told`). The names of lines still carry nothing, if what was measured is renamed too (`measured_rename`).
+
+### What is above what (`Compared.lean`)
+
+`x < 1` and `0 <= x` say what is above what. `Above` in `cott-ledger` answers `x <? 1` by adding up what was said until the opposite cannot be so. Proved, over any
+ordered numbers, fractions included, unless it says otherwise:
+
+* **If a sum of facts cancels, nothing fits** (`cancels`): facts that are each taken some number of times, never below zero, come to zero, and one that is above zero is among
+  them. This holds in any algebra, also where order matters, if what is compared is a number in it. So `u J r v` can be compared though none of its letters can.
+* **The answers are right** (`below_right`, `same_right`). Two things are the same if each is *certainly* at most the other.
+* **Possible is not certain.** After `x >= 0`, no answer to `x =? 0` but "not settled" is right (`one_side_open`). `cott-ledger` said `same` until 2026-12-26, since it took
+  "not settled" for a yes (`rushed_wrong`).
+* **Without products nothing is missed** (`numbers_fit`). Either some sum cancels, or there are numbers that fit all the facts. So "not settled" then means that it can be
+  either (`truly_open`). This is Farkas' lemma with facts above zero, which is known.
+* What is never there with both signs cannot cancel, so those facts can be left out (`one_sign`).
+
+Not covered: which products are enough where they are needed, that the Java's search finds the sum if there is one, and whether its code does what these rules say.
 
 ### Comparing exactly (`Tables.lean`, `Exact.lean`)
 
@@ -963,6 +979,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Slopes.lean` | one line moved and the others followed as series; that there is exactly one way; the rule for each next part; what happens where two sides meet |
 | `SlopesReal.lean` | the same with real functions: that they exist, and that their derivatives are what the series says |
 | `Measured.lean` | measurements beside a ledger: what can be measured, what then agrees, what is not touched, and how the sides of a pair come to be told apart |
+| `Compared.lean` | what is above what: sums of facts that cancel, answers from both sides, and that nothing is missed without products |
 | `Tables.lean` | the polynomial of a table: that a value is a zero of it, and that the rounds of Faddeev and LeVerrier work it out |
 | `Exact.lean` | comparing exactly: the smallest gap, bounds that round outwards and close in, and that the comparison ends and is right |
 | `Sturm.lean` | Sturm's theorem, for lists of remainders of any size above `0`, repeated zeros included |
