@@ -819,6 +819,21 @@ only, and let the whole be the sum of the two.
 This is the parallelogram law, which is known to single out the `2`-norm among the `p`-norms. It is for fractions only. **Open:** why the whole should be
 the same in both views. The other powers go through if it is measured anew in each.
 
+### Loops and shared ports (`Ports.lean`)
+
+Every `+` and every `×` is a node with three ports, and a port holds a pair. Passing a node is a step on the pair.
+
+* Past a `+` with `c` in its big port and past a `×` with `d`: `a² = 1`, `b² = d`, `a b + b a = c` (`third_sum`). The third sum of `Coupled` is the
+  number in the big port of the `+`. One of each obeys the rule of a pair with sum `c` and product `d` (`rule`).
+* With `1` in each `×`, a walk past four nodes that restores every value has `0` in each `+` and turns the pair into minus itself (`four_forced`).
+  Six close so with `1`, eight when `c² = 2` (`six`, `eight`).
+* No two such steps over an ordered field have `A² = B² = (A B)² = −1` (`no_three`).
+* **The two ends of a shared port are an entangled pair**: steps at the two ends commute (`ends_commute`), and every distinction but `±1`
+  disagrees with itself at the two ends (`shared_distinction`). A port that holds a number is a certain relation on one side (`holds`).
+
+That `+` and `×` are the W and GHZ states is known (Coecke, Kissinger, Merry and Roy; Hadzihasanovic). **Open:** which ports hold numbers, and
+why a chance is read from a relation as it is.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -999,6 +1014,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
 | `HalfTurns.lean` | powers of negative and imaginary numbers; which laws clash, and why none do if turns are counted; `i^i` |
 | `Whole.lean` | a pair seen in two views: if its whole is the same in both, weights are squares |
+| `Ports.lean` | `+` and `×` as nodes with three ports: steps past them, loops that close with a minus sign, no third direction, and a shared port as an entangled pair |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
