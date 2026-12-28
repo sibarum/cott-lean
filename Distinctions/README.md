@@ -876,7 +876,21 @@ So two ends can disagree about everything and cannot agree about everything. **O
 Then `F u v = (p s − q r)² / (2 (p² + q²) (r² + s²))` (`squared_rule`), the square of the reading as a share of the four squares (`share_of_squares`).
 The questions are not assumed: one is built for every fraction `c` from `0` up to `1`, with outcomes at `1/0`, `c` and `−c` (`question`). The squared rule
 meets all three assumptions, so they do not contradict each other. `ZeroNever` and `Asks` cannot be left out (`zero_needed`, `asks_needed`).
-**Open:** why each of the three holds; whether `Odds` can be weakened.
+**Open:** why each of the three holds (for `ZeroNever`, see the next section); whether `Odds` can be weakened.
+
+### Why a reading of `0` never occurs (`Never.lean`)
+
+`ZeroNever` follows from two plainer statements (`zero_never`), without any question of three outcomes:
+
+* `Settled`: what never occurs is settled by the port. Walking both ends past the same `+` or `×` leaves the table as it is, up to size, so a pair of
+  values that never occurs becomes one that never occurs;
+* `Something`: the port rules something out.
+
+Such steps bring any two different values to any other two (`moves`), so a port can only tell the same from different. Different values cannot all be ruled
+out, since an answer must occur at each end. So the same value is.
+
+Without the rule one number is left open, the strength `l` from `−1` to `1` (`strength`): `F u v = (1 − l · level u v)/4`. If anything is ruled out it is `1`
+or `−1` (`all_or_nothing`). Both statements are needed (`something_needed`, `settled_needed`). **Open:** why a port rules anything out.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1063,6 +1077,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Directions.lean` | why a port has at most three perpendicular directions, and when it has the third |
 | `Reading.lean` | what plus and minus signs say about two answers, from one rule: a reading of `0` never occurs |
 | `SquaredRule.lean` | the squared rule for a shared port from three stated assumptions, that they do not contradict each other, and that the last two are needed |
+| `Never.lean` | why a reading of `0` never occurs, from a port that rules something out, and what is left open without that |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
