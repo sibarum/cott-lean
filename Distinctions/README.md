@@ -892,6 +892,17 @@ out, since an answer must occur at each end. So the same value is.
 Without the rule one number is left open, the strength `l` from `−1` to `1` (`strength`): `F u v = (1 − l · level u v)/4`. If anything is ruled out it is `1`
 or `−1` (`all_or_nothing`). Both statements are needed (`something_needed`, `settled_needed`). **Open:** why a port rules anything out.
 
+### The same relation has the same odds (`Same.lean`)
+
+Two assumptions of `SquaredRule.lean` follow from one: that turning both ends alike changes nothing, and that an outcome which says `u` leaves the far end as `u` does.
+A relation to the far end is a table `T`, which reads `T v` at the far value `v`. The assumption is that if two tables read alike up to a renaming, `T' (S v) = W (T v)`,
+their odds are the same (`Relational.same`). A renaming keeps perpendicular things perpendicular and sizes in proportion, so it may also add something
+that the far end is not related to.
+
+A port that has given `u` at the near end leaves one row, `row u`. An outcome that says `u` leaves the same row and an unrelated factor (`left_factor`). So the
+squared rule follows (`squared_rule_of_same`, and `squared_rule_of_same_port` with the reason for `ZeroNever`), and the squared rule for any table meets the assumptions (`born_relational`,
+`born_tells`). **Assumed here, and hidden before:** tables are joined by multiplying and adding (`Three.left`). **Open:** a reason for that.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1078,6 +1089,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Reading.lean` | what plus and minus signs say about two answers, from one rule: a reading of `0` never occurs |
 | `SquaredRule.lean` | the squared rule for a shared port from three stated assumptions, that they do not contradict each other, and that the last two are needed |
 | `Never.lean` | why a reading of `0` never occurs, from a port that rules something out, and what is left open without that |
+| `Same.lean` | the same relation has the same odds: one assumption in place of two for the squared rule |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

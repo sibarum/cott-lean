@@ -69,3 +69,4 @@ import Distinctions.Directions
 import Distinctions.Reading
 import Distinctions.SquaredRule
 import Distinctions.Never
+import Distinctions.Same
