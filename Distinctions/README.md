@@ -17,7 +17,7 @@ ordinary arithmetic adds to it.
 
 ## Status
 
-Last change 2026-12-26. Everything under *Proved* is in the Lean files.
+Last change 2026-12-28. Everything under *Proved* is in the Lean files.
 
 ### The definitions (`Graph.lean`)
 
@@ -807,6 +807,18 @@ induction comes from. Proved:
   onto it one to one, keeping both operations (`rat_bijective`). A trade between counts is a foundation there
   (`trade_foundation`).
 
+### The same whole in both views (`Whole.lean`)
+
+A pair `(p, q)` can also be seen as `(p + q, p - q)`, which swaps the ratios `0, 1/0` with `-1, 1`. Give each part a weight that depends on that part
+only, and let the whole be the sum of the two.
+
+* If the whole is the same in both views, up to one fixed factor, the weights are the same everywhere or are squares (`weight_square`). No power, angle
+  or smoothness is assumed. A part's share is then `p² / (p² + q²)` (`share_square`).
+* Among whole powers only `2` keeps the whole, and `0`, where every weight is `1` (`only_square`).
+
+This is the parallelogram law, which is known to single out the `2`-norm among the `p`-norms. It is for fractions only. **Open:** why the whole should be
+the same in both views. The other powers go through if it is measured anew in each.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -986,6 +998,7 @@ is not assumed to absorb, and no law links the two operations.
 | `RealRoots.lean` | finding every real zero by those signs: going out, cutting and narrowing, that each ends and is right |
 | `Counts.lean` | comparing by how many of each base, one method for `+` and `*`; bases that share no factor, found without factoring; when products of fractional powers are the same, and which is greater |
 | `HalfTurns.lean` | powers of negative and imaginary numbers; which laws clash, and why none do if turns are counted; `i^i` |
+| `Whole.lean` | a pair seen in two views: if its whole is the same in both, weights are squares |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

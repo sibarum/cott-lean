@@ -62,3 +62,4 @@ import Distinctions.Mutual
 import Distinctions.Slopes
 import Distinctions.SlopesReal
 import Distinctions.HalfTurns
+import Distinctions.Whole
