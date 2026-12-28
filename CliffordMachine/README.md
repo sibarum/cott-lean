@@ -91,6 +91,11 @@ the angle, equal settings agree, and *some* frequencies of the outcomes keep the
 the cosine (`rule_of_outcomes`). `born_of_steering` asks this of every balanced measurement with its weights given; here the weights
 are not given. Taken: the second pair, its certain relation, and every mixture `(c, s)`.
 
+**Proved about fractions** (`Fractions.lean`, 2026-12-28): the same rule from fractions only. If for every fraction `c` from `0` to `1` some
+frequencies keep the far list even at the fractional angles, the correlation is the cosine at every fractional angle (`fractions_enough`).
+Any difference from the cosine would double each time the angle does (`same_signs`). To reach every `c`, the second pair becomes `g` and up to four
+distinctions perpendicular to it and to each other (`four_fractions`, `mixture`), which three ports hold (`five_perpendicular`).
+
 **Open:** whether the dynamics finds a ground state, the kernels' validation against Stim and their scaling, and how the oscillator picture holds `H` and `T`. They are listed
 in [docs/machine.md](docs/machine.md). The rotor direction's open questions, among them the loop's transport as the
 enclosed flux, are at the end of [docs/rotors-and-bell.md](docs/rotors-and-bell.md).
@@ -126,6 +131,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `Rotors.lean` | the rotor direction proved: the middle drops out in any Clifford algebra, the gauge, the rotor probability and Malus's law, `R R = M`, CHSH `2√2` and no more, local models at `2`, three settings per end with local agreement at least `1/3` against the relation's `1/4`, the rule forced by consistency under mixing and, without assuming linearity, by steering that cannot signal, with measurements of any number of outcomes as readings of the record, no signalling from totality at either end, noncontextuality from a coin choosing between devices, label-blindness from records and coin consistency as what picks the rule beyond polarizers, polarization and path together with the rule, noncontextuality and coins derived from detectors that read their own amplitude, two photons each with paths with the middle dropping out and Hong–Ou–Mandel at a beam splitter, the delayed-choice eraser as the pair on paths, the complex rule |z|² from the real one, with a path's phase a rotation of two real modes, the match with the quantum prediction, GHZ from three records with a deterministic meeting, in and out of the plane, and on n records with Mermin's polynomial, what a result at one end carries, W states, and spin-1/2 on quaternions |
 | `AharonovBohm.lean` | the potential as link relations: site references cancel in the middle, each arm alone is pure gauge, a loop carries one gauge-invariant number, and the detector reads the rotor rule of the loop between the two arms |
 | `ThreeOutcomes.lean` | a measurement with three outcomes from two pairs of distinctions, and the squared rule from these measurements alone, with the frequencies of the outcomes not assumed |
+| `Fractions.lean` | the squared rule from three-outcome measurements with fractions only, and those measurements for every fraction |
 | `docs/rotors-and-bell.md` | the new research direction: distinctions as vectors, a photon pair as one rotor, the correlation as its scalar part squared |
 | `kernels/` | not in the library: the kernels in SupirVast, the machine that runs circuits on them, and their tests |
 | `../tools/RotorBellBench.java` | not in the library: the rotor picture of Bell correlations run with detectors that see only their own setting and a comparison that sees only the two records; against two models that write each bit locally; and a deterministic meeting, one click read locally and the joint fact set from both records, with no draw but the source |
