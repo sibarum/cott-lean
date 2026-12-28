@@ -67,3 +67,4 @@ import Distinctions.Ports
 import Distinctions.Joint
 import Distinctions.Directions
 import Distinctions.Reading
+import Distinctions.SquaredRule

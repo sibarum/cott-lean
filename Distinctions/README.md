@@ -863,6 +863,21 @@ A table gives a number to a value at each of two ends. Assume that where it is `
 
 So two ends can disagree about everything and cannot agree about everything. **Open:** why a reading of `0` never occurs.
 
+### The squared rule, with everything it assumes (`SquaredRule.lean`)
+
+`F u v` is how often the two ends of a shared port give the values `u = (p, q)` and `v = (r, s)`, pairs of fractions. Three things are assumed:
+
+* `Odds`: a frequency belongs to the value and not to the size of the pair, is not negative, exactly one answer occurs at each end, and turning or
+  mirroring both ends alike changes nothing;
+* `ZeroNever`: where the port's table reads `0`, the two values never occur together;
+* `Asks`: a question with three outcomes has some frequencies, which send no message to the other end, and an outcome that comes to "the near value is
+  `u`", given the certain relation on the other ports, leaves the far end as `u` does.
+
+Then `F u v = (p s − q r)² / (2 (p² + q²) (r² + s²))` (`squared_rule`), the square of the reading as a share of the four squares (`share_of_squares`).
+The questions are not assumed: one is built for every fraction `c` from `0` up to `1`, with outcomes at `1/0`, `c` and `−c` (`question`). The squared rule
+meets all three assumptions, so they do not contradict each other. `ZeroNever` and `Asks` cannot be left out (`zero_needed`, `asks_needed`).
+**Open:** why each of the three holds; whether `Odds` can be weakened.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1047,6 +1062,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Joint.lean` | a question about two ports at once: its outcomes as chains of `+` and `×`, when two exclude each other, and where tables have to be added |
 | `Directions.lean` | why a port has at most three perpendicular directions, and when it has the third |
 | `Reading.lean` | what plus and minus signs say about two answers, from one rule: a reading of `0` never occurs |
+| `SquaredRule.lean` | the squared rule for a shared port from three stated assumptions, that they do not contradict each other, and that the last two are needed |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
