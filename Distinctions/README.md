@@ -854,6 +854,15 @@ A direction is a distinction on a port whose values come from `K`, and two are p
 
 This is standard algebra. **Open:** why a value squares to `−1`, that is, why the graph has a loop or a second port that supplies it.
 
+### What a sign says (`Reading.lean`)
+
+A table gives a number to a value at each of two ends. Assume that where it is `0`, the two never occur together. Then, for a distinction made at both ends:
+
+* the table turns into minus itself exactly when the same answer never occurs at both (`disagree_iff`), and stays as it is exactly when different answers never do (`agree_iff`);
+* only one table, up to size, is certain for every distinction: that of a shared port, which is `0` exactly when the two values are the same (`only_one`, `same_iff`).
+
+So two ends can disagree about everything and cannot agree about everything. **Open:** why a reading of `0` never occurs.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1037,6 +1046,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Ports.lean` | `+` and `×` as nodes with three ports: steps past them, loops that close with a minus sign, no third direction, and a shared port as an entangled pair |
 | `Joint.lean` | a question about two ports at once: its outcomes as chains of `+` and `×`, when two exclude each other, and where tables have to be added |
 | `Directions.lean` | why a port has at most three perpendicular directions, and when it has the third |
+| `Reading.lean` | what plus and minus signs say about two answers, from one rule: a reading of `0` never occurs |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
