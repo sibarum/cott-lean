@@ -834,6 +834,15 @@ Every `+` and every `×` is a node with three ports, and a port holds a pair. Pa
 That `+` and `×` are the W and GHZ states is known (Coecke, Kissinger, Merry and Roy; Hadzihasanovic). **Open:** which ports hold numbers, and
 why a chance is read from a relation as it is.
 
+### A joint question from + and × (`Joint.lean`)
+
+The first question of the three-outcome measurement (`CliffordMachine/ThreeOutcomes.lean`) is about two ports at once. Its outcomes are built here.
+
+* Two of them are relations between the ports, each made by a chain of `×`, `+`, `×`, `+` with `k`, `1`, `2`, `1` at the free ports (`chain`).
+  The third is a plain value at each port, and a fourth never occurs while the second port holds `k` (`read_never`).
+* Two relations exclude each other when the loop through both returns after two rounds (`returns_iff`, `exclude`). No tables are added.
+* That there are no other outcomes does add tables (`complete`). **Open:** a reason for that, or for why exactly one outcome occurs.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1015,6 +1024,7 @@ is not assumed to absorb, and no law links the two operations.
 | `HalfTurns.lean` | powers of negative and imaginary numbers; which laws clash, and why none do if turns are counted; `i^i` |
 | `Whole.lean` | a pair seen in two views: if its whole is the same in both, weights are squares |
 | `Ports.lean` | `+` and `×` as nodes with three ports: steps past them, loops that close with a minus sign, no third direction, and a shared port as an entangled pair |
+| `Joint.lean` | a question about two ports at once: its outcomes as chains of `+` and `×`, when two exclude each other, and where tables have to be added |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
