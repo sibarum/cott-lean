@@ -843,6 +843,17 @@ The first question of the three-outcome measurement (`CliffordMachine/ThreeOutco
 * Two relations exclude each other when the loop through both returns after two rounds (`returns_iff`, `exclude`). No tables are added.
 * That there are no other outcomes does add tables (`complete`). **Open:** a reason for that, or for why exactly one outcome occurs.
 
+### Why three directions (`Directions.lean`)
+
+A direction is a distinction on a port whose values come from `K`, and two are perpendicular when swapping them flips the sign.
+
+* **Never four, if the order of `×` does not matter** (`no_fourth`): over any field with `2 ≠ 0`. What is perpendicular to `a` and `b` is a value times `a b` (`only_the_turn`).
+* **A third exactly when some value squares to `−1`** (`third_iff`).
+* With values whose order matters, as in the quaternions, there are five (`five_with_quaternions`).
+* Two ports of whole numbers have three, whose product is the quarter turn of the second port (`two_ports`).
+
+This is standard algebra. **Open:** why a value squares to `−1`, that is, why the graph has a loop or a second port that supplies it.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1025,6 +1036,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Whole.lean` | a pair seen in two views: if its whole is the same in both, weights are squares |
 | `Ports.lean` | `+` and `×` as nodes with three ports: steps past them, loops that close with a minus sign, no third direction, and a shared port as an entangled pair |
 | `Joint.lean` | a question about two ports at once: its outcomes as chains of `+` and `×`, when two exclude each other, and where tables have to be added |
+| `Directions.lean` | why a port has at most three perpendicular directions, and when it has the third |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

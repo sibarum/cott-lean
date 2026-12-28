@@ -65,3 +65,4 @@ import Distinctions.HalfTurns
 import Distinctions.Whole
 import Distinctions.Ports
 import Distinctions.Joint
+import Distinctions.Directions
