@@ -22,7 +22,7 @@ library proves the tableau's rules, and the kernels in [`kernels/`](kernels) fol
 
 ## Status
 
-Last change 2026-12-20.
+Last change 2026-12-28.
 
 **Proved**, for every number of qubits: the Pauli encoding and its phases; the row rules of `H`, `S`, `X`, `Y`, `Z`,
 `CZ` and `CNOT`, against their matrices; that `CZ` is `CNOT` between two `H` on the target; that the diagonal layer commutes; `rowsum`; the tableau's invariants through
@@ -84,6 +84,13 @@ Aharonov–Bohm phase is the same kind of fact: a potential is a set of link rel
 and the detector reads the rotor rule of the loop between the arms. The interpretation and the runs are in
 [docs/rotors-and-bell.md](docs/rotors-and-bell.md).
 
+**Proved about three outcomes** (`ThreeOutcomes.lean`, 2026-12-28): two pairs of distinctions, with `c g + s h = 1` certain on the
+second, give a measurement with three outcomes, from the questions `c g − s a h` and `b g`. It is proved in any algebra over a field
+of characteristic zero, so fractions are enough. These measurements alone force the squared rule: if the correlation depends only on
+the angle, equal settings agree, and *some* frequencies of the outcomes keep the far list even at every setting, the correlation is
+the cosine (`rule_of_outcomes`). `born_of_steering` asks this of every balanced measurement with its weights given; here the weights
+are not given. Taken: the second pair, its certain relation, and every mixture `(c, s)`.
+
 **Open:** whether the dynamics finds a ground state, the kernels' validation against Stim and their scaling, and how the oscillator picture holds `H` and `T`. They are listed
 in [docs/machine.md](docs/machine.md). The rotor direction's open questions, among them the loop's transport as the
 enclosed flux, are at the end of [docs/rotors-and-bell.md](docs/rotors-and-bell.md).
@@ -118,6 +125,7 @@ phases in `ZMod 4`, not unquotiented pairs, because that is what the kernels sto
 | `Cost.lean` | elementary bit operations counted: a gate is `O(n)` and `O(1)` deep, a `rowsum` `O(n)`, a measurement `O(n²)`; the deterministic product in `⌈log₂ n⌉` rounds |
 | `Rotors.lean` | the rotor direction proved: the middle drops out in any Clifford algebra, the gauge, the rotor probability and Malus's law, `R R = M`, CHSH `2√2` and no more, local models at `2`, three settings per end with local agreement at least `1/3` against the relation's `1/4`, the rule forced by consistency under mixing and, without assuming linearity, by steering that cannot signal, with measurements of any number of outcomes as readings of the record, no signalling from totality at either end, noncontextuality from a coin choosing between devices, label-blindness from records and coin consistency as what picks the rule beyond polarizers, polarization and path together with the rule, noncontextuality and coins derived from detectors that read their own amplitude, two photons each with paths with the middle dropping out and Hong–Ou–Mandel at a beam splitter, the delayed-choice eraser as the pair on paths, the complex rule |z|² from the real one, with a path's phase a rotation of two real modes, the match with the quantum prediction, GHZ from three records with a deterministic meeting, in and out of the plane, and on n records with Mermin's polynomial, what a result at one end carries, W states, and spin-1/2 on quaternions |
 | `AharonovBohm.lean` | the potential as link relations: site references cancel in the middle, each arm alone is pure gauge, a loop carries one gauge-invariant number, and the detector reads the rotor rule of the loop between the two arms |
+| `ThreeOutcomes.lean` | a measurement with three outcomes from two pairs of distinctions, and the squared rule from these measurements alone, with the frequencies of the outcomes not assumed |
 | `docs/rotors-and-bell.md` | the new research direction: distinctions as vectors, a photon pair as one rotor, the correlation as its scalar part squared |
 | `kernels/` | not in the library: the kernels in SupirVast, the machine that runs circuits on them, and their tests |
 | `../tools/RotorBellBench.java` | not in the library: the rotor picture of Bell correlations run with detectors that see only their own setting and a comparison that sees only the two records; against two models that write each bit locally; and a deterministic meeting, one click read locally and the joint fact set from both records, with no draw but the source |

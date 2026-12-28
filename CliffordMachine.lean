@@ -18,3 +18,4 @@ import CliffordMachine.H4Near
 import CliffordMachine.H4Far
 import CliffordMachine.Rotors
 import CliffordMachine.AharonovBohm
+import CliffordMachine.ThreeOutcomes
