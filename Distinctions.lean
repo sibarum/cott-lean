@@ -72,3 +72,4 @@ import Distinctions.Never
 import Distinctions.Same
 import Distinctions.Joining
 import Distinctions.Closing
+import Distinctions.Chains

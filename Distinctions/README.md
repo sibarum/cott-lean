@@ -925,6 +925,19 @@ called. Then:
 
 What is left to assume is that relations are tables, linear in the pair at each port, and stay so when a loop is closed. There has to be at least one other port.
 
+### The squared rule from chains of triangles (`Chains.lean`)
+
+A graph of `+` and `×` **without loops** needs no assumption about tables. Say only that joined relations hold together when some value at the shared port fits both. Then every such graph
+is a table, linear in the pair at each port, which reads `0` exactly where the relation holds (`tree_table`), and with one open port it settles one value or holds everywhere (`one_value`).
+A loop is where that stops: `y × y = x` holds for squares only, and no table reads `0` exactly there (`loop_no_table`).
+
+The three outcomes are chains, and joining them to a shared port closes no loop. So the squared rule follows from statements about plain values (`squared_rule_of_chains`,
+`squared_rule_of_tree`): what the graph settles never occurs, exactly one of a value and its opposite occurs, renaming the values changes no odds if opposites stay opposites, and the
+three outcomes have some odds and send no message. That such renamings are the turns and mirrors, and with it `p² + q²`, is derived (`keeps_iff`). The squared rule meets all of it
+(`born_odds`, `born_asks`).
+
+**The price:** ports hold real numbers, not only fractions. **Assumed:** that the three outcomes make up one question. `Joint.lean` explains that with loops and by adding tables.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1114,6 +1127,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Same.lean` | the same relation has the same odds: one assumption in place of two for the squared rule |
 | `Joining.lean` | why tables are joined by multiplying and adding: some value fits at one shared port, a loop returns after two rounds at the next |
 | `Closing.lean` | why a loop that returns after two rounds reads `0`: what the values round a loop are called is not a fact |
+| `Chains.lean` | graphs without loops are tables, and the squared rule from chains of triangles with plain values only; where a loop stops being a table |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
