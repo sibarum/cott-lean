@@ -912,7 +912,18 @@ A relation is where a table reads `0`, and a table is linear in the pair at each
 
 Where a table reads `0` settles it up to one size, for any number of ports, and plain values are enough to see it (`settled_by_zeros`). So a table that obeys either rule is the added one
 (`chain_forced`, `loop_forced`). The first rule alone does not do for two shared ports: it cannot tell the same relation twice from two that exclude each other
-(`fit_is_blind`). **Open:** a reason for the rule for a loop.
+(`fit_is_blind`). The rule for a loop is derived in the next section.
+
+### Why a loop that returns after two rounds reads `0` (`Closing.lean`)
+
+Closing a loop leaves a table on the other ports. Assume that the table reads the same for two loops that differ only in what the values at a port on them are
+called. Then:
+
+* a loop is minus itself, renamed, exactly when it returns after two rounds and not one, or goes nowhere (`minus_iff_rounds`): the renaming exchanges its two answers;
+* turning the pair at another port into minus itself turns both the loop and the reading into minus themselves, so such a loop reads `0` (`reads_zero`);
+* so the table is the added one, up to a size (`closing_forced`), and the rule for loops follows unless closing leaves nothing (`loop_rule`).
+
+What is left to assume is that relations are tables, linear in the pair at each port, and stay so when a loop is closed. There has to be at least one other port.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1102,6 +1113,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Never.lean` | why a reading of `0` never occurs, from a port that rules something out, and what is left open without that |
 | `Same.lean` | the same relation has the same odds: one assumption in place of two for the squared rule |
 | `Joining.lean` | why tables are joined by multiplying and adding: some value fits at one shared port, a loop returns after two rounds at the next |
+| `Closing.lean` | why a loop that returns after two rounds reads `0`: what the values round a loop are called is not a fact |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

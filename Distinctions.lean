@@ -71,3 +71,4 @@ import Distinctions.SquaredRule
 import Distinctions.Never
 import Distinctions.Same
 import Distinctions.Joining
+import Distinctions.Closing
