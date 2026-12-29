@@ -1,5 +1,7 @@
 # Does a restarting count give a fixed probe a 1/r field?
 
+The follow-up with many sources is [LUMP.md](LUMP.md): atoms with independent orientations do give an even field.
+
 **On average yes, for a single fixed probe no.** Averaged over directions, arrivals fall as 1/r with the predicted strength. But what
 one probe gets depends more and more on exactly where it sits as distance grows. No fixed probe size passed the test set beforehand.
 
@@ -39,6 +41,6 @@ That the evenness at sqrt(r) is already this good at these distances was measure
 ## Limits
 
 - Steadiness was built in: the source restarts every tick, always the same way. That is an added assumption, not part of the proposal.
-- One source, at one point, never turned. **Not tested:** a lump of many sources, or a source that turns between restarts. Either might
+- One source, at one point, never turned. [LUMP.md](LUMP.md) tests a lump. **Not tested:** a source that turns between restarts. That might
   average the tubes away. A turn that maps the count to itself does not help, since the tubes stay where they are as a set.
 - This is about arrivals only. Nothing here moves the probe, or says that arrivals slow its clock.
