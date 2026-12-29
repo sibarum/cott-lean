@@ -38,4 +38,4 @@ the specification's settled choices, and without changing what the engine cites.
   5. *Building*: `lake build <Name>`, and anything else it needs.
 * **Longer writing in `<Name>/docs/`**: hypothesis documents, design notes and test plans. Each claim in
   them says whether it is established, derived, a hypothesis, or proved, naming the Lean file.
-* **Listed here**, one row in the table above, and in the root README's table.
+* **Listed here**, one row in the table above, and in the root README's table, there with only its question and state.

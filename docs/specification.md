@@ -1,0 +1,149 @@
+# The specification
+
+Part of the [cott-lean documentation](../README.md#documentation).
+
+What `CottLean` is about: the pair, its operations, what is proved about them, and which parts of it are
+classical. If the symbols are new, start with [Reading the notation](#reading-the-notation).
+
+A traction is an **unquotiented pair** `T(p, q)`. Nothing is reduced. `T(1,2)` and `T(2,4)` are different
+values, `q = 0` is allowed, and `0/0` is a value like any other. The pair is the ground truth, and every
+number it stands for is a reading of it. There are six:
+
+```
+C(p,q) = q + i·p             as a complex number
+D(p,q) = q − p               as a difference
+S(p,q) = p + q               as a sum
+Q(p,q) = p / q               as a ratio
+P(p,q) = p · q               as a product
+L(p,q) = (log_b N, turn)     as a logarithm: a scale in any base b, and a turn     N = p² + q²
+```
+
+None of them needs π. The base of `L` is chosen only when converting, and its turn is the direction as a
+fraction of a whole turn. Radians, `e^(iθ)` and every relation that needs π are kept apart, in a bridge
+to classical trigonometry.
+
+The readings are not independent. They all follow from the definitions, and
+[The pair and its readings](readings.md) proves how they relate. On that one set of pairs,
+traction defines several arithmetics at once. Each of them is the arithmetic of one or more readings: `⊕`
+adds `C`, `⊗` multiplies it and adds `L`, `*` multiplies `Q`, and `+` adds `Q`. The design goal is a
+runtime in which a value can be read under any of them, and moving between them is always an explicit
+conversion. This repository proves what each arithmetic is, which laws it keeps, and where it loses
+information.
+
+## Reading the notation
+
+- **No invariant is specified by default.** Two pairs are equal exactly when their coordinates are, so
+  `T(1,2) ≠ T(2,4)`. The ratio, the ray (a positive multiple of both coordinates), the angle and the norm
+  are invariants a use may specify, and a result that holds only under one of them says which. Each is
+  read from the pair, never stored in place of it: the ratio is `Q`, the angle is the turn of `L`, and the
+  norm is `N = p² + q²`. In radians the angle is `A = 2π·turn`, kept to the bridge (`A_eq_turn`). Away from
+  `0ω`, the angle and the ray are the same invariant (`theta_eq_theta_iff_sameRay`, `turn_eq_turn_iff`).
+- **The nine named values** are spelled the model's way. The four seeds are `0 = T(0,1)`, `ω = T(1,0)`,
+  `_0 = T(0,-1)` and `-ω = T(-1,0)`. Between them are `1 = T(1,1)`, `_1 = T(1,-1)`, `-_1 = T(-1,-1)` and
+  `-1 = T(-1,1)`, and `0ω = T(0,0)` is the ninth. In Lean they are `T.«0»`, `T.«ω»`, `T.«_0»`, and so on.
+- **`-x` is `T(-p, q)`**, the numerator turned. So `-0 = 0`, and `T(0,-1)` is `_0`. The mediant's
+  inverse `T(-p,-q)` is `-_x`.
+- **The operations.**
+
+  | | formula | reading |
+  |---|---|---|
+  | `x + y` | `T(ps + rq, qs)` | fraction addition |
+  | `x * y` | `T(pr, qs)` | fraction multiplication |
+  | `x ⊕ y` | `T(p + r, q + s)` | the mediant; the sum of the points |
+  | `x ⊗ y` | `T(ps + rq, qs − pr)` | angle addition; the product of the points |
+  | `x ⊚ y` | `T(ps + rq, qs + pr)` | the split-complex product; velocity addition |
+  | `x ∥ y` | `T(pr, ps + rq)` | the parallel sum, `1/(1/x + 1/y)` |
+
+  In each row `x = T(p,q)` and `y = T(r,s)`.
+
+## What it shows
+
+**A number is a pair, and every value of it is a reading.** The same unreduced pair is read as a complex
+number, a difference, a sum, a ratio, a product and a logarithm, and every relation between those readings
+follows from one fact: `(S, D)` is the pair turned an eighth of a turn, `x ⊗ T(1,1)`. Each reading is the
+homomorphism of its own algebra on the pairs: `⊕` and `⊗` are ℂ under `C`, `⊕` and `⊚` are ℝ × ℝ under
+`(S, D)`, and `+` and `*` are a wheel under `Q`. Where a reading has no flat operation, as `P` has no
+addition and `L` no product, the operation needs a nested pair. No reading needs π: the logarithm is a pair
+of a scale in any base and a turn, `⊗` adds both, and the base is chosen only when converting. A base is
+held by its own units, so `log_b` is defined for every base, `1`, `−1`, `i`, `0` and `ω` included, and a full
+turn of `1` is kept apart from the identity `1`.
+
+**Every inverse returns to 1 up to its own norm.** Multiplying by a fixed pair is a linear map of the
+other pair, and its determinant is the product's norm. Since traction never reduces, where classical
+arithmetic divides by the determinant, traction keeps the adjugate, and the determinant stays in the
+coordinates as a residue: `x · (1/x)` is `1` with both coordinates scaled by the norm. The inverse fails
+exactly where the norm is zero, and that is exactly where multiplying by the pair loses information. One
+level up, where the coordinates are themselves ratios, every quadratic ring gets an exact inverse this
+way, and the same rule holds: `z · (1/z)` is `1` scaled by one integer, which is zero exactly at a zero
+denominator or a zero norm. On the integer points that is the flat product's own loss.
+
+**One carrier holds every quadratic ring, exactly.** Traction's mediant `⊕` adds pairs coordinatewise.
+With it, a single parametric product makes the pairs into the Gaussian integers, the dual numbers, the
+split-complex integers, ℤ × ℤ, the Eisenstein integers and every other ring of rank two over ℤ. It uses
+the same reading of the pair each time and needs no quotient. The model's own operations are members of
+this family: angle addition `⊗` is the Gaussian product, and ordinary fraction addition `+` is the
+dual-number product.
+
+**Each product is a family of Möbius transformations.** Multiplying by a fixed pair is a 2×2 integer
+matrix acting on the ratio. Its classical type, elliptic, parabolic or hyperbolic, is the ring's
+discriminant. Its determinant is the norm, the quantity that decides whether the product can be undone.
+Its fixed points are exactly the directions in which the product loses information. So each product is
+fixed by a pair of points on the line of ratios. Carrying a product through another Möbius transformation
+keeps all its laws and moves those points.
+
+**The pair operations keep what classical formulas lose.** Written with ordinary fraction arithmetic,
+tangent addition, relativistic velocity addition and the parallel sum all break down to `0/0` at an
+infinite argument. The corresponding pair operations, `⊗`, the split-complex `⊚` and the parallel `∥`, lose
+nothing there. The classical formula turns out to be the pair operation with both coordinates multiplied by
+a factor that happens to be zero.
+
+**Information loss is exact and bounded.** Given a result and one operand, the other operand comes back
+exactly when the known one has non-zero norm. When it doesn't come back, the product has forgotten
+exactly one integer of it, and keeping that one integer alongside the result is enough to recover it.
+
+**Zero has two faces, and absence is never reached.** The `0` with an inverse, `Z(1, 1)`, keeps whatever it
+multiplies; the absorbing `0·b = 0` is the zero-side mirror of `0ω`. `Q(0, 0)` and `Z(0, 0)` are the absence
+of a value, and with an unreduced ratio as `Z`'s coefficient nothing reaches them: products never make a
+coefficient `0`, and an exact cancellation leaves a residual, `x − x = 0·x`, keeping what cancelled. Its value
+does not depend on how `x` is written, and `0/0` is the ratio of what cancelled, `(x − x)/(y − y) = x/y`. The
+price is associativity: `+` counts exact cancellations, and grouping changes how many happen.
+
+**The tower is forced, not chosen.** The mediant survives no quotient: no invariant coarser than the pair
+itself, such as the ray or the ratio, is respected by it. No equality at all lets it stand beside
+division. So each ring keeps its laws on the bare pairs, and division has to come from a second level,
+pairs of pairs. That level gives each ring its exact inverse. It also builds ℚ(i) in two ways, as a
+complex number with ratio coordinates and as a ratio of two Gaussian integers. The two hold the same
+values, pay for division in opposite places, and each loses something the other keeps. Among the named
+invariants, the angle and the ray turn out to be the same one, and the mediant always lies strictly
+between its two parents.
+
+## What is classical and what is new
+
+Most of the individual facts are classical. ℤ[i] is ℤ[i] and a quadratic ring is a quadratic ring; the
+wheel result is a case of Carlström's theorem; the mediant tree is the Stern–Brocot tree, extended to the
+four signed quadrants; and the elliptic, parabolic and hyperbolic types are the classical classification
+of Möbius transformations.
+
+What belongs to traction is all of them sharing one set of unreduced pairs, and the exactness that sharing
+forces:
+
+- which of the model's lines hold at coordinate equality, which hold only under a named invariant, and
+  what the exact coordinate result is otherwise;
+- `0ω = 0/0` as the zero of every one of the rings and the bottom element of the wheel, at once;
+- each product completing a classical formula at exactly the inputs where that formula collapses;
+- the mediant as the one operation every ring shares and no quotient keeps;
+- each inverse leaving its own norm behind as a residue, failing exactly where that product loses
+  information, at both levels;
+- each reading kept as a reading of the same pair, with every conversion between them explicit, including
+  the ones that are not homomorphisms of the readings' algebras;
+- `log_b` defined for every base, because a base is held by its units and a ratio over zero is a value, and
+  the full-turn `1` held apart from the identity `1`, which no value can do;
+- the residual of an exact cancellation, `x − x = 0·x`, which keeps absence unreachable and gives `0/0` the
+  value of what cancelled, at the cost of an associative `+`.
+
+The readings' algebras are classical: ℂ, the split-complex numbers as ℝ × ℝ in light-cone coordinates, and
+the wheel of fractions. So are change of base, the polar form `C = |C|·e^(iA)`, and measuring angles in
+turns. The second level's values are classical too: the Gaussian rationals, the inverse `z̄/|z|²`, the
+adjugate identity behind Cramer's rule, and the bicomplex numbers. What is new is the unreduced
+bookkeeping, which keeps the determinant where classical arithmetic divides it away.
+
