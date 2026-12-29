@@ -901,7 +901,18 @@ that the far end is not related to.
 
 A port that has given `u` at the near end leaves one row, `row u`. An outcome that says `u` leaves the same row and an unrelated factor (`left_factor`). So the
 squared rule follows (`squared_rule_of_same`, and `squared_rule_of_same_port` with the reason for `ZeroNever`), and the squared rule for any table meets the assumptions (`born_relational`,
-`born_tells`). **Assumed here, and hidden before:** tables are joined by multiplying and adding (`Three.left`). **Open:** a reason for that.
+`born_tells`). **Assumed here, and hidden before:** tables are joined by multiplying and adding (`Three.left`). **Open:** a reason for that; most of one is in the next section.
+
+### Why tables are joined by adding (`Joining.lean`)
+
+A relation is where a table reads `0`, and a table is linear in the pair at each port. Two rules say when relations that meet hold together:
+
+* at one shared port, some value fits both. The added table reads `0` exactly then (`fits_iff`);
+* when a second shared port closes a loop, the loop returns after two rounds and not after one, up to size, or goes nowhere. The added number is `0` exactly then (`loop_iff`).
+
+Where a table reads `0` settles it up to one size, for any number of ports, and plain values are enough to see it (`settled_by_zeros`). So a table that obeys either rule is the added one
+(`chain_forced`, `loop_forced`). The first rule alone does not do for two shared ports: it cannot tell the same relation twice from two that exclude each other
+(`fit_is_blind`). **Open:** a reason for the rule for a loop.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1090,6 +1101,7 @@ is not assumed to absorb, and no law links the two operations.
 | `SquaredRule.lean` | the squared rule for a shared port from three stated assumptions, that they do not contradict each other, and that the last two are needed |
 | `Never.lean` | why a reading of `0` never occurs, from a port that rules something out, and what is left open without that |
 | `Same.lean` | the same relation has the same odds: one assumption in place of two for the squared rule |
+| `Joining.lean` | why tables are joined by multiplying and adding: some value fits at one shared port, a loop returns after two rounds at the next |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
