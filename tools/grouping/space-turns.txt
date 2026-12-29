@@ -1,0 +1,22 @@
+A and B. Signs on a 128 x 128 grid, one box in ten, every node with its own random orientation. Boxes whose sign is read wrong, in percent, mean of 20 runs.
+   'bend' is the size of the random turn on every link, in degrees about each axis. 'as rotations' keeps no signs, so a box with a minus is always read wrong.
+   box side   boxes   with a minus   as rotations   carried, bend  0  carried, bend  1  carried, bend  5  carried, bend 15
+          1   16384          10.1%          10.1%                0.0               0.0               0.0               0.0
+          2    4096          29.5%          29.5%                0.0               0.0               0.0               0.0
+          4    1024          48.7%          48.7%                0.0               0.0               0.0               2.0
+          8     256          49.3%          49.3%                0.0               0.0               0.0              13.6
+         16      64          50.2%          50.2%                0.0               0.0               0.0              33.9
+         32      16          51.6%          51.6%                0.0               0.0               2.5              46.3
+         64       4          48.8%          48.8%                0.0               0.0               7.5              58.8
+        128       1          55.0%          55.0%                0.0               0.0              30.0              55.0
+
+C. Directions on a 64 x 64 x 64 grid, those of the field of 20 plus and 20 minus points and 5 more plus, and the balance points between them. Mean of 6 runs.
+   Boxes whose count of windings round the sphere is wrong:
+   box side    boxes   with a net count   corners only   carried on faces   |  whole grid, true count -3.3: corners only   carried
+          1   262144               85.0            0.0                0.0   |                                   -3.3      -3.3
+          2    32768               84.3            9.2                0.0   |                                   -3.5      -3.3
+          4     4096               80.0           18.8                0.0   |                                   -3.5      -3.3
+          8      512               63.7           41.8                0.0   |                                   -2.2      -3.3
+         16       64               28.0           30.0                0.0   |                                   -1.2      -3.3
+         32        8                5.0            5.0                0.0   |                                    0.8      -3.3
+         64        1                0.8            1.0                0.0   |                                   -0.2      -3.3

@@ -1,0 +1,47 @@
+1. Defects on a 256 x 256 grid of hands in twelfths of a turn, links of the fine grid nowhere over half a turn. Mean of 20 runs.
+   Boxes whose count of defects is reported wrong, and the largest error of the count round the whole grid:
+
+   20 defects, half + and half -, and 10 more +
+   box side   boxes   with a net count   wrong: angle only   average   carried   |  whole grid: angle only   average   carried
+          1   65536               30.0                 0.0       0.0       0.0   |                       0         0         0
+          2   16384               30.0                 0.0       0.5       0.0   |                       0         2         0
+          4    4096               30.0                 2.9       6.3       0.0   |                       7         9         0
+          8    1024               29.4                10.7      14.7       0.0   |                      10         9         0
+         16     256               27.5                20.8      23.2       0.0   |                      18        12         0
+         32      64               22.3                27.6      24.8       0.0   |                      12         8         0
+         64      16               10.8                12.5      11.4       0.0   |                      11        10         0
+        128       4                3.4                 3.5       3.5       0.0   |                      11        11         0
+        256       1                1.0                 1.0       1.0       0.0   |                      10        10         0
+
+   200 defects, half + and half -, and 10 more +
+   box side   boxes   with a net count   wrong: angle only   average   carried   |  whole grid: angle only   average   carried
+          1   65536              208.9                 0.6       0.6       0.0   |                       3         3         0
+          2   16384              207.7                11.2      39.1       0.0   |                      16        33         0
+          4    4096              203.1                88.8     128.1       0.0   |                      60        57         0
+          8    1024              180.1               175.5     181.7       0.0   |                      97        90         0
+         16     256              123.7               140.4     133.9       0.0   |                      48        41         0
+         32      64               49.2                50.3      49.7       0.0   |                       5         6         0
+         64      16               14.1                14.1      14.3       0.0   |                      11        11         0
+        128       4                3.7                 3.5       3.6       0.0   |                      11        11         0
+        256       1                1.0                 1.0       1.0       0.0   |                      11        11         0
+
+   2000 defects, half + and half -, and 10 more +
+   box side   boxes   with a net count   wrong: angle only   average   carried   |  whole grid: angle only   average   carried
+          1   65536             1943.3               192.6     192.6       0.0   |                     267       267         0
+          2   16384             1834.3              1804.4    2069.9       0.0   |                    1147       800         0
+          4    4096             1436.1              1847.7    1747.1       0.0   |                     676       567         0
+          8    1024              710.0               740.5     726.5       0.0   |                     187       146         0
+         16     256              219.0               218.6     218.3       0.0   |                      43        41         0
+         32      64               60.2                59.5      60.6       0.0   |                       8         6         0
+         64      16               15.5                15.6      15.3       0.0   |                      11        10         0
+        128       4                3.9                 3.9       4.0       0.0   |                      10        11         0
+        256       1                1.0                 1.0       1.0       0.0   |                      11        11         0
+
+2. A lump of 200 atoms as one node of weight 200 at their average place. Error of its pull, rms over 200 lumps and directions, as a share of the pull:
+   distance / radius      error   error x (distance / radius)^2
+                   2   7.02e-02   0.281
+                   4   1.66e-02   0.266
+                   8   4.12e-03   0.263
+                  16   1.07e-03   0.275
+                  32   2.56e-04   0.262
+                  64   6.44e-05   0.264
