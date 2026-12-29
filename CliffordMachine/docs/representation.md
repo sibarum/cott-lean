@@ -204,8 +204,8 @@ lake exe cache get
 lake build CliffordMachine
 ```
 
-Every declaration is also checked to use only Lean's three standard axioms, so no proof is left unfinished. That check
-runs [on every push](https://github.com/sibarum/cott-lean/actions/workflows/build.yml). The theorem links in this note
+`lake env lean AxiomCheck.lean`, run in the repository after a full build, checks that every declaration uses only Lean's three
+standard axioms, so no proof is left unfinished. The theorem links in this note
 point to one fixed commit, [`510ae05`](https://github.com/sibarum/cott-lean/tree/510ae051113a7e95582e654a244a05f4e08a7134/CliffordMachine), so they stay
 put as the library grows. The library's [README](../README.md) lists everything else it proves.
 

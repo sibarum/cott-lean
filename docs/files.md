@@ -98,5 +98,5 @@ READMEs.
 | `CottLean/Float/Grade.lean` | `TZ(p, q, z) = (p/q)·0^z`: a zero in `p` or `q` moves the grade, `0/0` is the grade cancelling, and the rewrite is not a homomorphism from the raw pair operations |
 | `CottLean/Float/Neutral.lean` | one element neutral for both operations, read as `0` in a sum and `1` in a product; reversibility as uniform cancellation; Eckmann–Hilton. Kept for history only and due for deletion: not imported by `CottLean.lean`, so it is not built, axiom-checked or listed in `declarations.txt` |
 | `scripts/LawAtlas.lean` | not part of the library: the grid search behind the atlas, checked against `T.Atlas.table` |
-| `scripts/Declarations.lean` | not part of the library: writes `declarations.txt`, the name of every citable declaration in `CottLean`. cott-engine cites these names, and CI fails if the file is out of date. Experiments are not listed |
+| `scripts/Declarations.lean` | not part of the library: writes `declarations.txt`, the name of every citable declaration in `CottLean`. cott-engine cites these names, so run it again when they change. Experiments are not listed |
 | `declarations.txt` | the generated list of every citable declaration in `CottLean`, sorted |

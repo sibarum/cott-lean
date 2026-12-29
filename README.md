@@ -1,7 +1,5 @@
 # cott-lean
 
-[![Build and check axioms](https://github.com/sibarum/cott-lean/actions/workflows/build.yml/badge.svg)](https://github.com/sibarum/cott-lean/actions/workflows/build.yml)
-
 Lean 4 proofs about arithmetic that keeps what ordinary arithmetic throws away, and experiments on how much
 mathematics and physics can be built that way.
 
@@ -13,7 +11,7 @@ The repository has two parts:
 - **The experiments**: seven libraries beside it, each following one question. Most of the current work is in
   [`Distinctions`](Distinctions/README.md).
 
-Every declaration in both is checked to use only Lean's standard axioms, in CI
+Every declaration in both is checked to use only Lean's standard axioms
 (see [Checking the axioms](#checking-the-axioms)).
 
 ## The specification: a number is an unreduced pair
@@ -132,8 +130,13 @@ After a build, this walks every declaration in every module of `CottLean` and of
 depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, so a `sorry` or a `native_decide`
 fails it.
 
-CI runs the build and this check on every push. It also regenerates `declarations.txt`, the list of names that
-cott-engine cites, and fails if the committed copy differs.
+Nothing runs these checks automatically, so run them by hand before a release. If a change adds or renames a declaration
+in `CottLean`, also regenerate `declarations.txt`, the list of names that cott-engine cites:
+
+```
+lake env lean scripts/Declarations.lean
+```
+
 
 ## License
 
