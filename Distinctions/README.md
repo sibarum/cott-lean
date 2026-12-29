@@ -958,7 +958,26 @@ counted in whole numbers (`through_eq`):
 * An entangled pair is the same path with a bend, with passing and stopping exchanged (`pair_eq`, `pair_hand`). CHSH is only the check at the end: `2 √2` (`chsh_check`).
 
 **Assumed here, beyond `Chains.lean`:** light that passed a filter is aligned with it whatever came before, and the odds of filters in a row multiply (both in `through`).
-**Open:** a reason for those two, and for one outcome occurring at all.
+`Filter.lean` derives both. **Open:** a reason for one outcome occurring at all.
+
+### Where a filter keeps what it takes (`Filter.lean`)
+
+`Polarizers.lean` assumes two things about filters: they realign the light whatever came before, and odds in a row multiply. Both are derived here, by giving the filter a record with two
+answers and letting it meet the light in a step that can be undone. Assumed about the step: it is linear, light already aligned with the filter or its opposite stays as it is, and the
+record comes to differ between those two. Then there is only one such step (`forced`):
+
+* doing it twice undoes it (`step_twice`), and the sum of squares stays (`step_whole`);
+* beside *passed*, the light is aligned with the filter whatever it was before (`realigned`), and what it was is in the two parts together (`nothing_lost`);
+* the squared rule, used **once** on the whole table behind all the filters, gives what `through` gets filter by filter (`share_is_through`, `three`: 27 of 64);
+* it is the record that does it: how far the two routes still act together is how alike the two records are (`record_does_it`). With no difference between them the filter might as
+  well not be there (`no_record`).
+
+Between filters at 0° and 90°, a device at 30° that only records lets 3/8 through (`only_recording`), and undone it lets nothing through again (`undone`).
+
+`cott-ledger` finds the same step without squares or numbers for the light. With `a c = -c a` for the light, `r m = -m r` for the record, and the two not affecting each other,
+`S = (1 + a + m - a m)/2` has `S^2 = 1`, `S a S = a`, `S r S = a r` and `S c S = c m`.
+
+**Still assumed:** that the step is linear, that one of the answers occurs, and the squared rule, now once instead of at every filter.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1151,6 +1170,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Closing.lean` | why a loop that returns after two rounds reads `0`: what the values round a loop are called is not a fact |
 | `Chains.lean` | graphs without loops are tables, and the squared rule from chains of triangles with plain values only; where a loop stops being a table |
 | `Polarizers.lean` | three polarizers in whole numbers, from the squared rule: why one more filter lets more through, and an entangled pair as the same path with a bend |
+| `Filter.lean` | a filter as a step that can be undone: where the light's past goes, why it comes out realigned, and why odds in a row multiply |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
