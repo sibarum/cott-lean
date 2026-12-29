@@ -1,0 +1,58 @@
+100000 random links, each with a random turn of B. Largest error of:
+  there and back is minus the pair      1.9e-14
+  B sees A in the opposite place         1.2e-12
+  a step seen by A is one step seen by B 1.8e-14
+
+7389 pairs of neighbours (link u, step w), entries up to 4. m = |w|^2 / 2, s = the part of the step along the shared turn.
+Largest error, as a share of m/r^2, of the pull being -m/r^2, and with the two extra terms s^2/r^3 outward and s (place x velocity)/r^3:
+  |s|   pairs   -m/r^2 alone   with the s terms
+    0     104        2.1e-16        2.1e-16
+    1     404        1.4e+00        1.6e-16
+    2     494        1.8e+00        2.3e-16
+    3     370        1.9e+00        3.5e-16
+    4     581        1.9e+00        2.9e-16
+    5     610        2.0e+00        1.9e-16
+    6     145        1.9e+00        2.1e-16
+    7     499        2.0e+00        2.8e-16
+    8     501        2.0e+00        3.2e-16
+    9     126        1.8e+00        2.4e-16
+   10     575        2.0e+00        2.9e-16
+   11     266        2.0e+00        3.5e-16
+   12     155        1.9e+00        2.5e-16
+   13     240        2.0e+00        3.3e-16
+   14     164        2.0e+00        2.9e-16
+   15     162        2.0e+00        2.2e-16
+   16     171        2.0e+00        3.5e-16
+   17     274        2.0e+00        3.0e-16
+   18     245        2.0e+00        3.3e-16
+   19     178        1.9e+00        2.0e-16
+   20     165        2.0e+00        3.9e-16
+   21      52        1.7e+00        3.3e-16
+   22      79        2.0e+00        3.9e-16
+   23     152        1.9e+00        2.7e-16
+   24      23        2.0e+00        2.6e-16
+   25     223        2.0e+00        3.4e-16
+   26      45        2.0e+00        2.4e-16
+   28      17        1.9e+00        2.0e-16
+   29      54        2.0e+00        2.9e-16
+   30      75        2.0e+00        3.0e-16
+   31      29        2.0e+00        1.7e-16
+   32      32        1.9e+00        2.7e-16
+   33      22        1.8e+00        2.5e-16
+   34      17        1.9e+00        3.0e-16
+   36      20        1.9e+00        4.1e-16
+   37      40        2.0e+00        3.5e-16
+   40      31        1.9e+00        3.1e-16
+   49      21        2.0e+00        2.6e-16
+   50      28        1.9e+00        2.5e-16
+
+Whole ticks, along u + n w. Twice the area swept, over the total of ticks, two with s = 0 and one without:
+  u [0.0, 0.0, 1.0, 0.0] w [1.0, 0.0, 0.0, 0.0] s 0:  2/3  6/7  14/15  26/27  42/43
+  u [1.0, 0.0, 1.0, 0.0] w [2.0, 0.0, 1.0, 0.0] s 0:  10/15  42/47  94/99  166/171  258/263
+  u [0.0, 1.0, 2.0, 0.0] w [1.0, 0.0, 0.0, 0.0] s -1:  20/11  28/15  44/23  68/35  100/51
+
+N atoms at one end, each giving a step of size 1 in its own direction, the steps added. m of the sum, over N/2:
+  N     1   mean 1.000   spread 0.000   (all lined up: 1)
+  N    10   mean 0.996   spread 0.664   (all lined up: 10)
+  N   100   mean 0.984   spread 0.697   (all lined up: 100)
+  N  1000   mean 0.985   spread 0.693   (all lined up: 1000)
