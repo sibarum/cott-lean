@@ -1,0 +1,33 @@
+glass seed 3: 1575889 bubbles, side 104.39 spacings, 10.169 neighbours each, 0 loose taken out, 8898 steps, worst force 9.6e-05
+A glass seed 3 size 40: 46516 free nodes, reference relaxed: worst force 1.2e-14, 3 Newton, 716 inner, 1 s
+A glass seed 3 size 40 control: worst force 1.5e-13, 5 Newton, 494 inner, 0 joined later, largest density change 1.06e-11 at r = 7.6, 0 s
+A glass seed 3 size 40 oversized: worst force 5.0e-14, 43 Newton, 2111 inner, 302 joined later, largest density change 2.21e-01 at r = 0.0, 2 s
+A glass seed 3 size 40 missing: worst force 4.7e-12, 18 Newton, 1753 inner, 88 joined later, largest density change 1.30e-01 at r = 0.0, 1 s
+B glass seed 3 size 40: worst imbalance 1.1e-14; control, largest height left 1.0e-11, 0 s
+A glass seed 3 size 40: 46517 free nodes, reference relaxed: worst force 1.1e-14, 3 Newton, 716 inner, 0 s
+A glass seed 3 size 40 control at hole: worst force 1.6e-13, 5 Newton, 448 inner, 0 joined later, largest density change 1.11e-11 at r = 8.8, 0 s
+A glass seed 3 size 40 extra: worst force 1.1e-14, 19 Newton, 2304 inner, 66 joined later, largest density change 5.55e-02 at r = 0.7, 2 s
+A glass seed 3 size 60: 156748 free nodes, reference relaxed: worst force 1.4e-14, 6 Newton, 1842 inner, 4 s
+A glass seed 3 size 60 control: worst force 1.4e-14, 6 Newton, 997 inner, 0 joined later, largest density change 9.33e-15 at r = 23.4, 2 s
+A glass seed 3 size 60 oversized: worst force 2.3e-13, 46 Newton, 2738 inner, 573 joined later, largest density change 2.21e-01 at r = 0.0, 7 s
+A glass seed 3 size 60 missing: worst force 1.4e-14, 19 Newton, 2727 inner, 112 joined later, largest density change 1.30e-01 at r = 0.0, 7 s
+B glass seed 3 size 60: worst imbalance 1.6e-14; control, largest height left 5.0e-12, 1 s
+A glass seed 3 size 60: 156821 free nodes, reference relaxed: worst force 2.6e-12, 5 Newton, 1302 inner, 3 s
+A glass seed 3 size 60 control at hole: worst force 4.6e-12, 5 Newton, 513 inner, 0 joined later, largest density change 4.04e-10 at r = 11.0, 1 s
+A glass seed 3 size 60 extra: worst force 1.4e-14, 19 Newton, 2860 inner, 76 joined later, largest density change 5.55e-02 at r = 0.7, 7 s
+A glass seed 3 size 80: 371287 free nodes, reference relaxed: worst force 2.5e-14, 7 Newton, 2351 inner, 15 s
+A glass seed 3 size 80 control: worst force 2.5e-14, 6 Newton, 1001 inner, 0 joined later, largest density change 5.95e-13 at r = 11.4, 7 s
+A glass seed 3 size 80 oversized: worst force 2.8e-12, 51 Newton, 3674 inner, 653 joined later, largest density change 3.77e-01 at r = 24.8, 26 s
+A glass seed 3 size 80 missing: worst force 2.4e-14, 19 Newton, 3265 inner, 123 joined later, largest density change 1.30e-01 at r = 0.0, 22 s
+B glass seed 3 size 80: worst imbalance 1.4e-14; control, largest height left 1.3e-11, 1 s
+A glass seed 3 size 80: 371421 free nodes, reference relaxed: worst force 2.4e-14, 7 Newton, 2372 inner, 16 s
+A glass seed 3 size 80 control at hole: worst force 2.3e-14, 6 Newton, 1008 inner, 0 joined later, largest density change 3.10e-13 at r = 11.0, 7 s
+A glass seed 3 size 80 extra: worst force 2.7e-14, 19 Newton, 3440 inner, 87 joined later, largest density change 5.56e-02 at r = 0.7, 25 s
+A glass seed 3 size 100: 725265 free nodes, reference relaxed: worst force 2.7e-14, 16 Newton, 2991 inner, 45 s
+A glass seed 3 size 100 control: worst force 2.7e-14, 6 Newton, 947 inner, 0 joined later, largest density change 6.51e-14 at r = 28.4, 14 s
+A glass seed 3 size 100 oversized: worst force 3.0e-12, 51 Newton, 3989 inner, 687 joined later, largest density change 3.77e-01 at r = 24.8, 61 s
+A glass seed 3 size 100 missing: worst force 2.8e-14, 19 Newton, 3427 inner, 126 joined later, largest density change 1.30e-01 at r = 0.0, 56 s
+B glass seed 3 size 100: worst imbalance 1.4e-14; control, largest height left 2.0e-11, 4 s
+A glass seed 3 size 100: 725250 free nodes, reference relaxed: worst force 2.6e-14, 16 Newton, 2882 inner, 55 s
+A glass seed 3 size 100 control at hole: worst force 2.7e-14, 6 Newton, 997 inner, 0 joined later, largest density change 7.53e-14 at r = 31.6, 20 s
+A glass seed 3 size 100 extra: worst force 2.7e-14, 19 Newton, 3652 inner, 86 joined later, largest density change 5.56e-02 at r = 0.7, 76 s

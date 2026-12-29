@@ -1,0 +1,32 @@
+A fcc seed 0 size 40: 47421 free nodes, reference relaxed: worst force 6.9e-15, 0 Newton, 0 inner, 0 s
+A fcc seed 0 size 40 control: worst force 1.8e-14, 5 Newton, 223 inner, 0 joined later, largest density change 1.27e-14 at r = 16.7, 0 s
+A fcc seed 0 size 40 oversized: worst force 3.3e-12, 6 Newton, 175 inner, 0 joined later, largest density change 5.31e-02 at r = 1.0, 0 s
+A fcc seed 0 size 40 missing: worst force 3.8e-12, 5 Newton, 176 inner, 0 joined later, largest density change 1.39e-02 at r = 1.0, 0 s
+B fcc seed 0 size 40: worst imbalance 1.6e-15; control, largest height left 3.1e-12, 0 s
+A fcc seed 0 size 40: 47164 free nodes, reference relaxed: worst force 1.1e-14, 0 Newton, 0 inner, 0 s
+A fcc seed 0 size 40 control at hole: worst force 1.7e-14, 5 Newton, 228 inner, 0 joined later, largest density change 1.29e-14 at r = 17.0, 0 s
+A fcc seed 0 size 40 extra: worst force 7.9e-13, 25 Newton, 622 inner, 1 joined later, largest density change 5.27e-02 at r = 0.7, 1 s
+A fcc seed 0 size 60: 159859 free nodes, reference relaxed: worst force 6.9e-15, 0 Newton, 0 inner, 0 s
+A fcc seed 0 size 60 control: worst force 2.1e-13, 5 Newton, 261 inner, 0 joined later, largest density change 2.17e-13 at r = 29.4, 1 s
+A fcc seed 0 size 60 oversized: worst force 5.9e-12, 6 Newton, 241 inner, 0 joined later, largest density change 5.31e-02 at r = 1.0, 1 s
+A fcc seed 0 size 60 missing: worst force 2.1e-12, 5 Newton, 254 inner, 0 joined later, largest density change 1.39e-02 at r = 1.0, 1 s
+B fcc seed 0 size 60: worst imbalance 1.2e-15; control, largest height left 4.9e-12, 0 s
+A fcc seed 0 size 60: 159678 free nodes, reference relaxed: worst force 1.1e-14, 0 Newton, 0 inner, 0 s
+A fcc seed 0 size 60 control at hole: worst force 1.9e-13, 5 Newton, 264 inner, 0 joined later, largest density change 1.71e-13 at r = 29.3, 1 s
+A fcc seed 0 size 60 extra: worst force 7.9e-13, 23 Newton, 784 inner, 1 joined later, largest density change 5.27e-02 at r = 0.7, 3 s
+A fcc seed 0 size 80: 378985 free nodes, reference relaxed: worst force 1.4e-14, 0 Newton, 0 inner, 0 s
+A fcc seed 0 size 80 control: worst force 5.2e-13, 5 Newton, 316 inner, 0 joined later, largest density change 5.30e-13 at r = 25.5, 3 s
+A fcc seed 0 size 80 oversized: worst force 2.1e-14, 7 Newton, 536 inner, 0 joined later, largest density change 5.31e-02 at r = 1.0, 4 s
+A fcc seed 0 size 80 missing: worst force 2.2e-14, 6 Newton, 514 inner, 0 joined later, largest density change 1.39e-02 at r = 1.0, 4 s
+B fcc seed 0 size 80: worst imbalance 1.7e-15; control, largest height left 6.0e-12, 1 s
+A fcc seed 0 size 80: 379256 free nodes, reference relaxed: worst force 1.4e-14, 0 Newton, 0 inner, 0 s
+A fcc seed 0 size 80 control at hole: worst force 4.7e-13, 5 Newton, 320 inner, 0 joined later, largest density change 5.02e-13 at r = 39.5, 3 s
+A fcc seed 0 size 80 extra: worst force 2.3e-12, 24 Newton, 893 inner, 1 joined later, largest density change 5.27e-02 at r = 0.7, 8 s
+A fcc seed 0 size 100: 740459 free nodes, reference relaxed: worst force 1.4e-14, 0 Newton, 0 inner, 0 s
+A fcc seed 0 size 100 control: worst force 1.1e-12, 5 Newton, 364 inner, 0 joined later, largest density change 1.43e-12 at r = 49.3, 7 s
+A fcc seed 0 size 100 oversized: worst force 6.3e-12, 6 Newton, 346 inner, 0 joined later, largest density change 5.31e-02 at r = 1.0, 6 s
+A fcc seed 0 size 100 missing: worst force 8.6e-12, 5 Newton, 316 inner, 0 joined later, largest density change 1.39e-02 at r = 1.0, 6 s
+B fcc seed 0 size 100: worst imbalance 6.7e-16; control, largest height left 6.9e-12, 1 s
+A fcc seed 0 size 100: 740194 free nodes, reference relaxed: worst force 1.4e-14, 0 Newton, 0 inner, 0 s
+A fcc seed 0 size 100 control at hole: worst force 1.2e-12, 5 Newton, 358 inner, 0 joined later, largest density change 1.87e-12 at r = 49.5, 6 s
+A fcc seed 0 size 100 extra: worst force 1.3e-12, 23 Newton, 1226 inner, 1 joined later, largest density change 5.27e-02 at r = 0.7, 21 s

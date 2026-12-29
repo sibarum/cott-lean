@@ -1,0 +1,26 @@
+fcc ball, radius 1.5: 19 nodes, 60 links, largest flow 0.0833, worst difference in a flow 1.4e-17, in a height 1.4e-17
+fcc ball, radius 2.3: 79 nodes, 336 links, largest flow 0.0833, worst difference in a flow 1.4e-17, in a height 1.4e-17
+glass seed 7: 1000 bubbles, side 8.98 spacings, 10.144 neighbours each, 0 loose taken out, 714 steps, worst force 9.3e-05
+glass ball, radius 1.7: 25 nodes, 72 links, largest flow 0.0845, worst difference in a flow 4.0e-17, in a height 2.8e-17
+glass ball, radius 2.4: 77 nodes, 270 links, largest flow 0.0818, worst difference in a flow 5.1e-15, in a height 5.1e-15
+random 0: 14 nodes, 40 links, largest flow 4.4371, worst difference in a flow 1.8e-15, in a height 8.9e-16
+random 1: 11 nodes, 30 links, largest flow 4.1369, worst difference in a flow 4.4e-16, in a height 8.9e-16
+random 2: 9 nodes, 22 links, largest flow 4.0000, worst difference in a flow 8.9e-16, in a height 8.9e-16
+random 3: 11 nodes, 30 links, largest flow 2.7915, worst difference in a flow 6.1e-16, in a height 7.2e-16
+random 4: 5 nodes, 12 links, largest flow 2.5500, worst difference in a flow 4.4e-16, in a height 4.4e-16
+random 5: 11 nodes, 29 links, largest flow 4.6231, worst difference in a flow 8.9e-16, in a height 8.9e-16
+random 6: 26 nodes, 76 links, largest flow 2.6307, worst difference in a flow 8.2e-14, in a height 5.1e-14
+random 7: 18 nodes, 51 links, largest flow 1.6315, worst difference in a flow 6.7e-16, in a height 2.2e-16
+random 8: 28 nodes, 81 links, largest flow 3.9013, worst difference in a flow 1.0e-15, in a height 1.3e-15
+random 9: 13 nodes, 37 links, largest flow 1.9176, worst difference in a flow 2.4e-15, in a height 1.6e-15
+random 10: 15 nodes, 42 links, largest flow 1.9049, worst difference in a flow 7.9e-16, in a height 4.4e-16
+random 11: 14 nodes, 39 links, largest flow 2.1335, worst difference in a flow 6.7e-16, in a height 4.4e-16
+random 12: 21 nodes, 58 links, largest flow 2.3073, worst difference in a flow 1.5e-14, in a height 1.0e-14
+random 13: 29 nodes, 86 links, largest flow 4.0000, worst difference in a flow 8.9e-16, in a height 6.7e-16
+random 14: 24 nodes, 69 links, largest flow 2.2363, worst difference in a flow 1.2e-15, in a height 6.7e-16
+random 15: 12 nodes, 34 links, largest flow 1.9417, worst difference in a flow 5.3e-16, in a height 6.7e-16
+random 16: 13 nodes, 36 links, largest flow 2.5112, worst difference in a flow 5.4e-16, in a height 5.4e-16
+random 17: 24 nodes, 71 links, largest flow 1.7441, worst difference in a flow 1.7e-15, in a height 1.0e-15
+random 18: 20 nodes, 58 links, largest flow 1.8324, worst difference in a flow 8.9e-16, in a height 1.1e-15
+random 19: 22 nodes, 61 links, largest flow 3.4286, worst difference in a flow 2.1e-14, in a height 1.1e-14
+worst difference anywhere: 8.2e-14

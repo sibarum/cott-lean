@@ -1,0 +1,264 @@
+A fcc,control,density,40: control, largest shell mean or scatter in the window 2.2e-15
+A fcc,control,outward,40: control, largest shell mean or scatter in the window 4.7e-14
+A fcc,oversized,density,40 plain: p=7.96 [0.20, 8.00] a=2.069e-05 c=6.914e+00 misfit=1.90 no falloff detected
+A fcc,oversized,density,40 balanced: p=3.71 [0.20, 8.00] a=1.918e-05 c=5.344e-03 misfit=0.98 no falloff detected
+A fcc,oversized,density,40 direction total: p=2.98 +- 0.12, c=3.541e-02
+A fcc,oversized,density,40 direction smooth: p=3.02 +- 0.22, c=3.550e-02
+A fcc,oversized,outward,40 plain: p=2.36 [1.99, 2.72] a=5.445e-06 c=8.960e-02 misfit=1.02 
+A fcc,oversized,outward,40 balanced: p=2.05 [1.67, 2.42] a=-5.674e-06 c=5.433e-02 misfit=0.41 
+A fcc,oversized,outward,40 direction total: p=2.01 +- 0.20, c=3.053e-02
+A fcc,oversized,outward,40 direction smooth: p=2.09 +- 0.11, c=3.474e-02
+A fcc,missing,density,40 plain: p=8.00 [0.20, 8.00] a=-5.324e-06 c=-1.655e+00 misfit=1.89 no falloff detected
+A fcc,missing,density,40 balanced: p=3.24 [0.20, 8.00] a=-4.894e-06 c=-5.366e-04 misfit=0.94 no falloff detected
+A fcc,missing,density,40 direction total: p=2.91 +- 0.13, c=7.887e-03
+A fcc,missing,density,40 direction smooth: p=2.97 +- 0.20, c=8.239e-03
+A fcc,missing,outward,40 plain: p=2.34 [1.99, 2.69] a=-1.262e-06 c=-2.231e-02 misfit=1.02 
+A fcc,missing,outward,40 balanced: p=2.04 [1.68, 2.40] a=1.542e-06 c=-1.376e-02 misfit=0.39 
+A fcc,missing,outward,40 direction total: p=1.97 +- 0.21, c=7.092e-03
+A fcc,missing,outward,40 direction smooth: p=2.05 +- 0.10, c=8.155e-03
+B fcc,debt,height,40 plain: p=1.00 [1.00, 1.00] a=2.111e-03 c=-2.813e-02 misfit=3.20 
+B fcc,debt,height,40 balanced: p=1.00 [1.00, 1.00] a=2.111e-03 c=-2.813e-02 misfit=0.23 
+B fcc,debt,height,40 direction total: p=4.23 +- 1.34, c=6.135e-03
+B fcc,debt,height,40 direction smooth: p=4.49 +- 1.58, c=9.735e-03
+B fcc,control,height,40: control, largest shell mean or scatter in the window 5.2e-13
+A fcc,control at hole,density,40: control, largest shell mean or scatter in the window 3.0e-15
+A fcc,control at hole,outward,40: control, largest shell mean or scatter in the window 4.7e-14
+A fcc,extra,density,40 plain: p=8.00 [0.20, 8.00] a=7.782e-06 c=8.023e-01 misfit=1.65 no falloff detected
+A fcc,extra,density,40 balanced: p=2.57 [0.20, 8.00] a=6.813e-06 c=2.019e-04 misfit=0.10 no falloff detected
+A fcc,extra,density,40 direction total: p=2.82 +- 0.11, c=8.744e-03
+A fcc,extra,density,40 direction smooth: p=2.87 +- 0.12, c=9.016e-03
+A fcc,extra,outward,40 plain: p=2.05 [1.53, 2.54] a=-1.533e-06 c=1.911e-02 misfit=1.90 
+A fcc,extra,outward,40 balanced: p=2.02 [1.65, 2.37] a=-2.382e-06 c=1.838e-02 misfit=0.05 
+A fcc,extra,outward,40 direction total: p=1.91 +- 0.15, c=8.549e-03
+A fcc,extra,outward,40 direction smooth: p=1.96 +- 0.10, c=9.441e-03
+A fcc,control,density,60: control, largest shell mean or scatter in the window 5.3e-14
+A fcc,control,outward,60: control, largest shell mean or scatter in the window 1.5e-12
+A fcc,oversized,density,60 plain: p=8.00 [0.20, 8.00] a=6.516e-06 c=6.781e+00 misfit=3.01 no falloff detected
+A fcc,oversized,density,60 balanced: p=3.34 [0.20, 8.00] a=6.047e-06 c=1.778e-03 misfit=0.80 no falloff detected
+A fcc,oversized,density,60 direction total: p=3.00 +- 0.04, c=3.717e-02
+A fcc,oversized,density,60 direction smooth: p=3.01 +- 0.07, c=3.520e-02
+A fcc,oversized,outward,60 plain: p=2.10 [1.93, 2.26] a=-6.562e-07 c=6.028e-02 misfit=3.78 
+A fcc,oversized,outward,60 balanced: p=2.02 [1.94, 2.11] a=-1.925e-06 c=5.189e-02 misfit=0.30 
+A fcc,oversized,outward,60 direction total: p=2.03 +- 0.07, c=3.165e-02
+A fcc,oversized,outward,60 direction smooth: p=2.06 +- 0.04, c=3.357e-02
+A fcc,missing,density,60 plain: p=8.00 [0.20, 8.00] a=-1.677e-06 c=-1.508e+00 misfit=3.03 no falloff detected
+A fcc,missing,density,60 balanced: p=2.48 [0.20, 8.00] a=-1.512e-06 c=-7.720e-05 misfit=0.77 no falloff detected
+A fcc,missing,density,60 direction total: p=2.96 +- 0.04, c=8.565e-03
+A fcc,missing,density,60 direction smooth: p=2.98 +- 0.06, c=8.366e-03
+A fcc,missing,outward,60 plain: p=2.10 [1.93, 2.26] a=1.664e-07 c=-1.552e-02 misfit=3.78 
+A fcc,missing,outward,60 balanced: p=2.02 [1.94, 2.10] a=4.937e-07 c=-1.336e-02 misfit=0.28 
+A fcc,missing,outward,60 direction total: p=2.00 +- 0.07, c=7.501e-03
+A fcc,missing,outward,60 direction smooth: p=2.03 +- 0.04, c=8.023e-03
+B fcc,debt,height,60 plain: p=1.00 [1.00, 1.00] a=1.407e-03 c=-2.813e-02 misfit=4.64 
+B fcc,debt,height,60 balanced: p=1.00 [1.00, 1.00] a=1.407e-03 c=-2.813e-02 misfit=0.29 
+B fcc,debt,height,60 direction total: p=3.80 +- 0.62, c=3.383e-03
+B fcc,debt,height,60 direction smooth: p=3.92 +- 0.73, c=4.243e-03
+B fcc,control,height,60: control, largest shell mean or scatter in the window 3.4e-12
+A fcc,control at hole,density,60: control, largest shell mean or scatter in the window 3.4e-14
+A fcc,control at hole,outward,60: control, largest shell mean or scatter in the window 8.5e-13
+A fcc,extra,density,60 plain: p=0.20 [0.20, 8.00] a=-2.968e-06 c=8.721e-06 misfit=2.21 no falloff detected
+A fcc,extra,density,60 balanced: p=0.20 [0.20, 8.00] a=-1.853e-06 c=6.881e-06 misfit=0.48 no falloff detected
+A fcc,extra,density,60 direction total: p=2.89 +- 0.04, c=9.774e-03
+A fcc,extra,density,60 direction smooth: p=2.91 +- 0.05, c=9.783e-03
+A fcc,extra,outward,60 plain: p=1.99 [1.86, 2.11] a=-8.920e-07 c=1.749e-02 misfit=2.28 
+A fcc,extra,outward,60 balanced: p=2.01 [1.93, 2.09] a=-7.554e-07 c=1.814e-02 misfit=0.17 
+A fcc,extra,outward,60 direction total: p=1.94 +- 0.07, c=9.253e-03
+A fcc,extra,outward,60 direction smooth: p=1.97 +- 0.05, c=9.713e-03
+A fcc,control,density,80: control, largest shell mean or scatter in the window 1.1e-13
+A fcc,control,outward,80: control, largest shell mean or scatter in the window 3.4e-12
+A fcc,oversized,density,80 plain: p=4.20 [0.20, 8.00] a=2.632e-06 c=1.101e-02 misfit=3.58 no falloff detected
+A fcc,oversized,density,80 balanced: p=0.67 [0.20, 6.43] a=1.509e-06 c=8.117e-06 misfit=0.56 no falloff detected
+A fcc,oversized,density,80 direction total: p=3.00 +- 0.02, c=3.701e-02
+A fcc,oversized,density,80 direction smooth: p=3.01 +- 0.04, c=3.478e-02
+A fcc,oversized,outward,80 plain: p=2.03 [1.94, 2.11] a=-7.595e-07 c=5.333e-02 misfit=3.83 
+A fcc,oversized,outward,80 balanced: p=2.01 [1.97, 2.05] a=-8.858e-07 c=5.102e-02 misfit=0.20 
+A fcc,oversized,outward,80 direction total: p=2.02 +- 0.04, c=3.150e-02
+A fcc,oversized,outward,80 direction smooth: p=2.05 +- 0.02, c=3.287e-02
+A fcc,missing,density,80 plain: p=0.20 [0.20, 8.00] a=3.258e-07 c=-1.818e-06 misfit=3.53 no falloff detected
+A fcc,missing,density,80 balanced: p=0.20 [0.20, 5.92] a=3.551e-07 c=-1.864e-06 misfit=0.52 no falloff detected
+A fcc,missing,density,80 direction total: p=2.97 +- 0.02, c=8.688e-03
+A fcc,missing,density,80 direction smooth: p=2.99 +- 0.03, c=8.378e-03
+A fcc,missing,outward,80 plain: p=2.03 [1.94, 2.11] a=1.951e-07 c=-1.374e-02 misfit=3.82 
+A fcc,missing,outward,80 balanced: p=2.01 [1.97, 2.05] a=2.277e-07 c=-1.314e-02 misfit=0.19 
+A fcc,missing,outward,80 direction total: p=2.00 +- 0.04, c=7.559e-03
+A fcc,missing,outward,80 direction smooth: p=2.02 +- 0.02, c=7.942e-03
+B fcc,debt,height,80 plain: p=1.00 [1.00, 1.00] a=1.055e-03 c=-2.813e-02 misfit=3.42 
+B fcc,debt,height,80 balanced: p=1.00 [1.00, 1.00] a=1.055e-03 c=-2.813e-02 misfit=0.09 
+B fcc,debt,height,80 direction total: p=3.27 +- 0.69, c=1.240e-03
+B fcc,debt,height,80 direction smooth: p=3.33 +- 0.74, c=1.406e-03
+B fcc,control,height,80: control, largest shell mean or scatter in the window 3.5e-12
+A fcc,control at hole,density,80: control, largest shell mean or scatter in the window 8.4e-14
+A fcc,control at hole,outward,80: control, largest shell mean or scatter in the window 2.6e-12
+A fcc,extra,density,80 plain: p=0.20 [0.20, 5.86] a=-9.891e-07 c=3.435e-06 misfit=2.09 no falloff detected
+A fcc,extra,density,80 balanced: p=0.20 [0.20, 5.04] a=-5.514e-07 c=2.680e-06 misfit=0.39 no falloff detected
+A fcc,extra,density,80 direction total: p=2.91 +- 0.03, c=1.021e-02
+A fcc,extra,density,80 direction smooth: p=2.93 +- 0.03, c=1.016e-02
+A fcc,extra,outward,80 plain: p=2.00 [1.93, 2.06] a=-3.561e-07 c=1.781e-02 misfit=2.22 
+A fcc,extra,outward,80 balanced: p=2.01 [1.97, 2.05] a=-3.149e-07 c=1.816e-02 misfit=0.12 
+A fcc,extra,outward,80 direction total: p=1.96 +- 0.04, c=9.573e-03
+A fcc,extra,outward,80 direction smooth: p=1.98 +- 0.03, c=9.936e-03
+A fcc,control,density,100: control, largest shell mean or scatter in the window 2.4e-13
+A fcc,control,outward,100: control, largest shell mean or scatter in the window 8.3e-12
+A fcc,oversized,density,100 plain: p=0.20 [0.20, 8.00] a=-8.425e-07 c=4.131e-06 misfit=3.08 no falloff detected
+A fcc,oversized,density,100 balanced: p=0.20 [0.20, 4.02] a=-6.622e-07 c=3.801e-06 misfit=0.50 undetermined
+A fcc,oversized,density,100 direction total: p=3.00 +- 0.02, c=3.694e-02
+A fcc,oversized,density,100 direction smooth: p=3.01 +- 0.02, c=3.460e-02
+A fcc,oversized,outward,100 plain: p=2.02 [1.97, 2.06] a=-4.305e-07 c=5.241e-02 misfit=3.30 
+A fcc,oversized,outward,100 balanced: p=2.01 [1.99, 2.03] a=-4.542e-07 c=5.111e-02 misfit=0.18 
+A fcc,oversized,outward,100 direction total: p=2.02 +- 0.02, c=3.144e-02
+A fcc,oversized,outward,100 direction smooth: p=2.04 +- 0.02, c=3.250e-02
+A fcc,missing,density,100 plain: p=0.20 [0.20, 8.00] a=2.086e-07 c=-1.048e-06 misfit=3.05 no falloff detected
+A fcc,missing,density,100 balanced: p=0.20 [0.20, 3.77] a=1.623e-07 c=-9.637e-07 misfit=0.47 undetermined
+A fcc,missing,density,100 direction total: p=2.98 +- 0.02, c=8.776e-03
+A fcc,missing,density,100 direction smooth: p=2.99 +- 0.02, c=8.409e-03
+A fcc,missing,outward,100 plain: p=2.01 [1.97, 2.06] a=1.187e-07 c=-1.318e-02 misfit=3.29 
+A fcc,missing,outward,100 balanced: p=2.01 [1.99, 2.03] a=1.169e-07 c=-1.317e-02 misfit=0.18 
+A fcc,missing,outward,100 direction total: p=2.00 +- 0.03, c=7.610e-03
+A fcc,missing,outward,100 direction smooth: p=2.02 +- 0.02, c=7.914e-03
+B fcc,debt,height,100 plain: p=1.00 [1.00, 1.00] a=8.441e-04 c=-2.813e-02 misfit=3.08 
+B fcc,debt,height,100 balanced: p=1.00 [1.00, 1.00] a=8.441e-04 c=-2.813e-02 misfit=0.08 
+B fcc,debt,height,100 direction total: p=2.91 +- 0.66, c=5.745e-04
+B fcc,debt,height,100 direction smooth: p=2.94 +- 0.69, c=6.242e-04
+B fcc,control,height,100: control, largest shell mean or scatter in the window 3.7e-12
+A fcc,control at hole,density,100: control, largest shell mean or scatter in the window 2.6e-13
+A fcc,control at hole,outward,100: control, largest shell mean or scatter in the window 1.3e-11
+A fcc,extra,density,100 plain: p=0.20 [0.20, 5.63] a=-2.100e-07 c=1.308e-06 misfit=2.17 no falloff detected
+A fcc,extra,density,100 balanced: p=0.20 [0.20, 3.78] a=-2.010e-07 c=1.292e-06 misfit=0.33 undetermined
+A fcc,extra,density,100 direction total: p=2.92 +- 0.02, c=1.050e-02
+A fcc,extra,density,100 direction smooth: p=2.94 +- 0.02, c=1.038e-02
+A fcc,extra,outward,100 plain: p=2.01 [1.97, 2.04] a=-1.596e-07 c=1.818e-02 misfit=2.25 
+A fcc,extra,outward,100 balanced: p=2.01 [1.99, 2.03] a=-1.599e-07 c=1.819e-02 misfit=0.11 
+A fcc,extra,outward,100 direction total: p=1.96 +- 0.03, c=9.787e-03
+A fcc,extra,outward,100 direction smooth: p=1.98 +- 0.02, c=1.009e-02
+A glass,control,density,40: control, largest shell mean or scatter in the window 1.7e-12
+A glass,control,outward,40: control, largest shell mean or scatter in the window 3.4e-12
+A glass,oversized,density,40 plain: p=4.72 [0.20, 8.00] a=2.668e-05 c=-1.130e-02 misfit=0.48 no falloff detected
+A glass,oversized,density,40 balanced: p=5.23 [0.20, 8.00] a=2.650e-05 c=-4.279e-02 misfit=0.39 no falloff detected
+A glass,oversized,density,40 direction total: p=2.44 +- 0.54, c=1.166e-01
+A glass,oversized,density,40 direction smooth: p=3.34 +- 0.42, c=1.818e-01
+A glass,oversized,outward,40 plain: p=1.87 [1.12, 2.58] a=-1.561e-05 c=4.366e-02 misfit=0.07 
+A glass,oversized,outward,40 balanced: p=1.99 [1.25, 2.69] a=-9.364e-06 c=5.273e-02 misfit=0.25 
+A glass,oversized,outward,40 direction total: p=2.28 +- 0.52, c=2.311e-01
+A glass,oversized,outward,40 direction smooth: p=2.27 +- 0.32, c=1.796e-01
+A glass,missing,density,40 plain: p=6.21 [0.20, 8.00] a=-8.706e-06 c=3.181e+00 misfit=3.04 no falloff detected
+A glass,missing,density,40 balanced: p=5.85 [0.20, 8.00] a=-1.047e-05 c=1.899e+00 misfit=3.01 no falloff detected
+A glass,missing,density,40 direction total: p=1.32 +- 2.31, c=2.784e-02
+A glass,missing,density,40 direction smooth: p=2.44 +- 2.80, c=7.442e-02
+A glass,missing,outward,40 plain: p=1.86 [0.38, 3.19] a=6.467e-06 c=-3.960e-02 misfit=1.06 
+A glass,missing,outward,40 balanced: p=1.97 [0.55, 3.25] a=1.958e-06 c=-4.735e-02 misfit=0.75 
+A glass,missing,outward,40 direction total: p=1.74 +- 0.37, c=1.418e-01
+A glass,missing,outward,40 direction smooth: p=2.05 +- 0.04, c=1.816e-01
+B glass,debt,height,40 plain: p=0.99 [0.97, 1.02] a=2.613e-03 c=-3.390e-02 misfit=3.88 
+B glass,debt,height,40 balanced: p=1.00 [0.98, 1.01] a=2.566e-03 c=-3.423e-02 misfit=1.77 
+B glass,debt,height,40 direction total: p=1.97 +- 0.11, c=4.202e-03
+B glass,debt,height,40 direction smooth: p=2.02 +- 0.14, c=3.925e-03
+B glass,control,height,40: control, largest shell mean or scatter in the window 1.4e-12
+A glass,control at hole,density,40: control, largest shell mean or scatter in the window 1.8e-12
+A glass,control at hole,outward,40: control, largest shell mean or scatter in the window 4.0e-12
+A glass,extra,density,40 plain: p=0.20 [0.20, 8.00] a=-1.435e-04 c=2.326e-04 misfit=2.03 no falloff detected
+A glass,extra,density,40 balanced: p=0.20 [0.20, 8.00] a=-1.495e-04 c=2.423e-04 misfit=2.49 no falloff detected
+A glass,extra,density,40 direction total: p=1.69 +- 1.01, c=2.263e-02
+A glass,extra,density,40 direction smooth: p=2.63 +- 1.52, c=4.382e-02
+A glass,extra,outward,40 plain: p=1.96 [0.20, 3.62] a=-5.118e-06 c=1.840e-02 misfit=0.31 undetermined
+A glass,extra,outward,40 balanced: p=1.96 [0.20, 3.69] a=-4.307e-06 c=1.783e-02 misfit=0.15 undetermined
+A glass,extra,outward,40 direction total: p=1.95 +- 0.36, c=1.051e-01
+A glass,extra,outward,40 direction smooth: p=2.05 +- 0.18, c=1.015e-01
+A glass,control,density,60: control, largest shell mean or scatter in the window 1.6e-12
+A glass,control,outward,60: control, largest shell mean or scatter in the window 3.5e-12
+A glass,oversized,density,60 plain: p=0.20 [0.20, 4.07] a=-9.445e-05 c=1.647e-04 misfit=0.56 no falloff detected
+A glass,oversized,density,60 balanced: p=0.20 [0.20, 4.41] a=-8.728e-05 c=1.528e-04 misfit=0.54 no falloff detected
+A glass,oversized,density,60 direction total: p=2.10 +- 0.67, c=6.577e-02
+A glass,oversized,density,60 direction smooth: p=3.03 +- 0.53, c=1.088e-01
+A glass,oversized,outward,60 plain: p=2.09 [1.91, 2.26] a=-6.432e-08 c=6.141e-02 misfit=0.26 
+A glass,oversized,outward,60 balanced: p=2.09 [1.90, 2.26] a=-1.647e-07 c=6.182e-02 misfit=0.18 
+A glass,oversized,outward,60 direction total: p=2.06 +- 0.19, c=1.595e-01
+A glass,oversized,outward,60 direction smooth: p=2.10 +- 0.08, c=1.382e-01
+A glass,missing,density,60 plain: p=5.40 [2.14, 8.00] a=-5.835e-06 c=1.209e+00 misfit=1.48 undetermined
+A glass,missing,density,60 balanced: p=5.43 [2.46, 8.00] a=-5.878e-06 c=1.306e+00 misfit=1.47 undetermined
+A glass,missing,density,60 direction total: p=3.06 +- 0.97, c=7.302e-01
+A glass,missing,density,60 direction smooth: p=3.80 +- 0.94, c=9.568e-01
+A glass,missing,outward,60 plain: p=1.92 [1.64, 2.18] a=2.451e-06 c=-4.808e-02 misfit=0.59 
+A glass,missing,outward,60 balanced: p=1.86 [1.58, 2.12] a=3.718e-06 c=-4.344e-02 misfit=0.43 
+A glass,missing,outward,60 direction total: p=2.28 +- 0.26, c=4.138e-01
+A glass,missing,outward,60 direction smooth: p=2.09 +- 0.08, c=2.164e-01
+B glass,debt,height,60 plain: p=1.00 [1.00, 1.00] a=1.715e-03 c=-3.428e-02 misfit=2.30 
+B glass,debt,height,60 balanced: p=1.00 [1.00, 1.00] a=1.715e-03 c=-3.427e-02 misfit=1.46 
+B glass,debt,height,60 direction total: p=1.91 +- 0.07, c=3.689e-03
+B glass,debt,height,60 direction smooth: p=1.92 +- 0.10, c=3.222e-03
+B glass,control,height,60: control, largest shell mean or scatter in the window 2.6e-12
+A glass,control at hole,density,60: control, largest shell mean or scatter in the window 6.5e-12
+A glass,control at hole,outward,60: control, largest shell mean or scatter in the window 1.0e-11
+A glass,extra,density,60 plain: p=4.29 [0.20, 8.00] a=1.645e-06 c=1.446e-02 misfit=2.09 no falloff detected
+A glass,extra,density,60 balanced: p=4.28 [0.20, 8.00] a=1.649e-06 c=1.384e-02 misfit=2.29 no falloff detected
+A glass,extra,density,60 direction total: p=2.96 +- 0.65, c=2.296e-01
+A glass,extra,density,60 direction smooth: p=3.53 +- 0.60, c=2.228e-01
+A glass,extra,outward,60 plain: p=2.24 [1.84, 2.61] a=-1.653e-07 c=2.891e-02 misfit=0.22 
+A glass,extra,outward,60 balanced: p=2.20 [1.79, 2.57] a=-1.800e-07 c=2.644e-02 misfit=0.16 
+A glass,extra,outward,60 direction total: p=2.20 +- 0.19, c=1.720e-01
+A glass,extra,outward,60 direction smooth: p=2.04 +- 0.09, c=1.059e-01
+A glass,control,density,80: control, largest shell mean or scatter in the window 2.6e-13
+A glass,control,outward,80: control, largest shell mean or scatter in the window 2.4e-12
+A glass,oversized,density,80 plain: p=1.86 [0.20, 4.00] a=-1.748e-07 c=5.371e-04 misfit=0.57 undetermined
+A glass,oversized,density,80 balanced: p=1.71 [0.20, 3.90] a=-4.512e-07 c=3.882e-04 misfit=0.47 undetermined
+A glass,oversized,density,80 direction total: p=2.69 +- 0.49, c=2.142e-01
+A glass,oversized,density,80 direction smooth: p=3.37 +- 0.44, c=2.049e-01
+A glass,oversized,outward,80 plain: p=2.04 [1.96, 2.12] a=-9.060e-07 c=5.619e-02 misfit=0.23 
+A glass,oversized,outward,80 balanced: p=2.06 [1.97, 2.14] a=-7.767e-07 c=5.885e-02 misfit=0.14 
+A glass,oversized,outward,80 direction total: p=2.24 +- 0.14, c=2.299e-01
+A glass,oversized,outward,80 direction smooth: p=2.19 +- 0.04, c=1.614e-01
+A glass,missing,density,80 plain: p=5.19 [3.74, 8.00] a=-2.683e-06 c=8.699e-01 misfit=1.05 undetermined
+A glass,missing,density,80 balanced: p=5.23 [3.81, 8.00] a=-2.672e-06 c=9.547e-01 misfit=1.06 undetermined
+A glass,missing,density,80 direction total: p=3.49 +- 0.56, c=1.717e+00
+A glass,missing,density,80 direction smooth: p=3.94 +- 0.50, c=1.268e+00
+A glass,missing,outward,80 plain: p=1.89 [1.75, 2.01] a=1.372e-06 c=-4.558e-02 misfit=0.53 
+A glass,missing,outward,80 balanced: p=1.92 [1.79, 2.04] a=1.185e-06 c=-4.886e-02 misfit=0.31 
+A glass,missing,outward,80 direction total: p=2.34 +- 0.14, c=4.734e-01
+A glass,missing,outward,80 direction smooth: p=2.10 +- 0.06, c=2.264e-01
+B glass,debt,height,80 plain: p=1.00 [1.00, 1.00] a=1.285e-03 c=-3.426e-02 misfit=2.28 
+B glass,debt,height,80 balanced: p=1.00 [1.00, 1.00] a=1.285e-03 c=-3.426e-02 misfit=1.45 
+B glass,debt,height,80 direction total: p=1.96 +- 0.03, c=4.011e-03
+B glass,debt,height,80 direction smooth: p=1.99 +- 0.05, c=3.570e-03
+B glass,control,height,80: control, largest shell mean or scatter in the window 3.3e-12
+A glass,control at hole,density,80: control, largest shell mean or scatter in the window 2.0e-13
+A glass,control at hole,outward,80: control, largest shell mean or scatter in the window 2.4e-12
+A glass,extra,density,80 plain: p=2.68 [0.20, 8.00] a=-1.149e-08 c=1.155e-03 misfit=2.13 no falloff detected
+A glass,extra,density,80 balanced: p=2.65 [0.20, 8.00] a=-2.885e-10 c=1.082e-03 misfit=2.24 no falloff detected
+A glass,extra,density,80 direction total: p=2.26 +- 0.53, c=6.040e-02
+A glass,extra,density,80 direction smooth: p=3.08 +- 0.46, c=9.294e-02
+A glass,extra,outward,80 plain: p=2.26 [2.04, 2.46] a=1.271e-07 c=2.985e-02 misfit=0.36 
+A glass,extra,outward,80 balanced: p=2.22 [2.00, 2.43] a=8.753e-08 c=2.734e-02 misfit=0.23 
+A glass,extra,outward,80 direction total: p=2.03 +- 0.13, c=1.267e-01
+A glass,extra,outward,80 direction smooth: p=2.05 +- 0.06, c=1.104e-01
+A glass,control,density,100: control, largest shell mean or scatter in the window 2.0e-13
+A glass,control,outward,100: control, largest shell mean or scatter in the window 3.9e-13
+A glass,oversized,density,100 plain: p=2.48 [0.20, 4.39] a=3.513e-07 c=1.664e-03 misfit=0.79 undetermined
+A glass,oversized,density,100 balanced: p=2.36 [0.20, 4.30] a=2.622e-07 c=1.263e-03 misfit=0.74 undetermined
+A glass,oversized,density,100 direction total: p=1.63 +- 0.86, c=2.159e-02
+A glass,oversized,density,100 direction smooth: p=2.34 +- 0.83, c=2.193e-02
+A glass,oversized,outward,100 plain: p=2.04 [1.98, 2.11] a=-6.133e-07 c=5.618e-02 misfit=0.30 
+A glass,oversized,outward,100 balanced: p=2.05 [1.99, 2.11] a=-5.639e-07 c=5.764e-02 misfit=0.23 
+A glass,oversized,outward,100 direction total: p=1.72 +- 0.36, c=7.456e-02
+A glass,oversized,outward,100 direction smooth: p=2.12 +- 0.04, c=1.427e-01
+A glass,missing,density,100 plain: p=5.38 [4.03, 8.00] a=-1.410e-06 c=1.194e+00 misfit=1.26 undetermined
+A glass,missing,density,100 balanced: p=5.41 [4.08, 8.00] a=-1.404e-06 c=1.290e+00 misfit=1.29 undetermined
+A glass,missing,density,100 direction total: p=2.97 +- 0.50, c=5.679e-01
+A glass,missing,density,100 direction smooth: p=3.76 +- 0.37, c=8.780e-01
+A glass,missing,outward,100 plain: p=1.93 [1.85, 2.01] a=5.816e-07 c=-5.004e-02 misfit=0.46 
+A glass,missing,outward,100 balanced: p=1.93 [1.85, 2.01] a=6.079e-07 c=-5.026e-02 misfit=0.25 
+A glass,missing,outward,100 direction total: p=2.26 +- 0.09, c=4.091e-01
+A glass,missing,outward,100 direction smooth: p=2.10 +- 0.04, c=2.354e-01
+B glass,debt,height,100 plain: p=1.00 [1.00, 1.00] a=1.028e-03 c=-3.427e-02 misfit=3.46 
+B glass,debt,height,100 balanced: p=1.00 [1.00, 1.00] a=1.028e-03 c=-3.427e-02 misfit=2.71 
+B glass,debt,height,100 direction total: p=1.97 +- 0.02, c=4.064e-03
+B glass,debt,height,100 direction smooth: p=2.00 +- 0.04, c=3.607e-03
+B glass,control,height,100: control, largest shell mean or scatter in the window 4.4e-12
+A glass,control at hole,density,100: control, largest shell mean or scatter in the window 1.9e-13
+A glass,control at hole,outward,100: control, largest shell mean or scatter in the window 3.7e-13
+A glass,extra,density,100 plain: p=4.54 [0.20, 8.00] a=3.860e-07 c=2.657e-02 misfit=2.20 no falloff detected
+A glass,extra,density,100 balanced: p=4.43 [0.20, 8.00] a=3.853e-07 c=2.184e-02 misfit=2.26 no falloff detected
+A glass,extra,density,100 direction total: p=2.73 +- 0.44, c=1.655e-01
+A glass,extra,density,100 direction smooth: p=3.29 +- 0.32, c=1.458e-01
+A glass,extra,outward,100 plain: p=2.18 [2.03, 2.31] a=4.633e-08 c=2.545e-02 misfit=0.38 
+A glass,extra,outward,100 balanced: p=2.12 [1.97, 2.26] a=-2.009e-08 c=2.228e-02 misfit=0.27 
+A glass,extra,outward,100 direction total: p=2.12 +- 0.11, c=1.552e-01
+A glass,extra,outward,100 direction smooth: p=2.06 +- 0.05, c=1.135e-01
