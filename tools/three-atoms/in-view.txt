@@ -1,0 +1,15 @@
+A lump of n atoms at the origin (radius 0.01) and one atom at distance 1. The rest of the atoms in view are 1000 to 2000 away.
+Speeding up of the one atom toward the lump, measured against the average of everything far away, every link with m = 1.
+ in view      n   atoms move (sum)   least change   ratio   per atom of the lump, least change x atoms in view
+      51      1             0.5047        0.01979  0.0392   1.0094
+      51      2             1.0101        0.03961  0.0392   1.0101
+      51     10             5.0122        0.19656  0.0392   1.0024
+      51     40            20.0030        0.78443  0.0392   1.0001
+     101      1             0.5047        0.00999  0.0198   1.0094
+     101      2             1.0101        0.02000  0.0198   1.0101
+     101     10             5.0122        0.09925  0.0198   1.0024
+     101     40            20.0030        0.39610  0.0198   1.0001
+     201      1             0.5047        0.00502  0.0100   1.0094
+     201      2             1.0101        0.01005  0.0100   1.0101
+     201     10             5.0122        0.04987  0.0100   1.0024
+     201     40            20.0030        0.19903  0.0100   1.0001
