@@ -73,3 +73,4 @@ import Distinctions.Same
 import Distinctions.Joining
 import Distinctions.Closing
 import Distinctions.Chains
+import Distinctions.Polarizers

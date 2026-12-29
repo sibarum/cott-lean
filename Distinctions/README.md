@@ -938,6 +938,28 @@ three outcomes have some odds and send no message. That such renamings are the t
 
 **The price:** ports hold real numbers, not only fractions. **Assumed:** that the three outcomes make up one question. `Joint.lean` explains that with loops and by adding tables.
 
+### Three polarizers: the baseline of the probe model (`Polarizers.lean`)
+
+One photon, one path, filters on the way. Turns add along the path. A filter reads the total turn since the last one, and stops the light or passes it aligned with itself, and the turn
+starts again from there. What it does with a total is not put in: it is the squared rule of `Chains.lean`, under the assumptions stated there (`passes_eq`).
+
+In steps of 30° the light that passes is a whole number of quarters, `4, 3, 1, 0, 1, 3, 4`, from the rule *next = current − previous* (`beat`, `passes_hand`). For any row of filters it is
+counted in whole numbers (`through_eq`):
+
+| filters after the first | light left |
+|---|---|
+| 90° | 0 of 4 (`one_turn`) |
+| 30°, 60°, 90° | 27 of 64 (`three_turns`) |
+| 60° | 1 of 4 |
+| 30°, 60° | 9 of 16 (`stopping`) |
+| 60°, 90° and 90°, 60° | 3 of 16 and 0 of 16 (`order_matters`) |
+
+* If light carried its answers and filters only read them, one more filter could never let more through (`sorting_loses`).
+* An entangled pair is the same path with a bend, with passing and stopping exchanged (`pair_eq`, `pair_hand`). CHSH is only the check at the end: `2 √2` (`chsh_check`).
+
+**Assumed here, beyond `Chains.lean`:** light that passed a filter is aligned with it whatever came before, and the odds of filters in a row multiply (both in `through`).
+**Open:** a reason for those two, and for one outcome occurring at all.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1128,6 +1150,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Joining.lean` | why tables are joined by multiplying and adding: some value fits at one shared port, a loop returns after two rounds at the next |
 | `Closing.lean` | why a loop that returns after two rounds reads `0`: what the values round a loop are called is not a fact |
 | `Chains.lean` | graphs without loops are tables, and the squared rule from chains of triangles with plain values only; where a loop stops being a table |
+| `Polarizers.lean` | three polarizers in whole numbers, from the squared rule: why one more filter lets more through, and an entangled pair as the same path with a bend |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
