@@ -1,0 +1,34 @@
+1. Loop round 100000 random triangles, random hidden turns: largest imaginary part 2.0e-15, largest real part -2.1e-06 (negative if always minus),
+   largest error of minus the product of the cosines of half the turns at the corners 6.7e-13
+
+2. Links left alone, each stepping in its own w (m = 1 each), starting closed in place and speed. Gap over the mean distance:
+   equal sides      start of the gap's growth, over the pulls: 0.000
+   two equal sides  start of the gap's growth, over the pulls: 0.602
+   no equal sides   start of the gap's growth, over the pulls: 0.502
+   100000 random triangles: from 0.0018 to 0.9997
+
+3. Pull of a lump of N atoms (radius 0.01) on an atom 1 away, over the pull of one atom, every link with m = 1:
+        N      carry   least change   2N/(N+1)   check by descent
+        1      0.991          0.991      1.000   0e+00
+        2      1.990          1.327      1.333   8e-12
+        3      3.007          1.504      1.500   1e-13
+       10     10.008          1.820      1.818   2e-12
+      100     99.994          1.980      1.980   -
+     1000    999.836          1.998      1.998   -
+
+4. 100000 links with energy E (83886 bound): largest error of the pull m/r^2 and of E 1.2e-12, of next = k current - previous 1.7e-15
+   k =  2 is E = -0.0000
+   k =  1 is E = -0.5483
+   k =  0 is E = -1.2337
+   k = -1 is E = -2.1932
+
+5. A third atom passes a pair that starts at k = 2 (|E| < 1e-15). 1910 of 2000 runs counted (the third atom left, energy kept to 1e-6):
+   the pair ends bound (k < 2) in 1158, flying apart (k > 2) in 752. E ends between -0.301 and 0.750
+
+6. Whole numbers, entries up to 3: 574 places. Ordered triangles that close: 8238, of which 870 are flat.
+   Of the others, 0 have a neighbour step (entries -1, 0, 1) on every link, and 0 can take one on all three and still close.
+
+7. Only dots of the count on the links
+   entries up to 1, 14 dots. Loops that close:  2 links: 14  3 links: 0  4 links: 930  5 links: 0
+   entries up to 2, 102 dots. Loops that close:  2 links: 102  3 links: 0  4 links: 95322  5 links: 0
+   entries up to 3, 390 dots. Loops that close:  2 links: 390  3 links: 0  4 links: 2337114

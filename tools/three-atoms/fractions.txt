@@ -1,0 +1,14 @@
+1. Triangles with all three links in fractions, near 300 random triangles (angles over 10 degrees):
+   every side within 0.030 of its direction: found for 300 of 300, after 330 tries each on average
+   every side within 0.010 of its direction: found for 300 of 300, after 1156 tries each on average
+   every side within 0.003 of its direction: found for 300 of 300, after 3661 tries each on average
+
+2. next = k current - previous, k a fraction, from (1, 0), (k/2, 1/3). Steps for one round in place, and largest error of r = l - e.place:
+   k =   1/1    round in   3.00 steps   ellipse with eccentricity 0.742, error 3e-16
+   k =   3/2    round in   4.35 steps   ellipse with eccentricity 0.595, error 2e-15
+   k =   8/5    round in   4.88 steps   ellipse with eccentricity 0.528, error 5e-15
+   k =  19/10   round in   9.89 steps   ellipse with eccentricity 0.065, error 5e-15
+   k = 199/100  round in  31.40 steps   ellipse with eccentricity 0.835, error 9e-15
+
+3. A fraction step on one link of a closed triangle, the other two links following: 36765 steps.
+   Another distance is still a fraction in 416, both are in 0.

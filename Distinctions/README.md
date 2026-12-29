@@ -979,6 +979,24 @@ Between filters at 0° and 90°, a device at 30° that only records lets 3/8 thr
 
 **Still assumed:** that the step is linear, that one of the answers occurs, and the squared rule, now once instead of at every filter.
 
+### What a loop reaches and a tree does not (`Reach.lean`)
+
+A graph of `+` and `×` **without loops** never leaves the numbers put in. Fill its ports from a field and look for its answers in any larger field: if it says anything, it settles one
+value, and that is one of the smaller field (`tree_stays`). So a tree over all the fractions that fits `i` fits everything (`tree_never`).
+
+**One loop leaves.** Let one `+` and one `×` share two ports, `x + y = s` and `x × y = p`:
+
+| `s`, `p` | `x` |
+|---|---|
+| 0, 1 | `i` or `−i` (`loop_i`), no fraction (`loop_i_rat`) |
+| 4, 2 | `2 + √2` or `2 − √2` (`loop_root`), no fraction (`loop_root_rat`) |
+| 1, 1 | a sixth of a turn (`loop_sixth`) |
+| 5, 6 | `2` or `3` (`loop_five_six`): a loop need not leave |
+
+`loop_not_tree` has both halves in one statement, with nothing but `0` and `1` in the loop. The recipes that such loops give are in the next section.
+
+**Known:** a loop is an equation, and its solutions can lie outside the field. **Not proved here:** that finite graphs reach every algebraic number and nothing else.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1171,6 +1189,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Chains.lean` | graphs without loops are tables, and the squared rule from chains of triangles with plain values only; where a loop stops being a table |
 | `Polarizers.lean` | three polarizers in whole numbers, from the squared rule: why one more filter lets more through, and an entangled pair as the same path with a bend |
 | `Filter.lean` | a filter as a step that can be undone: where the light's past goes, why it comes out realigned, and why odds in a row multiply |
+| `Reach.lean` | a graph without loops never leaves the numbers put in, and one loop of two triangles over `0` and `1` gives `i` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
