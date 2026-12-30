@@ -1103,7 +1103,23 @@ In general, a loop that no ordinary number fits keeps exactly one (`loop_chooses
 **What this does not do.** It does not give the squared rule: any rule that depends only on the share of squares passes as well (`any_rule`). The agreement that forces the square is between the two
 ends, whichever is asked first (`EitherOrder.lean`).
 
-**Open:** why a graph would contain only loops that keep one opposite. With `i` in the ports, the same question has not been worked out.
+**Open:** why a graph would contain only loops that keep one opposite. Which loops those can be is next.
+
+### Which loops can share a port (`OnePort.lean`)
+
+If all probes are to agree on odds, every loop at a port has to keep the same opposite. A loop is `x + y = s` and `x × y = p`.
+
+**With real numbers there is almost no room.** Two different loops never share a port, except the pair `s, p` and `0, −p` (`real_share`, `real_exception`). More generally, all turns that keep one
+opposite are about one axis, so their order does not matter (`turns_commute`).
+
+**With complex numbers there is.** The opposite now has a `conj` in it, because every plain table has a value that is its own opposite (`table_fails`). Each opposite is given by a number `z` inside a
+disc of radius `√R` (`shape`), and a loop keeps those with `|p| = R` and `s = −(z + p z̄ / R)`, which is a chord of the disc (`keeps_iff`). So loops share a port when their chords meet.
+
+* While `s` and `p` are real, `i` in the ports changes nothing (`still_strict`).
+* `0` and `1` are enough to get further. Their loop gives `i`, and a tree over it gives `s = 2/(2 − i)` and `p = (2 + i)/(2 − i)`. That loop shares a port with the loop of `1` and `1`
+  (`share_example`), the order of the two matters (`order_matters`), and the first never comes back to where it started (`never_back`).
+
+**Open:** why a graph has to contain turns about two axes; and whether one whole graph, with the loop that gives `i` in it as well, has opposites at every node.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1304,6 +1320,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Histories.lean` | why the order of asking is not a fact: both orders build graphs that say the same, records stay, and odds belong to what a graph says |
 | `Reach.lean` | a graph without loops never leaves the numbers put in, and one loop of two triangles over `0` and `1` gives `i` |
 | `Probes.lean` | switching from one probe to another along a named walk, when all probes agree on odds, and which loops choose or forbid an opposite |
+| `OnePort.lean` | which loops can be at one port together: almost none with real numbers, and turns about two axes with `i`, from `0` and `1` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
