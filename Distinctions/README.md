@@ -1077,6 +1077,34 @@ value, and that is one of the smaller field (`tree_stays`). So a tree over all t
 
 **Known:** a loop is an equation, and its solutions can lie outside the field. **Not proved here:** that finite graphs reach every algebraic number and nothing else.
 
+### Switching from one probe to another (`Probes.lean`)
+
+A probe is a node, and it sees a value at another node by bringing it along a walk of links. A link is an invertible table of two by two, a step past `+` and `×`. Loops need not close.
+
+**The rule:** to change probes, name a walk between them and carry everything along it (`switch`). Two changes in a row are one change along both walks (`switch_twice`). Going back another
+way leaves a loop (`back_again`), and every probe sees the same loop up to names (`loop_seen`).
+
+* **Matches** along a named walk agree for all probes, whatever the loops do (`match_agree`).
+* **Odds** need to know which value is the opposite. All links can agree on that exactly when, at each node, there is an opposite that every loop keeps (`opposites_iff`). Then all probes find the
+  same odds along the same walk (`odds_agree`).
+* **Two walks** give the same odds for all values only if their steps are the same up to size (`same_walk_iff`). So probes that each bring both things to themselves can disagree (`through_probe`).
+
+**A loop chooses the opposite, or forbids it.** For one `+` and one `×` that share two ports, `x + y = s` and `x × y = p`:
+
+| `s`, `p` | what fits | opposites the loop keeps |
+|---|---|---|
+| 0, 1 | no ordinary number; it gives `i` | exactly one, `p/q ↦ −q/p`, and the loop is that step itself (`zero_one`) |
+| `s² < 4 p` | no ordinary number | exactly one (`sum_product_chooses`) |
+| 5, 6 | `2` and `3` | none (`five_six`) |
+
+In general, a loop that no ordinary number fits keeps exactly one (`loop_chooses`). One that some number fits keeps none, unless it leaves every value alone or its two routes add to `0`
+(`loop_forbids`). On three nodes, an open loop of the first kind is one that all probes can live with (`open_but_agreed`), and one of the last kind is not (`open_and_refused`).
+
+**What this does not do.** It does not give the squared rule: any rule that depends only on the share of squares passes as well (`any_rule`). The agreement that forces the square is between the two
+ends, whichever is asked first (`EitherOrder.lean`).
+
+**Open:** why a graph would contain only loops that keep one opposite. With `i` in the ports, the same question has not been worked out.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1275,6 +1303,7 @@ is not assumed to absorb, and no law links the two operations.
 | `EitherOrder.lean` | why nothing done at the near end reaches the far end: which end is asked first is not a fact |
 | `Histories.lean` | why the order of asking is not a fact: both orders build graphs that say the same, records stay, and odds belong to what a graph says |
 | `Reach.lean` | a graph without loops never leaves the numbers put in, and one loop of two triangles over `0` and `1` gives `i` |
+| `Probes.lean` | switching from one probe to another along a named walk, when all probes agree on odds, and which loops choose or forbid an opposite |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
