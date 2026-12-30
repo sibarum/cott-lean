@@ -1,0 +1,21 @@
+1 and 2. Grid 12^4. A third of the trace of a unit square; sqrt(K) from loops 2 to 3 and 3 to 4 steps long in time; energy of two charges 1 to 5 steps apart.
+   b      square     sqrt(K), 2-3        sqrt(K), 3-4         energy
+   5.70   0.5495     0.402 +- 0.003     0.398 +- 0.010     0.505 0.803 1.015 1.199 1.358
+   5.80   0.5677     0.333 +- 0.003     0.331 +- 0.005     0.463 0.708 0.866 0.995 1.117
+   5.90   0.5820     0.274 +- 0.002     0.275 +- 0.003     0.432 0.640 0.762 0.858 0.941
+
+3. Warm grids, 4 and 5 steps of time, 10^3 of space. Turn picked up once round in time: its size, how much it wavers, and a shape number (0 held, 0.5 free).
+   time   b       size    wavers   shape
+   4      5.60   0.0226     0.14   -0.045
+   4      5.65   0.0382     0.49   -0.131
+   4      5.67   0.0468     0.95   -0.370
+   4      5.69   0.1045     2.27   0.249
+   4      5.71   0.1376     0.92   0.413
+   4      5.75   0.1788     0.51   0.471
+   4      5.80   0.2011     0.37   0.483
+   5      5.70   0.0210     0.12   0.036
+   5      5.75   0.0403     0.61   -0.103
+   5      5.78   0.0568     1.07   -0.011
+   5      5.80   0.0710     1.33   0.138
+   5      5.82   0.1020     0.63   0.402
+   5      5.87   0.1235     0.63   0.432
