@@ -1009,7 +1009,18 @@ meets the filter, the record is renamed by a turn, and the two trade places. Eac
 So "for each `r` some `s`" can be replaced by a statement that names no number: a step at the near end that can be undone leaves the far end as it was (`Quiet`). The squared rule follows
 (`squared_rule_of_undoing`) and meets it (`born_quiet`).
 
-**The price:** a step acts on a table, and turning the record adds its entries, so adding is back in what a step is. **Assumed, not derived:** `Quiet` itself.
+**The price:** a step acts on a table, and turning the record adds its entries, so adding is back in what a step is. `Quiet` is assumed here, and derived in the next section.
+
+### Why nothing done at the near end reaches the far end (`EitherOrder.lean`)
+
+The two ends do not touch, so which is asked first is not a fact. Ask the far end first: it gives `v` as often as when nothing else is asked, since nothing else has happened. Then make the
+step at the near end, where each port gives exactly one of a value and its opposite. Adding up what the near end can give returns what the far end gave alone (`asked_of_order`). So `Quiet`
+follows (`quiet_of_order`), and the squared rule with it (`squared_rule_of_order`).
+
+That the step can be undone is not what keeps the far end as it was. It is what lets the two orders agree: for the graph of `TwoAnswers.lean` they agree exactly when it is made of steps that
+can be undone (`order_iff`). The squared rule meets the assumption (`born_either`).
+
+This is the usual reason in physics for sending no messages. **Open:** why the order of asking is not a fact.
 
 ### What a loop reaches and a tree does not (`Reach.lean`)
 
@@ -1223,6 +1234,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Polarizers.lean` | three polarizers in whole numbers, from the squared rule: why one more filter lets more through, and an entangled pair as the same path with a bend |
 | `Filter.lean` | a filter as a step that can be undone: where the light's past goes, why it comes out realigned, and why odds in a row multiply |
 | `Undoing.lean` | the graph of `TwoAnswers.lean` leaves the far end as it was exactly when it is made of filter steps, which can be undone |
+| `EitherOrder.lean` | why nothing done at the near end reaches the far end: which end is asked first is not a fact |
 | `Reach.lean` | a graph without loops never leaves the numbers put in, and one loop of two triangles over `0` and `1` gives `i` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |

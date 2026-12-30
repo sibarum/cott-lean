@@ -18,7 +18,7 @@ So "for each `r` there is some `s`" can be replaced by one statement that names 
 The squared rule follows (`squared_rule_of_undoing`), and meets it (`born_quiet`).
 
 The price: these steps act on a table, a pair for the light beside each answer of the record, and turning the record adds its entries. So adding is back, in what a step is and not
-in what the outcomes are. `Quiet` is assumed, not derived.
+in what the outcomes are. `Quiet` is assumed here, and derived in `EitherOrder.lean` from the order of asking not being a fact.
 -/
 
 namespace Distinctions.Undoing
