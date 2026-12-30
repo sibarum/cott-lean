@@ -1,0 +1,134 @@
+kept: share of its own points still held by each clump. size: distance from its middle that holds half of them, over the start.
+apart: distance between the clumps, over the start. turned: orbits made, and those two single points would have made.
+
+swarm, 32 points a clump, 10.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    0.988    0.000            0        0.0e+00
+       1    87.5%    96.9%     1.15     1.09    0.989    0.858            1        1.8e-04
+       2    62.5%    84.4%     0.49     0.64    0.454    2.380            2        3.4e-04
+       4     9.4%    46.9%     1.56     0.28    0.017   18.893            4        1.0e-03
+       6     6.3%    37.5%    33.18     0.15    0.010   29.355            6        7.1e-04
+       8    34.4%    53.1%    35.42     0.26    0.027   34.801            8        7.3e-04
+      10    18.8%    18.8%     0.28    17.13    0.006   40.611           10        1.1e-03
+   FAIL: fewest kept 6%, size within a factor 35.42, distance within 99%, energy within 0.11%
+
+swarm, 64, 10.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.013    0.000            0        0.0e+00
+       1    90.6%    90.6%     0.75     0.86    0.859    1.067            1        2.2e-04
+       2    70.3%    46.9%     0.64     0.27    0.115    4.074            2        2.8e-04
+       4    39.1%    31.3%     2.78     6.59    0.020   26.794            4        5.2e-04
+       6    31.3%    40.6%     9.16     4.38    0.006   31.745            6        9.8e-04
+       8    46.9%    18.8%     0.50     9.13    0.005   36.990            8        6.1e-04
+      10    71.9%     9.4%     1.69    72.15    2.223   37.219           10        9.1e-04
+   FAIL: fewest kept 9%, size within a factor 72.15, distance within 122%, energy within 0.09%
+
+swarm, 128, 10.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.001    0.000            0        0.0e+00
+       1    97.7%    95.3%     0.94     0.84    0.867    1.048            1        2.4e-05
+       2    86.7%    91.4%     0.75     0.90    0.672    2.516            2        4.5e-06
+       4    45.3%    39.8%     1.10     3.19    0.017   14.550            4        1.7e-04
+       6    43.8%    39.8%     2.01     3.07    0.020   26.955            6        1.2e-04
+       8    41.4%    42.2%     0.99     2.03    0.009   40.611            8        3.2e-04
+      10    35.2%    39.1%     1.58     8.39    0.014   61.634           10        7.3e-04
+   FAIL: fewest kept 29%, size within a factor 8.39, distance within 99%, energy within 0.07%
+
+swarm, 256, 10.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.004    0.000            0        0.0e+00
+       1    95.3%    95.7%     0.93     0.95    0.834    1.083            1        1.7e-05
+       2    87.9%    84.0%     0.69     0.93    0.475    2.939            2        2.9e-05
+       4    46.9%    41.0%     1.34     2.51    0.005   21.043            4        7.1e-05
+       6    45.7%    32.8%     1.55     1.51    0.007   29.664            6        1.5e-04
+       8    43.8%    30.5%     0.97     2.73    0.003   47.975            8        3.8e-04
+      10    41.4%    40.6%     3.26     3.19    0.006   67.364           10        2.1e-04
+   FAIL: fewest kept 30%, size within a factor 4.72, distance within 100%, energy within 0.02%
+
+256, starting at rest inside, 10.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.004    0.000            0        0.0e+00
+       1    94.9%    94.1%     0.44     0.42    0.810    1.138            1        4.3e-04
+       2    88.7%    84.0%     0.35     0.39    0.484    3.187            2        4.6e-04
+       4    44.9%    45.3%     0.55     1.47    0.010   21.897            4        4.8e-04
+       6    47.7%    35.2%     0.64     1.53    0.006   46.662            6        8.1e-04
+       8    40.6%    37.1%     0.91     1.13    0.005   59.749            8        1.2e-03
+      10    34.8%    47.3%     2.67     0.87    0.001   75.398           10        9.4e-04
+   FAIL: fewest kept 32%, size within a factor 3.30, distance within 100%, energy within 0.09%
+
+swarm, 256, close together, 2.5 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0    96.1%    94.5%     1.00     1.00    1.018    0.000            0        0.0e+00
+       1    45.3%    37.5%     0.99     1.42    0.055    1.675            1        7.8e-06
+       2    52.7%    47.7%     1.15     2.17    0.047    4.203            2        2.3e-05
+       4    53.5%    38.3%     0.95     1.87    0.038    8.540            4        3.2e-05
+       6    49.2%    41.8%     1.16     1.75    0.028   12.105            6        2.1e-05
+       8    48.4%    46.1%     1.32     1.39    0.048   14.230            8        2.5e-05
+      10    48.0%    45.7%     1.15     1.72    0.071   16.758           10        2.3e-05
+   FAIL: fewest kept 38%, size within a factor 2.17, distance within 99%, energy within 0.00%
+
+SECOND ROUND: swarm, 128, farther, 20.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.001    0.000            0        0.0e+00
+       1    93.0%    95.3%     1.13     0.86    0.807    1.054            1        6.5e-05
+       2    51.6%    63.3%     0.34     0.47    0.090    5.039            2        3.8e-04
+       4    34.4%    43.0%     9.13     1.83    0.006   39.947            4        5.4e-04
+       6    21.9%    37.5%    10.89     0.31    0.003   63.465            6        9.0e-04
+       8    19.5%    38.3%     0.56     0.83    0.003   84.843            8        6.2e-04
+      10    39.1%     5.5%     0.35    29.52    1.032   86.453           10        5.9e-04
+   FAIL: fewest kept 5%, size within a factor 41.47, distance within 100%, energy within 0.06%
+
+SECOND ROUND: swarm, 128, farther still, 30.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.000    0.000            0        0.0e+00
+       1    94.5%    89.1%     0.93     0.77    0.750    1.056            1        1.3e-04
+       2    71.1%    70.3%     0.55     0.40    0.545    2.756            2        4.1e-04
+       4    30.5%    31.3%    12.95     0.51    0.002   69.780            4        9.3e-04
+       6    25.8%    47.7%    57.54    44.96    1.223   84.627            6        1.2e-03
+       8    55.5%     5.5%    41.66   149.85    1.135   84.631            8        9.3e-04
+      10    47.7%     9.4%    56.42   111.25    2.155   84.632           10        9.5e-04
+   FAIL: fewest kept 2%, size within a factor 149.85, distance within 115%, energy within 0.10%
+
+SECOND ROUND: swarm, 256, farther, 20.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.002    0.000            0        0.0e+00
+       1    98.0%    96.9%     0.91     1.04    0.939    1.021            1        3.9e-05
+       2    93.4%    92.2%     0.84     0.92    0.785    2.236            2        7.8e-05
+       4    46.9%    34.4%     2.20     4.05    0.003   28.846            4        3.0e-04
+       6    40.2%    37.9%     5.95     1.18    0.004   73.786            6        2.7e-04
+       8    63.3%    11.3%     1.77    39.37    1.050   97.522            8        3.5e-04
+      10    64.1%     5.9%     2.80    33.41    1.501   97.579           10        4.9e-04
+   FAIL: fewest kept 6%, size within a factor 46.21, distance within 100%, energy within 0.05%
+
+SECOND ROUND: 64 points that push back, 10.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.000    0.000            0        0.0e+00
+       1   100.0%   100.0%     1.00     1.00    1.000    0.995            1        2.5e-11
+       2   100.0%   100.0%     1.00     1.00    1.000    1.989            2        2.3e-11
+       4   100.0%   100.0%     0.93     0.95    1.000    3.975            4        2.9e-11
+       6   100.0%   100.0%     0.95     0.99    1.000    5.965            6        3.0e-11
+       8   100.0%   100.0%     0.91     0.96    1.000    7.955            8        2.8e-11
+      10   100.0%   100.0%     0.96     0.97    1.000    9.944           10        2.3e-11
+   PASS: fewest kept 100%, size within a factor 1.09, distance within 0%, energy within 0.00%
+
+SECOND ROUND: 128 points that push back, 10.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.000    0.000            0        0.0e+00
+       1   100.0%   100.0%     1.00     1.00    1.000    0.995            1        3.3e-11
+       2   100.0%   100.0%     1.00     1.00    1.000    1.989            2        5.0e-11
+       4   100.0%   100.0%     0.90     0.91    1.000    3.975            4        5.8e-11
+       6   100.0%   100.0%     0.90     0.91    1.000    5.965            6        6.8e-11
+       8   100.0%   100.0%     0.91     0.91    1.000    7.954            8        9.5e-11
+      10   100.0%   100.0%     0.90     0.91    1.000    9.944           10        8.8e-11
+   PASS: fewest kept 100%, size within a factor 1.11, distance within 0%, energy within 0.00%
+
+SECOND ROUND: 128 points that push back, close, 4.0 apart
+   orbit   kept A   kept B   size A   size B    apart   turned   two points   energy error
+       0   100.0%   100.0%     1.00     1.00    1.000    0.000            0        0.0e+00
+       1   100.0%   100.0%     1.00     0.99    0.999    0.971            1        1.5e-08
+       2   100.0%   100.0%     1.00     0.97    0.998    1.942            2        2.5e-08
+       4   100.0%   100.0%     0.95     0.94    0.997    3.890            4        4.4e-08
+       6   100.0%   100.0%     0.92     0.91    0.996    5.844            6        4.2e-08
+       8   100.0%   100.0%     0.89     0.90    0.995    7.803            8        1.0e-07
+      10   100.0%   100.0%     0.90     0.89    0.993    9.770           10        1.5e-07
+   PASS: fewest kept 100%, size within a factor 1.13, distance within 1%, energy within 0.00%
