@@ -73,6 +73,7 @@ import Distinctions.Same
 import Distinctions.Joining
 import Distinctions.Closing
 import Distinctions.Chains
+import Distinctions.TwoAnswers
 import Distinctions.Polarizers
 import Distinctions.Filter
 import Distinctions.Reach

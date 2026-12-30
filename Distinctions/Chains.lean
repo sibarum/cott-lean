@@ -22,7 +22,8 @@ port closes nothing. So the rule can be said and proved with plain values. What 
 No table, no pair turned into minus itself, no sum over routes and no sum of squares is among them. `p² + q²` comes from what is opposite to what (`keeps_iff`).
 The squared rule meets them all (`born_odds`, `born_asks`).
 
-Two prices. Ports hold real numbers, not only fractions, since `k` in `t = k` has to reach every angle. And that these three outcomes make up *one* question is assumed: `Joint.lean`
+Two prices. Ports hold real numbers, not only fractions, since `k` in `t = k` has to reach every angle. And that these three outcomes make up *one* question is assumed here.
+`TwoAnswers.lean` derives it from two questions with two answers each. `Joint.lean`
 explains it with loops (they exclude each other) and by adding tables (they are all there is).
 -/
 

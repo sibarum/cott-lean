@@ -936,7 +936,26 @@ The three outcomes are chains, and joining them to a shared port closes no loop.
 three outcomes have some odds and send no message. That such renamings are the turns and mirrors, and with it `p² + q²`, is derived (`keeps_iff`). The squared rule meets all of it
 (`born_odds`, `born_asks`).
 
-**The price:** ports hold real numbers, not only fractions. **Assumed:** that the three outcomes make up one question. `Joint.lean` explains that with loops and by adding tables.
+**The price:** ports hold real numbers, not only fractions. **Assumed:** that the three outcomes make up one question. The next section derives that.
+
+### Why exactly one of the three outcomes occurs (`TwoAnswers.lean`)
+
+Give the near end one more port `y`, and wire `r / z + s / y = 1 / x` with `x` the shared port (`fork`): one `+` and three `×`, no loop. Then ask two questions, each answered by a value
+or its opposite:
+
+| `y` | then `z` | the graph says | outcome |
+|---|---|---|---|
+| `1/0` | `1` | `x = 1/r` | 2 |
+| `1/0` | `−1` | `x = −1/r` | 3 |
+| `0` | `1/0` | `x = 0` | 1 |
+| `0` | `0` | nothing: every `x` fits | never occurs |
+
+So "exactly one of three" is "exactly one of a value and its opposite", used twice (`asks_of_forks`), and the squared rule follows (`squared_rule_of_two_answers`). No loop and no added
+tables are used for it, as they are in `Joint.lean`.
+
+**Assumed, besides `Odds` of `Chains.lean`:** a value found at a port acts as a port that holds it, and for each `r` between `0` and `1` there is *some* `s` for which asking at the near end
+leaves the far end as it was. Which `s` is not put in: `r² + s² = 1` follows (`size_forced`). The squared rule meets all of it (`born_forks`).
+**Open:** why there is such an `s`. And ports still hold real numbers.
 
 ### Three polarizers: the baseline of the probe model (`Polarizers.lean`)
 
@@ -1187,6 +1206,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Joining.lean` | why tables are joined by multiplying and adding: some value fits at one shared port, a loop returns after two rounds at the next |
 | `Closing.lean` | why a loop that returns after two rounds reads `0`: what the values round a loop are called is not a fact |
 | `Chains.lean` | graphs without loops are tables, and the squared rule from chains of triangles with plain values only; where a loop stops being a table |
+| `TwoAnswers.lean` | why exactly one of the three outcomes occurs: two questions, each answered by a value or its opposite, on a graph without loops |
 | `Polarizers.lean` | three polarizers in whole numbers, from the squared rule: why one more filter lets more through, and an entangled pair as the same path with a bend |
 | `Filter.lean` | a filter as a step that can be undone: where the light's past goes, why it comes out realigned, and why odds in a row multiply |
 | `Reach.lean` | a graph without loops never leaves the numbers put in, and one loop of two triangles over `0` and `1` gives `i` |
