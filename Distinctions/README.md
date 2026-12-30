@@ -1020,7 +1020,21 @@ follows (`quiet_of_order`), and the squared rule with it (`squared_rule_of_order
 That the step can be undone is not what keeps the far end as it was. It is what lets the two orders agree: for the graph of `TwoAnswers.lean` they agree exactly when it is made of steps that
 can be undone (`order_iff`). The squared rule meets the assumption (`born_either`).
 
-This is the usual reason in physics for sending no messages. **Open:** why the order of asking is not a fact.
+This is the usual reason in physics for sending no messages. But given the rest it says the same as `Quiet`, so it is hardly a plainer reason. The next section gives one.
+
+### Which end was asked first (`Histories.lean`)
+
+"The order is not a fact" and "the far end stays as it was" say the same (`either_iff_quiet`). So the order needs a reason of its own. Give a port that is asked a recorder, one more piece of graph
+that holds the same value. Then asking the near end first and asking the far end first are two ways to build a graph, and **both graphs say the same** (`same_graph`). Two statements are then enough
+for `Quiet` (`quiet_of_written`) and the squared rule (`squared_rule_of_written`):
+
+* **What is written is not changed by what comes later.** This speaks only about the far end asked first.
+* **The odds belong to what the graph says**, not to how it was built.
+
+Neither is enough alone. With a wrong `s` each order can have odds that are in order by themselves (`near_first_alone`, `near_first_found`, `far_first_alone`), but they differ, and the far end is
+tilted when it is asked second (`tilted`). The squared rule meets both (`born_written`).
+
+**Open:** why the odds belong to what the graph says. A theory with a hidden order that never shows in the odds is not ruled out.
 
 ### What a loop reaches and a tree does not (`Reach.lean`)
 
@@ -1235,6 +1249,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Filter.lean` | a filter as a step that can be undone: where the light's past goes, why it comes out realigned, and why odds in a row multiply |
 | `Undoing.lean` | the graph of `TwoAnswers.lean` leaves the far end as it was exactly when it is made of filter steps, which can be undone |
 | `EitherOrder.lean` | why nothing done at the near end reaches the far end: which end is asked first is not a fact |
+| `Histories.lean` | why the order of asking is not a fact: both orders build graphs that say the same, records stay, and odds belong to what a graph says |
 | `Reach.lean` | a graph without loops never leaves the numbers put in, and one loop of two triangles over `0` and `1` gives `i` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |

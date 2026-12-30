@@ -18,7 +18,8 @@ steps that can be undone (`order_iff`).
 What is assumed (`Order`, `EitherWay`): the two statements above, that a value found at a port acts as a port that holds it, that what the graph settles never occurs, and that the steps of
 `Undoing.lean` can be carried out. The squared rule meets it (`born_either`).
 
-This is the usual reason in physics for sending no messages: questions about separate things can be exchanged. Open: why the order is not a fact.
+This is the usual reason in physics for sending no messages: questions about separate things can be exchanged. But it is hardly a plainer one: given the rest, it says the same as
+`Quiet` (`either_iff_quiet` in `Histories.lean`). `Histories.lean` gives a reason for it.
 -/
 
 namespace Distinctions.EitherOrder

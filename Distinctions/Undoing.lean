@@ -149,13 +149,19 @@ theorem reads_linear {f : Both → Both} (h : Steps f) (y z v : Fin 2 → ℝ) :
 theorem total_near {f : Both → Both} (h : Steps f) (v : Fin 2 → ℝ) : total (f (near v)) = v 0 ^ 2 + v 1 ^ 2 := by
   rw [steps_whole h]; simp [total, near, before, Filter.sq, opp]; ring
 
+/-- How often the record gives `y` and the far end `v`: the squared rule for what steps leave. -/
+noncomputable def stepK (f : Both → Both) (y v : Fin 2 → ℝ) : ℝ := ((y 0 * f (near v) 0 0 + y 1 * f (near v) 1 0) ^ 2 + (y 0 * f (near v) 0 1 + y 1 * f (near v) 1 1) ^ 2) /
+  (2 * ((y 0 ^ 2 + y 1 ^ 2) * (v 0 ^ 2 + v 1 ^ 2)))
+
+/-- The same, with the light giving `z` as well. -/
+noncomputable def stepJ (f : Both → Both) (y z v : Fin 2 → ℝ) : ℝ := reads y z (f (near v)) ^ 2 / (2 * ((y 0 ^ 2 + y 1 ^ 2) * (z 0 ^ 2 + z 1 ^ 2) * (v 0 ^ 2 + v 1 ^ 2)))
+
 /-- The squared rule for everything steps can reach. -/
-theorem born_quiet : Quiet born fun _ => 1 / 2 := by
-  intro f Sf G hG
+theorem born_steps {f : Both → Both} (Sf : Steps f) {G : Tree ℝ Three} (hG : ∀ y z v, y ≠ 0 → z ≠ 0 → v ≠ 0 → (left G y z v ↔ reads y z (f (near v)) = 0)) :
+    Asked born (fun _ => 1 / 2) G (stepK f) (stepJ f) := by
   have c : ∀ y : Fin 2 → ℝ, (opp y) 0 ^ 2 + (opp y) 1 ^ 2 = y 0 ^ 2 + y 1 ^ 2 := fun y => by simp [opp]; ring
-  refine ⟨fun y v => ((y 0 * f (near v) 0 0 + y 1 * f (near v) 1 0) ^ 2 + (y 0 * f (near v) 0 1 + y 1 * f (near v) 1 1) ^ 2) /
-      (2 * ((y 0 ^ 2 + y 1 ^ 2) * (v 0 ^ 2 + v 1 ^ 2))),
-    fun y z v => reads y z (f (near v)) ^ 2 / (2 * ((y 0 ^ 2 + y 1 ^ 2) * (z 0 ^ 2 + z 1 ^ 2) * (v 0 ^ 2 + v 1 ^ 2))), ?_, ?_, ?_, ?_⟩
+  unfold stepK stepJ
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro y v hy hv
     have a := (sq_pos hy).ne'
     have b := (sq_pos hv).ne'
@@ -196,6 +202,8 @@ theorem born_quiet : Quiet born fun _ => 1 / 2 := by
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, neg_sq]
     field_simp
     ring
+
+theorem born_quiet : Quiet born fun _ => 1 / 2 := fun _ Sf _ hG => ⟨_, _, born_steps Sf hG⟩
 
 section
 variable {D : ((Fin 2 → ℝ) → Prop) → (Fin 2 → ℝ) → ℝ} {A : (Fin 2 → ℝ) → ℝ} (O : Odds D A)

@@ -78,4 +78,5 @@ import Distinctions.Polarizers
 import Distinctions.Filter
 import Distinctions.Undoing
 import Distinctions.EitherOrder
+import Distinctions.Histories
 import Distinctions.Reach
