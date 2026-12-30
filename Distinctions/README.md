@@ -1136,7 +1136,22 @@ So a graph that holds together never has turns about two axes at a port, and the
 **What survives is simpler.** With real numbers, a loop that keeps an opposite and that some value fits leaves every value alone, or its two routes add to `0` (`real_closed`). So with real ports, if a
 graph holds together and its probes agree on odds, it has no other open loops. One such loop is enough to need `i`, and with `i` it has two answers, each other's opposites (`one_loop_fine`).
 
-**Open:** why a graph would have an open loop at all.
+**Open:** why a graph would have an open loop at all. Mirrors are the exception with real numbers, and the next section says what they are.
+
+### Whether a loop asks what a filter asks (`LoopAsks.lean`)
+
+For ports that hold real numbers and the usual opposite, `p/q ↦ −q/p`.
+
+* **The questions are the same.** Each direction `v` has a loop that keeps the opposite and that `v` and its opposite fit, the mirror at `v` (`mirror_keeps`, `mirror_fits`). There is no other, except
+  loops that leave every value alone (`only_mirrors`).
+* **One `+` and one `×` are not enough.** They give only the direction of `1` and `−1` (`one_each`). Three constraints give every direction (`three_constraints`), except that of `0` and `1/0`, which is
+  `x ↦ −x` (`axis`).
+* **The odds are the same** if it does not matter which end is asked first, an answer acts as a port that holds it, and exactly one answer occurs (`same_odds`). It uses the squared rule for filters and
+  its assumptions. The squared rule meets all of it (`met`).
+* **A loop is not a whole filter.** A filter's step is a mirror and a record, which stays for one answer and flips for the other (`filter_is_mirror`). The mirror is the question. Without the record, going
+  round twice undoes it (`mirror_twice`) and nothing is measured.
+
+**Open:** why a loop has odds at all; where the record comes from; and the same for ports that hold `i`.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1339,6 +1354,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Probes.lean` | switching from one probe to another along a named walk, when all probes agree on odds, and which loops choose or forbid an opposite |
 | `OnePort.lean` | which loops can be at one port together: almost none with real numbers, and turns about two axes with `i`, from `0` and `1` |
 | `OneGraph.lean` | both loops in one graph: opposites agree everywhere, but no value fits, so one open loop and not two axes is what needs `i` |
+| `LoopAsks.lean` | the loops that keep an opposite and fit a real value are the questions filters ask, with the same odds; the record is extra |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
