@@ -83,3 +83,4 @@ import Distinctions.Histories
 import Distinctions.Reach
 import Distinctions.Probes
 import Distinctions.OnePort
+import Distinctions.OneGraph

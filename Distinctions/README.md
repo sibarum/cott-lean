@@ -1119,7 +1119,24 @@ disc of radius `√R` (`shape`), and a loop keeps those with `|p| = R` and `s = 
 * `0` and `1` are enough to get further. Their loop gives `i`, and a tree over it gives `s = 2/(2 − i)` and `p = (2 + i)/(2 − i)`. That loop shares a port with the loop of `1` and `1`
   (`share_example`), the order of the two matters (`order_matters`), and the first never comes back to where it started (`never_back`).
 
-**Open:** why a graph has to contain turns about two axes; and whether one whole graph, with the loop that gives `i` in it as well, has opposites at every node.
+This is about opposites only. The next section puts the two loops in one graph.
+
+### One whole graph (`OneGraph.lean`)
+
+One graph with everything in it: the loop of `0` and `1`, the tree that makes `s` and `p` from its answer, and the two loops at one port. A constraint is a link only once its third port is held, and a
+value found at a port acts as a port that holds it. So the first loop is asked, and its answer, `i` or `−i`, makes the rest into links.
+
+* **Opposites pass.** Every node has one and all links agree, for either answer (`opposites_everywhere`). The two answers are each other's opposites (`answers_opposite`), as for any loop that keeps an
+  opposite (`fits_opposite`).
+* **Values fail.** No value at the shared port fits both loops (`nothing_fits`), and that holds for any two different loops that keep one opposite (`no_common`). Steps that keep one opposite and one
+  value can always be made in either order (`one_value_one_axis`).
+
+So a graph that holds together never has turns about two axes at a port, and they cannot be the reason for `i`. Two such loops are two questions about one port that cannot both have an answer.
+
+**What survives is simpler.** With real numbers, a loop that keeps an opposite and that some value fits leaves every value alone, or its two routes add to `0` (`real_closed`). So with real ports, if a
+graph holds together and its probes agree on odds, it has no other open loops. One such loop is enough to need `i`, and with `i` it has two answers, each other's opposites (`one_loop_fine`).
+
+**Open:** why a graph would have an open loop at all.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1321,6 +1338,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Reach.lean` | a graph without loops never leaves the numbers put in, and one loop of two triangles over `0` and `1` gives `i` |
 | `Probes.lean` | switching from one probe to another along a named walk, when all probes agree on odds, and which loops choose or forbid an opposite |
 | `OnePort.lean` | which loops can be at one port together: almost none with real numbers, and turns about two axes with `i`, from `0` and `1` |
+| `OneGraph.lean` | both loops in one graph: opposites agree everywhere, but no value fits, so one open loop and not two axes is what needs `i` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

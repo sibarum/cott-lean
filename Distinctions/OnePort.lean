@@ -25,8 +25,8 @@ All probes agree on odds only if every loop at a node keeps the same opposite (`
 **From `0` and `1` alone.** The loop of `0` and `1` gives `i`, and a tree over it gives `2 / (2 − i)` and `(2 + i) / (2 − i)`. The loop with those shares a port with the loop of `1` and `1`
 (`share_example`). Their order matters (`order_matters`), and the first never comes back, however often it is repeated (`never_back`).
 
-So real ports leave no room for turns about two axes, and ports with `i` do, with nothing put in but `0` and `1`. Not shown: that a graph has to
-contain turns about two axes, and that one whole graph, with the loop that gives `i` in it as well, has opposites at every node.
+So real ports leave no room for turns about two axes, and ports with `i` do, with nothing put in but `0` and `1`. That is about opposites only. `OneGraph.lean` puts both loops in one graph and
+finds that no value at the port fits both, so such a graph never holds together.
 -/
 
 namespace Distinctions.OnePort
