@@ -76,4 +76,5 @@ import Distinctions.Chains
 import Distinctions.TwoAnswers
 import Distinctions.Polarizers
 import Distinctions.Filter
+import Distinctions.Undoing
 import Distinctions.Reach

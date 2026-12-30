@@ -19,7 +19,7 @@ Assumed (`Asked`, `Forks`), besides `Odds`: a value found at a port acts as a po
 *some* `s` for which asking at the near end leaves the far end as it was. **Which `s` is not put in: `r² + s² = 1` follows** (`size_forced`). The squared rule meets all of it
 (`born_forks`).
 
-Open: why there is such an `s`. For any other, the graph alone already tilts the far end. And ports still hold real numbers.
+For any other `s`, the graph alone already tilts the far end. `Undoing.lean` gets the right one from steps that can be undone. Ports still hold real numbers.
 -/
 
 namespace Distinctions.TwoAnswers

@@ -58,7 +58,7 @@ is the readable introduction. Some of what is proved:
 - **Keeping what was forgotten.** Values carry what cancelled beside them, so that steps can be undone (`Residue.lean`,
   `Memory.lean`).
 - **The squared rule of quantum probability**, derived for a shared port from stated assumptions about plain values
-  (`Chains.lean`, `TwoAnswers.lean`), and three polarizers in whole numbers from it (`Polarizers.lean`). The assumptions are listed with
+  (`Chains.lean`, `TwoAnswers.lean`, `Undoing.lean`), and three polarizers in whole numbers from it (`Polarizers.lean`). The assumptions are listed with
   each theorem, and reasons for some of them are still open.
 
 It also proves the methods behind [cott-ledger](https://github.com/sibarum/cott-ledger), a calculator that is told the

@@ -955,7 +955,7 @@ tables are used for it, as they are in `Joint.lean`.
 
 **Assumed, besides `Odds` of `Chains.lean`:** a value found at a port acts as a port that holds it, and for each `r` between `0` and `1` there is *some* `s` for which asking at the near end
 leaves the far end as it was. Which `s` is not put in: `r² + s² = 1` follows (`size_forced`). The squared rule meets all of it (`born_forks`).
-**Open:** why there is such an `s`. And ports still hold real numbers.
+Ports still hold real numbers. Why there is such an `s` is the subject of `Undoing.lean`, below.
 
 ### Three polarizers: the baseline of the probe model (`Polarizers.lean`)
 
@@ -997,6 +997,19 @@ Between filters at 0° and 90°, a device at 30° that only records lets 3/8 thr
 `S = (1 + a + m - a m)/2` has `S^2 = 1`, `S a S = a`, `S r S = a r` and `S c S = c m`.
 
 **Still assumed:** that the step is linear, that one of the answers occurs, and the squared rule, now once instead of at every filter.
+
+### The number that leaves the far end alone (`Undoing.lean`)
+
+`TwoAnswers.lean` needs *some* `s` for which its graph leaves the far end as it was. The filter step of `Filter.lean` supplies it. Allow three kinds of step on the light and one record: the light
+meets the filter, the record is renamed by a turn, and the two trade places. Each can be undone by such steps (`undo`) and keeps the sum of squares (`steps_whole`).
+
+* **The graph is three meetings** (`built`): the light meets the filter, meets it again with the record renamed, and then the record acts as a filter on the light.
+* **It leaves the far end as it was exactly when it is made of such steps** (`quiet_iff`).
+
+So "for each `r` some `s`" can be replaced by a statement that names no number: a step at the near end that can be undone leaves the far end as it was (`Quiet`). The squared rule follows
+(`squared_rule_of_undoing`) and meets it (`born_quiet`).
+
+**The price:** a step acts on a table, and turning the record adds its entries, so adding is back in what a step is. **Assumed, not derived:** `Quiet` itself.
 
 ### What a loop reaches and a tree does not (`Reach.lean`)
 
@@ -1209,6 +1222,7 @@ is not assumed to absorb, and no law links the two operations.
 | `TwoAnswers.lean` | why exactly one of the three outcomes occurs: two questions, each answered by a value or its opposite, on a graph without loops |
 | `Polarizers.lean` | three polarizers in whole numbers, from the squared rule: why one more filter lets more through, and an entangled pair as the same path with a bend |
 | `Filter.lean` | a filter as a step that can be undone: where the light's past goes, why it comes out realigned, and why odds in a row multiply |
+| `Undoing.lean` | the graph of `TwoAnswers.lean` leaves the far end as it was exactly when it is made of filter steps, which can be undone |
 | `Reach.lean` | a graph without loops never leaves the numbers put in, and one loop of two triangles over `0` and `1` gives `i` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
