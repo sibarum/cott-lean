@@ -60,6 +60,8 @@ is the readable introduction. Some of what is proved:
 - **The squared rule of quantum probability**, derived for a shared port from stated assumptions about plain values
   (`Chains.lean`, `TwoAnswers.lean`, `Undoing.lean`, `EitherOrder.lean`, `Histories.lean`), and three polarizers in whole numbers from it (`Polarizers.lean`). The assumptions are listed with
   each theorem, and reasons for some of them are still open.
+- **Only the match is a fact.** Readers of a device's note are forced to agree, and what they agree on is not forced. The
+  light comes back only if every reading is undone (`Matches.lean`).
 
 It also proves the methods behind [cott-ledger](https://github.com/sibarum/cott-ledger), a calculator that is told the
 rules of `i` instead of having them built in. What comes next is in the [backlog](Distinctions/docs/backlog.md).

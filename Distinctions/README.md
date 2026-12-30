@@ -998,6 +998,27 @@ Between filters at 0° and 90°, a device at 30° that only records lets 3/8 thr
 
 **Still assumed:** that the step is linear, that one of the answers occurs, and the squared rule, now once instead of at every filter.
 
+### Only the match is a fact (`Matches.lean`)
+
+A value is forced when the constraints leave only one that fits. So what is forced when a device writes down what the light did, and others read its note? Each reader gets a note of its own, and
+flips it if the device's says *stopped*, so reading twice is undoing it. An answer **fits** when the table has a pair other than `0` beside it.
+
+1. **After the light met the device, both answers fit**, exactly when the light was not already aligned with it or its opposite (`both_fit_iff`).
+2. **With any number of readers, all of them agree and both answers still fit** (`fits_iff`, `match_forced`, `answer_not_forced`). A reader adds one unknown and one constraint, so reading never
+   catches up: the match is forced, and what they match on is not.
+3. **The light comes back exactly when every reading is undone** (`back_iff`). With filters at 0° and 90° and a device at 30° that then undoes its own step:
+
+| Readings not undone | Light behind the filter at 90° |
+|---|---|
+| none | 0 |
+| one or more | 3/8 (`left_over`) |
+
+The device's own note is blank again either way (`note_blank`). By then it is too late for a reader to undo a reading, since there is nothing left to read (`too_late`). So what makes a note last is
+not a special moment. It is a copy that was not undone.
+
+**Assumed:** the step of `Filter.lean`, that readers read the device and not each other, and, for a share of light, the squared rule. **Known:** this is how records spread in ordinary quantum
+mechanics (decoherence, the quantum eraser), and "only relations are facts" is close to Rovelli's relational reading. **Open:** why one sees only one of the answers.
+
 ### The number that leaves the far end alone (`Undoing.lean`)
 
 `TwoAnswers.lean` needs *some* `s` for which its graph leaves the far end as it was. The filter step of `Filter.lean` supplies it. Allow three kinds of step on the light and one record: the light
@@ -1247,6 +1268,7 @@ is not assumed to absorb, and no law links the two operations.
 | `TwoAnswers.lean` | why exactly one of the three outcomes occurs: two questions, each answered by a value or its opposite, on a graph without loops |
 | `Polarizers.lean` | three polarizers in whole numbers, from the squared rule: why one more filter lets more through, and an entangled pair as the same path with a bend |
 | `Filter.lean` | a filter as a step that can be undone: where the light's past goes, why it comes out realigned, and why odds in a row multiply |
+| `Matches.lean` | readers of a filter's note: they are forced to agree, the answer is not forced, and the light comes back only if every reading is undone |
 | `Undoing.lean` | the graph of `TwoAnswers.lean` leaves the far end as it was exactly when it is made of filter steps, which can be undone |
 | `EitherOrder.lean` | why nothing done at the near end reaches the far end: which end is asked first is not a fact |
 | `Histories.lean` | why the order of asking is not a fact: both orders build graphs that say the same, records stay, and odds belong to what a graph says |
