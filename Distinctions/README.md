@@ -1055,6 +1055,8 @@ for `Quiet` (`quiet_of_written`) and the squared rule (`squared_rule_of_written`
 Neither is enough alone. With a wrong `s` each order can have odds that are in order by themselves (`near_first_alone`, `near_first_found`, `far_first_alone`), but they differ, and the far end is
 tilted when it is asked second (`tilted`). The squared rule meets both (`born_written`).
 
+CHSH follows from the same list, with no squared rule in it: `2 √2` (`chsh_of_written`).
+
 **Open:** why the odds belong to what the graph says. A theory with a hidden order that never shows in the odds is not ruled out.
 
 ### What a loop reaches and a tree does not (`Reach.lean`)

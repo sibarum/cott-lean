@@ -18,6 +18,8 @@ in order by themselves (`near_first_alone`, `far_first_alone`). They differ, and
 
 What is still assumed is in `Written`: these two, exactly one of a value and its opposite at each port, a value found acts as a port that holds it, what the graph settles never occurs, and
 the steps of `Undoing.lean` can be carried out. The squared rule meets it (`born_written`).
+
+CHSH follows from the same list: `2 √2` (`chsh_of_written`).
 -/
 
 namespace Distinctions.Histories
@@ -237,5 +239,13 @@ theorem born_written : Written born (fun _ => 1 / 2) (fun T => oddsK (Leaves T))
         exact left_eq hy hz fun x hx => by rw [left_says]; exact nearFirst_says G y z hx
       rw [ht v hv, e]
     · exact ⟨0, le_rfl, fun v _ => by simp only [oddsJ, dif_neg h, zero_mul]⟩
+
+/-! ## CHSH, from the same list -/
+
+/-- **CHSH comes out at `2 √2`**, from records that stay and odds that belong to what the graph says. No squared rule is among the assumptions. -/
+theorem chsh_of_written {D : ((Fin 2 → ℝ) → Prop) → (Fin 2 → ℝ) → ℝ} {A : (Fin 2 → ℝ) → ℝ} (O : Odds D A) {K J} (W : Written D A K J) :
+    (1 - 2 * Polarizers.pair D 0 (π / 8)) + (1 - 2 * Polarizers.pair D (π / 4) (π / 8)) + (1 - 2 * Polarizers.pair D (π / 4) (3 * π / 8))
+      - (1 - 2 * Polarizers.pair D 0 (3 * π / 8)) = 2 * √2 :=
+  Polarizers.chsh_check O (asks_of_forks (forks_of_quiet (quiet_of_written W)))
 
 end Distinctions.Histories
