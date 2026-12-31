@@ -13,7 +13,7 @@ in a row, each with a record of its own, need no step that is not a graph.
 opposites these are the three outcomes of `Chains.lean` (`asks_of_times`). So the filter steps, the tables they act on, and the number `s` of `TwoAnswers.lean` are not needed. What is assumed is in
 `WrittenTimes`. It is weaker than `Written` (`times_of_written`).
 
-**`+` cannot be asked** in this way, if `×` can (`no_plus`). So which constraints can be asked is not free, and is still assumed.
+**Plain `y + z = v` cannot be asked** in this way, if `×` can (`no_plus`). So that `×` can is still assumed. `Askable.lean` says which other graphs can.
 
 **A record that is used twice is a loop, and there the graph does less than the filter.** The step on any light and any record is one graph without loops too (`step_graph`). But doing it twice joins two of them at
 two ports. A filter then undoes itself. The graph, read as "some values fit", does not (`not_undone`). It does if a closed loop counts as nothing when it returns after two rounds but not one (`undone_by_rounds`),
@@ -216,7 +216,7 @@ theorem squared_rule_of_times (O : Odds D A) {K J} (Q : Asked D A .times K J) {t
 theorem born_times : ∃ K J, Asked born (fun _ => 1 / 2) .times K J :=
   ⟨_, _, born_steps (.meet ![1, 0] (by simp [Filter.sq])) fun y z v _ _ _ => filter_is_times y z v⟩
 
-/-- **A `+` cannot be asked in this way**, once the squared rule holds: the far end would not stay as it was. -/
+/-- **A plain `+` cannot be asked in this way**, once the squared rule holds: the far end would not stay as it was. -/
 theorem no_plus (O : Odds D A) (H : Asks D A) : ¬ ∃ K J, Asked D A .plus K J := by
   rintro ⟨K, J, Q⟩
   have found : ∀ y z w : Fin 2 → ℝ, y ≠ 0 → z ≠ 0 → w ≠ 0 → y 0 * z 1 + y 1 * z 0 = w 0 → y 1 * z 1 = w 1 → ∃ t, 0 ≤ t ∧ ∀ v, v ≠ 0 → J y z v = t * share w v := by

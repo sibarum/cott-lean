@@ -1160,11 +1160,22 @@ For ports that hold real numbers and the usual opposite, `p/q ↦ −q/p`.
 * **That `×` gives the squared rule** (`squared_rule_of_times`). Asked for the same `k` at both small ports, it leaves `k²`, `1/k²` or `−1`, which are the three outcomes of `Chains.lean` after an eighth of
   a turn (`asks_of_times`). `WrittenTimes` lists what is assumed. It follows from `Written` (`times_of_written`), and has no filter steps, no tables and no number `s`. CHSH follows too
   (`chsh_of_written_times`).
-* **`+` cannot be asked in this way**, if `×` can (`no_plus`).
+* **Plain `y + z = v` cannot be asked in this way**, if `×` can (`no_plus`). With other numbers it can, as the next section shows.
 * **A record used twice is a loop.** The step on any light and any record is a graph without loops (`step_graph`). Two of them joined at both ports do not undo each other if all that counts is that some values
   fit (`not_undone`). They do if a loop counts as nothing when it returns after two rounds and not one (`undone_by_rounds`).
 
-**Open:** why `×` can be asked and `+` cannot. `×` keeps the sum of squares and `+` does not, but that this decides it for every graph is not shown.
+### Which graphs can be asked (`Askable.lean`)
+
+For graphs without loops with one far port and two near ones, given the squared rule.
+
+* **A graph can be asked exactly when it keeps the sum of squares**, up to one size (`asked_iff`). How often each answer occurs is not put in.
+* **`a y + b z = v` can be asked exactly when `a² + b² = 1`** (`weighted_iff`), and there is such a graph for any `a` and `b` that are not `0` (`weighted`).
+* **Opposites decide, not the shape.** Some renaming of the far end makes a graph askable, unless it rules out a value there by itself (`made_askable`, `asked_renamed`).
+* **Askable graphs grow** (`grows`). Joined behind a graph without loops, the two new ports carry the squares of the port they took the place of.
+
+The test speaks of squares, so it cannot stand in for the assumption that `×` can be asked. That one gives the squared rule, and the rule then sorts the other graphs.
+
+**Open:** joins that close a loop, and why a graph would form at all.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1368,7 +1379,8 @@ is not assumed to absorb, and no law links the two operations.
 | `OnePort.lean` | which loops can be at one port together: almost none with real numbers, and turns about two axes with `i`, from `0` and `1` |
 | `OneGraph.lean` | both loops in one graph: opposites agree everywhere, but no value fits, so one open loop and not two axes is what needs `i` |
 | `LoopAsks.lean` | the loops that keep an opposite and fit a real value are the questions filters ask, with the same odds; the record is extra |
-| `Record.lean` | a filter with an unused record is one `×`, which gives the squared rule; `+` cannot be asked; a record used twice is a loop |
+| `Record.lean` | a filter with an unused record is one `×`, which gives the squared rule; plain `+` cannot be asked; a record used twice is a loop |
+| `Askable.lean` | a graph without loops can be asked exactly when it keeps the sum of squares; `a y + b z = v` when `a² + b² = 1`; how such graphs grow |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
