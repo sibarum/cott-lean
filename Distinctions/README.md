@@ -1188,7 +1188,7 @@ Two graphs, each with a far port and two near ones, are joined at both near port
 * **Four ways to join two ports** lose nothing together (`four_ways`).
 * Read as "some values fit", the loop of two plain `×` says nothing (`fits_nothing`).
 
-**Open:** whether the shares of the four ways are how often a loop closes in each, and the same for ports that hold `i`. For ports that are not connected yet the next section answers it.
+The next two sections show that the shares of the four ways are odds. **Open:** the same for ports that hold `i`.
 
 ### How often two ports join in each way (`FourWays.lean`)
 
@@ -1200,7 +1200,17 @@ Two graphs, each with a far port and two near ones, are joined at both near port
 
 **Assumed** on top of the squared rule: that the step can be asked with a record in use, and that either far end can be asked first (`JoinAsked`). The squares meet it (`met`).
 
-**Open:** ports that are connected already, and which way occurs.
+**Open:** which way occurs. The next section has ports that are connected already.
+
+### How often a loop closes in each way (`ClosingOdds.lean`)
+
+* **Any two open ports of a graph answer by the squares** (`two_ports`), if either can be asked first. The odds at one given the other are the squared rule for one port, and the two sets fit together in one way
+  only. No far end is needed, and how often a port gives a value when asked first is not put in.
+* **So a loop closes in each of the four ways by its share** (`closing`). The loop is read by the rule of two rounds (`joined_iff`).
+* **A turn by `θ` in the loop** closes it the same way with `cos² θ` and the opposite way with `sin² θ`, and never as a mirror (`turn_closes`). Only the whole turn counts (`whole_turn`). Half a turn changes nothing.
+* The far end keeps its sum of squares (`far_quiet`), and the squares meet the assumptions (`two_met`).
+
+These are the odds of ordinary quantum mechanics. **Open:** two routes on either side of something that turns the pair by half a turn, and ports that hold `i`.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1408,6 +1418,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Askable.lean` | a graph without loops can be asked exactly when it keeps the sum of squares; `a y + b z = v` when `a² + b² = 1`; how such graphs grow |
 | `ClosedLoops.lean` | a closed loop with two open ports is one link from outside; which can be asked; what closing loses |
 | `FourWays.lean` | two ports that are not connected join in each of four ways a quarter of the time; entanglement swapping for real numbers |
+| `ClosingOdds.lean` | any two open ports answer by the squares, so a loop closes in each way by its share; a turn in it gives `cos²` |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

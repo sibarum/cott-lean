@@ -19,7 +19,7 @@ answer.
 
 What is new among the assumptions is that this step can be asked with a record that is in use. For one that is not in use that is the `×` of `Record.lean`. The squared rule meets it all (`met`).
 
-Not shown: anything about ports that are connected already, where joining closes a loop.
+For ports that are connected already, where joining closes a loop, see `ClosingOdds.lean`.
 -/
 
 namespace Distinctions.FourWays
