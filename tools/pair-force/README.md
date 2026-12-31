@@ -118,6 +118,8 @@ that, for equal sides and loops 2 to 3 steps long in time:
 - **Masses per step move together:** at pion/rho 0.59 the rho is 1.8 times larger without the term at 5.7, and 1.4 times at 5.93.
 - **The mark set beforehand is not decided.** It was that the gap in the ratio shrinks at the finer step, by more than the errors. For the lightest ends it is about 4% and then 3%.
 - **The proton at 5.93 has not settled.** With times 5, 6 and 8 on, it falls (0.931, 0.905, 0.878 at m = 0.02), and the main fit misses the points. The times were fixed beforehand and were not changed.
+- **A shortcut that fails.** [ProtonSize.py](ProtonSize.py), a few seconds, takes three points without mass, lines of the least length that cost K each step, and a round trial cloud. It gives a proton
+  of about 2,250 to 2,370 MeV and 0.43 to 0.46 fm, against 938 MeV and 0.84 fm. The grid above gives 2.2 sqrt(K), and this gives 5.1 to 5.4. Lines and ends on the grid are spread out, and points and strings are not.
 - **Published, for a step of zero and light ends:** 1.25 +- 0.03 without the term [12]. With it, 1.28 +- 0.07 [11] and, from a proton of 878 +- 25 MeV over the measured rho, 1.14 +- 0.03 [13]. Nature: 1.22.
 
 # Sources

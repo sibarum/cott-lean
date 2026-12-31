@@ -49,3 +49,4 @@ import AlgebraicPhysics.Conformal
 import AlgebraicPhysics.ConformalOrder
 import AlgebraicPhysics.ConformalCatalogue
 import AlgebraicPhysics.Defects
+import AlgebraicPhysics.Star
