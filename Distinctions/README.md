@@ -1222,7 +1222,19 @@ Light meets a filter twice, with one record. In between it is on two routes, and
   that it is there (`one_loop_blind`).
 * **A record of the route hides it** (`kept_hides`). Asked together with that record it shows again (`asked_together`).
 
-These too are the odds of ordinary quantum mechanics. **Open:** what would put such a sign there, and any model of a decay.
+These too are the odds of ordinary quantum mechanics. **Open:** what would put such a sign there. The next section uses it for a decay.
+
+### The simplest decay (`Decay.lean`)
+
+The atom is one port. In each tick its pair turns, and a filter with an unused record asks whether it is still there. The end can be reached by two routes, with a sign on one of them or not.
+
+* **The turns of the two routes add, and the sign turns one of them round** (`two_routes_turn`).
+* **The records make it a decay.** Watched, the same share is left in each tick (`still_eq`, `runs_down`). Not watched, it swings back (`swings_back`). Asking half as often makes it go faster (`watching_slows`).
+* **The sign slows it** (`between_slows`), and with equal routes it never decays (`never_decays`).
+* **With more ends** the sign changes the total pull by `4 Σ a k * b k` (`pull_change`). If that is `0` the speed stays (`same_speed`), and only where it goes can change (`other_end`). If the route is recorded the sign does
+  nothing (`recorded`).
+
+**Put in by hand:** the turn in a tick, the strengths of the routes, the sign, and for more ends the squared rule for more than two answers. **Open:** whether the graph says where such a sign can be.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1432,6 +1444,7 @@ is not assumed to absorb, and no law links the two operations.
 | `FourWays.lean` | two ports that are not connected join in each of four ways a quarter of the time; entanglement swapping for real numbers |
 | `ClosingOdds.lean` | any two open ports answer by the squares, so a loop closes in each way by its share; a turn in it gives `cos²` |
 | `TwoRoutes.lean` | two routes add, and can differ only by a sign; a sign between them turns always into never |
+| `Decay.lean` | the simplest decay: records turn a swing into a decay, and a sign between two routes changes how fast it goes, where, or both |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
