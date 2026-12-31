@@ -85,3 +85,4 @@ import Distinctions.Probes
 import Distinctions.OnePort
 import Distinctions.OneGraph
 import Distinctions.LoopAsks
+import Distinctions.Record

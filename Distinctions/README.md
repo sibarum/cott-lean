@@ -1151,7 +1151,20 @@ For ports that hold real numbers and the usual opposite, `p/q ↦ −q/p`.
 * **A loop is not a whole filter.** A filter's step is a mirror and a record, which stays for one answer and flips for the other (`filter_is_mirror`). The mirror is the question. Without the record, going
   round twice undoes it (`mirror_twice`) and nothing is measured.
 
-**Open:** why a loop has odds at all; where the record comes from; and the same for ports that hold `i`.
+**Open:** why a loop has odds at all; and the same for ports that hold `i`. The next section builds the record.
+
+### Whether `+` and `×` can build the record (`Record.lean`)
+
+* **A filter that meets the light with an unused record is one `×`** (`filter_is_times`). In another direction it is the same `×` with its ports renamed. `+` and `×` make every renaming that can be undone
+  (`rename`, `filter_graph`). A filter put behind a graph without loops closes none (`filter_behind`).
+* **That `×` gives the squared rule** (`squared_rule_of_times`). Asked for the same `k` at both small ports, it leaves `k²`, `1/k²` or `−1`, which are the three outcomes of `Chains.lean` after an eighth of
+  a turn (`asks_of_times`). `WrittenTimes` lists what is assumed. It follows from `Written` (`times_of_written`), and has no filter steps, no tables and no number `s`. CHSH follows too
+  (`chsh_of_written_times`).
+* **`+` cannot be asked in this way**, if `×` can (`no_plus`).
+* **A record used twice is a loop.** The step on any light and any record is a graph without loops (`step_graph`). Two of them joined at both ports do not undo each other if all that counts is that some values
+  fit (`not_undone`). They do if a loop counts as nothing when it returns after two rounds and not one (`undone_by_rounds`).
+
+**Open:** why `×` can be asked and `+` cannot. `×` keeps the sum of squares and `+` does not, but that this decides it for every graph is not shown.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1355,6 +1368,7 @@ is not assumed to absorb, and no law links the two operations.
 | `OnePort.lean` | which loops can be at one port together: almost none with real numbers, and turns about two axes with `i`, from `0` and `1` |
 | `OneGraph.lean` | both loops in one graph: opposites agree everywhere, but no value fits, so one open loop and not two axes is what needs `i` |
 | `LoopAsks.lean` | the loops that keep an opposite and fit a real value are the questions filters ask, with the same odds; the record is extra |
+| `Record.lean` | a filter with an unused record is one `×`, which gives the squared rule; `+` cannot be asked; a record used twice is a loop |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
