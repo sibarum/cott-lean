@@ -21,6 +21,19 @@ Every node is a `×` with three ports, and every port is joined to one of anothe
 * **There is a tipping point near `t = 0.25`.** Below it the ends alone tell how the lines go round the whole grid, and better so on a larger grid. Above it they do not. Its exact place depends on the method, which takes the shortest
   lines.
 
+## Odds for the turn, by counting (`TurnOdds.py`, `TurnOddsCheck.py`, `MixedGrid.py`, [results](turn-odds-results.txt))
+
+A link that turns by `1` in `k` is `+ × +` with whole numbers in it. Each number is a tree of `+` and `×` over the units `0` and `1`. Count every graph once, as it is written.
+
+* **About 91% turn by a quarter (`k = 0`), 9% by an eighth (`k = 1`), and 0.1% by less.** This hardly depends on the size, and no number is chosen. The counts match graphs written out one by one, up to 6 units.
+* It takes both units. With `1` alone the typical turn changes with the size.
+* `a + b = b + a` changes little. Other shares of `+` and `×`, or of `0` and `1`, change it much: from 0.1% to 61% for the eighth, in the cases tried. Constraints that do nothing have to count.
+* **On the hexagon grid** those odds put an end into about 21% of the hexagons, on the side of the tipping point where the ends tell how the lines go round.
+
+**Not done:** links of other forms than `+ × +`.
+
+## What is known, and what is put in
+
 This closely matches error correction with the toric code. **Put in by hand:** the turn, and the hexagon grid. ([`TurnSize.lean`](../../Distinctions/TurnSize.lean) has what does and does not limit the turn.) **Not here:** anything that moves.
 
 `Figure.py` draws the figure for the note.
