@@ -1246,6 +1246,16 @@ The atom is one port. In each tick its pair turns, and a filter with an unused r
 
 Known: they multiply as the particles of the toric code. On a grid of joins one kind forms lines and another is points, and with turns in the links the lines can end ([`tools/join-grid`](../tools/join-grid/README.md), a program and not a proof). **Open:** what they cost, and whether they move.
 
+### What could set the size of a turn (`TurnSize.lean`)
+
+A turn in the links decides how many lines end on such a grid. Nothing here fixes it.
+
+* **One or two constraints make no small turn** (`two_constraints`): nothing, a quarter, or a mirror.
+* **Three make any** (`three_constraints`): `+ c`, `×` with `−(1 + c²)`, `+ c`. With a whole number `k` the pair turns by `1` in `k` (`whole_turn`), so whole numbers give a ladder of turns. It has no smallest step (`no_smallest`).
+* **Round a hexagon the turns cancel** (`round_hexagon`), and for every turn between nothing and an eighth some values fit the whole grid (`holds_together`).
+
+**Open:** whether anything makes a graph prefer some numbers over others.
+
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
 Which known structures have the smallest constructions? Ordinary arithmetic is borrowed. A recipe is a rule with a
@@ -1456,6 +1466,7 @@ is not assumed to absorb, and no law links the two operations.
 | `TwoRoutes.lean` | two routes add, and can differ only by a sign; a sign between them turns always into never |
 | `Decay.lean` | the simplest decay: records turn a swing into a decay, and a sign between two routes changes how fast it goes, where, or both |
 | `LeftBehind.lean` | what a loop leaves when it closes: nothing or one of three kinds, with `−1` for one round another; never one alone in a ring without a turn |
+| `TurnSize.lean` | what could set the size of a turn: a small one takes three constraints, and whole numbers put it on a ladder |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

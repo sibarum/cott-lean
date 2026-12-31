@@ -21,6 +21,6 @@ Every node is a `×` with three ports, and every port is joined to one of anothe
 * **There is a tipping point near `t = 0.25`.** Below it the ends alone tell how the lines go round the whole grid, and better so on a larger grid. Above it they do not. Its exact place depends on the method, which takes the shortest
   lines.
 
-This closely matches error correction with the toric code. **Put in by hand:** the turn, and the hexagon grid. **Not here:** anything that moves.
+This closely matches error correction with the toric code. **Put in by hand:** the turn, and the hexagon grid. ([`TurnSize.lean`](../../Distinctions/TurnSize.lean) has what does and does not limit the turn.) **Not here:** anything that moves.
 
 `Figure.py` draws the figure for the note.
