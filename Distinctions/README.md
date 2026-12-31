@@ -1175,7 +1175,20 @@ For graphs without loops with one far port and two near ones, given the squared 
 
 The test speaks of squares, so it cannot stand in for the assumption that `×` can be asked. That one gives the squared rule, and the rule then sorts the other graphs.
 
-**Open:** joins that close a loop, and why a graph would form at all.
+**Open:** why a graph would form at all. The next section closes loops.
+
+### When a join closes a loop (`ClosedLoops.lean`)
+
+Two graphs, each with a far port and two near ones, are joined at both near ports. Two ports stay open. The loop is read by the rule of `Joining.lean`: nothing, when it returns after two rounds and not one.
+
+* **From outside it is one link** (`closed_is_link`), unless it settles a value. A link can be asked exactly when it keeps opposites (`link_iff`).
+* **That the links inside keep opposites is not enough** (`turned_iff`). Two `×` with a turn in each link keep them only if one of the products `c c'` and `s s'` is `0` and the other is not. With an eighth of a
+  turn in both, the far end is settled (`eighths_settle`).
+* **Closing can only lose** (`only_less`). Two plain `×` lose nothing, and one turn leaves `cos²` of it (`one_turn`).
+* **Four ways to join two ports** lose nothing together (`four_ways`).
+* Read as "some values fit", the loop of two plain `×` says nothing (`fits_nothing`).
+
+**Open:** whether the shares of the four ways are how often a loop closes in each, and the same for ports that hold `i`.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1381,6 +1394,7 @@ is not assumed to absorb, and no law links the two operations.
 | `LoopAsks.lean` | the loops that keep an opposite and fit a real value are the questions filters ask, with the same odds; the record is extra |
 | `Record.lean` | a filter with an unused record is one `×`, which gives the squared rule; plain `+` cannot be asked; a record used twice is a loop |
 | `Askable.lean` | a graph without loops can be asked exactly when it keeps the sum of squares; `a y + b z = v` when `a² + b² = 1`; how such graphs grow |
+| `ClosedLoops.lean` | a closed loop with two open ports is one link from outside; which can be asked; what closing loses |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

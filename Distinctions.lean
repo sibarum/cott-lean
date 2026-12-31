@@ -87,3 +87,4 @@ import Distinctions.OneGraph
 import Distinctions.LoopAsks
 import Distinctions.Record
 import Distinctions.Askable
+import Distinctions.ClosedLoops
