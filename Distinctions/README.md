@@ -1254,7 +1254,7 @@ A turn in the links decides how many lines end on such a grid. Nothing here fixe
 * **Three make any** (`three_constraints`): `+ c`, `×` with `−(1 + c²)`, `+ c`. With a whole number `k` the pair turns by `1` in `k` (`whole_turn`), so whole numbers give a ladder of turns. It has no smallest step (`no_smallest`).
 * **Round a hexagon the turns cancel** (`round_hexagon`), and for every turn between nothing and an eighth some values fit the whole grid (`holds_together`).
 
-Counting every graph once does make some more likely than others: about 91% a quarter and 9% an eighth, for links of this form ([`tools/join-grid`](../tools/join-grid/README.md), a program and not a proof). **Open:** links of every form.
+Counting every graph once does make some more likely than others: about 91% a quarter and 9% an eighth, for links of this form ([`tools/join-grid`](../tools/join-grid/README.md), a program and not a proof). That does not carry over to links of every form: among all links without loops that keep opposites, about 0.09% turn by an eighth, and most of the rest do nothing or are a mirror. **Open:** links with loops, and why links that do not keep opposites would not occur.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 

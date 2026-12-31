@@ -28,9 +28,21 @@ A link that turns by `1` in `k` is `+ × +` with whole numbers in it. Each numbe
 * **About 91% turn by a quarter (`k = 0`), 9% by an eighth (`k = 1`), and 0.1% by less.** This hardly depends on the size, and no number is chosen. The counts match graphs written out one by one, up to 6 units.
 * It takes both units. With `1` alone the typical turn changes with the size.
 * `a + b = b + a` changes little. Other shares of `+` and `×`, or of `0` and `1`, change it much: from 0.1% to 61% for the eighth, in the cases tried. Constraints that do nothing have to count.
-* **On the hexagon grid** those odds put an end into about 21% of the hexagons, on the side of the tipping point where the ends tell how the lines go round.
+* **On the hexagon grid** those odds put an end into about 21% of the hexagons, if a quarter turn is the usual state of every link.
 
-**Not done:** links of other forms than `+ × +`.
+**These odds belong to that one form**, as the next count shows.
+
+## Every link without loops (`AllLinks.py`, [results](all-links-results.txt))
+
+`python tools/join-grid/AllLinks.py whole|all <size>` counts links of any length, with trees hanging off them. `all` uses `+` and `×` in every direction, so it also subtracts and divides, and leaves out no link without loops. `whole` keeps
+to whole numbers. Both match links written out in full, up to 5 units.
+
+* **About 40% of the links keep opposites** (`all`, 16 units). Of those, 49% do nothing, 32% are a mirror, 10% a crossed mirror, 8% an opposite, and 0.09% turn by an eighth. Other turns almost never occur.
+* These shares move by about 0.1 points or less per unit at the end. Those of `whole` had not settled at 15 units: eighths were at 2% and rising.
+* **Ends come from links that differ, not from small turns.** A crossed mirror or an opposite is harmless only if every link has it. About 19% of the links move a line, and about 47% of the hexagons get an end, where half is the most. That
+  is well past the tipping point.
+
+So plain counting gives a grid about as disordered as it can be. **Not done:** links with loops in them, and the links that do not keep opposites, which are left out without a reason from the theory.
 
 ## What is known, and what is put in
 
