@@ -1188,7 +1188,19 @@ Two graphs, each with a far port and two near ones, are joined at both near port
 * **Four ways to join two ports** lose nothing together (`four_ways`).
 * Read as "some values fit", the loop of two plain `×` says nothing (`fits_nothing`).
 
-**Open:** whether the shares of the four ways are how often a loop closes in each, and the same for ports that hold `i`.
+**Open:** whether the shares of the four ways are how often a loop closes in each, and the same for ports that hold `i`. For ports that are not connected yet the next section answers it.
+
+### How often two ports join in each way (`FourWays.lean`)
+
+* **The four ways are the answers of a filter's step.** One port is the light and one the record. Ask the record for `1/0` or `0` and the light for `1` or `−1` (`same_way`, `mirror_way`, `crossed_way`, `opposite_way`).
+  Between two separate graphs this closes no loop, and with either far end given it is a graph without loops (`with_record`, `with_light`).
+* **The odds are forced** (`ways_forced`): each way a quarter of the time (`quarter`), and for given far ends its share of the squares.
+* **The far ends are then related though they never met** (`never_met`). This is entanglement swapping, for real numbers.
+* **Undisturbed far ends do not settle it** (`far_not_enough`). That the second question can be chosen freely after the first answer does.
+
+**Assumed** on top of the squared rule: that the step can be asked with a record in use, and that either far end can be asked first (`JoinAsked`). The squares meet it (`met`).
+
+**Open:** ports that are connected already, and which way occurs.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1395,6 +1407,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Record.lean` | a filter with an unused record is one `×`, which gives the squared rule; plain `+` cannot be asked; a record used twice is a loop |
 | `Askable.lean` | a graph without loops can be asked exactly when it keeps the sum of squares; `a y + b z = v` when `a² + b² = 1`; how such graphs grow |
 | `ClosedLoops.lean` | a closed loop with two open ports is one link from outside; which can be asked; what closing loses |
+| `FourWays.lean` | two ports that are not connected join in each of four ways a quarter of the time; entanglement swapping for real numbers |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

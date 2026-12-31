@@ -15,7 +15,7 @@ read by the rule of `Joining.lean`: it counts as nothing when it returns after t
 
 Read as "some values fit", the loop of two plain `×` says nothing at all (`fits_nothing`).
 
-Not shown: that the shares in `four_ways` are how often a loop closes in each way, and anything about ports that hold `i`.
+Not shown: that the shares in `four_ways` are how often a loop closes in each way (`FourWays.lean` has it for ports that are not connected yet), and anything about ports that hold `i`.
 -/
 
 namespace Distinctions.ClosedLoops

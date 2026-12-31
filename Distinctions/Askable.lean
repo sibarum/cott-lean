@@ -255,11 +255,11 @@ theorem keeps_of_asked {G : Tree ℝ Three} {t} (hG : Says G t) {K J} (Q : Asked
   rw [show row t y ![1, 0] = 0 by linarith, show row t (opp y) ![1, 0] = 0 by linarith] at a
   norm_num at a
 
-/-- **What keeps the sum of squares can be asked**, and the odds are its squares. -/
-theorem asked_of_keeps {G : Tree ℝ Three} {t} (hG : Says G t) (h : KeepsSquares t) : ∃ K J, Asked D A G K J := by
-  obtain ⟨c, c0, hc⟩ := h
-  refine ⟨fun y v => row t y v / (2 * c * ((y 0 ^ 2 + y 1 ^ 2) * (v 0 ^ 2 + v 1 ^ 2))),
-    fun y z v => rd t y z v ^ 2 / (2 * c * ((y 0 ^ 2 + y 1 ^ 2) * (z 0 ^ 2 + z 1 ^ 2) * (v 0 ^ 2 + v 1 ^ 2))), ?_, ?_, ?_, ?_⟩
+/-- **What keeps the sum of squares can be asked**, with its squares as odds. -/
+theorem asked_squares {G : Tree ℝ Three} {t} (hG : Says G t) {c : ℝ} (c0 : 0 < c) (hc : ∀ v, all t v = c * (v 0 ^ 2 + v 1 ^ 2)) : Asked D A G
+    (fun y v => row t y v / (2 * c * ((y 0 ^ 2 + y 1 ^ 2) * (v 0 ^ 2 + v 1 ^ 2))))
+    (fun y z v => rd t y z v ^ 2 / (2 * c * ((y 0 ^ 2 + y 1 ^ 2) * (z 0 ^ 2 + z 1 ^ 2) * (v 0 ^ 2 + v 1 ^ 2)))) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro y v hy hv
     have a := (sq_pos hy).ne'
     have b := (sq_pos hv).ne'
@@ -281,6 +281,10 @@ theorem asked_of_keeps {G : Tree ℝ Three} {t} (hG : Says G t) (h : KeepsSquare
     refine ⟨(rd t y z ![1, 0] ^ 2 + rd t y z ![0, 1] ^ 2) / (2 * c * ((y 0 ^ 2 + y 1 ^ 2) * (z 0 ^ 2 + z 1 ^ 2))), by positivity, fun v hv => ?_⟩
     have b := (sq_pos hv).ne'
     rw [behind O H hG hy hz n hv]; field_simp
+
+theorem asked_of_keeps {G : Tree ℝ Three} {t} (hG : Says G t) (h : KeepsSquares t) : ∃ K J, Asked D A G K J := by
+  obtain ⟨c, c0, hc⟩ := h
+  exact ⟨_, _, asked_squares O H hG c0 hc⟩
 
 /-- **A graph without loops can be asked exactly when it keeps the sum of squares.** -/
 theorem asked_iff {G : Tree ℝ Three} {t} (hG : Says G t) : (∃ K J, Asked D A G K J) ↔ KeepsSquares t :=
