@@ -54,6 +54,72 @@ No charge, size, pull or temperature is put in.
 **What carries over.** The scale: one step in fm, from one measured number, good to about 5% within this setting. **What does not:** quarks are missing, and with them the temperature is near 155 MeV. So
 there is still no neutron, and nothing here gives its mass or how hard two neutrons push each other apart.
 
+# Three ends: do the lines meet?
+
+**Close together, three ends are held as if each two pulled separately. Farther apart, from about 0.6 fm on, the energy starts to grow the way three lines that meet would make it grow.** At the largest
+size, 1.0 fm, about half of the full difference is there. Program: [ThreeLines.java](ThreeLines.java), about 2.5 minutes, 120 sets of links at each `b`. All numbers:
+[three-lines-results.txt](three-lines-results.txt).
+
+**The test.** If each two of the ends pulled separately, the energy of three would be half the sum of the energies of the three pairs. The excess over that is 0 for separate pulls. For lines that
+meet it is K (Y - P/2) far apart: Y is the least length of line joining the three ends, P the way round them. Nothing is fitted, since K is the pull measured above. The share is the excess over
+that, for equal sides and loops 2 to 3 steps long in time:
+
+| side in fm | b | share |
+|---|---|---|
+| 0.17, 0.21, 0.25 | 5.9, 5.8, 5.7 | 0.06, 0.07, 0.08 |
+| 0.35, 0.42, 0.51 | 5.9, 5.8, 5.7 | 0.09 +- 0.01, 0.13 +- 0.01, 0.16 +- 0.01 |
+| 0.52, 0.63, 0.76 | 5.9, 5.8, 5.7 | 0.14 +- 0.01, 0.21 +- 0.02, 0.27 +- 0.03 |
+| 0.70, 0.84, 1.02 | 5.9, 5.8, 5.7 | 0.23 +- 0.02, 0.35 +- 0.02, 0.52 +- 0.09 |
+
+- **One curve in fm.** The three `b` have different steps, and the share depends on the size in fm and not on the number of steps.
+- **How fast it grows.** From one size to the next, the excess grows by this part of what lines that meet would add: about 0.5 near 0.6 fm, 0.75 +- 0.11 near 0.74 fm, and 1.3 +- 0.4 near 0.9 fm.
+- **Against published values.** The energies of three ends are within 1.5% of those of Takahashi and others [9] at `b` = 5.7 and 5.8, for example 1.522 +- 0.004 against 1.523 +- 0.004. The slow change
+  is what Alexandrou, de Forcrand and Jahn [10] report: separate pulls describe equal sides up to about 0.7 fm, and lines that meet the growth beyond.
+
+**What went wrong, and what is weak.**
+
+- **The first run was biased.** [ThreeEnds.java](ThreeEnds.java) joined diagonal ends by an L-shaped path, which made the energy of two ends too high and the excess too low (about 0.1 at every size).
+  This showed because the energy of two ends was not one curve in the distance. In the second program it is. Its results are kept in [three-ends-results.txt](three-ends-results.txt).
+- **The expectation was wrong in size.** Written before the second run: a share near 0.6 for three steps at `b` = 5.8. It is 0.21. The guess came from published fits, which leave errors as large as
+  the excess itself.
+- **Longer loops give less, with larger errors.** At `b` = 5.8 and 5.9 the largest two sizes fall by about 1.5 to 2.5 standard errors from 2 to 3 steps to 3 to 4 (0.35 to 0.13 +- 0.09 at worst). So the shares may be
+  too high, and the full growth rests on the largest size only.
+- **Not yet a proton.** The ends are fixed in place. They have no mass, no spin and no motion, and this is known physics that checks the setting. In the next section they move.
+
+# The ends move
+
+**Masses match published ones at the same step, and the proton keeps most of its mass as the mass of its ends goes to zero.** Program: [MovingEnds.java](MovingEnds.java), 47 minutes, 96 sets of links on
+12^3 x 24 at `b` = 5.7. All numbers: [moving-ends-results.txt](moving-ends-results.txt), and the data they come from: [moving-ends-data.txt](moving-ends-data.txt). The hop is the Wilson operator of
+`AlgebraicPhysics/Doublers.lean`, with one new number, `h`. The links do not feel the ends.
+
+| per step | h = 0.1600 | published [11] | h = 0.1650 | published [11] |
+|---|---|---|---|---|
+| pion | 0.692 +- 0.003 | 0.689 +- 0.001 | 0.456 +- 0.004 | 0.458 +- 0.002 |
+| rho | 0.809 +- 0.004 | 0.804 +- 0.003 | 0.662 +- 0.007 | 0.664 +- 0.005 |
+| proton | 1.315 +- 0.006 | 1.304 +- 0.008 | 1.048 +- 0.009 | 1.031 +- 0.013 |
+| delta | 1.386 +- 0.008 | 1.380 +- 0.009 | 1.186 +- 0.015 | 1.170 +- 0.017 |
+
+- **What is left.** Three ends with 0.79, 0.49 and 0.21 of mass of their own make a proton of 1.57, 1.32 and 1.05. A straight line to ends without mass gives 0.88. The points bend below that line, and
+  published runs with lighter ends give about 0.75.
+- **The 959 +- 12 MeV this line gives is luck**, not a result. The published runs give about 830 MeV on the same scale, and our rho is 611 MeV against about 770.
+- **The expectation was wrong in one number:** proton/rho without mass of the ends was to be about 1.4, and the straight line gives 1.57 +- 0.03, because our ends are heavy.
+
+# Does the added term make the mass?
+
+**No, but whether the two hops agree to better than a few percent is not decided.** The Wilson hop has a term added to lift 15 copies, and because of it `h` has to be searched for the point where ends have no mass.
+[BareHop.java](BareHop.java) leaves the term out (staggered ends): four kinds of end, an exact left-right symmetry at m = 0, and no search. All numbers: [bare-hop-5.70.txt](bare-hop-5.70.txt), 13 minutes, and
+[bare-hop-5.93.txt](bare-hop-5.93.txt), 40 minutes, with their data files.
+
+| proton/rho at equal pion/rho | pion/rho | without the term | with it, between values of [11] |
+|---|---|---|---|
+| b = 5.7 | 0.64, 0.53, 0.42 | 1.568 +- 0.009, 1.551 +- 0.023, 1.489 +- 0.051 | 1.54, 1.48, 1.43 |
+| b = 5.93 | 0.80, 0.71, 0.59 | 1.562 +- 0.004, 1.536 +- 0.009, 1.490 +- 0.016 | 1.56, 1.52, 1.45 |
+
+- **Masses per step move together:** at pion/rho 0.59 the rho is 1.8 times larger without the term at 5.7, and 1.4 times at 5.93.
+- **The mark set beforehand is not decided.** It was that the gap in the ratio shrinks at the finer step, by more than the errors. For the lightest ends it is about 4% and then 3%.
+- **The proton at 5.93 has not settled.** With times 5, 6 and 8 on, it falls (0.931, 0.905, 0.878 at m = 0.02), and the main fit misses the points. The times were fixed beforehand and were not changed.
+- **Published, for a step of zero and light ends:** 1.25 +- 0.03 without the term [12]. With it, 1.28 +- 0.07 [11] and, from a proton of 878 +- 25 MeV over the measured rho, 1.14 +- 0.03 [13]. Nature: 1.22.
+
 # Sources
 
 1. Lucini and Teper, [SU(N) gauge theories in four dimensions](https://arxiv.org/abs/hep-lat/0103027), tables 2, 7 and 8. In table 7 the row for pairs at b = 2.30 reads 0.617, not 0.602. The pull they
@@ -65,3 +131,8 @@ there is still no neutron, and nothing here gives its mass or how hard two neutr
 6. Bali and Schilling, [hep-lat/9208028](https://arxiv.org/abs/hep-lat/9208028), tables 3 and 4. Table 4 gives 1 minus the unit square.
 7. Edwards, Heller and Klassen, [hep-lat/9711003](https://arxiv.org/abs/hep-lat/9711003), table 2. Only b = 5.7 is used.
 8. Boyd et al., [Thermodynamics of SU(3) lattice gauge theory](https://arxiv.org/abs/hep-lat/9602007), table 2 and abstract.
+9. Takahashi, Suganuma, Nemoto and Matsufuru, [Detailed analysis of the three quark potential in SU(3) lattice QCD](https://arxiv.org/abs/hep-lat/0204011), tables 3 to 6.
+10. Alexandrou, de Forcrand and Jahn, [The ground state of three quarks](https://arxiv.org/abs/hep-lat/0209062).
+11. Butler, Chen, Sexton, Vaccarino and Weingarten, [Hadron masses from the valence approximation to lattice QCD](https://arxiv.org/abs/hep-lat/9405003), tables 5 to 15 and 26.
+12. MILC, [Continuum limit of lattice QCD with staggered quarks in the quenched approximation](https://arxiv.org/abs/hep-lat/9805004).
+13. CP-PACS, [Quenched light hadron spectrum](https://arxiv.org/abs/hep-lat/9904012), table 2.

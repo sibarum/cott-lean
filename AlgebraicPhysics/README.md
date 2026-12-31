@@ -35,7 +35,7 @@ with the Lean statuses and decisions recorded here.
 
 ## Status
 
-Last change 2026-12-21.
+Last change 2026-12-31.
 
 ### Space and spacetime: the tessarine as a spinor
 
@@ -283,6 +283,26 @@ through `ζ`, a dodecagonal quasicrystal cut from it by a window in the second v
 * **Open:** that the view is also relatively dense (no arbitrarily large holes) and its 12-fold symmetry; the
   automaton's rule; showing the projection hides signalling, which vexelray-sim-quantum's `Audit` would test.
 
+### Defects as particles
+
+`Defects.lean` (2026-12-30) takes the three conditions the
+[gravity and scale note](https://sibarum.github.io/research/gravity-scale-and-the-strong-force.html) sets for a
+defect, a loop that does not close, to count as a particle. The mathematics is known (center vortices, `N`-ality).
+
+| condition | answer |
+|---|---|
+| moving it leaves no trace | holds for defects whose turn moves no place (`carry_unseen`, `around_eq_inside`) |
+| taking one kind round the other gives `-1`, not put in | follows from the first, for turns on pairs of determinant `1` (`carried_round`); on triples it is a cube root of one (`unseen_root`) |
+| it has a cost | **not from smooth turns alone**: a half turn spread over `n` squares costs at most `π²/(2n)` (`spread_cost`, `no_least_cost`). With finitely many turns there is a least cost (`least_cost`) |
+
+* **Points and lines.** In three directions a defect is a line and cannot end (`no_end`). What can be a point is the end
+  that is carried round it. On triples three lines can meet (`three_lines_meet`), on pairs not (`no_three_on_pairs`).
+* **What stands alone.** On triples, only groups with ends minus opposite ends a multiple of 3 are unchanged by every
+  unseen turn (`stands_alone`): three together, or one with its opposite, as with quarks.
+* **Run (2026-12-31):** ends given a mass, a spin and a hop by hand make a pion, rho, proton and delta with published masses, and the proton keeps most of its mass as that of the ends goes to zero, with
+  the Wilson term of `Doublers.lean` or without it ([tools/pair-force](../tools/pair-force/README.md)).
+* **Open:** what gives a defect its cost; and what an end is, since nothing here gives it a mass, a spin or a kind.
+
 ### The baseline: known physics on qubits
 
 [docs/baseline.md](docs/baseline.md). Rung 0, the free Dirac walk in 1 + 1D, is done (`DiracWalk.lean`): a
@@ -408,6 +428,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Conformal.lean` | tessarines and a null pair as Cl(4,1), in any ring satisfying its relations (`CGA`): `E_sq`, `I3_sq`, `I5_sq`, `I3_mul_E`, `I5_comm_*`, `ofTess`, `ofTess_mul`; `n_sq`, `nb_sq`, `nb_mul_n`, `n_mul_nb`, `n_nb_anticomm`, `n_nb_comm`, `E_mul_n`, `n_mul_E`, `E_mul_nb`, `nb_mul_E`, `I3_anticomm_*`; `E_comm_e*`, `b*_comm_*`, `f_comm_ep`, `f_comm_em`, `f_sq`, `f_anticomm`, `f123`; `point`, `point_null`, `point_inner`, `transl_rev`, `transl_point`, `dil_rev`, `dil_point`; `gamma_sq`, `gamma_anticomm`, `gamma_anticomm_E`, `gamma0123`, `gamma5`, `n_eq_gamma`, `nb_eq_gamma`; `model`, `model_nontrivial` |
 | `ConformalOrder.lean` | the integer forms of tessarines + null pair (plan step M0.1): `Cq`, `Cq.mul`, `toCGA`, `toCGA_one`, `toCGA_add`, `toCGA_mul`; `mat`, `mat_one`, `mat_add`, `mat_mul`, `mat_injective`, `O`, `range_mat`; `ofNull`, `toCGA_ofNull`, `mat_ofNull`, `inR`, `range_ofNull`, `inR_mul`, `R`, `mat_inR_iff`, `range_mat_R`; `R_subset_O`, `two_mul_mem_R` |
 | `ConformalCatalogue.lean` | the operations on tessarines + null pair (plan step M0.2): `grade`, `rev`, `cliff`, `adj`, `det`, `tess`; `grade_mul`, `rev_mul`, `cliff_mul`, `adj_mul`; `tess_mul`, `grade_tess`, `rev_tess`, `cliff_tess`, `adj_tess`; `grade_ofNull`, `rev_ofNull`, `cliff_ofNull`, `adj_ofNull`; `mul_adj`, `adj_mul_self`, `det_mul`, `det_ofNull`, `det_mat`, `mat_adj`; `trace_mat`, `inv_mat`, `null_classes`; `idempotent_iff`, `idempotent_M`, `idempotent_M_not_O`; `toCGA_grade`, `toCGA_rev`, `toCGA_cliff` |
+| `Defects.lean` | when a defect counts as a particle: `Unseen`, `unseen_scalar`, `unseen_root`, `unseen_pair`, `carried_round`; `carry`, `carry_unseen`; `square`, `around`, `around_eq_inside`; `faceXY`, `faceYZ`, `faceZX`, `cube_closed`, `no_end`, `three_lines_meet`, `no_three_on_pairs`; `stands_alone`; `cost`, `spread_cost`, `no_least_cost`, `least_cost` |
 | `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results, rung 1's so far and its next steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |

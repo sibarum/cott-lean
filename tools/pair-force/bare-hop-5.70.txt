@@ -1,0 +1,34 @@
+turned node by node, the naive hop is a sign, the same for all four spin parts: off by 0.0e+00
+flat links, m = 0.45: an end's own mass is arcsinh m = 0.436050. Pairs and threes that do not pull:
+  pion           0.872099, at times 5, 8, 11, 14: 0.878836 0.872395 0.872113 0.872099
+  rho            0.872099, at times 5, 8, 11, 14: 0.880868 0.872140 0.872117 0.872098
+  rho, 2nd form  0.872099, at times 5, 8, 11, 14: 0.882903 0.871884 0.872121 0.872098
+  proton         1.308149, at times 5, 8, 11, 14: 1.338100 1.307886 1.308209 1.308147
+solving for all m at once and putting each back in: off by 8.9e-12
+renaming every node changes none of the objects: off by 6.7e-11 of the value at time 0
+many starts at once in single precision against one at a time in double, largest relative change: pion 1.3e-06, rho 1.5e-04, 2nd form 1.2e-04, proton 2.6e-03
+the fit finds masses 0.7 and 1.1 put in by hand: 0.7000 1.1000
+
+b = 5.70, 24 steps of time, 192 sets of links in 16 chains.
+
+Main, times 4 to 10. Masses per step.
+   m       pion               rho                rho, 2nd form      proton             pion/rho           proton/rho         misfit rho, proton
+   0.02    0.3997 +- 0.0005   0.9601 +- 0.0210   0.9631 +- 0.0506   1.4300 +- 0.0345   0.4163 +- 0.0092   1.4894 +- 0.0507   1.9, 2.6
+   0.04    0.5502 +- 0.0004   1.0434 +- 0.0118   1.0529 +- 0.0182   1.6178 +- 0.0105   0.5273 +- 0.0062   1.5506 +- 0.0232   1.2, 1.1
+   0.08    0.7495 +- 0.0004   1.1769 +- 0.0059   1.2059 +- 0.0079   1.8457 +- 0.0044   0.6368 +- 0.0033   1.5683 +- 0.0091   0.9, 15.0
+   0.16    1.0125 +- 0.0004   1.3689 +- 0.0023   1.4337 +- 0.0051   2.1637 +- 0.0040   0.7396 +- 0.0013   1.5806 +- 0.0047   40.3, 6.3
+   m = 0 from a straight line through the three lightest: pion squared 0.0280 +- 0.0004, rho 0.900 +- 0.021, proton 1.372 +- 0.023, proton/rho 1.524 +- 0.049
+
+Check, times 3 to 10. Masses per step.
+   m       pion               rho                rho, 2nd form      proton             pion/rho           proton/rho         misfit rho, proton
+   0.02    0.3997 +- 0.0005   0.9677 +- 0.0187   0.9667 +- 0.0274   1.4795 +- 0.0162   0.4130 +- 0.0081   1.5288 +- 0.0328   2.2, 5.0
+   0.04    0.5502 +- 0.0004   1.0441 +- 0.0095   1.0580 +- 0.0107   1.6267 +- 0.0068   0.5269 +- 0.0050   1.5580 +- 0.0163   1.2, 2.1
+   0.08    0.7495 +- 0.0004   1.1751 +- 0.0046   1.2111 +- 0.0064   1.8430 +- 0.0034   0.6378 +- 0.0026   1.5684 +- 0.0064   1.2, 15.2
+   0.16    1.0125 +- 0.0004   1.3724 +- 0.0020   1.4331 +- 0.0032   2.1586 +- 0.0027   0.7378 +- 0.0012   1.5729 +- 0.0031   6.6, 8.1
+
+Check, times 5 to 11. Masses per step.
+   m       pion               rho                rho, 2nd form      proton             pion/rho           proton/rho         misfit rho, proton
+   0.02    0.3997 +- 0.0005   0.9536 +- 0.0344   0.9043 +- 0.0783   1.4645 +- 0.0801   0.4191 +- 0.0152   1.5357 +- 0.0876   1.9, 2.8
+   0.04    0.5502 +- 0.0004   1.0334 +- 0.0218   0.9974 +- 0.0389   1.6151 +- 0.0205   0.5324 +- 0.0115   1.5629 +- 0.0358   2.1, 1.2
+   0.08    0.7495 +- 0.0004   1.1683 +- 0.0093   1.1943 +- 0.0179   1.8341 +- 0.0067   0.6415 +- 0.0052   1.5699 +- 0.0137   4.0, 12.4
+   0.16    1.0125 +- 0.0004   1.3762 +- 0.0032   1.4372 +- 0.0062   2.1588 +- 0.0049   0.7357 +- 0.0018   1.5686 +- 0.0059   2.1, 4.3
