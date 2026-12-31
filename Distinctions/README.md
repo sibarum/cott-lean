@@ -1234,7 +1234,17 @@ The atom is one port. In each tick its pair turns, and a filter with an unused r
 * **With more ends** the sign changes the total pull by `4 Σ a k * b k` (`pull_change`). If that is `0` the speed stays (`same_speed`), and only where it goes can change (`other_end`). If the route is recorded the sign does
   nothing (`recorded`).
 
-**Put in by hand:** the turn in a tick, the strengths of the routes, the sign, and for more ends the squared rule for more than two answers. **Open:** whether the graph says where such a sign can be.
+**Put in by hand:** the turn in a tick, the strengths of the routes, the sign, and for more ends the squared rule for more than two answers. **Open:** whether the graph says where such a sign can be. The next section says how often one forms.
+
+### What a loop leaves behind when it closes (`LeftBehind.lean`)
+
+* **A closing does not leave a `−1`**: the sign of one link is not a fact (`sign_free`).
+* **It leaves nothing or one of three kinds**, the mirror, the crossed mirror or the opposite. Taking one kind round another gives `−1` (`round_other`, `minus_iff`), whatever signs and sizes the links have (`round_free`). Past another
+  kind, on the one side and on the other, the two routes cancel (`routes_cancel`).
+* **Two alike are nothing, two that differ are the third** (`combine`).
+* **In a ring without a turn the last closing has no choice** (`last_forced`). All together are nothing (`none_left`), so one is never left alone (`never_alone`). With a turn by `θ` in it an opposite is left with `sin² θ`.
+
+Known: they multiply as the particles of the toric code. **Open:** where they are, what they cost, and whether they move.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1445,6 +1455,7 @@ is not assumed to absorb, and no law links the two operations.
 | `ClosingOdds.lean` | any two open ports answer by the squares, so a loop closes in each way by its share; a turn in it gives `cos²` |
 | `TwoRoutes.lean` | two routes add, and can differ only by a sign; a sign between them turns always into never |
 | `Decay.lean` | the simplest decay: records turn a swing into a decay, and a sign between two routes changes how fast it goes, where, or both |
+| `LeftBehind.lean` | what a loop leaves when it closes: nothing or one of three kinds, with `−1` for one round another; never one alone in a ring without a turn |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
