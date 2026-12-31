@@ -1,0 +1,63 @@
+1. Near K: energy^2 against (v p)^2 + m^2, v = sqrt(3)/2
+   m = 0.00  p = 0.02   energy 0.01732, by direction 0.01727 to 0.01737   expected 0.01732
+   m = 0.00  p = 0.10   energy 0.08657, by direction 0.08532 to 0.08782   expected 0.08660
+   m = 0.00  p = 0.30   energy 0.25896, by direction 0.24761 to 0.27006   expected 0.25981
+   m = 0.05  p = 0.02   energy 0.05291, by direction 0.05290 to 0.05293   expected 0.05292
+   m = 0.05  p = 0.10   energy 0.09997, by direction 0.09889 to 0.10105   expected 0.10000
+   m = 0.05  p = 0.30   energy 0.26374, by direction 0.25260 to 0.27465   expected 0.26458
+   m = 0.20  p = 0.02   energy 0.20075, by direction 0.20074 to 0.20075   expected 0.20075
+   m = 0.20  p = 0.10   energy 0.21793, by direction 0.21744 to 0.21843   expected 0.21794
+   m = 0.20  p = 0.30   energy 0.32723, by direction 0.31829 to 0.33606   expected 0.32787
+   speed in graphene: 9.06e+05 m/s
+   at K with m = 0.20 the two states are 0% on A and 100% on A
+   next to K without m they are 50% on A and 50% on A
+
+2. Half full. Share of all states within an energy of 0, and the gap
+   within           0.05     0.10     0.20      gap
+   hexagons            0.0005   0.0018   0.0074   0.005
+   hexagons, m = 0.2   0.0000   0.0000   0.0000   0.400
+   squares             0.0342   0.0616   0.1091   0.000
+   (the hexagons' own gap is only the spacing of the momenta tried)
+
+3. Once round K: the lower state compared with itself, step by step, as in Star.lean
+   m = 0.00, circle 0.05: -1.0000 +0.0000 i, a turn by 1.0000 of a half turn   expected 1.0000
+   m = 0.00, circle 0.15: -1.0000 -0.0000 i, a turn by 1.0000 of a half turn   expected 1.0000
+   m = 0.02, circle 0.05: -0.2506 -0.9681 i, a turn by 0.5806 of a half turn   expected 0.5807
+   m = 0.02, circle 0.15: -0.8875 -0.4608 i, a turn by 0.8476 of a half turn   expected 0.8478
+   m = 0.10, circle 0.05: +0.9668 -0.2557 i, a turn by 0.0823 of a half turn   expected 0.0823
+   m = 0.10, circle 0.15: +0.3406 -0.9402 i, a turn by 0.3894 of a half turn   expected 0.3900
+   only three places, a third of the way round each, circle 0.15: -0.1228 +0.0000 i   Star.lean: -1/8 = -0.1250
+   only three places, a third of the way round each, circle 0.001: -0.1250 +0.0000 i   Star.lean: -1/8 = -0.1250
+
+4. A field of 1/240 of a whole turn round each hexagon, and round each square
+   hexagons, two of each (K and K'):
+     n = 0: 0.00000, spread 6e-15   expected 0.00000
+     n = 1: 0.21213, spread 1e-14   expected 0.21294
+     n = 2: 0.29885, spread 6e-15   expected 0.30115
+     n = 3: 0.36460, spread 9e-15   expected 0.36883
+     n = 4: 0.41935, spread 6e-15   expected 0.42589
+   squares, from the lowest:
+     n = 0: 0.02609   expected 0.02618
+     n = 1: 0.07811   expected 0.07854
+     n = 2: 0.12979   expected 0.13090
+     n = 3: 0.18113   expected 0.18326
+
+5. With w = 0.1: the gap closes at m = 0.5196 if all is as expected
+   a ribbon with its edges joined against the endless grid: off by 2.7e-15
+   m        gap inside   whole number   lines through the gap at one edge, at the other
+   0.0000     1.0392      -1.0000      1, 1
+   0.2000     0.6392      -1.0000      1, 1
+   0.4000     0.2392      -1.0000      1, 1
+   0.5196     0.0000         none      -
+   0.6500     0.2608      +0.0000      0, 0
+   0.9000     0.7608      +0.0000      0, 0
+
+6. The same in a rough crystal, 16 by 16 cells, w = 0.1, each node with a random energy up to the size given
+   the crystal in space against the one in momenta: off by 1.7e-14;  renaming every node: 8.7e-15
+   m     rough   whole number, from the filled states in 6 crystals      cut out, 24 by 24: states within 0.15 of 0, and how much of them is within 3 cells of the edge
+   0.0   0.0     -1.00                                              8   100%
+   0.0   0.5     -1.00 -1.00 -1.00 -1.00 -1.00 -1.00                8   100%
+   0.0   1.0     -1.00 -1.00 -1.00 -1.00 -1.00 -1.00                7   99%
+   0.9   0.0     +0.00                                              0
+   0.9   0.5     +0.00 +0.00 -0.00 +0.00 -0.00 -0.00                0
+   (the edge strip is 44% of the cut-out crystal)
