@@ -1,0 +1,28 @@
+PART 1. Every pattern on small graphs, no turn
+  all four joined        4 nodes 6 joins:    256 of   4096 patterns occur, rule matches: True, all equally often: True, 2^(n-1+E-1) = 256
+  three to three         6 nodes 9 joins:   8192 of 262144 patterns occur, rule matches: True, all equally often: True, 2^(n-1+E-1) = 8192
+  prism                  6 nodes 9 joins:   8192 of 262144 patterns occur, rule matches: True, all equally often: True, 2^(n-1+E-1) = 8192
+  chain of double links  4 nodes 6 joins:    256 of   4096 patterns occur, rule matches: True, all equally often: True, 2^(n-1+E-1) = 256
+
+PART 2. The same rule on many nodes
+  hexagon grid, 7200 nodes, 10800 joins
+    hexagons round which the crossed ones do not cancel: 0 of 3600   (thrown at random: 1826)
+    hexagons round which the mirrors do not cancel:      1782 of 3600
+    each way: [0.246 0.254 0.251 0.249]
+    hexagon grid         neighbours alike: crossed +0.003  mirrors -0.003  (chance: 0 +- 0.002)
+    partners at random   neighbours alike: crossed +0.004  mirrors -0.003  (chance: 0 +- 0.002)
+    grown node by node   neighbours alike: crossed +0.001  mirrors -0.001  (chance: 0 +- 0.002)
+    drawn, thrown at random: places where an odd number of lines meet: 49
+    drawn, left by joins: places where an odd number of lines meet: 0
+
+PART 3. A turn in every link, every pattern on small graphs
+  all four joined  turn 0.00: crossed ones do not cancel 0.000, mirrors odd 0.000, neighbours alike: crossed +0.000 mirrors +0.000, ways [0.25 0.25 0.25 0.25]
+  all four joined  turn 0.10: crossed ones do not cancel 0.058, mirrors odd 0.057, neighbours alike: crossed -0.000 mirrors +0.000, ways [0.25 0.25 0.25 0.25]
+  all four joined  turn 0.20: crossed ones do not cancel 0.214, mirrors odd 0.195, neighbours alike: crossed -0.000 mirrors -0.000, ways [0.25 0.25 0.25 0.25]
+  all four joined  turn 0.40: crossed ones do not cancel 0.618, mirrors odd 0.443, neighbours alike: crossed +0.000 mirrors +0.000, ways [0.25 0.25 0.25 0.25]
+  all four joined  turn 0.79: crossed ones do not cancel 0.875, mirrors odd 0.500, neighbours alike: crossed +0.000 mirrors +0.000, ways [0.25 0.25 0.25 0.25]
+  three to three   turn 0.00: crossed ones do not cancel 0.000, mirrors odd 0.000, neighbours alike: crossed +0.000 mirrors +0.000, ways [0.25 0.25 0.25 0.25]
+  three to three   turn 0.10: crossed ones do not cancel 0.086, mirrors odd 0.083, neighbours alike: crossed +0.000 mirrors +0.000, ways [0.25 0.25 0.25 0.25]
+  three to three   turn 0.20: crossed ones do not cancel 0.304, mirrors odd 0.261, neighbours alike: crossed +0.000 mirrors +0.000, ways [0.25 0.25 0.25 0.25]
+  three to three   turn 0.40: crossed ones do not cancel 0.762, mirrors odd 0.481, neighbours alike: crossed -0.000 mirrors -0.000, ways [0.25 0.25 0.25 0.25]
+  three to three   turn 0.79: crossed ones do not cancel 0.938, mirrors odd 0.500, neighbours alike: crossed +0.000 mirrors +0.000, ways [0.25 0.25 0.25 0.25]

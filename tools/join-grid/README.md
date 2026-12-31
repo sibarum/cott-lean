@@ -1,0 +1,26 @@
+# Grids of joins
+
+What is left behind when many ports are joined at once. **These are programs, not proofs.** The four ways to join and their odds are proved in
+[`ClosingOdds.lean`](../../Distinctions/ClosingOdds.lean) and [`LeftBehind.lean`](../../Distinctions/LeftBehind.lean).
+
+Every node is a `×` with three ports, and every port is joined to one of another node. Ports hold real numbers, and the pattern of ways that occurs is given by its share of the squares.
+
+## Without turns (`JoinGrid.py`, [results](results.txt), [picture](join-grid.png))
+
+* **Crossed mirrors form lines that close**, walls between two sides. **Mirrors are points**, and their number is even. An opposite is both. Every pattern that keeps to this is equally likely, and no other occurs.
+* That matches every pattern on four small graphs, up to 262,144 each. The larger grids use it as a rule.
+* **Who joins whom makes no difference** to how alike neighbouring joins are: a hexagon grid, partners at random, and a graph grown node by node.
+* With every `×` turned by an eighth, the crossed mirrors and the mirrors would trade places.
+
+## With the same turn `t` in every link (`Ends.py`, [results](ends-results.txt))
+
+* **Lines can end.** Each node of one of the two sorts does nothing or flips one of its three joins, each with odds `p = cos² t sin² t`. A flip puts an end into the two hexagons beside the join, or takes one away. This matches every
+  pattern on a small graph.
+* **Ends form in neighbouring pairs**, so their number is even. Beyond the nearest hexagons they are independent.
+* **Only the ends count, not the lines.** For something of the mirror kind two routes differ by `−1` exactly when an odd number of ends lies between them.
+* **There is a tipping point near `t = 0.25`.** Below it the ends alone tell how the lines go round the whole grid, and better so on a larger grid. Above it they do not. Its exact place depends on the method, which takes the shortest
+  lines.
+
+This closely matches error correction with the toric code. **Put in by hand:** the turn, and the hexagon grid. **Not here:** anything that moves.
+
+`Figure.py` draws the figure for the note.

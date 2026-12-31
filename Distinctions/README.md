@@ -1244,7 +1244,7 @@ The atom is one port. In each tick its pair turns, and a filter with an unused r
 * **Two alike are nothing, two that differ are the third** (`combine`).
 * **In a ring without a turn the last closing has no choice** (`last_forced`). All together are nothing (`none_left`), so one is never left alone (`never_alone`). With a turn by `θ` in it an opposite is left with `sin² θ`.
 
-Known: they multiply as the particles of the toric code. **Open:** where they are, what they cost, and whether they move.
+Known: they multiply as the particles of the toric code. On a grid of joins one kind forms lines and another is points, and with turns in the links the lines can end ([`tools/join-grid`](../tools/join-grid/README.md), a program and not a proof). **Open:** what they cost, and whether they move.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 

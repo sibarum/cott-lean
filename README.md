@@ -91,6 +91,7 @@ The latest ask whether an inverse-square pull can come out of counting:
 | [count-field](tools/count-field/README.md) | one source gives a 1/r field on average, but not for a fixed probe; [many independently turned sources](tools/count-field/LUMP.md) do give an even one |
 | [two-atoms](tools/two-atoms/README.md) | a repeated step on one link pulls as 1/r², if a step takes the two distances in ticks; it fails for lumps |
 | [three-atoms](tools/three-atoms/README.md) | with a link for each pair, the pulls of many atoms add while the atoms in view stay the same |
+| [join-grid](tools/join-grid/README.md) | on a grid of joins one kind of twist forms closed lines and another is points; with a turn in every link lines can end, and only the ends count |
 | [grouping](tools/grouping/README.md) | counts of defects survive zooming out if coarse links carry the turns of the fine ones |
 
 ## Documentation
