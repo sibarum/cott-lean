@@ -1210,7 +1210,19 @@ The next two sections show that the shares of the four ways are odds. **Open:** 
 * **A turn by `θ` in the loop** closes it the same way with `cos² θ` and the opposite way with `sin² θ`, and never as a mirror (`turn_closes`). Only the whole turn counts (`whole_turn`). Half a turn changes nothing.
 * The far end keeps its sum of squares (`far_quiet`), and the squares meet the assumptions (`two_met`).
 
-These are the odds of ordinary quantum mechanics. **Open:** two routes on either side of something that turns the pair by half a turn, and ports that hold `i`.
+These are the odds of ordinary quantum mechanics. **Open:** ports that hold `i`.
+
+### Two routes, and what lies between them (`TwoRoutes.lean`)
+
+Light meets a filter twice, with one record. In between it is on two routes, and the two meetings close a loop.
+
+* **The routes add** (`routes_add`). This is what the rule of two rounds comes to.
+* **With real numbers they can differ only by a sign** (`only_sign`), if opposites stay opposites.
+* **A sign between them decides what can come out** (`between_decides`): light at `1` comes out at `1` always without it, and never with it. On both routes it changes nothing (`both_routes`), and one loop cannot tell
+  that it is there (`one_loop_blind`).
+* **A record of the route hides it** (`kept_hides`). Asked together with that record it shows again (`asked_together`).
+
+These too are the odds of ordinary quantum mechanics. **Open:** what would put such a sign there, and any model of a decay.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1419,6 +1431,7 @@ is not assumed to absorb, and no law links the two operations.
 | `ClosedLoops.lean` | a closed loop with two open ports is one link from outside; which can be asked; what closing loses |
 | `FourWays.lean` | two ports that are not connected join in each of four ways a quarter of the time; entanglement swapping for real numbers |
 | `ClosingOdds.lean` | any two open ports answer by the squares, so a loop closes in each way by its share; a turn in it gives `cos²` |
+| `TwoRoutes.lean` | two routes add, and can differ only by a sign; a sign between them turns always into never |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |
