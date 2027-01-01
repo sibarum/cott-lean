@@ -11,24 +11,7 @@ The [assumptions list](assumptions.md) holds what our results take for granted. 
 
 Agreement with known physics that we typed in is not evidence. Where a guess is ordinary physics in our words, the row says **known**.
 
-## Where each force stands
-
-| | What we have | What is missing |
-|---|---|---|
-| **Strong** | A pull that does not fade, four masses within 2% of published ones, ends that stand alone in threes. All of it **known** physics, done again in our setting | Why three. Links that feel the ends |
-| **Gravity** | The pull 1/distance² and a comet's path from adding one pair again and again. The mathematics is **known** | Why steps take their total in ticks (M8). Any number that nature could contradict |
-| **Electromagnetism** | More than it looks, but in older work that the sketch never used: turns on links that act on single numbers, and the electron that feels a field it never meets ([Gauge.lean](../AlgebraicPhysics/Gauge.lean), [AharonovBohm.lean](../CliffordMachine/AharonovBohm.lean)), and the charges ([charges.md](../AlgebraicPhysics/docs/charges.md)) | Electrons that the links feel. Why the force is as weak as it is. The run with single numbers gives the pull and the light, all of it **known** ([pair-force](../tools/pair-force/README.md)) |
-| **Weak** | A decay with two routes ([Decay.lean](../Distinctions/Decay.lean)). That is how any decay goes, and not the weak force | Anything that turns a down into an up. Why only left halves take part |
-
-## Where each particle stands
-
-| | What we have | What is missing |
-|---|---|---|
-| **Quark** | Two halves coupled by a mass, a third of a turn left over, three ports | Nothing joins these three to each other. The masses and charges are put in |
-| **Proton** | A joint that closes, and a mass that stays when the quarks weigh nothing | The count of quarks is assumed (M12) |
-| **Neutron** | The same joint: up, down, down closes as well as up, up, down. In our mass runs all three ends weigh the same, so **the proton we measured is just as much a neutron** | What makes it different: a down quark that is heavier than an up, and the electric part. If the two weigh the same it cannot decay ([neutron](../tools/neutron/README.md)) |
-| **Electron** | Two halves and a mass. Nothing left over, so it can stand alone | A place in the sketch. It has no joint, and nothing says what it is made of, if anything |
-| **Light** | A ripple in the links, without mass and with two polarizations. At filters it does on average what the quantum note says, its energy comes in equal steps, and one such piece does not set off two detectors. All of it **known** ([pair-force](../tools/pair-force/README.md)). Apart from that, the null pairs of the older sketch | Whether the ripple leaves the mirror mark of the quantum note (E3). Why one detector goes off and not the other (Q4). A link to the null pairs |
+Where each force and each particle stands is on the [roadmap](https://sibarum.github.io/research/roadmap.html).
 
 ## The guesses
 
@@ -90,13 +73,7 @@ Two parts of the theory that cannot both be right are worth more than a guess al
 
 4. **Whether empty space has loops.** The sketch says it is a tree, where every turn can be renamed away. But light is a ripple in turns, and it crosses empty space. So empty space would have to have loops that leave nothing over, and light would be a small leftover passed along. The sketch page still has the tree.
 
-## What to do first
-
-Chosen for how much an answer would change, and how soon it can be had.
-
-1. **B2, the shape of a line.** It answers the question about physical presence with a picture.
-2. **F1, how far light bends.** The only one here with a measured number waiting at the end.
-3. **E3, the mark of the ripple.** It would put light's rules in the quantum note (G8) on the links. How to write a + and a × as links has to come first.
+What to do first is on the [roadmap](https://sibarum.github.io/research/roadmap.html#next).
 
 ## How to use it
 
