@@ -1,0 +1,34 @@
+
+1 node: 3 graphs, 0 let the pair turn freely, 0 also hold its size
+  sizes x y that a mass could have (above 0): none
+
+2 nodes: 149 graphs, 16 let the pair turn freely, 5 also hold its size
+  sizes x y that a mass could have (above 0): 1 (5 graphs)
+    x x x = p,  y x p = x    x y = 1
+    x x y = p,  x x p = x    x y = 1
+    x x y = p,  p x p = p    x y = 1
+    x x y = p,  p x q = q    x y = 1
+    x x p = q,  y x q = p    x y = 1
+
+3 nodes: 7375 graphs, 592 let the pair turn freely, 147 also hold its size
+  sizes x y that a mass could have (above 0): 0.25 (3 graphs), 0.5 (20 graphs), 1 (101 graphs), 2 (20 graphs), 4 (3 graphs)
+    x + x = p,  x x x = q,  y x q = p    x y = 2
+    x + x = p,  x x y = q,  x x q = p    x y = 2
+    x + x = p,  x x y = q,  p x q = x    x y = 0.5
+    x + x = p,  x x y = q,  p x q = p    x y = 1
+    x + x = p,  x x p = q,  y x q = x    x y = 0.5
+    x + x = p,  x x p = q,  y x q = p    x y = 1
+    x + x = p,  x x q = x,  y x p = q    x y = 0.5
+    x + x = p,  x x q = p,  y x p = q    x y = 1
+
+Jiggling. The share of the time that the pair is held, as it cools:
+    T        no number typed in:       no number typed in:      one 1 typed in:
+             x y = p, p p = p          x y = p, p x = x         x y = 1, share below a tenth
+   0.0300        0.623                     0.855                    1.0e-13
+   0.0100        0.643                     0.923                    2.1e-37
+   0.0030        0.654                     0.958                    5.1e-120
+   0.0010        0.660                     0.975                    0.0e+00
+   0.0003        0.663                     0.986                    0.0e+00
+   0.0001        0.664                     0.992                    0.0e+00
+
+4 s

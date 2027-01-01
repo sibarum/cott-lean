@@ -91,11 +91,54 @@ So a quark that cannot stand alone has thirds, and the smallest ones are nature'
 ## What is put in, and what is missing
 
 * Put in: that the weak force turns only the left half; nature's numbers, for the sharing; that the neutrino has no charge; that three quarks make a whole.
-* **Nothing holds the pair at a value.** A free pair is no mass at all. In known physics this pair is the Higgs field, and why it has a value is put in there too.
+* **Nothing here holds the pair at a value**; the next part looks for that. A free pair is no mass at all. In known physics this pair is the Higgs field, and why it has a value is put in there too.
 * Each kind still needs its own number, times the pair, for its own mass. So three families are as unexplained as before.
 * This is known physics in our words. Only the turns were followed here, not the forces.
 
 The steps are proved in [OpenMass.lean](../../AlgebraicPhysics/OpenMass.lean).
+
+# What holds the pair
+
+A pair at zero gives no mass. What small graph holds x × y at a size, lets the pair turn freely, and has no number typed in? [expected-hold.txt](expected-hold.txt) was written before the run. One of its three expectations failed.
+
+**Two nodes are enough:**
+
+```
+x · y = p        the size of the pair
+p · x = x        turning x by that size changes nothing
+```
+
+Either x is 0, or the size is exactly 1. The pair can still be turned by any amount. All graphs of up to three nodes were tried ([hold.txt](hold.txt)):
+
+| Nodes | Sizes that a mass could have |
+|---|---|
+| 1 | none |
+| 2 | 1 |
+| 3 | 1/4, 1/2, 1, 2, 4 |
+
+**Empty is always allowed.** If every port is 0, every + and every × is satisfied. So no graph without a typed number can rule out an empty pair, and empty has no mismatch at all (proved).
+
+**But the pair is rarely empty.** Let it jiggle, with the weight exp(−mismatch/T), and cool it. The share of the time that it is held:
+
+| T | `x y = p, p x = x` | `x y = p, p p = p` |
+|---|---|---|
+| 0.03 | 0.84 | 0.62 |
+| 0.01 | 0.92 | 0.64 |
+| 0.001 | 0.975 | 0.66 |
+| 0.0001 | 0.992 | 0.66 |
+
+The first graph heads for always held. That was not expected. The reason is room. Empty is one point. Held is a whole circle, one place for every turn. The colder it gets, the more that counts: the odds are about 1.25/√T to 1. In the second graph nothing holds x near zero directly, so empty has as much room, and it stays at two to one.
+
+The same came out of a separate simulation with random steps, from an empty and from a held start ([cool.txt](cool.txt)). With small steps only, some copies get stuck: 46% end held when cooled fast, and 86% when cooled 100 times slower.
+
+## What it does not show
+
+* **The weight is a rule we chose.** It is the one used for the links, but the result rests on it. Without jiggling, held and empty are equals.
+* **This is one pair, alone.** In space each pair is joined to its neighbours and has to turn with them. That takes away room, and room is the whole reason here. It may not survive.
+* **It is not quite the known story.** There, empty is on top of a hill, and a typed number puts it there. Here empty is a small hollow beside a long valley. A test that tells them apart would be the thing to find.
+* The sizes are in units that the graph makes for itself. They say nothing yet about the masses of the three families.
+
+The proofs are in [HeldPair.lean](../../AlgebraicPhysics/HeldPair.lean).
 
 ## Run it
 
@@ -104,6 +147,8 @@ python search.py bare      # about 25 s, writes what is in bare.txt
 python search.py halves    # about 35 s, halves.txt
 python where.py            # about 45 s, where.txt
 python open_mass.py        # under a second, mass.txt
+python hold.py             # 5 s, hold.txt
+python cool.py             # 40 s, cool.txt
 ```
 
-The first three use 12 processes. Set `SEED` to start from other numbers.
+All but `open_mass.py` use 12 processes. Set `SEED` to start from other numbers.

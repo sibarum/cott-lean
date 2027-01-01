@@ -1,0 +1,15 @@
+Written before hold.py was run.
+
+The mass is a pair of ports x, y that turn oppositely. What small graph holds the size x y at a value, lets the pair
+turn freely, and has no number typed in?
+
+The guess made in chat: + and x alone fix a size only relative to something else. That is wrong, by hand:
+  x y = p, p p = p   leaves p = 0 or p = 1.
+Also by hand: if everything is 0, every a + b = c and every a x b = c holds. So no graph without a typed number can
+rule out "empty", and by any rule that counts mismatch, empty is as good as it gets. It is never on top of a hill.
+
+Expected from the search:
+  1. Nothing with one node. With two nodes only the size 1. More sizes with three.
+  2. When it jiggles, and both are possible, held and empty are comparable. Neither wins as it cools.
+  3. With a single 1 typed in, x y = 1, empty is on top of a hill, and the pair always ends up held.
+What would be a surprise: a graph that leaves empty less and less likely as it cools, without a number typed in.

@@ -1,0 +1,15 @@
+Share held, with jumps allowed, so that it forgets its start.       T = 0.03 0.01 0.003 0.001
+  x y = p, p x = x, started empty:   0.840  0.924  0.958  0.975
+  x y = p, p x = x, started held :   0.839  0.923  0.958  0.976
+  x x = p, p y = x, started empty:   0.839  0.923  0.958  0.973
+  x x = p, p y = x, started held :   0.839  0.924  0.958  0.975
+  x y = p, p p = p, started empty:   0.615  0.638  0.653  0.660
+  x y = p, p p = p, started held :   0.615  0.638  0.651  0.657
+
+Only small steps, started empty and cooled from 0.3 to 0.001. Share that ends held:
+                      fast   10 times slower   100 times slower
+  x y = p, p x = x:   0.462         0.802         0.856
+  x x = p, p y = x:   0.486         0.794         0.857
+  x y = p, p p = p:   0.406         0.621         0.625
+
+39 s
