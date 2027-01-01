@@ -273,6 +273,35 @@ that, for equal sides and loops 2 to 3 steps long in time:
   too high, and the full growth rests on the largest size only.
 - **Not yet a proton.** The ends are fixed in place. They have no mass, no spin and no motion, and this is known physics that checks the setting. In the next section they move.
 
+# Three quarks: a map of the joint
+
+**Three held quarks have more field in the middle than three separate pulls would give: about a quarter more at 0.76 fm, and 30 to 40% more at 1.02 fm.** Program: [ThreeMap.java](ThreeMap.java), 4 minutes, and its control one minute. All numbers: [three-map-results.txt](three-map-results.txt).
+Expected values were written before the first run, and what was added later is marked in the program.
+
+![Field in the plane of three quarks: measured, from pairs alone, and the difference](three-map.png)
+
+The three pairs are measured at the same places in the same runs, each without the third quark. Half of their sum is what separate pulls give. That is exact where turns are weak. What is left over belongs to all three together. Field in the middle, times b, from loops 3 ticks long:
+
+| Side of the triangle | the pairs | left over, lines start joined in the middle | left over, lines start joined off the plane |
+|---|---|---|---|
+| 0.76 fm | 0.108 +- 0.002 | 0.030 +- 0.003 | 0.027 +- 0.003 |
+| 1.02 fm, next to the middle | 0.088 +- 0.001 | 0.037 +- 0.004 | 0.025 +- 0.004 |
+| 0.76 fm, control: weak turns, b = 20 | 0.00033 +- 0.00004 | 0.00003 +- 0.00000 | 0.00000 +- 0.00001 |
+
+* **Why two starts.** The loops have to start with the lines joined somewhere. In the control, joining them in the middle left a little there, where there should be nothing. So the lines were also started at a corner off the plane. That start leaves nothing in the control, and still finds the joint in the middle at b = 5.7.
+* **The two starts come together** as the loops get longer, at 0.76 fm: 0.030 and 0.022 from 2 ticks, 0.030 and 0.027 from 3.
+* **The middle is stronger than the sides.** At 0.76 fm the pairs alone give the same in both places, 0.108 and 0.111. The three have 0.139 and 0.125.
+
+**Not as expected:** there is more on the sides too, 0.014 and 0.010, where less was expected. So the joint is broad and covers the triangle. It is not a point with the sides empty.
+
+**What is less sure**
+
+- **Three separate arms.** At 1.02 fm the difference looks like a star. The errors there are an eighth of it, and the picture is smoothed.
+- **All the energy**, in place of the field along time, gives 0.007 and 0.009, both +- 0.003. That is two to three errors from nothing.
+- **Real protons.** These quarks are held still and the links do not feel them.
+
+**Known physics**, seen before in larger runs. In our words: at these distances a proton is between three pulls and a joint, as the energies said (see the part before this one).
+
 # The ends move
 
 **Masses match published ones at the same step, and the proton keeps most of its mass as the mass of its ends goes to zero.** Program: [MovingEnds.java](MovingEnds.java), 47 minutes, 96 sets of links on
