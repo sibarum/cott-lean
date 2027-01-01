@@ -167,6 +167,43 @@ Of the 27, all but one win by a spare port that is free to be anything, which is
 * What is missing has to make empty costly, or hold the links' turns alike, and not only give held more room.
 * The links were at two extremes: all turns set alike, or all free. Links with a weight of their own, as in the work on forces, lie between. That was not run.
 
+# One pair for the halves and the mass
+
+So far the two halves were typed in, and the mass joined them. In a system where the order of a product matters ([alignment](../../AlgebraicPhysics/docs/alignment.md)) one pair of ports gives both. [expected-rebuild.txt](expected-rebuild.txt) was written before the run.
+
+```
+a x a = 0      b x b = 0      a x b + b x a = 1
+```
+
+* **The halves are a × b and b × a.** Each is kept by ×, they add to 1, and they multiply to 0. Left and right are the same two ports, taken in the two orders.
+* **The ports themselves are the mass.** a carries the right half to the left, and b carries the left to the right. With sizes x and y the mass is x a + y b.
+* **Einstein's relation follows**: the energy squared is P² + x y. So x × y is the mass squared.
+* **The two places of the mass turn oppositely.** Above, that had to be asked for. Here turning the left half does it.
+
+## More directions of motion
+
+This quark moves in one direction. Every direction of motion has to be at right angles to the others, and to the mass. The mass needs two such places, so that it has a circle to turn in. [rebuild.py](rebuild.py) tries every choice for one, two and three pairs ([rebuild.txt](rebuild.txt)):
+
+| Pairs of ports | Parts of the quark | Directions at right angles | Less two for the mass: directions of motion |
+|---|---|---|---|
+| 1 | 2 | 3 | 1 |
+| 2 | 4 | 5 | **3** |
+| 3 | 8 | 7 | 5 |
+
+**Two pairs give a quark with four parts, which is what a real one has**: left and right, each with two spins. Three directions of motion and a mass that can turn fill it exactly.
+
+**A fourth direction of motion takes one of the two places of the mass.** There is room for four directions if the mass has only one place, but then nothing tells left from right, and the weak force could not act on the left alone. To have four directions and both halves takes three pairs, which is twice as many parts as a quark has.
+
+Our theory takes space to have four directions, of which three show. So either the quark does not move in the fourth, or motion in the fourth is one of the two places of its mass. In the sums the two look the same: both add a square to the energy squared. That is a guess (A13 in the [list](../../docs/guesses.md)).
+
+## What is put in
+
+* The 1 and the 0 in the rules of the pair. All zeros breaks them, so empty is ruled out for the pair itself. The sizes x and y are still free, and can be 0.
+* That the quark has two pairs. Three directions follow from that, and from a mass that can turn, and not from nothing.
+* The third of a turn and the charges are not in this part.
+
+It is known physics: Dirac's equation, and the count is a known one. The one-direction case is proved in [OnePair.lean](../../AlgebraicPhysics/OnePair.lean). The count tries all products of the ports exactly.
+
 ## Run it
 
 ```
@@ -176,6 +213,7 @@ python where.py            # about 45 s, where.txt
 python open_mass.py        # under a second, mass.txt
 python hold.py             # 5 s, hold.txt
 python cool.py             # 40 s, cool.txt
+python rebuild.py          # 5 s, rebuild.txt
 python grid.py 700         # 25 s, grid.txt
 python joined.py           # 30 s, joined.txt; with "all", joined-all.txt
 python grid_any.py 4000    # 20 s, grid-any.txt
@@ -183,4 +221,4 @@ python grid_any.py 3000 free      # grid-free.txt
 python grid_any.py 25000 starts   # 160 s, grid-starts.txt
 ```
 
-All but `open_mass.py` use 12 processes. Set `SEED` to start from other numbers.
+All but `open_mass.py` and `rebuild.py` use 9 to 14 processes. Set `SEED` to start from other numbers.

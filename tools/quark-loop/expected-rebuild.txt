@@ -1,0 +1,16 @@
+Written before rebuild.py was run. The guess (A12): left and right are the p of a direction and of its opposite.
+
+By hand, so not predictions. Take one pair of ports a, b with  a a = 0, b b = 0, a b + b a = 1  (order matters):
+  p = a b and q = b a are the halves: p p = p, q q = q, p + q = 1, p q = 0.
+  a carries the right half to the left, b carries the left to the right. So the mass is x a + y b.
+  Energy is P (p - q) + x a + y b, and its square is P^2 + x y. That is Einstein's relation with m^2 = x y.
+  Turning the left half alone turns x and y oppositely. In OpenMass.lean that had to be asked for. Here it follows.
+
+Question for rebuild.py: this quark moves in one direction. Each direction of motion has to be at right angles
+(u v + v u = 0) to the others and to the mass, which needs two places to have a circle to turn in. How many pairs of
+ports do 2, 3 or 4 directions of motion need, and do left and right halves survive?
+
+Expected: n pairs give 2n + 1 directions at right angles (known). So 1 motion + 2 mass = 3 needs one pair, and
+3 + 2 = 5 needs two. Four directions of motion, as in our 4D space, should not fit in two pairs.
+What would sink A12: 3 motions with a turning mass and two halves needing more than the four parts of a real quark
+(left and right, each with two spins).

@@ -1,0 +1,17 @@
+1 pair: 2 parts, at most 3 directions at right angles
+2 pairs: 4 parts, at most 5 directions at right angles
+3 pairs: 8 parts, at most 7 directions at right angles
+
+With a mass that can turn (two places):
+  1 direction of motion:   1 pair: room, left and right   |   2 pairs: room, left and right   |   3 pairs: room, left and right
+  2 directions of motion:   1 pair: no room   |   2 pairs: room, left and right   |   3 pairs: room, left and right
+  3 directions of motion:   1 pair: no room   |   2 pairs: room, left and right   |   3 pairs: room, left and right
+  4 directions of motion:   1 pair: no room   |   2 pairs: no room   |   3 pairs: room, left and right
+  5 directions of motion:   1 pair: no room   |   2 pairs: no room   |   3 pairs: room, left and right
+
+With a mass that cannot turn (one place):
+  1 direction of motion:   1 pair: room, left and right   |   2 pairs: room, left and right   |   3 pairs: room, left and right
+  2 directions of motion:   1 pair: room, no left and right   |   2 pairs: left and right in 180 of 240   |   3 pairs: left and right in 15120 of 16128
+  3 directions of motion:   1 pair: no room   |   2 pairs: room, left and right   |   3 pairs: room, left and right
+  4 directions of motion:   1 pair: no room   |   2 pairs: room, no left and right   |   3 pairs: left and right in 30240 of 40320
+  5 directions of motion:   1 pair: no room   |   2 pairs: no room   |   3 pairs: room, left and right

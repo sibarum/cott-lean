@@ -69,6 +69,6 @@ The factor is 1 when they are aligned, 1/2 at right angles, 0 when opposite. Wit
 * The graph searches in [quark-loop](../../tools/quark-loop/README.md) used ordinary numbers, where a × b = b × a. Their verdicts hold there. That all zeros satisfy every graph holds in any system.
 * If size is given as "p × p = p and not p + p = p", it is 1 in ordinary numbers and there is no empty state to fall into. A ripple in the size is known to exist, as the Higgs particle. Whether a fixed size can still ripple over larger distances was not run.
 * When things jiggle, a broken constraint needs a cost. What a refused distinction costs is open.
-* Are the left and right halves of a quark the p of one direction and the p of its opposite? Known physics does write them so (`chiral_projectors` in [Dirac.lean](../Dirac.lean)). Whether the mass pair leads to it is open.
+* Are the left and right halves of a quark the p of one direction and the p of its opposite? Known physics does write them so (`chiral_projectors` in [Dirac.lean](../Dirac.lean)). One pair of ports gives the halves and the mass together ([quark-loop](../../tools/quark-loop/README.md#one-pair-for-the-halves-and-the-mass)).
 
 Everything proved here is known mathematics.
