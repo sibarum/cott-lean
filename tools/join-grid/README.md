@@ -39,10 +39,21 @@ to whole numbers. Both match links written out in full, up to 5 units.
 
 * **About 40% of the links keep opposites** (`all`, 16 units). Of those, 49% do nothing, 32% are a mirror, 10% a crossed mirror, 8% an opposite, and 0.09% turn by an eighth. Other turns almost never occur.
 * These shares move by about 0.1 points or less per unit at the end. Those of `whole` had not settled at 15 units: eighths were at 2% and rising.
-* **Ends come from links that differ, not from small turns.** A crossed mirror or an opposite is harmless only if every link has it. About 19% of the links move a line, and about 47% of the hexagons get an end, where half is the most. That
-  is well past the tipping point.
+* One link at a time, about 19% of the links move a line, which would put an end into about 47% of the hexagons, where half is the most. That reads only the ways in which the joins close, and not what the links hold. The next count has both.
 
-So plain counting gives a grid about as disordered as it can be. **Not done:** links with loops in them, and the links that do not keep opposites, which are left out without a reason from the theory.
+## Whole grids (`WholeGrids.py`, [results](whole-grids-results.txt))
+
+Every link is one of the four ways. An end is a hexagon with an odd number of crossed links (crossed mirrors and opposites) round it.
+
+* **Counting the values that fit changes little.** They fit whenever the number of mirrors is even. Loops that do not cancel cost one free number in all, however many there are. About 46% of the hexagons get an end, for four ways to weigh
+  the values.
+* **Weighted by the square of its number, a grid with an end weighs exactly 0.** Each node takes one of two sides, a crossed link needs different ones, and round such a loop that is impossible. This matches every pattern on three small graphs.
+* With joins free to close in any way, link and way together cancel round every loop. So the 47% are not real defects.
+* **Eighths survive**, because both sides are allowed across them, at a cost of about a half. They are 0.06% of the links and beside 0.37% of the hexagons. With the shares of `whole`, which have not settled, it is about 12% of the hexagons.
+
+**Put in by hand:** that a finished grid is weighted by the square of its number, as if every join had closed as "same".
+
+**Not done:** links with loops in them, and the links that do not keep opposites, which are left out without a reason from the theory.
 
 ## What is known, and what is put in
 
