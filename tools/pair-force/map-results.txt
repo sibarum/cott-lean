@@ -1,0 +1,197 @@
+######## strong
+strong, b = 5.7, 12^3 of space, 1920 pictures
+
+ 2 steps apart, loop 3 ticks long
+  out to 3: energy per step half way  0.27811 +- 0.00365   part along the line  0.46052 +- 0.00310
+  out to 4: energy per step half way  0.27793 +- 0.00481   part along the line  0.47578 +- 0.00336
+  out to 5: energy per step half way  0.27408 +- 0.00670   part along the line  0.48012 +- 0.00438
+  out to 3: how wide half way         0.90161 +- 0.02829   part along the line  1.21110 +- 0.00651
+  out to 4: how wide half way         0.89830 +- 0.08116   part along the line  1.33806 +- 0.01270
+  by distance from the line half way: all, then the part along the line
+    0   0.15840 +- 0.00059    0.18290 +- 0.00053
+    1   0.01946 +- 0.00026    0.03467 +- 0.00019
+    2   0.00217 +- 0.00023    0.00696 +- 0.00014
+    3   0.00022 +- 0.00023    0.00168 +- 0.00011
+    4   0.00001 +- 0.00021    0.00042 +- 0.00014
+    5  -0.00006 +- 0.00028    0.00005 +- 0.00015
+
+ 4 steps apart, loop 3 ticks long
+  out to 3: energy per step half way  0.19964 +- 0.00959   part along the line  0.46057 +- 0.00756
+  out to 4: energy per step half way  0.20287 +- 0.00838   part along the line  0.49524 +- 0.00824
+  out to 5: energy per step half way  0.19521 +- 0.01280   part along the line  0.49977 +- 0.01265
+  out to 3: how wide half way         1.31859 +- 0.05498   part along the line  1.56417 +- 0.01127
+  out to 4: how wide half way         1.35891 +- 0.08677   part along the line  1.75259 +- 0.02757
+  by distance from the line half way: all, then the part along the line
+    0   0.04678 +- 0.00150    0.07125 +- 0.00097
+    1   0.01912 +- 0.00075    0.03736 +- 0.00045
+    2   0.00420 +- 0.00065    0.01237 +- 0.00037
+    3   0.00080 +- 0.00040    0.00375 +- 0.00036
+    4  -0.00001 +- 0.00072    0.00088 +- 0.00044
+    5   0.00049 +- 0.00071   -0.00035 +- 0.00042
+
+ 6 steps apart, loop 3 ticks long
+  out to 3: energy per step half way  0.21975 +- 0.03203   part along the line  0.46658 +- 0.01633
+  out to 4: energy per step half way  0.21991 +- 0.05247   part along the line  0.51949 +- 0.01817
+  out to 5: energy per step half way  0.21258 +- 0.06444   part along the line  0.54534 +- 0.02633
+  out to 3: how wide half way         1.68271 +- 0.10106   part along the line  1.68815 +- 0.02905
+  out to 4: how wide half way         1.60005 +- 0.53841   part along the line  1.92245 +- 0.05968
+  by distance from the line half way: all, then the part along the line
+    0   0.01946 +- 0.00451    0.04928 +- 0.00246
+    1   0.01490 +- 0.00227    0.03384 +- 0.00103
+    2   0.00897 +- 0.00165    0.01539 +- 0.00073
+    3   0.00082 +- 0.00221    0.00532 +- 0.00122
+    4  -0.00100 +- 0.00248    0.00131 +- 0.00141
+    5   0.00333 +- 0.00169    0.00181 +- 0.00106
+
+ 4 steps apart, loop 3 ticks long, calmed
+  out to 3: energy per step half way  0.21433 +- 0.00711   part along the line  0.46320 +- 0.00537
+  out to 4: energy per step half way  0.22245 +- 0.00808   part along the line  0.49936 +- 0.00689
+  out to 5: energy per step half way  0.22453 +- 0.01043   part along the line  0.51470 +- 0.00897
+  out to 3: how wide half way         1.40895 +- 0.02378   part along the line  1.57761 +- 0.00524
+  out to 4: how wide half way         1.52544 +- 0.06536   part along the line  1.76899 +- 0.01515
+  by distance from the line half way: all, then the part along the line
+    0   0.04589 +- 0.00091    0.07060 +- 0.00059
+    1   0.01886 +- 0.00052    0.03663 +- 0.00038
+    2   0.00482 +- 0.00028    0.01253 +- 0.00021
+    3   0.00076 +- 0.00029    0.00349 +- 0.00017
+    4   0.00031 +- 0.00031    0.00075 +- 0.00019
+    5  -0.00010 +- 0.00031    0.00021 +- 0.00018
+
+ 6 steps apart, loop 3 ticks long, calmed
+  out to 3: energy per step half way  0.21507 +- 0.01651   part along the line  0.48236 +- 0.01098
+  out to 4: energy per step half way  0.22983 +- 0.02227   part along the line  0.53605 +- 0.01375
+  out to 5: energy per step half way  0.23006 +- 0.03037   part along the line  0.56350 +- 0.02028
+  out to 3: how wide half way         1.57812 +- 0.08066   part along the line  1.68176 +- 0.01438
+  out to 4: how wide half way         1.72293 +- 0.17534   part along the line  1.92183 +- 0.03048
+  by distance from the line half way: all, then the part along the line
+    0   0.02724 +- 0.00156    0.05095 +- 0.00065
+    1   0.01679 +- 0.00118    0.03477 +- 0.00065
+    2   0.00689 +- 0.00083    0.01539 +- 0.00047
+    3   0.00088 +- 0.00104    0.00439 +- 0.00044
+    4  -0.00000 +- 0.00084    0.00141 +- 0.00036
+    5  -0.00084 +- 0.00091    0.00031 +- 0.00044
+
+ 4 steps apart, loop 4 ticks long, calmed
+  out to 3: energy per step half way  0.15021 +- 0.01640   part along the line  0.47494 +- 0.00654
+  out to 4: energy per step half way  0.15133 +- 0.02117   part along the line  0.51563 +- 0.00918
+  out to 5: energy per step half way  0.14967 +- 0.02746   part along the line  0.53353 +- 0.01279
+  out to 3: how wide half way         1.12829 +- 0.14267   part along the line  1.59689 +- 0.01076
+  out to 4: how wide half way         1.20444 +- 0.29225   part along the line  1.80436 +- 0.02175
+  by distance from the line half way: all, then the part along the line
+    0   0.04246 +- 0.00159    0.07224 +- 0.00050
+    1   0.01552 +- 0.00113    0.03692 +- 0.00035
+    2   0.00333 +- 0.00075    0.01319 +- 0.00035
+    3  -0.00047 +- 0.00058    0.00401 +- 0.00031
+    4   0.00070 +- 0.00053    0.00116 +- 0.00035
+    5  -0.00024 +- 0.00075    0.00014 +- 0.00031
+
+ 6 steps apart, loop 4 ticks long, calmed
+  out to 3: energy per step half way  0.09555 +- 0.04264   part along the line  0.47498 +- 0.01529
+  out to 4: energy per step half way  0.08204 +- 0.05845   part along the line  0.53303 +- 0.01655
+  out to 5: energy per step half way  0.06613 +- 0.07814   part along the line  0.54809 +- 0.02583
+  out to 3: how wide half way         0.78885 +- NaN   part along the line  1.70601 +- 0.03089
+  out to 4: how wide half way             NaN +- NaN   part along the line  1.96385 +- 0.05221
+  by distance from the line half way: all, then the part along the line
+    0   0.01726 +- 0.00473    0.05148 +- 0.00173
+    1   0.01130 +- 0.00269    0.03389 +- 0.00102
+    2   0.00465 +- 0.00277    0.01675 +- 0.00099
+    3  -0.00420 +- 0.00312    0.00546 +- 0.00119
+    4  -0.00149 +- 0.00189    0.00225 +- 0.00086
+    5  -0.00319 +- 0.00271   -0.00048 +- 0.00109
+
+281 s
+
+######## electric, b = 1.1
+electric, b = 1.1, 16^3 of space, 4800 pictures
+
+ 2 steps apart
+  out to 3: energy per step half way  0.05062 +- 0.00112 (exact x 1/b  0.02632)   part along the line  0.06404 +- 0.00041
+  out to 4: energy per step half way  0.04998 +- 0.00150 (exact x 1/b  0.02642)   part along the line  0.06472 +- 0.00047
+  out to 7: energy per step half way  0.05054 +- 0.00165 (exact x 1/b  0.02648)   part along the line  0.06557 +- 0.00107
+  out to 3: how wide half way         0.41338 +- 0.10558 (exact        0.63439)   part along the line  0.77182 +- 0.01769
+  out to 4: how wide half way             NaN +- NaN (exact        0.66746)   part along the line  0.84965 +- 0.03646
+  by distance from the line half way: all, then the part along the line
+    0   0.04003 +- 0.00009 (exact x 1/b  0.01998)    0.04256 +- 0.00009
+    1   0.00250 +- 0.00007 (exact x 1/b  0.00114)    0.00371 +- 0.00004
+    2   0.00009 +- 0.00008 (exact x 1/b  0.00010)    0.00037 +- 0.00004
+    3  -0.00012 +- 0.00006 (exact x 1/b  0.00001)    0.00005 +- 0.00003
+    4  -0.00008 +- 0.00007 (exact x 1/b  0.00000)    0.00004 +- 0.00003
+    5   0.00000 +- 0.00007 (exact x 1/b  0.00000)    0.00005 +- 0.00004
+
+ 4 steps apart
+  out to 3: energy per step half way  0.00851 +- 0.00116 (exact x 1/b  0.00467)   part along the line  0.01263 +- 0.00056
+  out to 4: energy per step half way  0.00949 +- 0.00158 (exact x 1/b  0.00486)   part along the line  0.01352 +- 0.00078
+  out to 7: energy per step half way  0.01008 +- 0.00234 (exact x 1/b  0.00499)   part along the line  0.01354 +- 0.00156
+  out to 3: how wide half way         1.24541 +- 0.19531 (exact        1.27560)   part along the line  1.33819 +- 0.05741
+  out to 4: how wide half way         1.62956 +- 0.33011 (exact        1.42199)   part along the line  1.54838 +- 0.09829
+  by distance from the line half way: all, then the part along the line
+    0   0.00340 +- 0.00017 (exact x 1/b  0.00154)    0.00382 +- 0.00008
+    1   0.00072 +- 0.00008 (exact x 1/b  0.00039)    0.00105 +- 0.00004
+    2   0.00010 +- 0.00007 (exact x 1/b  0.00008)    0.00025 +- 0.00003
+    3   0.00002 +- 0.00008 (exact x 1/b  0.00002)    0.00006 +- 0.00004
+    4   0.00007 +- 0.00007 (exact x 1/b  0.00001)    0.00002 +- 0.00003
+    5   0.00011 +- 0.00007 (exact x 1/b  0.00000)    0.00005 +- 0.00004
+
+ 6 steps apart
+  out to 3: energy per step half way  0.00219 +- 0.00123 (exact x 1/b  0.00151)   part along the line  0.00398 +- 0.00050
+  out to 4: energy per step half way  0.00144 +- 0.00192 (exact x 1/b  0.00169)   part along the line  0.00411 +- 0.00061
+  out to 7: energy per step half way  0.00256 +- 0.00427 (exact x 1/b  0.00185)   part along the line  0.00562 +- 0.00100
+  out to 3: how wide half way             NaN +- NaN (exact        1.63109)   part along the line  1.61116 +- 0.11000
+  out to 4: how wide half way             NaN +- NaN (exact        1.89711)   part along the line  1.70958 +- 0.23740
+  by distance from the line half way: all, then the part along the line
+    0   0.00071 +- 0.00012 (exact x 1/b  0.00022)    0.00066 +- 0.00009
+    1   0.00023 +- 0.00007 (exact x 1/b  0.00011)    0.00028 +- 0.00004
+    2   0.00006 +- 0.00008 (exact x 1/b  0.00004)    0.00019 +- 0.00004
+    3  -0.00003 +- 0.00011 (exact x 1/b  0.00001)    0.00004 +- 0.00004
+    4  -0.00015 +- 0.00003 (exact x 1/b  0.00001)    0.00001 +- 0.00004
+    5  -0.00006 +- 0.00007 (exact x 1/b  0.00000)    0.00005 +- 0.00005
+
+76 s
+
+######## electric, b = 10
+electric10, b = 10.0, 16^3 of space, 4800 pictures
+
+ 2 steps apart
+  out to 3: energy per step half way  0.00299 +- 0.00006 (exact x 1/b  0.00290)   part along the line  0.00303 +- 0.00002
+  out to 4: energy per step half way  0.00299 +- 0.00007 (exact x 1/b  0.00291)   part along the line  0.00304 +- 0.00002
+  out to 7: energy per step half way  0.00295 +- 0.00009 (exact x 1/b  0.00291)   part along the line  0.00301 +- 0.00004
+  out to 3: how wide half way         0.63239 +- 0.05349 (exact        0.63439)   part along the line  0.65002 +- 0.01887
+  out to 4: how wide half way         0.66311 +- 0.09924 (exact        0.66746)   part along the line  0.66569 +- 0.05097
+  by distance from the line half way: all, then the part along the line
+    0   0.00229 +- 0.00001 (exact x 1/b  0.00220)    0.00229 +- 0.00000
+    1   0.00013 +- 0.00000 (exact x 1/b  0.00012)    0.00013 +- 0.00000
+    2   0.00001 +- 0.00000 (exact x 1/b  0.00001)    0.00001 +- 0.00000
+    3  -0.00000 +- 0.00000 (exact x 1/b  0.00000)    0.00000 +- 0.00000
+    4   0.00000 +- 0.00000 (exact x 1/b  0.00000)   -0.00000 +- 0.00000
+    5  -0.00000 +- 0.00000 (exact x 1/b  0.00000)   -0.00000 +- 0.00000
+
+ 4 steps apart
+  out to 3: energy per step half way  0.00054 +- 0.00005 (exact x 1/b  0.00051)   part along the line  0.00055 +- 0.00002
+  out to 4: energy per step half way  0.00057 +- 0.00007 (exact x 1/b  0.00053)   part along the line  0.00058 +- 0.00003
+  out to 7: energy per step half way  0.00042 +- 0.00008 (exact x 1/b  0.00055)   part along the line  0.00056 +- 0.00004
+  out to 3: how wide half way         1.42680 +- 0.09355 (exact        1.27560)   part along the line  1.31708 +- 0.05542
+  out to 4: how wide half way         1.58339 +- 0.22762 (exact        1.42199)   part along the line  1.47467 +- 0.09970
+  by distance from the line half way: all, then the part along the line
+    0   0.00017 +- 0.00001 (exact x 1/b  0.00017)    0.00018 +- 0.00000
+    1   0.00004 +- 0.00000 (exact x 1/b  0.00004)    0.00004 +- 0.00000
+    2   0.00001 +- 0.00000 (exact x 1/b  0.00001)    0.00001 +- 0.00000
+    3   0.00000 +- 0.00000 (exact x 1/b  0.00000)    0.00000 +- 0.00000
+    4   0.00000 +- 0.00000 (exact x 1/b  0.00000)    0.00000 +- 0.00000
+    5  -0.00000 +- 0.00000 (exact x 1/b  0.00000)   -0.00000 +- 0.00000
+
+ 6 steps apart
+  out to 3: energy per step half way  0.00014 +- 0.00006 (exact x 1/b  0.00017)   part along the line  0.00020 +- 0.00001
+  out to 4: energy per step half way  0.00015 +- 0.00009 (exact x 1/b  0.00019)   part along the line  0.00022 +- 0.00002
+  out to 7: energy per step half way  0.00021 +- 0.00013 (exact x 1/b  0.00020)   part along the line  0.00023 +- 0.00005
+  out to 3: how wide half way         1.65265 +- 0.34649 (exact        1.63109)   part along the line  1.67032 +- 0.07826
+  out to 4: how wide half way         1.74374 +- 0.91171 (exact        1.89711)   part along the line  1.89400 +- 0.17395
+  by distance from the line half way: all, then the part along the line
+    0   0.00002 +- 0.00001 (exact x 1/b  0.00002)    0.00003 +- 0.00000
+    1   0.00001 +- 0.00000 (exact x 1/b  0.00001)    0.00002 +- 0.00000
+    2   0.00001 +- 0.00000 (exact x 1/b  0.00000)    0.00001 +- 0.00000
+    3   0.00000 +- 0.00000 (exact x 1/b  0.00000)    0.00000 +- 0.00000
+    4   0.00000 +- 0.00000 (exact x 1/b  0.00000)    0.00000 +- 0.00000
+    5   0.00001 +- 0.00000 (exact x 1/b  0.00000)    0.00000 +- 0.00000
+
+86 s
+

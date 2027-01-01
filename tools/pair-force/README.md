@@ -212,6 +212,35 @@ With one piece each goes off in half of the cases. Both go off in a share that v
 - **Known physics**: photons. It checks the setting.
 - **Not why one detector goes off and the other does not**, nor which. That both never do follows. That one is seen is still Q4.
 
+# Where the energy is between two charges
+
+**Between two quarks the field keeps its line. Between two electric charges it thins out.** The rule for the links is the same. Program: [EnergyMap.java](EnergyMap.java), 5 minutes for the strong map and a minute and a half for each electric one.
+All numbers: [map-results.txt](map-results.txt). Expected values were written before the first run.
+
+![Energy around two held charges, for the strong and the electric force](map.png)
+
+The cosine of every unit square near the two charges is compared with that far from any. Summed over the plane half way between them, out to 4 steps:
+
+| Steps apart | 2 | 4 | 6 |
+|---|---|---|---|
+| **Strong**, the field along the line | 0.476 +- 0.003 | 0.499 +- 0.007 | 0.536 +- 0.014 |
+| **Electric**, the same | 0.0647 +- 0.0005 | 0.0135 +- 0.0008 | 0.0041 +- 0.0006 |
+| Strong, all energy | 0.278 +- 0.005 | 0.222 +- 0.008 | 0.230 +- 0.022 |
+| Electric, all energy | 0.0500 +- 0.0015 | 0.0095 +- 0.0016 | 0.0014 +- 0.0019 |
+
+* **The strong line does not thin.** From 4 to 6 steps, 0.7 to 1.1 fm, each step of it holds as much as before. That is why the pull does not fade: a longer line costs more in proportion.
+* **It has a size: about 0.7 fm across.** A proton is about 1.7. Half way, the field along the line is 1.77 steps from the middle on average at 4 steps apart, and 1.92 at 6. That is 0.32 and 0.35 fm.
+* **Check.** At b = 10 the electric map is that of two still charges on the same grid, which is solved exactly. Near the line it is 4% above it. The first correction to the strength gives 2.6%.
+* **At b = 1.1** it has about the same shape and is about twice as strong, from the larger charge there.
+
+**What is less sure**
+
+- **The size of all the energy.** It is a small difference of large parts, and a factor of order 1 is left out. With loops 4 ticks long it is 0.15 +- 0.02 at 4 steps, and 0.08 +- 0.06 at 6, which is lost in noise. The lasting pull is 0.16. The field along the line is the same for both lengths of loop.
+- **That the line is narrow.** Out to 4 steps the electric field is as wide at 6 steps apart as the strong one. What differs is how much is left. To see the strong line stay narrow takes a longer line, and more room.
+- **That it widens slowly.** It grows from 4 to 6 steps, but the cut at 4 steps hides a part.
+
+**Known physics.** The line is called a flux tube. Loops in the middle are made of averaged links, which gives the same mean with less noise and holds only 2 or more steps from a charge. The picture uses plain ones.
+
 # Three ends: do the lines meet?
 
 **Close together, three ends are held as if each two pulled separately. Farther apart, from about 0.6 fm on, the energy starts to grow the way three lines that meet would make it grow.** At the largest

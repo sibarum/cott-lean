@@ -34,7 +34,7 @@ This is two guesses, and they did not do equally well.
 | | Guess | Status | What speaks for it | What would sink it | Next |
 |---|---|---|---|---|---|
 | B1 | A constraint is a small object with a place and a shape: a point for the joint, strings for the lines | Dropped | | Tried. A proton 2.4 times too heavy and half as wide ([ProtonSize.py](../tools/pair-force/ProtonSize.py)). The calculation was a quick one, with a round cloud for the quarks, so it sinks this version and not every version | |
-| B2 | The links hold energy, and that energy is spread out and has a size | Leaning for, and **known** | On the grid most of the proton's mass belongs to no quark. The same kind of quarks with spread out links give a mass much nearer to the real one | Energy between two held ends that does not gather between them | Map it: hold two ends still and measure the energy of every square around them. That gives the shape and the width of a line |
+| B2 | The links hold energy, and that energy is spread out and has a size | Shown on the grid, and **known**. Between two held quarks the field keeps a line about 0.7 fm across, which holds as much per step at 6 steps as at 4. Between electric charges it thins out ([pair-force](../tools/pair-force/README.md)) | On the grid most of the proton's mass belongs to no quark. The same kind of quarks with spread out links give a mass much nearer to the real one | It could have been sunk by energy that does not gather between the charges | The same map for three quarks: three lines and a joint |
 
 So the idea was not a dead end, but the picture was wrong. What has presence is not the constraint as an object. It is the energy held by the links around it.
 
