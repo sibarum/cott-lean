@@ -47,7 +47,7 @@ name = "Distinctions"
 [[lean_lib]]
 name = "Ticks"
 
-# The program of tools/record-reuse. Its answers are proved in Distinctions/RetireProof.lean.
+# The program of tools/record-reuse. Its answers are proved in Distinctions/RetireProof.lean and RetireGatesProof.lean.
 [[lean_exe]]
 name = "retire"
 root = "Checker"

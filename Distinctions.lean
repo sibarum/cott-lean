@@ -102,3 +102,5 @@ import Distinctions.RecordReuse
 import Distinctions.ReuseRule
 import Distinctions.Retire
 import Distinctions.RetireProof
+import Distinctions.RetireGates
+import Distinctions.RetireGatesProof

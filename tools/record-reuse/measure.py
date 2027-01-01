@@ -37,6 +37,19 @@ def wide(w):
     return [0] + others[:h] + [0] + others[h:] + others[:-1] + [0] + others[-1:]
 
 
+def gates(word, rng):
+    """The same meetings with H and T gates: on the signal between meetings, and on a record after each meeting that is not its last."""
+    some = lambda w: [g for _ in range(2) for g in (["h", w], [rng.choice(["t", "tdg"]), w])]
+    out, last = [], len(word) - 1 - word[::-1].index(0)
+    for k, m in enumerate(word):
+        if k == last:
+            start = len(out)
+        out.append(["cx", 0, m + 1])
+        out += some(m + 1) if m in word[k + 1:] else []
+        out += some(0) if k < len(word) - 1 else []
+    return {"gates": out, "record": 1, "from": start}
+
+
 def run(program, text, *options):
     with tempfile.TemporaryFile() as f:
         f.write(text.encode()); f.seek(0)
@@ -66,8 +79,8 @@ def main():
     program = str(Path(sys.argv[1]).resolve())
     rng = random.Random(7)
 
-    def row(name, words, circuits):
-        text = "".join(json.dumps(case(w, rng)) + "\n" for w in words)
+    def row(name, words, circuits, make=case):
+        text = "".join(json.dumps(make(w, rng)) + "\n" for w in words)
         best = min((run(program, text) for _ in range(3)), key=lambda r: r[0])
         terms = run(program, text, "--stats")[2].split("at most ")[1].split()[0]
         print(f"{name:>8} {len(words[0]):>9} {circuits:>9} {best[0] * 1000:>9.0f} {best[1]:>8.0f} {terms:>8}", flush=True)
@@ -85,6 +98,12 @@ def main():
     print("By overlap\n" + f"{'open':>8} " + head)
     for w in [2, 4, 6, 8, 10, 12, 14]:
         row(w, [wide(w)], 1)
+    print("With H and T gates, by length\n" + f"{'others':>8} " + head)
+    for n in [4, 64, 256, 1024]:
+        row(n, [chain(n)] * 8, 8, gates)
+    print("With H and T gates, by overlap\n" + f"{'open':>8} " + head)
+    for w in [2, 4, 6, 8, 10]:
+        row(w, [wide(w)], 1, gates)
 
 
 if __name__ == "__main__":
