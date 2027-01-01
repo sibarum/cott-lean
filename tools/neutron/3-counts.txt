@@ -1,0 +1,10 @@
+d = u + e - v
+(2 d + u) - (2 u + d + e - v) =? 0
+:clear
+u = q, d = q, e = l, v = l
+d =? u + e - v
+2 u + d =? -e
+2 u + d + e =? 0
+2 u + d = -e
+l =? -3 q
+d =? u + e - v

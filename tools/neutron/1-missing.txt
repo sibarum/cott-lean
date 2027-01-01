@@ -1,0 +1,23 @@
+n = 2 dn + up, pr = 2 up + dn, up = 2/3, dn = -1/3, el = -1
+n
+pr
+n = pr + el + x
+x
+:clear
+up = 1, dn = 1, el = 0
+2 dn + up = 2 up + dn + el + x
+x
+:clear
+up = 1, dn = 1, el = -3
+2 dn + up = 2 up + dn + el + x
+x
+:clear
+t^2 + t + 1 = 0
+t^3
+up = t, dn = t, el = 1
+dn^2 up = up^2 dn el x
+x
+:clear
+up = -1, dn = -1, el = -1
+dn^2 up = up^2 dn el x
+x

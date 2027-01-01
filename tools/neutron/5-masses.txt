@@ -1,0 +1,5 @@
+N = g + 2 a + b, P = g + 2 b + a
+N - P
+a = b
+N - P
+N - P = m + k, m > 0, k >= 0

@@ -1,0 +1,115 @@
+######## 1-missing.txt
+> n = 2 dn + up, pr = 2 up + dn, up = 2/3, dn = -1/3, el = -1
+> n
+> pr
+> n = pr + el + x
+> x
+> :clear
+> up = 1, dn = 1, el = 0
+> 2 dn + up = 2 up + dn + el + x
+> x
+> :clear
+> up = 1, dn = 1, el = -3
+> 2 dn + up = 2 up + dn + el + x
+> x
+> :clear
+> t^2 + t + 1 = 0
+> t^3
+> up = t, dn = t, el = 1
+> dn^2 up = up^2 dn el x
+> x
+> :clear
+> up = -1, dn = -1, el = -1
+> dn^2 up = up^2 dn el x
+> x
+-------- answers, in order
+no ordinary value but 0 fits n, so it is 0; if not meant, try n != 0
+0
+1
+no ordinary value but 0 fits x, so it is 0; if not meant, try x != 0
+0
+no ordinary value but 0 fits x, so it is 0; if not meant, try x != 0
+0
+3
+1
+1
+-1
+
+######## 2-turns.txt
+> q(c): (-1)^c
+> q(2/3)/q(-1/3)
+> q(-1)
+> q(0)
+> q(-1/3) =? q(2/3) q(-1) q(0)
+-------- answers, in order
+-1
+-1
+1
+same
+
+######## 3-counts.txt
+> d = u + e - v
+> (2 d + u) - (2 u + d + e - v) =? 0
+> :clear
+> u = q, d = q, e = l, v = l
+> d =? u + e - v
+> 2 u + d =? -e
+> 2 u + d + e =? 0
+> 2 u + d = -e
+> l =? -3 q
+> d =? u + e - v
+-------- answers, in order
+same
+same
+not settled: they can be the same or different
+not settled: they can be the same or different
+same
+same
+
+######## 4-energy.txt
+> E + K = M, E^2 - q^2 = m^2, K^2 - q^2 = P^2, M > 0
+> E =? (M^2 + m^2 - P^2)/(2 M)
+> :clear
+> M = 939.565, P = 938.272, m = 0.511
+> (M^2 + m^2 - P^2)/(2 M) - m
+-------- answers, in order
+same
+33365203/42707500  ~  0.781249265351...
+
+######## 5-masses.txt
+> N = g + 2 a + b, P = g + 2 b + a
+> N - P
+> a = b
+> N - P
+> N - P = m + k, m > 0, k >= 0
+-------- answers, in order
+a - b
+g + 2*b + b - (g + 2*b + b)  ~  0
+Rejected! Reason: this cannot hold together with what was said before
+
+######## 6-names.txt
+> z^3 = 1, z != 1
+> z^3
+> z^2 =? 1/z
+> :clear
+> z^6 = 1, z^3 != 1, z^2 != 1
+> z^3
+> z^6
+> z^2 =? 1/z
+> :clear
+> z^9 = 1, z^3 != 1
+> z^3 =? 1
+> z^6 =? 1
+> z^2 =? 1/z
+> z^9
+-------- answers, in order
+1
+same
+-1
+1
+different
+different
+different
+different
+1
+

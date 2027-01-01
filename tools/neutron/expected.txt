@@ -1,0 +1,10 @@
+Written before the first run.
+
+1. missing: a neutron turned into a proton and an electron alone does not balance. Ask the ledger for the missing piece x. It should have no charge, no quarks, no third of a turn,
+   the sign -1 of a single half-spin piece, and the label +3, which is that of an antineutrino.
+2. turns: a down and an up have charges that differ by a whole one, so their thirds of a turn are the same and their charge turns differ by -1. The electron carries that -1 off.
+3. counts: the decay alone gives one line between the labels of d, u, e and v. That leaves three counts free, so it keeps the number of quarks and the number of electrons and neutrinos apart if they are
+   kept apart elsewhere. It does not need them to be. So the decay should NOT settle clash 1. What settles it is what never happens: a proton into an antielectron, hydrogen into light.
+4. energy: with two pieces the electron has one energy. With three it can have any up to the most. Nature shows a spread.
+5. masses: if up and down weigh the same, a neutron weighs as much as a proton and has nothing left for an electron, so it cannot decay.
+6. names: if not any turn of all quarks is a name but only a part of a turn, which parts keep a proton whole? Thirds do not. Sixths do for one proton, but two neutrons could turn into light. Ninths do for both.
