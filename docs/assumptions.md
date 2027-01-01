@@ -57,6 +57,7 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 | M10 | A source restarts its count every tick | 2 / 3 | Without it the field does not last |
 | M11 | Pulls of many atoms add, as a sum or as an average | 3 | The two cannot be told apart while the number of atoms in view stays the same |
 | M12 | Turning all quarks of a graph at once, by any angle, is only a new name. This is the same as: the number of quarks less the number of antiquarks never changes | the proton and neutron | The two say the same (`all_iff`, [Counting.lean](../AlgebraicPhysics/Counting.lean)). The sketch allows only names whose own joint is 1. Then only thirds count, and two quarks can become an antiquark. The walls in [crystal](../tools/crystal/README.md) do just that. **Hint:** Q5 already allows any angle, but for a pair at one port |
+| M13 | A tick of weight on the grid stands for a tick of ordinary time | every mass and energy from the grid | The standard reading, used all along and not named here before. With it the energy of a wave comes in equal steps ([pair-force](../tools/pair-force/README.md)). Why time would work so is not known |
 
 ## Partly settled
 

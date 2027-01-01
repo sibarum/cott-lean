@@ -171,7 +171,46 @@ All 22 readings at each `b`, taken together, scatter by about what their errors 
 **What this is not**
 
 - **Known physics**: a wire grid polarizer. Once the sheet holds one direction still, the rule with cos^2 follows from adding waves, and from energy being the square of a size.
-- **Not one light at a time.** Here a pulse splits, and a part goes each way. The quantum note says that exactly one of *passed* and *stopped* occurs (Q4). These runs measure averages and cannot show that.
+- **Not one light at a time.** Here a pulse splits, and a part goes each way. The quantum note says that exactly one of *passed* and *stopped* occurs (Q4). These runs measure averages and cannot show that. See the next part.
+
+# Does the ripple come in whole pieces?
+
+**Yes: the energy of one wave goes up in equal steps, though nothing in the rule says so.** Programs: [WholeSteps.java](WholeSteps.java), about a minute, and [TwoDetectors.py](TwoDetectors.py), seconds. All numbers: [steps-results.txt](steps-results.txt).
+Expected values were written before the first run.
+
+The size of a wave on the grid can be any number. Five questions about it are asked at once (its powers from 0 to 4), and what is left of the answers some ticks later gives the energies the wave can have. Over the first, from ticks 1 and 2:
+
+| b | the first | second | third | fourth |
+|---|---|---|---|---|
+| 1.10 | 0.514 +- 0.003 | 1.985 +- 0.010 | 2.97 +- 0.08 | 4.4 +- 0.4 |
+| 1.50 | 0.504 +- 0.004 | 1.971 +- 0.011 | 3.05 +- 0.07 | 4.3 +- 0.4 |
+| 10 | 0.513 +- 0.004 | 2.006 +- 0.016 | 2.96 +- 0.06 | 4.0 +- 0.3 |
+| equal steps | 0.512 | 2 | 3 | 4 |
+
+* **The first** is the energy of a wave without mass.
+* **The method sees uneven steps when they are there.** For a size held by x^4 in place of x^2 the true steps are 1, 2.33, 3.86, 5.54, and it gives 1, 2.33, 3.91, 5.64.
+* **Failed: the same from six boxes**, in place of powers. They gave 0.57, 1.37, 2.64, 4.61 at b = 10. Six boxes are too coarse: for a wave with exactly equal steps they give 0.57, 1.36, 2.58, 4.54.
+
+**Two detectors.** They are waves of links themselves, joined to the two ways out of a filter at 45 degrees. Worked out, not run on the grid:
+
+| how strongly joined, over E | one piece: both go off | a wave with one piece on average: both |
+|---|---|---|
+| 0.1 | 1.0% | 15.7% |
+| 0.05 | 0.25% | 15.5% |
+| 0.0125 | 0.016% | 15.5% |
+
+With one piece each goes off in half of the cases. Both go off in a share that vanishes as the detectors are joined more weakly, and that part comes from the joining itself and not from the light. With a wave the two are independent.
+
+**What was put in**
+
+- **That a tick of weight on the grid stands for a tick of ordinary time.** It is the standard reading. Without it the steps are rates of fading and not energies.
+- **The squared rule**, for the two detectors, and that a detector has gone off when it holds a piece.
+- **One piece to begin with.** A lamp or a laser does not send that.
+
+**What this is not**
+
+- **Known physics**: photons. It checks the setting.
+- **Not why one detector goes off and the other does not**, nor which. That both never do follows. That one is seen is still Q4.
 
 # Three ends: do the lines meet?
 

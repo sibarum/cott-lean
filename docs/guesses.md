@@ -60,7 +60,7 @@ So the idea was not a dead end, but the picture was wrong. What has presence is 
 | | Guess | Status | What speaks for it | What would sink it | Next |
 |---|---|---|---|---|---|
 | E1 | The electric and the strong force follow one rule. They differ only in what a turn acts on: a single number, or a triple | Leaning for, and **known**. It was run and passed: with single numbers the pull fades when `b` is above about 1.01 ([pair-force](../tools/pair-force/README.md)) | The same rule gives both pulls. But below 1.01 the pull lasts for single numbers too, so `b` has to be on the right side | It could have been sunk by a pull that never fades, for every `b` | Say why `b` is above 1.01 for single numbers |
-| E3 | The light of the quantum note is this ripple | Leaning for, on average. At filters made of links the same share gets through, in the same direction, and the rest comes back along the opposite one ([pair-force](../tools/pair-force/README.md)). Mostly **known** physics | The ripple has exactly two directions, both across its path, as polarization needs | One ripple that goes both ways at a filter. The quantum note says that each light goes one way only, and a wave splits | Take the smallest ripple there can be, and ask whether two detectors ever both find it |
+| E3 | The light of the quantum note is this ripple | Leaning for, and **known** physics so far. At filters made of links it does the same on average. Its energy comes in equal steps that nobody put in, and one such piece does not set off two detectors ([pair-force](../tools/pair-force/README.md)) | The ripple has exactly two directions, both across its path, as polarization needs | The marks that light leaves in the quantum note, and how they cancel at a join, not being there for the ripple | Send the ripple past a join of a + and a ×, and see if it leaves the mirror mark that G8 assumes |
 | E2 | Proton and electron match exactly because nothing else is consistent | Leaning for. **Known** in physics | Each electron carries -3 times the label of a quark, which follows from the list of particles and a known rule of consistency, with no charge put in ([Anomaly.lean](../AlgebraicPhysics/Anomaly.lean)). With one more bit, up or down, taken from nature, hydrogen adds to zero (`hydrogen_neutral`, [Occupancy.lean](../AlgebraicPhysics/Occupancy.lean)) | A reason of our own that gives another number | Say what that consistency is in terms of + and ×. The sketch page calls this match unexplained and should point here |
 
 ### Gravity
@@ -94,10 +94,10 @@ Two parts of the theory that cannot both be right are worth more than a guess al
 
 Chosen for how much an answer would change, and how soon it can be had.
 
-1. **E3, the smallest ripple at a filter.** On average it agrees with the quantum note. Whether one light goes one way is what is left, and it can fail.
-2. **W2, a neutron's decay in the ledger.** Short. It brings in the neutron and the electron, and settles which counts it needs, so it bears on clash 1.
-3. **B2, the shape of a line.** It answers the question about physical presence with a picture.
-4. **F1, how far light bends.** The only one here with a measured number waiting at the end.
+1. **W2, a neutron's decay in the ledger.** Short. It brings in the neutron and the electron, and settles which counts it needs, so it bears on clash 1.
+2. **B2, the shape of a line.** It answers the question about physical presence with a picture.
+3. **F1, how far light bends.** The only one here with a measured number waiting at the end.
+4. **E3, the mark of the ripple.** It would put light's rules in the quantum note (G8) on the links. How to write a + and a × as links has to come first.
 
 ## How to use it
 
