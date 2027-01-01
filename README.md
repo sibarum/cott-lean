@@ -109,6 +109,7 @@ The latest ask whether an inverse-square pull can come out of counting:
 | [Not covered](docs/not-covered.md) | what `CottLean` does not prove yet, or states in prose only |
 | [Files](docs/files.md) | every module of `CottLean` |
 | [What we assume](docs/assumptions.md) | every assumption behind the results, and whether it is open, settled, chosen or borrowed |
+| [What we guess](docs/guesses.md) | what we would like to be true and have not shown, what would sink it, and what to try first |
 | [Experiments](docs/experiments.md) | what each experiment covers in detail, and how one is laid out |
 
 Each experiment keeps its own longer pages in its `docs/` folder, linked from its README.

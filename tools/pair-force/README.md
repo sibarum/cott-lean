@@ -96,6 +96,45 @@ Counted, for a line without thickness (known, string theory, quoted from memory 
 - The point at 2.4 was measured again with new seeds. It came out 6% low, against 8% before, the same within errors.
 - One length was tested, at 0.78 of the temperature where the count reaches 0. Closer to letting go was not.
 
+# The same with single numbers: the electric force and light
+
+**The same rule gives a pull that fades, and a ripple without mass, when turns act on single numbers and small turns are strongly favored.** Program: [SingleForce.java](SingleForce.java), five parts of under 40 seconds each.
+All numbers: [single-results.txt](single-results.txt). Expected values are at the top of the program, written before the first run from memory. What was added later is marked there.
+
+**There is a sudden change** between b = 1.00 and 1.01 on a small grid. Published: 1.0111 [14].
+
+**Below it the pull lasts**, as for pairs and triples. At b = 1.00 it is 0.293, 0.226, 0.195 and 0.179 at 2, 3, 4 and 5 steps. One that fades would fall by a factor of 5 over the last three.
+
+**Above it the pull fades**, as that of a still charge on the same grid. `a` is the share of that pull, and from 3 to 5 steps it is the same within about two errors:
+
+| b | 1.05 | 1.10 | 1.50 | 2.00 | 10 |
+|---|---|---|---|---|---|
+| a, at 3 steps | 0.130 +- 0.003 | 0.108 +- 0.002 | 0.0659 +- 0.0007 | 0.0468 +- 0.0005 | 0.0082 +- 0.0001 |
+| published [15] | 0.1261 | 0.1107 | 0.0667 | 0.0464 | 0.00817 |
+
+Near the change, at 2 steps, it is 3 to 5% higher than published. That work leaves out the shortest distances there, because they do not fit.
+
+**The ripple**, as a wave that crosses the grid once:
+
+| b | mass^2 | part along its path, at once | the same two steps later | across, two steps later |
+|---|---|---|---|---|
+| 0.90 | 19 +- 1, read early, so likely too high | 0.99 | nothing left to see | nothing left to see |
+| 1.00 | 2.5 +- 0.3, still falling | 0.93 | 0.031 +- 0.003 | 0.036 +- 0.003 |
+| 1.10 | 0.003 +- 0.008 | 0.28 | -0.001 +- 0.001 | 0.260 +- 0.003 |
+| 1.50 | 0.010 +- 0.011 | 0.08 | 0.000 +- 0.000 | 0.324 +- 0.005 |
+
+All parts are over the one across at the start. So above the change the ripple has no mass that we can see, and only the two directions across its path travel. Those are the two polarizations of light. Below the change it is heavy and has three.
+
+**What did not go as expected:** the first way to read the pull, from short loops, drifted with distance even at b = 10, where the answer is known. Loops that short had not settled. Charges held for the whole time of the grid replaced it. One reading of the ripple
+at b = 10 was 4 errors off, and five times the data put it back. Expected were an `a` of up to 0.2 near the change, and published values stop at about 0.15.
+
+**What this is not**
+
+- **Known physics**: compact U(1) lattice gauge theory. It checks the setting and is not a discovery.
+- **Not why the electric force is as weak as it is.** `b` is put in. Nature's 1/137 would need b of about 11.
+- **No electrons.** The charges are held still, and the links do not feel them. So nothing here shows light turning into particles.
+- **Not yet the light of the quantum note.** The ripple has two polarizations, but it was not sent through a filter.
+
 # Three ends: do the lines meet?
 
 **Close together, three ends are held as if each two pulled separately. Farther apart, from about 0.6 fm on, the energy starts to grow the way three lines that meet would make it grow.** At the largest
@@ -180,3 +219,5 @@ that, for equal sides and loops 2 to 3 steps long in time:
 11. Butler, Chen, Sexton, Vaccarino and Weingarten, [Hadron masses from the valence approximation to lattice QCD](https://arxiv.org/abs/hep-lat/9405003), tables 5 to 15 and 26.
 12. MILC, [Continuum limit of lattice QCD with staggered quarks in the quenched approximation](https://arxiv.org/abs/hep-lat/9805004).
 13. CP-PACS, [Quenched light hadron spectrum](https://arxiv.org/abs/hep-lat/9904012), table 2.
+14. Arnold, Bunk, Lippert and Schilling, [Compact QED under scrutiny: it's first order](https://arxiv.org/abs/hep-lat/0210010).
+15. Cella, Heller, Mitrjushkin and Vicere, [The Coulomb law in the pure gauge U(1) theory on a lattice](https://arxiv.org/abs/hep-lat/9704012), table 1, on a larger grid. The numbers there are `4 pi a`. The columns shift in the text we read, and were matched by the plaquettes of table 2 and the values of table 3.

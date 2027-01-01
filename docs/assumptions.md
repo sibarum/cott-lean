@@ -45,7 +45,7 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 
 | | Assumption | Rests on it | What is known |
 |---|---|---|---|
-| M1 | `b` has the value we picked. It sets the size of a step, and every mass moves with it | 1 / 6 | One measured number turns steps into fm. Picked before any mass was measured |
+| M1 | `b` has the value we picked. It sets the size of a step, and every mass moves with it | 1 / 6 | One measured number turns steps into fm. Picked before any mass was measured. With turns on single numbers it sets the strength of the electric pull, which fades only if `b` is above about 1.01 ([pair-force](../tools/pair-force/README.md)) |
 | M2 | Small turns round a unit square are likelier | with M1 | That only loops can count follows from Q5. That small turns are likelier does not |
 | M3 | Turns act on triples | 4 / 7 | Gives ends that stand alone in threes ([Defects.lean](../AlgebraicPhysics/Defects.lean)). Why three is not known |
 | M4 | What an end is: its mass, its spin and its kind | 1 / 3 | As the mass of the ends goes towards 0 the proton keeps most of its own. Ends with none at all were not run |
