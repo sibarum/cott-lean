@@ -1254,7 +1254,10 @@ A question from Richard Goodman (Apoth3osis). A signal meets records A, B, A, B,
 * **It gets through as a product, one factor for each record** (`opposite_eq`): `0` for a record met once, `p² − q²` for one met twice with the turn `(p, q)` in between. The signal's own turns and the order of the meetings do not matter.
 * **So if the signal alone shows nothing, A can be retired exactly when its own turn or B's is an eighth** (`retire_iff`). When the signal alone shows nothing is five products (`alone_iff`).
 
-**Open:** records that are met three times, where the signal's turns matter.
+**For any circuit there is a program that decides it, and it is proved right** (`Retire.lean`, `RetireProof.lean`, [`tools/record-reuse`](../tools/record-reuse/README.md)). It asks about the last meeting with A, however often and in whichever order the records are met. It follows a test back from the end, and only the difference of the two circuits: at the last meeting with A, the terms that flip the signal. It lists no histories.
+Its work doubles with each record that is open at once, and does not depend on the length otherwise, apart from the size of the numbers.
+
+**Open:** whether that doubling can be avoided. For three meetings, the joint number seems to depend only on the signal's turns between the first two meetings with A (seen in numbers, not proved).
 
 ### What could set the size of a turn (`TurnSize.lean`)
 
@@ -1521,6 +1524,8 @@ is not assumed to absorb, and no law links the two operations.
 | `ManyRoutes.lean` | when light crosses a growing graph makes no difference, and random signs weaken it by the number of routes |
 | `RecordReuse.lean` | of the four kinds a turn leaves only the opposite alone; what gets through a circuit of it is one factor for each record, if none is met more than twice |
 | `ReuseRule.lean` | a signal meets A, B, A, B: when A can be replaced by a fresh record, for tests of the signal alone and with a reference |
+| `Retire.lean` | a program that says whether the last meeting with a record can use a fresh one |
+| `RetireProof.lean` | that the program is right, for every circuit it reads |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

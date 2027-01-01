@@ -46,3 +46,9 @@ name = "Distinctions"
 # An experiment: see Ticks/README.md and docs/experiments.md.
 [[lean_lib]]
 name = "Ticks"
+
+# The program of tools/record-reuse. Its answers are proved in Distinctions/RetireProof.lean.
+[[lean_exe]]
+name = "retire"
+root = "Checker"
+srcDir = "tools/record-reuse"

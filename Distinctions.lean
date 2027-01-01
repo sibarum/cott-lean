@@ -100,3 +100,5 @@ import Distinctions.OnlyMirror
 import Distinctions.ManyRoutes
 import Distinctions.RecordReuse
 import Distinctions.ReuseRule
+import Distinctions.Retire
+import Distinctions.RetireProof
