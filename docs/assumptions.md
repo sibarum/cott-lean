@@ -48,7 +48,7 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 | M2 | Small turns round a unit square are likelier | with M1 | That only loops can count follows from Q5. That small turns are likelier does not |
 | M3 | Turns act on triples | 4 / 7 | Gives ends that stand alone in threes ([Defects.lean](../AlgebraicPhysics/Defects.lean)). Why three is not known |
 | M4 | What an end is: its mass, its spin and its kind | 1 / 3 | As the mass of the ends goes towards 0 the proton keeps most of its own. Ends with none at all were not run |
-| M5 | The quark charges are 2/3 and -1/3 | 1 | **Hint:** walls on a ring that repeats every 3 get these numbers from whole electrons ([crystal](../tools/crystal/README.md)). The repeat of 3 comes from how full the ring is, which was chosen, and nothing holds the walls together |
+| M5 | The quark charges are 2/3 and -1/3 | 1 | **Hint:** walls on a ring that repeats every 3 get these numbers from whole electrons ([crystal](../tools/crystal/README.md)). The repeat of 3 comes from how full the ring is, which was chosen, and the pull that holds three walls together was put in by hand. With that pull the thirds are no longer exact, and a wall of 2/3 splits into two of 1/3 |
 | M6 | A quark's two halves are coupled by a number `m` | 1 | **Hint:** in graphene `m` is a difference between two kinds of node. But there motion couples the halves, and `m` sets them apart |
 | M7 | A joint is the determinant of three ports | 1 | A turn of all three quarks multiplies it by the joint of the turn |
 | M8 | A step takes its total in ticks | 2 / 3 | Kepler's law and the 1/distance² pull depend on it |
@@ -90,6 +90,7 @@ Some results still name these, because they were proved before the reason was fo
 | A hexagon grid, a square grid, or a ring, and its size | join-grid, crystal, pair-force |
 | How full the ring is, one spin, and electrons that do not repel each other | crystal |
 | Links that do not feel the ends | the masses in pair-force. Published masses that leave this out are within 11% of the measured ones |
+| One of the three patterns is slightly cheaper, which gives walls their pull | crystal, `Pull.py` |
 | Ends held still | the first run of three ends in pair-force |
 | A light that has a fresh record in every tick, and how far its pair turns | Decay.lean |
 | Each atom of a lump has its own independent orientation | count-field |

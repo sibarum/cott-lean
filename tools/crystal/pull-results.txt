@@ -1,0 +1,78 @@
+The pattern a ring makes by itself, three hops: [0.553 1.223 1.223]
+
+1 and 3. A wall and one that slips back, held R nodes apart. Energy above the ring without walls, in hops, and charge at the two walls
+   lean 0.0: B costs -0.00000 a node more than A
+      R  6   B between 0.0595  (-0.093, +0.077)                  A put back: closes up to the same   lowest: B between
+      R 12   B between 0.0670  (-0.195, +0.182)  slope 0.00124   A put back: closes up to the same   lowest: B between
+      R 18   B between 0.0674  (-0.260, +0.252)  slope 0.00007   A put back: closes up to the same   lowest: B between
+      R 24   B between 0.0675  (-0.298, +0.293)  slope 0.00001   A put back: closes up to the same   lowest: B between
+      R 36   B between 0.0675  (-0.326, +0.324)  slope 0.00000   A put back 0.1010  (-0.054, +0.053)   lowest: B between
+      R 48   B between 0.0675  (-0.332, +0.332)  slope 0.00000   A put back 0.1012  (-0.012, +0.012)   lowest: B between
+      R 60   B between 0.0675  (-0.333, +0.333)  slope 0.00000   A put back 0.1012  (-0.003, +0.003)   lowest: B between
+   lean 0.003: B costs 0.00071 a node more than A
+      R  6   B between 0.0631  (-0.093, +0.078)                  A put back: closes up to the same   lowest: B between
+      R 12   B between 0.0744  (-0.194, +0.181)  slope 0.00190   A put back: closes up to the same   lowest: B between
+      R 18   B between 0.0789  (-0.255, +0.247)  slope 0.00075   A put back: closes up to the same   lowest: B between
+      R 24   B between 0.0832  (-0.290, +0.285)  slope 0.00071   A put back: closes up to the same   lowest: B between
+      R 36   B between 0.0917  (-0.315, +0.314)  slope 0.00071   A put back 0.1094  (-0.036, +0.035)   lowest: B between
+      R 48   B between 0.1002  (-0.321, +0.320)  slope 0.00071   A put back 0.1095  (-0.008, +0.008)   lowest: B between
+      R 60   B between 0.1086  (-0.322, +0.322)  slope 0.00071   A put back 0.1095  (-0.002, +0.002)   lowest: B between
+   lean 0.01: B costs 0.00223 a node more than A
+      R  6   B between 0.0716  (-0.093, +0.079)                  A put back: closes up to the same   lowest: B between
+      R 12   B between 0.0921  (-0.191, +0.180)  slope 0.00342   A put back: closes up to the same   lowest: B between
+      R 18   B between 0.1055  (-0.242, +0.235)  slope 0.00223   A put back: closes up to the same   lowest: B between
+      R 24   B between 0.1188  (-0.267, +0.263)  slope 0.00222   A put back 0.1258  (-0.104, +0.100)   lowest: B between
+      R 36   B between 0.1455  (-0.283, +0.282)  slope 0.00222   A put back 0.1268  (-0.023, +0.022)   lowest: snapped
+      R 48   B between 0.1722  (-0.286, +0.286)  slope 0.00223   A put back 0.1269  (-0.005, +0.004)   lowest: snapped
+      R 60   B between 0.1989  (-0.286, +0.286)  slope 0.00223   A put back 0.1269  (-0.001, +0.001)   lowest: snapped
+   Largest last step 1e-06
+   12 random starts at R = 60: how many end with the line, snapped, or as something dearer
+      lean 0.0: line 0, snapped 0, dearer 12, lower than both 0   energies [0.106 0.132 0.144 0.145 0.17  0.171 0.179 0.181 0.181 0.183 0.184 0.21 ]
+      lean 0.003: line 2, snapped 2, dearer 10, lower than both 0   energies [0.109 0.109 0.152 0.221 0.225 0.225 0.227 0.228 0.262 0.267 0.297 0.301]
+      lean 0.01: line 1, snapped 2, dearer 9, lower than both 0   energies [0.127 0.127 0.199 0.243 0.289 0.289 0.295 0.295 0.342 0.442 0.457 0.468]
+
+2 and 4. Three walls alike, 24 nodes apart, let go. Energy above the full ring without walls. It includes the electron that was added or taken out, so compare it only within one pair of lines
+   lean 0.0    electrons -1  start three walls: energy +1.0511, charge -1.000, spread of charge  20.3 nodes, largest change in a hop 0.859, at the three places -0.321, -0.333, -0.325   last step 1e-06
+   lean 0.0    electrons -1  start A, no walls: energy +1.0511, charge -1.000, spread of charge  19.1 nodes, largest change in a hop 0.840, at the three places -0.226, -0.361, -0.355   last step 4e-05
+   lean 0.0    electrons +0  start three walls: energy +0.0000, charge +0.000, largest change in a hop 0.000, at the three places -0.000, -0.000, -0.000   last step 9e-07
+   lean 0.0    electrons +0  start A, no walls: energy +0.0000, charge +0.000, largest change in a hop 0.000, at the three places -0.000, -0.000, -0.000   last step 4e-07
+   lean 0.0    electrons +1  start three walls: energy -0.9279, charge +1.000, spread of charge  21.9 nodes, largest change in a hop 0.882, at the three places +0.062, +0.309, +0.317   last step 6e-05
+   lean 0.0    electrons +1  start A, no walls: energy -0.9279, charge +1.000, spread of charge  21.8 nodes, largest change in a hop 0.884, at the three places -0.000, +0.015, +0.315   last step 6e-05
+   lean 0.003  electrons -1  start three walls: energy +1.0716, charge -1.000, spread of charge   9.4 nodes, largest change in a hop 0.860, at the three places -0.113, -0.750, -0.137   last step 1e-06
+   lean 0.003  electrons -1  start A, no walls: energy +1.0714, charge -1.000, spread of charge   9.4 nodes, largest change in a hop 0.813, at the three places -0.038, -0.696, -0.265   last step 1e-06
+   lean 0.003  electrons +0  start three walls: energy +0.0000, charge +0.000, largest change in a hop 0.000, at the three places -0.000, -0.000, -0.000   last step 9e-07
+   lean 0.003  electrons +0  start A, no walls: energy +0.0000, charge +0.000, largest change in a hop 0.000, at the three places -0.000, -0.000, -0.000   last step 6e-07
+   lean 0.003  electrons +1  start three walls: energy -0.9055, charge +1.000, spread of charge  11.5 nodes, largest change in a hop 0.901, at the three places +0.002, +0.314, +0.608   last step 1e-06
+   lean 0.003  electrons +1  start A, no walls: energy -0.9055, charge +1.000, spread of charge  11.5 nodes, largest change in a hop 0.900, at the three places -0.000, +0.000, +0.164   last step 1e-06
+   lean 0.01   electrons -1  start three walls: energy +1.0987, charge -1.000, spread of charge   6.0 nodes, largest change in a hop 0.864, at the three places -0.035, -0.918, -0.047   last step 1e-06
+   lean 0.01   electrons -1  start A, no walls: energy +1.0966, charge -1.000, spread of charge   5.2 nodes, largest change in a hop 0.795, at the three places -0.006, -0.872, -0.122   last step 1e-06
+   lean 0.01   electrons +0  start three walls: energy +0.0000, charge +0.000, largest change in a hop 0.000, at the three places -0.000, -0.000, -0.000   last step 9e-07
+   lean 0.01   electrons +0  start A, no walls: energy +0.0000, charge +0.000, largest change in a hop 0.000, at the three places -0.000, -0.000, -0.000   last step 9e-07
+   lean 0.01   electrons +1  start three walls: energy -0.8729, charge +1.000, spread of charge   8.4 nodes, largest change in a hop 0.923, at the three places +0.000, +0.249, +0.728   last step 1e-06
+   lean 0.01   electrons +1  start A, no walls: energy -0.8729, charge +1.000, spread of charge   8.4 nodes, largest change in a hop 0.923, at the three places -0.000, +0.000, +0.154   last step 3e-06
+
+5. The walls in the lumps above, counted. Lumps closer than about 14 nodes are seen as one
+   lean 0.0    electrons -1  start three walls: slips together +3.00; at 65: slip +0.84, charge -0.32, at 89: slip +0.85, charge -0.33, at 114: slip +0.84, charge -0.32
+   lean 0.0    electrons -1  start A, no walls: slips together +3.00; at 74: slip +0.84, charge -0.32, at 97: slip +0.86, charge -0.34, at 120: slip +0.84, charge -0.33
+   lean 0.0    electrons +0  start three walls: slips together -0.00; no walls
+   lean 0.0    electrons +0  start A, no walls: slips together -0.00; no walls
+   lean 0.0    electrons +1  start three walls: slips together -3.00; at 83: slip -0.81, charge +0.31, at 109: slip -0.81, charge +0.32, at 135: slip -0.81, charge +0.32
+   lean 0.0    electrons +1  start A, no walls: slips together -3.00; at 113: slip -0.81, charge +0.31, at 139: slip -0.81, charge +0.32, at 165: slip -0.81, charge +0.32
+   lean 0.003  electrons -1  start three walls: slips together +3.00; at 89: slip +1.51, charge -0.75
+   lean 0.003  electrons -1  start A, no walls: slips together +3.00; at 94: slip +1.52, charge -0.75
+   lean 0.003  electrons +0  start three walls: slips together -0.00; no walls
+   lean 0.003  electrons +0  start A, no walls: slips together -0.00; no walls
+   lean 0.003  electrons +1  start three walls: slips together -3.00; at 95: slip -0.97, charge +0.44, at 109: slip -1.22, charge +0.63, at 120: slip -0.99, charge +0.51
+   lean 0.003  electrons +1  start A, no walls: slips together -3.00; at 125: slip -0.96, charge +0.44, at 139: slip -1.22, charge +0.63, at 150: slip -1.00, charge +0.51
+   lean 0.01   electrons -1  start three walls: slips together +3.00; at 89: slip +2.31, charge -0.91
+   lean 0.01   electrons -1  start A, no walls: slips together +3.00; at 94: slip +2.49, charge -0.94
+   lean 0.01   electrons +0  start three walls: slips together -0.00; no walls
+   lean 0.01   electrons +0  start A, no walls: slips together -0.00; no walls
+   lean 0.01   electrons +1  start three walls: slips together -3.00; at 108: slip -1.78, charge +0.81
+   lean 0.01   electrons +1  start A, no walls: slips together -3.00; at 135: slip -1.78, charge +0.81
+   Three walls with two filled, lean 0, after this many rounds of settling
+         1: energy -0.4822   slips together +3.00; at 65: slip +1.00, charge +0.16, at 89: slip +1.02, charge +0.66, at 114: slip +1.00, charge +0.17
+        10: energy -0.8590   slips together -3.00; at 65: slip +0.91, charge -0.31, at 91: slip -1.63, charge +0.64, at 113: slip -1.72, charge +0.66
+       100: energy -0.8849   slips together -3.00; at 65: slip +0.77, charge -0.24, at 81: slip -0.84, charge +0.29, at 95: slip -1.12, charge +0.59, at 109: slip -1.13, charge +0.60, at 120: slip -1.00, charge +0.50
+      1000: energy -0.9275   slips together -3.00; at 89: slip -0.82, charge +0.34, at 109: slip -0.85, charge +0.37, at 129: slip -0.83, charge +0.35
+      4000: energy -0.9279   slips together -3.00; at 83: slip -0.81, charge +0.31, at 109: slip -0.81, charge +0.32, at 135: slip -0.81, charge +0.32

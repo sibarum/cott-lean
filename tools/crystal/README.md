@@ -45,8 +45,40 @@ A ring of nodes whose hops follow a pattern that repeats every 2 or every 3 node
   makes the wall, with charges of `−0.499` and `−0.333`. The energy is lowest that way.
 * **With both spins** the thirds are `−2/3`, `+1/3` and `+4/3`, for none, one and two electrons in the state. That is counted from the above and not run.
 
-This is known: Su and Schrieffer [3] for thirds, and Su, Schrieffer and Heeger for halves, which describe the plastic polyacetylene [4]. **It is not a quark.** Nothing pulls these walls back together, they live on a line, and how full
+This is known: Su and Schrieffer [3] for thirds, and Su, Schrieffer and Heeger for halves, which describe the plastic polyacetylene [4]. **It is not a quark.** Nothing pulls these walls back together (the next section adds a pull), they live on a line, and how full
 the ring is was chosen. What went wrong: the first version sampled the pattern of 2 where it is always zero, and looked for walls with a method that had a seam in the ring.
+
+## Walls with a pull ([Pull.py](Pull.py), about 35 seconds, [results](pull-results.txt))
+
+A pattern that repeats every 3 can sit in three places, A, B and C, and a wall is where one changes to the next. Here A is made slightly cheaper, by an amount `lean` **put in by hand**. One spin, a third full, 180 nodes.
+
+| | `lean` 0 | 0.003 | 0.01 |
+|---|---|---|---|
+| a wall and its opposite, held apart: energy for each further node | 0 | 0.00071 | 0.00223 |
+| what B costs more than A for a node, from whole rings | 0 | 0.00071 | 0.00223 |
+| it is cheaper to snap | never | just past 60 nodes | between 24 and 36 |
+| three empty walls let go: spread of the charge | 20 nodes, they stay apart | 9.4 | 6.0, and 5.2 at a slightly lower energy |
+| charge of one wall, held far from the other | `−0.333` | `−0.322` | `−0.286` |
+
+* **The pull does not fade.** The energy grows in a straight line from about 18 nodes on, with the slope that was expected.
+* **Three walls hold together.** Empty ones come to rest as one lump of charge `−1`. It does not fall into a point.
+* **Snapping gives whole charges.** With A put back between two held walls, each has a new wall beside it, and the charge of each pair is 0.
+* **One electron breaks into three by itself.** This was not expected beforehand. Take one electron out of a ring with no walls and no lean: three walls of `−1/3` form and move apart. The energy is the same as for three walls put in, to four decimals.
+  Put one electron in, and three walls of `+1/3` form, which slip the other way.
+
+**What speaks against it as a picture of quarks:**
+
+* **A proton made of `+2/3`, `+2/3` and `−1/3` does not last.** This was expected to work, and it fails. Once the hops can settle, a filled wall splits into two walls of `+1/3` that slip the other way. One of the four then cancels the `−1/3`. What is left is
+  three walls of `+1/3`, with a charge of `+1` and a lower energy, with a lean or without. The `+2/3` of the section above holds for hops that are fixed.
+* **The thirds are no longer exact.** With a lean, B is not a shifted copy of A any more, and one wall carries `−0.286`, not `−1/3`. Only whole lumps keep an exact charge. Quarks are held together and their thirds are exact.
+* **Nothing keeps a neutron.** Three walls with one filled vanish completely, with a lean or without: the filled one splits into two of `+1/3`, and they cancel the other two. Nothing but charge protects a lump. That they vanish was expected.
+* **The ring seldom finds the snap by itself.** Of 12 random starts for each lean above 0, 2 ended snapped and 1 or 2 with the line. The rest stuck at higher energies. None ended lower than the better of the two. So that snapping is cheapest is shown,
+  and that it happens by itself is not.
+
+The pull is known physics. When two patterns cost differently, walls cannot be alone; this describes the *cis* form of polyacetylene [5]. Brazovskii describes walls held by a constant force from neighbouring chains [6]. No source was found for three walls of a
+third held this way, after two searches.
+
+**What went wrong.** The first version measured only the charge and the spread of the lump with two filled walls. Both looked right, and it was written down as a proton-like lump. Counting the walls showed that it was not.
 
 ## Sources
 
@@ -54,3 +86,5 @@ the ring is was chosen. What went wrong: the first version sampled the pattern o
 2. Jotzu and others, [Experimental realisation of the topological Haldane model](https://arxiv.org/abs/1406.7874).
 3. Su and Schrieffer, [Fractionally charged excitations in charge-density-wave systems with commensurability 3](https://doi.org/10.1103/PhysRevLett.46.738), 1981.
 4. Su, Schrieffer and Heeger, [Soliton excitations in polyacetylene](https://doi.org/10.1103/PhysRevB.22.2099), 1980.
+5. Thies, [From relativistic quantum fields to condensed matter and back again](https://arxiv.org/abs/hep-th/0601049): the two patterns of *cis*-polyacetylene and the model for them.
+6. Brazovskii, [Topological confinement of spins and charges](https://arxiv.org/abs/cond-mat/0204147).
