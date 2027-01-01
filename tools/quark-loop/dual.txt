@@ -1,0 +1,39 @@
+1. Is p x p = p consistent for n that share a whole?  (+ the mirror leaves the unit alone, - flips it)
+   one e                             mirror ++    n = 1, 2, 3, 4: yes  yes  yes  no 
+   one e                             mirror +-    n = 1, 2, 3, 4: yes  no   no   no 
+   x, y that give nothing together   mirror +++   n = 1, 2, 3, 4: yes  yes  yes  no 
+   x, y that give nothing together   mirror ++-   n = 1, 2, 3, 4: yes  no   no   no 
+   x, y that give nothing together   mirror +-+   n = 1, 2, 3, 4: yes  no   no   no 
+   x, y that give nothing together   mirror +--   n = 1, 2, 3, 4: yes  no   no   no 
+   round: x x = y y = w              mirror ++++  n = 1, 2, 3, 4: yes  yes  yes  no 
+   round: x x = y y = w              mirror ++-+  n = 1, 2, 3, 4: yes  no   no   no 
+   round: x x = y y = w              mirror +-++  n = 1, 2, 3, 4: yes  no   no   no 
+   round: x x = y y = w              mirror +--+  n = 1, 2, 3, 4: yes  no   no   no 
+   x, y, x y, commuting              mirror ++++  n = 1, 2, 3, 4: yes  yes  yes  no 
+   x, y, x y, commuting              mirror ++--  n = 1, 2, 3, 4: yes  no   no   no 
+   x, y, x y, commuting              mirror +-+-  n = 1, 2, 3, 4: yes  no   no   no 
+   x, y, x y, commuting              mirror +--+  n = 1, 2, 3, 4: yes  no   no   no 
+   x, y, x y, order matters          mirror +++-  n = 1, 2, 3, 4: yes  no   no   no 
+   x, y, x y, order matters          mirror ++-+  n = 1, 2, 3, 4: yes  no   no   no 
+   x, y, x y, order matters          mirror +-++  n = 1, 2, 3, 4: yes  no   no   no 
+   x, y, x y, order matters          mirror +---  n = 1, 2, 3, 4: yes  no   no   no 
+   a whole pair: a b + b a = 1       mirror +++-  n = 1, 2, 3, 4: yes  no   no   no 
+   a whole pair: a b + b a = 1       mirror +---  n = 1, 2, 3, 4: no   no   no   no 
+
+2. Charges: the same in all three copies, and not seen by the 8 strong turns
+   one e                             1 found; largest difference between a quark place and an electron place: 7e-16
+                                     turning x into y is one of them: no (there is only e: it can be stretched, not turned)
+   x, y that give nothing together   4 found; largest difference between a quark place and an electron place: 6e-16
+                                     turning x into y is one of them: yes
+   round: x x = y y = w              4 found; largest difference between a quark place and an electron place: 5e-16
+                                     turning x into y is one of them: yes
+   x, y, x y, commuting              4 found; largest difference between a quark place and an electron place: 6e-16
+                                     turning x into y is one of them: no
+
+3. What the e part of p x p = p can be, for p in the grid of three
+   p x p - p: 3e-16   e parts allowed: 16
+   p x p - p: 4e-16   e parts allowed: 16
+   p x p - p: 1e-16   e parts allowed: 16
+   e parts alone: (e x)(e x) = 0, so p x p = p leaves only 0
+
+1 s

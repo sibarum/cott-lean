@@ -1,0 +1,12 @@
+Octonions with dual numbers. Written before dual.py was run.
+
+e e = 0. Five small systems beside the octonions: one e; two that give nothing together (1, x, y); a round one (x x = y y = w, x y = 0);
+two that commute (1, x, y, x y); two where order matters (x y = -y x). Also a whole pair of ports (a a = 0, b b = 0, a b + b a = 1).
+
+1. p x p = p stays consistent, with three as the limit, whenever the added units commute and the mirror leaves them alone. With the
+   mirror flipping e it fails at three. Where order matters it fails.
+2. A charge the same in all three copies now EXISTS, because it can act on the added units and not on the grid: one for a single e
+   (but it stretches e, it does not turn it), and a real turn for (1, x, y) and the round one.
+3. It is blind to what the octonion is. Quark and electron places get the same charge, so no thirds. This is where I expect it to sink.
+4. The e part of p x p = p is not a new state. It is a direction in which p can change: 16 numbers for each p. Nothing made of
+   e alone can have p x p = p, except 0.

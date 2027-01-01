@@ -1,0 +1,13 @@
+Written before octo.py was run. Guess A16: three families because no more than three p share a whole in the octonions.
+
+What it must do: hold three copies of a family, give each the same turns and charges, and still stop at three.
+
+  1. Multiply the octonions by a second system for the weak pairs: 8 x 4 = 32 places, one family. Count: right. But I
+     expect p x p = p to stop being consistent, for three and already for fewer.
+  2. Or put the four weak states beside the grid, as a label that p x p = p does not see. Then three is still the limit,
+     and there are 3 x 8 x 4 = 96 states. The weak turns act on the label.
+     Then the charge has to come from the octonions: it counts filled pairs, so it turns the parts 1, 1, 3, 3
+     differently. Among the turns that keep the grid's rules, take those that leave each copy to itself and do the same
+     in all three. I expect the strong turns there, and NO charge: turns that act as a charge add up to zero over the
+     three copies, so they cannot be equal in all three.
+What would save the guess: one turn, beside the strong 8 and commuting with them, that is the same in all three copies.

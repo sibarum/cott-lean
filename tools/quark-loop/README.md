@@ -289,7 +289,7 @@ Nature has one family three times. Charges and turns are the same, and only the 
 
 **2. A value with a few solutions: room, and no reason.** Small graphs of + and × have one, two, three, four and more solutions. Two is the most common, and nothing singles out three.
 
-**3. The largest number system: a real limit of three, with half of what is needed.** Take several p with p × p = p that share a whole, so that they add to 1 and no two overlap. In ordinary numbers, complex numbers and quaternions there can be any number of them. In the octonions, the largest of these systems, more than three is not consistent. Nobody puts that three in. And it fits better than expected: an octonion has eight parts, which the strong force sees as 1, 1, 3 and 3, just like the eight states of a quark's three pairs. A grid of three has three octonions, so three copies. But it has no room for the two weak pairs: 24 places, where three families need 96 states. This is a known idea, and it is unfinished in known physics too.
+**3. The largest number system: a real limit of three, with half of what is needed.** Take several p with p × p = p that share a whole, so that they add to 1 and no two overlap. In ordinary numbers, complex numbers and quaternions there can be any number of them. In the octonions, the largest of these systems, more than three is not consistent. Nobody puts that three in. And it fits better than expected: an octonion has eight parts, which the strong force sees as 1, 1, 3 and 3, just like the eight states of a quark's three pairs. A grid of three has three octonions, so three copies. But it has no room for the two weak pairs: 24 places, where three families need 96 states. This is a known idea, and it is unfinished in known physics too. The next part follows it, and it fails.
 
 **4. The masses: a striking number, and no reason.** Take the roots of the masses of electron, muon and tau as a direction. Its alignment with (1, 1, 1), all equal, is
 
@@ -302,6 +302,37 @@ Nature has one family three times. Charges and turns are the same, and only the 
 One half is what the [polarizer rule](../../AlgebraicPhysics/docs/alignment.md) gives for two directions at right angles. It is the same as saying that the three roots are three places a third of a turn apart on a circle of a fixed size. Koide found this in 1981, and nobody knows why it holds. Masses drawn at random come this close about once in 150,000 draws. But people have tried many formulas on these masses, and it fails for the quarks, so it may be luck.
 
 It can be tested. An alignment of exactly one half needs a tau of 1776.969 MeV. The [measured value](https://pdglive.lbl.gov/view/S035M) is 1776.93, give or take 0.09. The masses of the quarks are not all given at one scale, so their two rows are rough.
+
+## The octonions, followed
+
+A grid of three octonions stops at three by itself. Can the weak pairs be added, and does each copy then get the charges of a family? [expected-octo.txt](expected-octo.txt) was written before the run ([octo.txt](octo.txt)).
+
+**Multiplying the octonions by a second system breaks the rule.** Octonions times quaternions have 8 × 4 = 32 places, which is one family. But p × p = p is then no longer consistent, for three or even for one. Octonions times complex numbers fail from two on.
+
+**Putting the weak states beside the grid keeps the limit**, as a label that p × p = p does not see. There are then 3 × 32 = 96 states, as many as three families need. But the charge is lost:
+
+| Turns that keep the grid's rules | How many |
+|---|---|
+| all | 52 |
+| that leave each copy to itself | 28 |
+| and do the same in all three | 14 |
+| of these, the strong force | 8 |
+| **that could be a charge, the same in all three** | **0** |
+
+There are two turns that could be a charge. In each of them the three copies turn by amounts that **add up to zero**, so they can never be equal. Nature’s families have the same charges. Keeping only the joint J of the grid, and not all its rules, gives the same zero.
+
+So within the grid, the limit of three and equal charges cannot both be had. The guess that this is why there are three families is dropped in this form. A way out would have to take the charge from somewhere other than turns of the grid. The next section tries one.
+
+## Octonions with dual numbers
+
+A dual number has a part e with e e = 0. [expected-dual.txt](expected-dual.txt) was written before the run ([dual.txt](dual.txt)).
+
+- **The limit of three survives**, if the added units commute and the mirror leaves them alone. If the mirror flips e, or if the order of the added units matters, p × p = p is already inconsistent for two. A whole pair of ports (a a = 0, b b = 0, a b + b a = 1) fails that way too.
+- **An equal charge becomes possible.** It acts on the added units and not on the grid, so it is the same in all three copies. A single e can only be stretched. Two of them, x and y, can be turned into each other if x x = y y.
+- **That charge cannot see the octonion.** Quark places and electron places get exactly the same charge, in all four systems tried. So there are no thirds.
+- **The e part is not a new state.** In p × p = p it is a direction in which p can change, 16 numbers for each p. Nothing made of e alone has p × p = p, except 0.
+
+So dual numbers give the equal charge that the octonions lacked, but not the thirds. Anything that commutes and is put beside the grid in this way should do the same, because the strong force leaves no charge inside the grid that is equal in all three copies. That general statement was not proved here.
 
 ## Run it
 
@@ -317,6 +348,8 @@ python family.py           # 1 s, family.txt
 python keep.py             # 1 s, keep.txt
 python join.py             # 10 s, join.txt
 python three.py            # 10 s, three.txt
+python octo.py             # 1 s, octo.txt
+python dual.py             # 2 s, dual.txt
 python grid.py 700         # 25 s, grid.txt
 python joined.py           # 30 s, joined.txt; with "all", joined-all.txt
 python grid_any.py 4000    # 20 s, grid-any.txt
@@ -324,4 +357,4 @@ python grid_any.py 3000 free      # grid-free.txt
 python grid_any.py 25000 starts   # 160 s, grid-starts.txt
 ```
 
-All but `open_mass.py`, `rebuild.py`, `family.py`, `keep.py` and `join.py` use 9 to 14 processes. Set `SEED` to start from other numbers.
+All but `open_mass.py`, `rebuild.py`, `family.py`, `keep.py`, `join.py`, `octo.py` and `dual.py` use 9 to 14 processes. Set `SEED` to start from other numbers.

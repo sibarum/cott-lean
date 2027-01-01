@@ -1,0 +1,21 @@
+1. Octonions times a second system, both mirrored. Is p x p = p consistent for n that share a whole?
+   octonions alone                                     8 places:  n = 1: yes  n = 2: yes  n = 3: yes  n = 4: no 
+   times complex                                      16 places:  n = 1: yes  n = 2: no   n = 3: no   n = 4: no 
+   times quaternions                                  32 places:  n = 1: no   n = 2: no   n = 3: no   n = 4: no 
+   quaternions times quaternions                      16 places:  n = 1: yes  n = 2: yes  n = 3: yes  n = 4: yes
+   octonions, second system as plain complex numbers  16 places:  n = 1: yes  n = 2: yes  n = 3: yes  n = 4: no 
+
+2. Turns that keep the rules of the grid of three: 52
+   that leave each of the three copies to itself: 28
+   and do the same in all three: 14
+   of these, the ones that see an octonion as 1, 1, 3, 3 (the strong force): 8
+
+   Could be a charge (commute with the strong turns, each copy to itself): 2
+   the same in all three copies: 0
+   what they do, as turns of (the 1, 1 part; the 3, 3 part) of copy 1, 2, 3:
+       (+0.420; +0.527)   (+0.580; -0.473)   (-1.000; -0.053)    sum over copies: (+0.000; -0.000)
+       (-1.000; +0.266)   (+0.898; +0.367)   (+0.102; -0.633)    sum over copies: (-0.000; -0.000)
+
+   If only the joint J of the grid has to stay: 78 turns; each copy to itself and all alike: 14; of those commuting with the strong ones: 0
+
+1 s
