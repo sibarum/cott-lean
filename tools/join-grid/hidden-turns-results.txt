@@ -1,0 +1,20 @@
+PART 1. Turns in a patch of three hexagons, the other links the four ways at random, no loop of theirs open
+  13 nodes, 15 links, 9 open ports
+  turn 0.785, 1 of them, 15 placings: open ports see one number and one sign, nothing else: True; the number squared is one of [0.5]
+  turn 0.785, 2 of them, 87 placings: open ports see one number and one sign, nothing else: True; the number squared is one of [0.25]
+  turn 0.785, 3 of them, 46 placings: open ports see one number and one sign, nothing else: True; the number squared is one of [0.125]
+  turn 0.300, 1 of them, 15 placings: open ports see one number and one sign, nothing else: True; the number squared is one of [0.087332, 0.912668]
+  turn 0.300, 2 of them, 87 placings: open ports see one number and one sign, nothing else: True; the number squared is one of [0.007627, 0.079705, 0.832963]
+  turn 0.300, 3 of them, 48 placings: open ports see one number and one sign, nothing else: True; the number squared is one of [0.000666, 0.006961, 0.072744, 0.760218]
+
+PART 2. Eighths on every link between two halves
+  1 links: {(2.0, 'acts as one eighth')}
+  2 links: {(1.0, 'nothing gets across')}
+  3 links: {(0.5, 'acts as one eighth')}
+  4 links: {(0.25, 'nothing gets across')}
+  5 links: {(0.125, 'acts as one eighth')}
+  6 links: {(0.0625, 'nothing gets across')}
+
+PART 3. Two eighths in a large grid: how often, against chance (1.00)
+  every direction, 16 units: 1 apart 1.120+-0.000  2 apart 1.040+-0.000  3 apart 1.017+-0.000  4 apart 1.007+-0.000  5 apart 1.004+-0.000  6 apart 1.002+-0.000  7 apart 1.001+-0.000
+  whole numbers, 15 units: 1 apart 1.003+-0.000  2 apart 1.002+-0.000  3 apart 1.001+-0.000  4 apart 1.000+-0.000  5 apart 1.000+-0.000  6 apart 1.000+-0.000  7 apart 1.000+-0.000

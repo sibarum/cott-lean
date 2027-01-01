@@ -1254,7 +1254,17 @@ A turn in the links decides how many lines end on such a grid. Nothing here fixe
 * **Three make any** (`three_constraints`): `+ c`, `×` with `−(1 + c²)`, `+ c`. With a whole number `k` the pair turns by `1` in `k` (`whole_turn`), so whole numbers give a ladder of turns. It has no smallest step (`no_smallest`).
 * **Round a hexagon the turns cancel** (`round_hexagon`), and for every turn between nothing and an eighth some values fit the whole grid (`holds_together`).
 
-Counting every graph once does make some more likely than others: about 91% a quarter and 9% an eighth, for links of this form ([`tools/join-grid`](../tools/join-grid/README.md), a program and not a proof). That does not carry over to links of every form: among all links without loops that keep opposites, about 0.09% turn by an eighth, and most of the rest do nothing or are a mirror. Counted as whole grids by the squared rule, links of the four ways then leave no open hexagon, and eighths stay as rare defects. **Open:** a proof of that for every graph, links with loops, and why links that do not keep opposites would not occur.
+Counting every graph once does make some more likely than others: about 91% a quarter and 9% an eighth, for links of this form ([`tools/join-grid`](../tools/join-grid/README.md), a program and not a proof). That does not carry over to links of every form: among all links without loops that keep opposites, about 0.09% turn by an eighth, and most of the rest do nothing or are a mirror. Counted as whole grids by the squared rule, links of the four ways then leave no open hexagon, and eighths stay as rare defects. **Open:** links with loops, and why links that do not keep opposites would not occur.
+
+### What a joined graph hides (`HiddenTurns.lean`)
+
+The number for a graph of `×` nodes is a sum over one side per node of the product of its links, as if every join had closed as "same". Ports hold real numbers.
+
+* **An open loop makes it 0** (`open_loop`): a loop with an odd number of crossed mirrors and opposites, in any graph.
+* **Where a turn sits cannot be seen** (`hidden`). If links of the four ways join all the nodes, open ports see one pattern of sides and its flip, equally strong, whatever turns the other links hold.
+* **For eighths not even the number depends on it** (`hidden_eighths`): its square is `(1/2)ⁿ` for `n` of them, or 0. So two do not affect each other.
+
+A line of eighths that cuts the graph in two does show ([`tools/join-grid`](../tools/join-grid/README.md), a program). **Open:** whether the ways in which the joins close, if they are read, tell where an eighth is.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1467,6 +1477,7 @@ is not assumed to absorb, and no law links the two operations.
 | `Decay.lean` | the simplest decay: records turn a swing into a decay, and a sign between two routes changes how fast it goes, where, or both |
 | `LeftBehind.lean` | what a loop leaves when it closes: nothing or one of three kinds, with `−1` for one round another; never one alone in a ring without a turn |
 | `TurnSize.lean` | what could set the size of a turn: a small one takes three constraints, and whole numbers put it on a ladder |
+| `HiddenTurns.lean` | an open loop makes the number of a graph 0, and where a turn sits in a joined graph cannot be seen from outside |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

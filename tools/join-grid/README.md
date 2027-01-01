@@ -47,13 +47,24 @@ Every link is one of the four ways. An end is a hexagon with an odd number of cr
 
 * **Counting the values that fit changes little.** They fit whenever the number of mirrors is even. Loops that do not cancel cost one free number in all, however many there are. About 46% of the hexagons get an end, for four ways to weigh
   the values.
-* **Weighted by the square of its number, a grid with an end weighs exactly 0.** Each node takes one of two sides, a crossed link needs different ones, and round such a loop that is impossible. This matches every pattern on three small graphs.
+* **Weighted by the square of its number, a grid with an end weighs exactly 0.** Each node takes one of two sides, a crossed link needs different ones, and round such a loop that is impossible. This matches every pattern on three small graphs, and is proved for every graph in
+  [`HiddenTurns.lean`](../../Distinctions/HiddenTurns.lean).
 * With joins free to close in any way, link and way together cancel round every loop. So the 47% are not real defects.
 * **Eighths survive**, because both sides are allowed across them, at a cost of about a half. They are 0.06% of the links and beside 0.37% of the hexagons. With the shares of `whole`, which have not settled, it is about 12% of the hexagons.
 
 **Put in by hand:** that a finished grid is weighted by the square of its number, as if every join had closed as "same".
 
 **Not done:** links with loops in them, and the links that do not keep opposites, which are left out without a reason from the theory.
+
+## Where a turn sits (`HiddenTurns.py`, [results](hidden-turns-results.txt))
+
+All joins have closed as "same", and some ports stay open.
+
+* **Open ports cannot find a turn**, as long as the other links join all the nodes. Checked for one, two and three turns on a patch of three hexagons, and proved in `HiddenTurns.lean`.
+* **A line of eighths across the grid shows.** An odd number acts as one eighth, and an even number lets nothing across.
+* **Over many grids, two eighths are more often close together**: 12% above chance on neighbouring links, under 1% at four links apart. This comes from the shares of the links around them.
+
+**Not done:** joins that close freely, with the ways read.
 
 ## What is known, and what is put in
 
