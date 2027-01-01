@@ -1,0 +1,30 @@
+the light's meeting is one filter step: True
+sign between the routes, on average: +1 they agree, -1 they cancel, 0 no telling. 'mark': the ways show the turned link
+  turn an eighth; cos 2t = 0.000, its square 0.000
+    both ports of each join      before the joins: no mark +1.000, mark -1.000, all +0.000;  turned link not on the loop +1.000;  odds of a mark 0.500, ways left as they were: True
+    both ports of each join      after  the joins: no mark +1.000, mark -1.000, all +0.000;  turned link not on the loop +1.000;  odds of a mark 0.500, ways left as they were: True
+    inner port and far port      before the joins: no mark +1.000, mark +1.000, all +1.000;  turned link not on the loop +1.000;  odds of a mark 0.500, ways left as they were: True
+    inner port and far port      after  the joins: no mark +0.000, mark +0.000, all +0.000;  turned link not on the loop +1.000;  odds of a mark 0.500, ways left as they were: True
+    link and join                before the joins: no mark +1.000, mark +1.000, all +1.000;  turned link not on the loop +1.000;  odds of a mark 0.500, ways left as they were: True
+    link and join                after  the joins: no mark +0.000, mark +0.000, all +0.000;  turned link not on the loop +1.000;  odds of a mark 0.500, ways left as they were: True
+    each port on the way, twice  before the joins: no mark +1.000, mark +1.000, all +1.000;  turned link not on the loop +1.000;  odds of a mark 0.500, ways left as they were: True
+    each port on the way, twice  after  the joins: no mark +1.000, mark +1.000, all +1.000;  turned link not on the loop +1.000;  odds of a mark 0.500, ways left as they were: True
+    one port of each join        before the joins: no mark +0.000, mark +0.000, all +0.000;  turned link not on the loop +0.000;  odds of a mark 0.500, ways left as they were: False
+    one port of each join        after  the joins: no mark +0.000, mark +0.000, all +0.000;  turned link not on the loop +0.000;  odds of a mark 0.500, ways left as they were: True
+  turn 0.3; cos 2t = 0.825, its square 0.681
+    both ports of each join      before the joins: no mark +1.000, mark -1.000, all +0.825;  turned link not on the loop +1.000;  odds of a mark 0.087, ways left as they were: True
+    both ports of each join      after  the joins: no mark +1.000, mark -1.000, all +0.825;  turned link not on the loop +1.000;  odds of a mark 0.087, ways left as they were: True
+    inner port and far port      before the joins: no mark +1.000, mark +1.000, all +1.000;  turned link not on the loop +1.000;  odds of a mark 0.087, ways left as they were: True
+    inner port and far port      after  the joins: no mark +0.825, mark -0.825, all +0.681;  turned link not on the loop +1.000;  odds of a mark 0.087, ways left as they were: True
+    link and join                before the joins: no mark +1.000, mark +1.000, all +1.000;  turned link not on the loop +1.000;  odds of a mark 0.087, ways left as they were: True
+    link and join                after  the joins: no mark +0.825, mark -0.825, all +0.681;  turned link not on the loop +1.000;  odds of a mark 0.087, ways left as they were: True
+    each port on the way, twice  before the joins: no mark +1.000, mark +1.000, all +1.000;  turned link not on the loop +1.000;  odds of a mark 0.087, ways left as they were: True
+    each port on the way, twice  after  the joins: no mark +1.000, mark +1.000, all +1.000;  turned link not on the loop +1.000;  odds of a mark 0.087, ways left as they were: True
+    one port of each join        before the joins: no mark +0.000, mark +0.000, all +0.000;  turned link not on the loop +0.000;  odds of a mark 0.087, ways left as they were: False
+    one port of each join        after  the joins: no mark +0.000, mark +0.000, all +0.000;  turned link not on the loop +0.000;  odds of a mark 0.087, ways left as they were: True
+share of atoms left after 0, 100, 200, 400, 800 ticks, pulls 0.05 and 0.04, light after the joins
+    no turned link on a route         1.000  0.443  0.197  0.039  0.001
+    turn an eighth: meets the join       1.000  0.717  0.588  0.500  0.462   = cancel in a share sin^2 t: True
+    turn an eighth: meets the whole link 1.000  0.717  0.588  0.500  0.462   = cancel in a share 0.500: True ; one middle speed would be 1.000  0.663  0.440  0.193  0.037
+    turn 0.3: meets the join       1.000  0.491  0.265  0.119  0.082   = cancel in a share sin^2 t: True
+    turn 0.3: meets the whole link 1.000  0.531  0.322  0.186  0.148   = cancel in a share 0.159: True ; one middle speed would be 1.000  0.663  0.440  0.193  0.037

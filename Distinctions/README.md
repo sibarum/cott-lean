@@ -1264,7 +1264,7 @@ The number for a graph of `×` nodes is a sum over one side per node of the prod
 * **Where a turn sits cannot be seen** (`hidden`). If links of the four ways join all the nodes, open ports see one pattern of sides and its flip, equally strong, whatever turns the other links hold.
 * **For eighths not even the number depends on it** (`hidden_eighths`): its square is `(1/2)ⁿ` for `n` of them, or 0. So two do not affect each other.
 
-A line of eighths that cuts the graph in two does show ([`tools/join-grid`](../tools/join-grid/README.md), a program). If the joins close freely, their ways tell where an eighth is half the time, and a decay feels it only if it goes by those ways and through that link (the same programs). **Open:** whether light goes by the ways, or through what the links hold as well.
+A line of eighths that cuts the graph in two does show ([`tools/join-grid`](../tools/join-grid/README.md), a program). If the joins close freely, their ways tell where an eighth is half the time, and a decay feels it only if it goes by those ways and through that link (the same programs). Light that comes after the joins have closed feels it in any case; only light that went through the whole link before does not. **Open:** why light would meet both ports of a join and keep no record of each.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 

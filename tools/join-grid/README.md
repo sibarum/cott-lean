@@ -73,7 +73,18 @@ All other links hold nothing. Every pattern on three small graphs.
 * **Two routes for something of the mirror kind never differ if it goes through the links and the ways.** If it goes by the ways alone, they differ by `−1` when the turned link is on a route and has left a mark.
 * **A decay by two such routes** then splits: half the atoms go as usual, half hardly at all. Reading the ways only tells which are which.
 
-**Put in by hand:** that the light goes by the ways, that the ways stay as they are during the decay, the two pulls, and the place of the turn.
+**Put in by hand:** that the light goes by the ways (see the next part), that the ways stay as they are during the decay, the two pulls, and the place of the turn.
+
+## What light meets at a join (`Crossing.py`, [results](crossing-results.txt))
+
+Four joined nodes with every port kept. The light meets ports one at a time with the filter's step, on one of its two routes, before or after the joins close.
+
+* **Both ports where the join is made:** it gets `−1` exactly when there is a mark, before or after.
+* **The whole link, with its turn:** nothing if it comes before. If it comes after, the routes cancel in a share `(1 − cos² 2t)/2` of cases, whether there is a mark or not.
+* **One port of each join:** its routes never interfere, turn or no turn.
+* **A decay in a finished graph** splits also if the light meets the whole link. For an eighth it is the same curve as by the ways.
+
+**Put in by hand:** that the light meets both ports and keeps no record but its own routes, and that joined ports stay in the way in which they closed.
 
 ## What is known, and what is put in
 
