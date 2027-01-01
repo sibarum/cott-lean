@@ -1,0 +1,25 @@
+PART 1. Joins closed when the light comes: 0 to 6. First the average, then the average size once the ways are known
+  mirror               average 1.000 1.000 1.000 1.000 1.000 1.000 1.000   known 1.000 1.000 1.000 1.000 1.000 1.000 1.000   the same for every pattern at every stage, in 4 orders: True
+  crossed mirror       average 0.000 0.000 0.000 0.000 0.000 0.000 0.000   known 1.000 1.000 1.000 1.000 1.000 1.000 1.000   the same for every pattern at every stage, in 4 orders: True
+  opposite             average 0.000 0.000 0.000 0.000 0.000 0.000 0.000   known 1.000 1.000 1.000 1.000 1.000 1.000 1.000   the same for every pattern at every stage, in 4 orders: True
+  axis 10 degrees off  average 0.689 0.689 0.689 0.689 0.689 0.689 0.689   known 0.689 0.689 0.689 0.689 0.689 0.689 0.689   the same for every pattern at every stage, in 4 orders: True
+  axis 35 degrees off  average 0.002 0.002 0.002 0.002 0.002 0.002 0.002   known 0.689 0.689 0.689 0.689 0.689 0.689 0.689   the same for every pattern at every stage, in 4 orders: True
+
+PART 2. Mirrors in the ways, for each set of the six joins: is their number odd as often as even?
+  average sign -> sizes of the sets: {0.0: '62 sets', 1.0: [6]}
+
+PART 3. Strength of the sum over all routes, as a share of what it is when all agree
+  steps     routes        mirror       mirror, 0.06% of links an eighth   crossed mirror   1/routes    crossed, 20000 random grids
+      2           2     1.000        0.998                              5.00e-01         5.00e-01    5.03e-01
+      4           6     1.000        0.995                              1.67e-01         1.67e-01    1.67e-01
+      6          20     1.000        0.992                              5.00e-02         5.00e-02    5.00e-02
+     10         252     1.000        0.985                              3.97e-03         3.97e-03    3.85e-03
+     20    1.85e+05     1.000        0.965                              5.41e-06         5.41e-06    5.37e-06
+     40    1.38e+11     1.000        0.926                              7.25e-12         7.25e-12    -
+    100    1.01e+29     1.000        0.811                              9.91e-30         9.91e-30    -
+  An atom whose light has all these routes, with equal pulls: share left when mirror light has let 99% go, 20000 grids
+          2 routes: mirror 0.010, crossed mirror 0.505
+          6 routes: mirror 0.010, crossed mirror 0.654
+         20 routes: mirror 0.010, crossed mirror 0.849
+        252 routes: mirror 0.010, crossed mirror 0.984
+     184756 routes: mirror 0.010, crossed mirror 1.000

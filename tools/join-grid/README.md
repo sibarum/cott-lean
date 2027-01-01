@@ -106,6 +106,16 @@ Marks are mirrors whose axis is turned by an angle `a`: 0 is the mirror, 45 degr
 
 **Put in by hand:** the pulls in the decay, and that the joined ports stay in the way in which they closed.
 
+## Growing graphs and many routes (`Growing.py`, [results](growing-results.txt))
+
+Proved in part in [`ManyRoutes.lean`](../../Distinctions/ManyRoutes.lean).
+
+* **When the light comes makes no difference.** Six joins closed one at a time, in four orders, with light at every stage: the same result for every pattern of ways, for the mirror, the crossed mirror, the opposite and two tilted mirrors.
+* **The crossed mirror's signs are independent** in that graph: over any set of joins but all six, as many are odd as even.
+* **Many routes across a hexagon grid:** the crossed mirror has `1/N` of the strength of the mirror for `N` routes. With 0.06% of the links an eighth, the mirror keeps 0.965 over 20 steps and 0.811 over 100.
+
+**Put in by hand:** that the light takes every forward route, with equal strength.
+
 ## What is known, and what is put in
 
 This closely matches error correction with the toric code. **Put in by hand:** the turn, and the hexagon grid. ([`TurnSize.lean`](../../Distinctions/TurnSize.lean) has what does and does not limit the turn.) **Not here:** anything that moves.
