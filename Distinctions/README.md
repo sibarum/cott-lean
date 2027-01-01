@@ -1264,7 +1264,17 @@ The number for a graph of `×` nodes is a sum over one side per node of the prod
 * **Where a turn sits cannot be seen** (`hidden`). If links of the four ways join all the nodes, open ports see one pattern of sides and its flip, equally strong, whatever turns the other links hold.
 * **For eighths not even the number depends on it** (`hidden_eighths`): its square is `(1/2)ⁿ` for `n` of them, or 0. So two do not affect each other.
 
-A line of eighths that cuts the graph in two does show ([`tools/join-grid`](../tools/join-grid/README.md), a program). If the joins close freely, their ways tell where an eighth is half the time, and a decay feels it only if it goes by those ways and through that link (the same programs). Light that comes after the joins have closed feels it in any case; only light that went through the whole link before does not. **Open:** why light would meet both ports of a join and keep no record of each.
+A line of eighths that cuts the graph in two does show ([`tools/join-grid`](../tools/join-grid/README.md), a program). If the joins close freely, their ways tell where an eighth is half the time, and a decay feels it only if it goes by those ways and through that link (the same programs). Light that comes after the joins have closed feels it in any case; only light that went through the whole link before does not. The next section says where its record goes.
+
+### Where the record is when light passes (`Passing.lean`)
+
+Light meets a port by one `×`, so the port it meets is the record. Ports hold real numbers.
+
+* **A mirror on one port of a join is a full record** (`one_port`). **On both ports it cancels**, and a sign is left that the way of the join fixes (`both_ports`).
+* **Only the mirror, or nothing, passes a `×` node without leaving a record there**, up to size (`passes_iff`).
+* **So a mark travels** (`travels`): along a walk through links of the four ways it is left only at the two ends. Two walks with the same ends agree in sign (`two_walks`), so a `−1` between routes needs a turn in a link.
+
+The whole loop, other marks and extra records are a program ([`tools/join-grid`](../tools/join-grid/README.md)). **Assumed:** the light meets each port on its way once, with the same mark, and nothing else records the route. **Open:** why its mark would be the mirror.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1478,6 +1488,7 @@ is not assumed to absorb, and no law links the two operations.
 | `LeftBehind.lean` | what a loop leaves when it closes: nothing or one of three kinds, with `−1` for one round another; never one alone in a ring without a turn |
 | `TurnSize.lean` | what could set the size of a turn: a small one takes three constraints, and whole numbers put it on a ladder |
 | `HiddenTurns.lean` | an open loop makes the number of a graph 0, and where a turn sits in a joined graph cannot be seen from outside |
+| `Passing.lean` | a mark on both ports of a join is no record, and only the mirror passes a `×` node without leaving one |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

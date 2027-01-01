@@ -38,7 +38,7 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 | G5 | A finished grid is weighted by the square of its number, as if every join had closed as "same" | 1 / 2 | With it, a graph of links of the four ways that has an open loop weighs 0, whatever its shape (`open_loop`, [HiddenTurns.lean](../Distinctions/HiddenTurns.lean)). Counting the values that fit instead leaves ends in about 46% of the hexagons |
 | G6 | A filter's step can be asked also when its record is in use, and either end can be asked first | 2 / 4 and 4 / 6 | Two assumptions. One `×` alone (Q8) needs neither |
 | G7 | Mixtures of distinctions are distinctions | 3 | It settles S8 |
-| G8 | Light meets both ports of a join and keeps no record but its own routes, and joined ports stay in the way in which they closed | 2 | Two assumptions. They replace "light goes by the ways": with them, a turned link on a route is felt by any light that comes after the joins have closed ([join-grid](../tools/join-grid/README.md)). With one port only, or a record for each, routes never interfere |
+| G8 | Light meets each port on its route once and puts the same mirror mark on each, nothing else records the route, and joined ports stay in the way in which they closed | 2 | Three assumptions. That light "keeps no record" is no longer one: the port is the record, and the marks on the two ports of a join cancel (`both_ports`, [Passing.lean](../Distinctions/Passing.lean)). With them, a turned link on a route is felt by any light that comes after the joins have closed ([join-grid](../tools/join-grid/README.md)). **Hint:** only the mirror passes a × node without leaving a record (`passes_iff`) |
 
 ## Open, about pulls and matter
 

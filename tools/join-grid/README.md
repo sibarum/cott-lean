@@ -84,7 +84,17 @@ Four joined nodes with every port kept. The light meets ports one at a time with
 * **One port of each join:** its routes never interfere, turn or no turn.
 * **A decay in a finished graph** splits also if the light meets the whole link. For an eighth it is the same curve as by the ways.
 
-**Put in by hand:** that the light meets both ports and keeps no record but its own routes, and that joined ports stay in the way in which they closed.
+**Put in by hand:** that the light meets both ports, that nothing else records its route (see the next part), and that joined ports stay in the way in which they closed.
+
+## Where the record goes (`Passing.py`, [results](passing-results.txt))
+
+The port that light meets is the record. Interference runs from 0 (a full record) to 1 (none). The rules for one join and one node are proved in [`Passing.lean`](../../Distinctions/Passing.lean).
+
+* **Along a loop, a mirror mark cancels at each join.** After the joins have closed: 0 at the first port of a join, 1 at its second. Before they close: 0 until the loop is complete, then 1.
+* **Other marks:** with a crossed mirror or an opposite, each loop gives a sign that its ways fix, turn or no turn. Over all ways that averages to 0. A mark 5, 10 or 22.5 degrees from the mirror keeps 0.912, 0.689 or 0.125.
+* **An extra record at each port** takes interference from 1 to 0. Meeting each of them a second time brings it back.
+
+**Put in by hand:** that the light meets each port on its route once, with the same mark, and that the mark is the mirror.
 
 ## What is known, and what is put in
 

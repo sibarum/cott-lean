@@ -1,0 +1,19 @@
+PART 1. Mirror marks, no turn in any link. 1: no record of the route, 0: a full record
+  leaves node 0: before the joins close 0.000, after 0.000
+  enters node 1: before the joins close 0.000, after 1.000
+  leaves node 1: before the joins close 0.000, after 0.000
+  enters node 2: before the joins close 0.000, after 1.000
+  leaves node 2: before the joins close 0.000, after 0.000
+  enters node 0: before the joins close 1.000, after 1.000
+  (after: for a given set of ways, averaged over the sets)
+
+PART 2. Other marks, all ports of the loop. 'known': the ways are known, so a sign that is fixed by them does no harm
+  mirror                               no turn: before +1.000, after +1.000, after with ways known 1.000;   an eighth on the loop: +0.000, +0.000, 1.000
+  crossed mirror                       no turn: before +0.000, after +0.000, after with ways known 1.000;   an eighth on the loop: +0.000, +0.000, 1.000
+  opposite                             no turn: before +0.000, after +0.000, after with ways known 1.000;   an eighth on the loop: -0.000, -0.000, 1.000
+  between, 5 degrees from the mirror   no turn: before +0.912, after +0.912, after with ways known 0.912;   an eighth on the loop: +0.161, +0.000, 0.912
+  between, 10 degrees from the mirror  no turn: before +0.689, after +0.689, after with ways known 0.689;   an eighth on the loop: +0.251, +0.000, 0.689
+  between, 22.5 degrees from the mirror no turn: before +0.125, after +0.125, after with ways known 0.125;   an eighth on the loop: +0.125, +0.000, 0.125
+
+PART 3. One joined pair, and a fresh record at each of its two ports that also takes down the route
+  ports only +1, with the extra records +0, if each extra record is met a second time +1
