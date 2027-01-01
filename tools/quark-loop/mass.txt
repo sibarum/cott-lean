@@ -1,0 +1,41 @@
+One quark. The left half turns alone by s: x turns by s and y by -s.
+  x and y one port:      multiples of 1/2
+  x and y separate ports: any turn
+  1 node on the ports, 32 ways: 7 allow any turn, 17 allow none, 6 allow 1/2, 2 allow 1/3
+      any: n + n = x
+      any: n + n = y
+      any: x x y = number
+      any: x x number = x
+      any: y x number = y
+      any: n x n = x
+      any: n x n = y
+      1/2: x + x = y
+      1/2: y + y = x
+      1/2: x x x = number
+      1/2: x x number = y
+      1/2: y x y = number
+      1/2: y x number = x
+      1/3: x x x = y
+      1/3: y x y = x
+  2 nodes on the ports, 1736 ways: 302 allow any turn, 1123 allow none, 234 allow 1/2, 65 allow 1/3, 8 allow 1/4, 4 allow 1/5
+
+Sharing the ports of the mass between kinds, with nature's numbers typed in:
+  up, down: 15 ways to share, 4 fit nature's numbers; the one with the fewest ports has 2:
+      turns by  1/2: x_down = y_up
+      turns by -1/2: y_down = x_up
+  up, down, electron: 203 ways to share, 25 fit nature's numbers; the one with the fewest ports has 2:
+      turns by  1/2: x_down = x_electron = y_up
+      turns by -1/2: y_down = y_electron = x_up
+  up, down, neutrino, electron: 4140 ways to share, 225 fit nature's numbers; the one with the fewest ports has 2:
+      turns by  1/2: x_down = x_electron = y_neutrino = y_up
+      turns by -1/2: y_down = y_electron = x_neutrino = x_up
+
+Up and down with their left halves alike, and one pair (x, y) for both masses. Names: left, up right, down right, x
+  same way round : is (up right - down right) = 0 forced? True; is it -2 x? False;  is the left's own turn fixed? False
+  crossed        : is (up right - down right) = 0 forced? False; is it -2 x? True;  is the left's own turn fixed? False
+
+Charges when up - down = 1, and three quarks at a joint add to a whole number. down = d/36, from -1 to 0:
+  up    0, down   -1    three ups 0, two ups and a down -1, one up and two downs -2, three downs -3
+  up  1/3, down -2/3    three ups 1, two ups and a down 0, one up and two downs -1, three downs -2
+  up  2/3, down -1/3    three ups 2, two ups and a down 1, one up and two downs 0, three downs -1
+  up    1, down    0    three ups 3, two ups and a down 2, one up and two downs 1, three downs 0

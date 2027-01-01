@@ -63,12 +63,47 @@ The tables are searches with numbers, not proofs. Each graph is solved from rand
 
 The mathematics is ordinary: a² + ab + b² = 0 is a third of a turn, and the halves are Dirac's equation in one direction.
 
+# Opening the mass
+
+Turning one half turns the other, but the weak force turns only the left half. So the quark above is wrong as it stands. The proof has one way out: it takes the mass to be a plain number. What if it is an open port? [expected-mass.txt](expected-mass.txt) was written before the run, and came out as expected. The run is in [mass.txt](mass.txt).
+
+```
+A · u = x · v        u left, v right
+B · v = y · u        x and y: the two places of the mass
+```
+
+**One port is not enough.** The mass stands in two places. When u turns, the first has to turn with it and the second against it. If both are one port, the left half can make half a turn and nothing else. With two ports that turn oppositely any turn is allowed, and the mass x × y stays as it was.
+
+**One pair does for all kinds.** With nature's numbers typed in, every way for the kinds to share ports was tried. Up, down, neutrino and electron can all use one pair. Up and neutrino take it crossed, with x and y swapped. The pair was added to let the weak force turn a quark, and the electron fits it without anything more. (For the neutrino this assumes a right half, which nobody has seen.)
+
+**Up and down then differ by as much as neutrino and electron do.** That is one charge of the electron, if the neutrino has none. If up and down took the pair the same way round, they would have the same charge.
+
+**Thirds follow if three quarks make a whole.** With a gap of 1, and a whole number for two ups and a down, there are three cases, up to whole numbers:
+
+| Up | Down | |
+|---|---|---|
+| 2/3 | −1/3 | nature's quarks |
+| 1/3 | −2/3 | the same pair seen from the other side: an antidown and an antiup |
+| 1 | 0 | whole already, so nothing keeps such a quark from standing alone |
+
+So a quark that cannot stand alone has thirds, and the smallest ones are nature's.
+
+## What is put in, and what is missing
+
+* Put in: that the weak force turns only the left half; nature's numbers, for the sharing; that the neutrino has no charge; that three quarks make a whole.
+* **Nothing holds the pair at a value.** A free pair is no mass at all. In known physics this pair is the Higgs field, and why it has a value is put in there too.
+* Each kind still needs its own number, times the pair, for its own mass. So three families are as unexplained as before.
+* This is known physics in our words. Only the turns were followed here, not the forces.
+
+The steps are proved in [OpenMass.lean](../../AlgebraicPhysics/OpenMass.lean).
+
 ## Run it
 
 ```
 python search.py bare      # about 25 s, writes what is in bare.txt
 python search.py halves    # about 35 s, halves.txt
 python where.py            # about 45 s, where.txt
+python open_mass.py        # under a second, mass.txt
 ```
 
-It uses 12 processes. Set `SEED` to start from other numbers.
+The first three use 12 processes. Set `SEED` to start from other numbers.

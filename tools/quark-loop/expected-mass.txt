@@ -1,0 +1,15 @@
+Written before open_mass.py was run.
+
+The halves are A u = m v and B v = m u, with u left and v right. OneLoop.lean: if m is a number, both turn alike.
+The weak force turns only the left. So m has to be open. What does it have to be joined to?
+
+Worked out by hand first, so not predictions:
+  The m of the first equation must turn with u, and the m of the second against it. One port for both allows only
+  half a turn. So the mass is two ports, x and y, that turn oppositely.
+
+Expected from the search:
+  1. One quark: two separate ports allow any turn. Nodes that tie x to y cut this down, except x y = a plain number.
+  2. Up and down can share one pair (x, y) in two ways: the same way round, or crossed. Nature's numbers, typed in,
+     allow only one of them.
+  3. The sharing fixes how far apart the charges of up and down are, and not the charges themselves.
+What would sink it: no way of sharing that fits nature's numbers, or an electron that does not fit the same pair.
