@@ -1,0 +1,26 @@
+Besides nature's 12 there are 33 turns, in groups of [1, 2, 6, 12, 12]
+
+A loop of two unwanted turns and back: undone by itself: True
+  small such loops leave a turn that keeps matter apart from antimatter
+
+What do sets of turns look like that hold the 12 and are closed under joining?
+  turns   separate groups        matter kept   right neutrino   right electron stays itself
+    12    [8, 3, 1]              yes           stays, unturned  yes
+    13    [8, 3, 1, 1]           yes           stays, turned    yes
+    15    [8, 3, 3, 1]           yes           changes          no
+    19    [15, 3, 1]             yes           changes          no
+    21    [15, 3, 3]             yes           changes          no
+    24    [24]                   no            stays, unturned  no
+    25    -                      no            changes          yes
+    25    -                      no            stays, turned    no
+    45    -                      no            changes          no
+
+Ask only what may stand alone:
+  right neutrino and right electron stay themselves: 13 turns, groups of [8, 3, 1, 1], nature's 12: False, matter kept: True
+  the same, and the neutrino is not turned at all: 12 turns, groups of [8, 3, 1], nature's 12: True, matter kept: True
+  neither is turned at all: 11 turns, groups of [8, 3], nature's 12: False, matter kept: True
+  no half of electron or neutrino is turned at all: 8 turns, groups of [8], nature's 12: False, matter kept: True
+
+And other pairs of single states in place of those two (first not turned, second stays itself):
+  states that differ in 2 pairs: 12 turns (160 choices)
+  states that differ in 4 pairs: 16 turns (80 choices)

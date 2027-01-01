@@ -1,0 +1,21 @@
+Written before join.py was run.
+
+Two rules leave nature's 12 of the 45 turns: matter stays matter, and nothing stays nothing (keep.py). Why those two?
+The hope was that a link whose turn breaks a rule cannot close a loop.
+
+By hand:
+  That fails. Turns that undo each other always close a loop, whatever they are. Two unwanted turns on a loop can even
+  leave a plain strong turn behind. Joining gives only "all or nothing": if some unwanted turns are allowed, so is
+  everything they make together.
+  Another way in: what can stand alone? Something that links cannot turn into anything else. Take the two states that
+  the weak force does not move and that have no thirds: the right half of the neutrino (nothing filled) and the right
+  half of the electron (pairs 4 and 5 filled).
+
+Expected:
+  1. Every set of turns that is closed under joining and holds the 12 is one of a short list, from 12 to 45. All are
+     possible as links, so joining alone does not choose.
+  2. "The right neutrino and the right electron each stay themselves, up to a turn of their own": 13 turns. Matter then
+     stays apart from antimatter without being asked.
+  3. If the right neutrino does not turn at all (it is neutral, which was put in already): 12, nature's.
+  4. If all halves of electron and neutrino are to be left alone: 8, just the strong force.
+What would sink it: 2 or 3 giving other turns, or M not being kept by them.

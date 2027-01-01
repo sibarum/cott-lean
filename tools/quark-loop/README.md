@@ -254,6 +254,24 @@ The last two are nature's forces, before and after the mass. Then no quark turns
 
 **Where three and two come from.** The ten directions can be split by a distinction in 511 ways. Ten of them leave 12 turns, and all ten are a split of whole pairs into two and three. Splits of one and four leave 16. Of the ways to part five whole pairs in two groups, three and two is the only one where both groups have something to turn into. So three and two need not be put in apart, once there are five pairs and one such distinction.
 
+## Why these two?
+
+**Not because of how links join.** The hope was that a link whose turn breaks a rule could not close a loop. It can: turns that undo each other close a loop, whatever they are. Two unwanted turns on a loop can even leave a wanted one behind. Joining asks only for all or nothing: whatever some turns make together has to be allowed too. Nine sets of turns that hold nature's 12 pass that, from 12 to all 45 ([join.txt](join.txt), with [expected-join.txt](expected-join.txt) written before).
+
+**But one rule can take the place of the first**: *the right half of the electron stays itself*. It may be turned as a whole, and no turn makes anything else of it. Like the right half of the neutrino, the state with nothing filled, it has no thirds and is not moved by the weak force.
+
+| What is asked | Turns left | In separate groups |
+|---|---|---|
+| right neutrino and right electron stay themselves | 13 | 8, 3, 1, 1 |
+| **and the neutrino is neutral, so not turned at all** | **12** | **8, 3, 1** |
+| no half of either is turned at all | 8 | 8, the strong force |
+
+Matter then stays apart from antimatter without being asked, and the three pairs stay apart from the two. A neutral neutrino was put in already, for the charges. So what is left to explain is only why these two can stand alone. That is nearer to something seen: electrons do.
+
+It need not be those two. Of the 240 ways to pick two states on the same side, one not turned and one itself, 160 leave 12 turns and the others 16. They are the ones where the two states differ in two pairs. So the split into three and two is no more than that: two states that stand alone, and differ in two of five pairs.
+
+**How much this explains.** It is a shorter way to say the same thing, and not yet a reason. If one turn mixed an electron with quarks, and its pull never faded, a lone electron could not exist. But such a pull could also be broken, as the weak one is, and then the electron would be free all the same.
+
 ## What is not shown
 
 * **Why these two are kept.** They were chosen because they work, and the second job of the first is the only check on that. "Nothing stays nothing" is natural here, and it means that the right half of the neutrino feels no force. That fits its never having been seen.
@@ -275,6 +293,7 @@ python cool.py             # 40 s, cool.txt
 python rebuild.py          # 5 s, rebuild.txt
 python family.py           # 1 s, family.txt
 python keep.py             # 1 s, keep.txt
+python join.py             # 10 s, join.txt
 python grid.py 700         # 25 s, grid.txt
 python joined.py           # 30 s, joined.txt; with "all", joined-all.txt
 python grid_any.py 4000    # 20 s, grid-any.txt
@@ -282,4 +301,4 @@ python grid_any.py 3000 free      # grid-free.txt
 python grid_any.py 25000 starts   # 160 s, grid-starts.txt
 ```
 
-All but `open_mass.py`, `rebuild.py`, `family.py` and `keep.py` use 9 to 14 processes. Set `SEED` to start from other numbers.
+All but `open_mass.py`, `rebuild.py`, `family.py`, `keep.py` and `join.py` use 9 to 14 processes. Set `SEED` to start from other numbers.
