@@ -1,0 +1,48 @@
+nothing asked: 45 turns
+      antidown + antielectron + antineutrino + antiup + down + electron + neutrino + up (16)
+matter stays matter (M kept): 21 turns, in separate groups of [15, 3, 3]
+      down + electron + neutrino + up (8); antidown + antielectron + antineutrino + antiup (8)
+nothing-filled stays as it is: 24 turns, in separate groups of [24]
+      antidown + antiup + electron + up (10)
+      antidown + electron + neutrino (5)
+      antielectron + antineutrino + down (5)
+      antielectron + antiup + down + up (10)
+      antineutrino (1)
+      neutrino (1)
+both: 12 turns, in separate groups of [8, 3, 1]
+      antidown (3)
+      antidown + antiup (6)
+      antielectron (1)
+      antielectron + antineutrino (2)
+      antineutrino (1)
+      antiup (3)
+      down (3)
+      down + up (6)
+      electron (1)
+      electron + neutrino (2)
+      neutrino (1)
+      up (3)
+both, and the mass pair kept: 9 turns, in separate groups of [8, 1]
+      antidown (3)
+      antielectron (1)
+      antineutrino (1)
+      antiup (3)
+      down (3)
+      electron (1)
+      neutrino (1)
+      up (3)
+
+Every product of the ten directions, in place of M, with nothing-filled left as it is:
+   16 turns left: 1 and 4 whole pairs (5 ways)
+   15 turns left: pairs broken up (10 ways)
+   12 turns left: 2 and 3 whole pairs (10 ways)
+   10 turns left: pairs broken up (16 ways)
+    9 turns left: pairs broken up (80 ways)
+    7 turns left: pairs broken up (30 ways)
+    6 turns left: pairs broken up (160 ways)
+    5 turns left: pairs broken up (120 ways)
+    4 turns left: pairs broken up (80 ways)
+
+Which half do the weak turns move?  (side G = all pairs filled, even or odd)
+    matter     only the odd side
+    antimatter only the even side

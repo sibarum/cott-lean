@@ -226,13 +226,42 @@ Pair 5, filled or empty, gives each of them its two halves. That is every state,
 
 ## What could sink it
 
-* **Quarks that turn into electrons.** The same kind of turn that mixes pairs 4 and 5 could mix 1 with 4, and take an electron to an antidown. Then protons would decay, and nobody has seen one do so. Twelve such turns are there, and nothing in the pairs forbids them. Something has to. This is the sharpest problem.
+* **Quarks that turn into electrons.** The same kind of turn that mixes pairs 4 and 5 could mix 1 with 4, and take an electron to an antidown. Then protons would decay, and nobody has seen one do so. Twelve such turns are there, and nothing in the pairs forbids them. Something has to: see the next part.
 * **One family, not three.** Nothing here repeats.
 * **Three and two are put in.** Three ports for a quark and two for the weak force make the five pairs.
 * **A right half of the neutrino** is needed, and has not been seen.
 * The masses are still free numbers.
 
 The pattern is a known one, called the sixteen of SO(10), and was found in the 1970s. What is ours is only the way to it: pairs of ports that are kept by × in either order. The key steps are proved in [FivePairs.lean](../../AlgebraicPhysics/FivePairs.lean).
+
+# What keeps a quark a quark
+
+Five pairs hold ten directions, and so 45 turns. Nature uses 12 for its forces: 8 strong, 3 weak and 1 more. Once the mass is there 9 are left, 8 strong and 1 electric. What picks them out? [expected-keep.txt](expected-keep.txt) was written before the run, and all of it came out ([keep.txt](keep.txt)).
+
+**The unwanted turns take matter to antimatter**: an electron to an antidown. Matter or antimatter is whether an even or an odd number is filled among the quark's three pairs. So ask that turns keep that distinction. Ask also that the state with nothing filled stays as it is:
+
+| What is kept | Turns left | In separate groups |
+|---|---|---|
+| nothing asked | 45 | |
+| matter stays matter | 21 | 15, 3, 3 |
+| nothing stays nothing | 24 | 24 |
+| **both** | **12** | **8, 3, 1** |
+| both, and the mass pair | 9 | 8, 1 |
+
+The last two are nature's forces, before and after the mass. Then no quark turns into anything but a quark, and the number of quarks never changes by such a turn.
+
+**The distinction does a second job.** The weak force moves one half of matter, and the *other* half of antimatter. That is so in nature, and here it follows: which half it moves is matter or antimatter, compared with the side.
+
+**Where three and two come from.** The ten directions can be split by a distinction in 511 ways. Ten of them leave 12 turns, and all ten are a split of whole pairs into two and three. Splits of one and four leave 16. Of the ways to part five whole pairs in two groups, three and two is the only one where both groups have something to turn into. So three and two need not be put in apart, once there are five pairs and one such distinction.
+
+## What is not shown
+
+* **Why these two are kept.** They were chosen because they work, and the second job of the first is the only check on that. "Nothing stays nothing" is natural here, and it means that the right half of the neutrino feels no force. That fits its never having been seen.
+* **Nature may only make the other turns rare**, and not forbid them. A proton seen to decay into an antielectron would sink the rule.
+* This is about turns carried by links. In known physics there is one more, very rare, way for the count of quarks to change, and this does not treat it.
+* Why five pairs, and why three families.
+
+It is known mathematics: nature's turns are what two larger patterns, SU(5) and the one of Pati and Salam, have in common. The moves are proved in [KeptApart.lean](../../AlgebraicPhysics/KeptApart.lean), and the counts of turns are computed.
 
 ## Run it
 
@@ -245,6 +274,7 @@ python hold.py             # 5 s, hold.txt
 python cool.py             # 40 s, cool.txt
 python rebuild.py          # 5 s, rebuild.txt
 python family.py           # 1 s, family.txt
+python keep.py             # 1 s, keep.txt
 python grid.py 700         # 25 s, grid.txt
 python joined.py           # 30 s, joined.txt; with "all", joined-all.txt
 python grid_any.py 4000    # 20 s, grid-any.txt
@@ -252,4 +282,4 @@ python grid_any.py 3000 free      # grid-free.txt
 python grid_any.py 25000 starts   # 160 s, grid-starts.txt
 ```
 
-All but `open_mass.py`, `rebuild.py` and `family.py` use 9 to 14 processes. Set `SEED` to start from other numbers.
+All but `open_mass.py`, `rebuild.py`, `family.py` and `keep.py` use 9 to 14 processes. Set `SEED` to start from other numbers.

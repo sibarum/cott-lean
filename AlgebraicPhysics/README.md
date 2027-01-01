@@ -436,6 +436,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `Defects.lean` | when a defect counts as a particle: `Unseen`, `unseen_scalar`, `unseen_root`, `unseen_pair`, `carried_round`; `carry`, `carry_unseen`; `square`, `around`, `around_eq_inside`; `faceXY`, `faceYZ`, `faceZX`, `cube_closed`, `no_end`, `three_lines_meet`, `no_three_on_pairs`; `stands_alone`; `cost`, `spread_cost`, `no_least_cost`, `least_cost` |
 | `Star.lean` | three links that balance: `length`, `height`, `across`, `turn`, `meet`, `round`, `Balanced`; `round_turn`, `core`, `round_star`, `sign_star`; `round_loop` and `balanced_loop` for the pairs `(1, 1)`, `(1, x)`, `(1, y)` with `x + y = −1`, `x y = 1` |
 | `Counting.lean` | what keeps count of ends: `joint`, `joint_turn`, `two_as_opposite`, `told_apart`; `Same`, `part_keeps`, `thirds_keep`, `thirds_lose`, `sixths_keep`, `all_iff`, `all_keep`, `joints_pair`, `joint_alone` |
+| `KeptApart.lean` | why a quark does not turn into an electron, if matter stays apart from antimatter: `matter_kept`, `quarks_kept`, `weak_side`, `split` |
 | `FivePairs.lean` | one family of particles from five pairs of ports: `charge_is_turn`, `weak_one_half`, `charges`, and `joint` (three ports multiply to the determinant) |
 | `OnePair.lean` | a quark's two halves and its mass from one pair of ports whose order matters: `halves`, `carry`, `einstein`, `left_turn`, `mix` |
 | `Alignment.lean` | values named by how they differ, and alignment inside the constraints ([note](docs/alignment.md)): `one`, `zero_one`, `plus_minus`, `kept`, `opposite`, `passes` |

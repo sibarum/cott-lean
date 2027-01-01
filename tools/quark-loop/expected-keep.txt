@@ -1,0 +1,18 @@
+Written before keep.py was run.
+
+Five pairs hold ten directions, so 45 turns (one for each two directions). Nature uses 12 for its forces: 8 strong,
+3 weak, 1 more; and 9 are left once the mass is there: 8 strong and 1 electric.
+
+By hand, so not predictions:
+  A turn that mixes pairs 1-3 with 4-5 takes matter to antimatter (electron to antidown). Matter or antimatter is the
+  sign M: even or odd number filled among pairs 1-3. So "M is kept" forbids just those.
+  That leaves 21 turns, still 9 too many: some take an electron to a down, some move the right halves.
+  A second rule, "the state with nothing filled stays as it is", should bring 21 down to 12.
+Expected:
+  1. M alone: 21. Nothing-filled alone: 24. Both: 12, and they are nature's. With the mass pair kept too: 9.
+  2. Quarks then never turn into anything else.
+  3. Try every product of the ten directions in place of M. Only M, or another choice of two whole pairs out of five,
+     gives 12 turns that act like nature's.
+  4. M must do something besides its job, or it is a patch. It should tell which half the weak force takes: for
+     antimatter the other one than for matter. That is so in nature.
+What would sink it: turns left over that nature does not have, or one of nature's forces lost.
