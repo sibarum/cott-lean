@@ -54,6 +54,32 @@ No charge, size, pull or temperature is put in.
 **What carries over.** The scale: one step in fm, from one measured number, good to about 5% within this setting. **What does not:** quarks are missing, and with them the temperature is near 155 MeV. So
 there is still no neutron, and nothing here gives its mass or how hard two neutrons push each other apart.
 
+# What a warm line hides
+
+**As the grid warms, a line costs less per step, by about the amount that counting its wiggles predicts.** Near letting go, a step of line hides about 0.85 bits. Program:
+[WarmLine.java](WarmLine.java), pairs at b = 2.4, about 40 minutes. All numbers: [warm-line-results.txt](warm-line-results.txt). Expected values are at the top of the program and were written before the
+run. Smoothing and grid widths were chosen after a short trial with other seeds.
+
+Counted, for a line without thickness (known, string theory, quoted from memory and not looked up): `k(T) = K sqrt(1 - T^2/T0^2)`, `T0^2 = 3K / 2 pi`.
+
+| steps of time | cost per step over K | counted, sqrt(K) = 0.266 |
+|---|---|---|
+| 12 | 0.854 +- 0.017 | 0.891 |
+| 10 | 0.816 +- 0.019 | 0.839 |
+| 8 | 0.717 +- 0.018 | 0.733 |
+| 7 | 0.577 +- 0.012 | 0.629 |
+| 6 | 0.379 +- 0.012 | 0.422 |
+
+- **The mark set beforehand was met:** no point is more than 2.3 errors outside the range of K measured earlier (0.263 to 0.269).
+- **All five are low**, so K was measured separately, cold: [ColdLine.java](ColdLine.java), 4 minutes, [cold-line-results.txt](cold-line-results.txt). sqrt(K) = 0.2655 +- 0.0009, in line with the published
+  0.266 to 0.269. **With it the counted curve misses its mark, narrowly:** chi^2 13.9 for 5 points, against the 11.1 set before the run.
+- **Where it misses:** at 12, 10 and 8 steps the cost is 2 to 4% below the count, within 1 to 2 errors. At 7 and 6, near letting go, it is 8 and 9% below, 3 to 4 errors. So the count is close when cold and too
+  high when warm. A line with thickness would be one reason. That was not tested.
+- **How firm this is:** the cold fit holds the 1/distance term at pi/12. Left free, sqrt(K) = 0.2621 +- 0.0018, and the curve would then pass.
+- **A cost that stays flat is ruled out**, and so is the first correction alone, `K - pi T^2 / 3` (chi^2 112 for 4 at its best K). Both comparisons were made after the run.
+- **Hidden per step of line:** 0.23 +- 0.16, 0.41 +- 0.11, 0.80 +- 0.12 and 0.85 +- 0.07 bits, between 12, 10, 8, 7 and 6 steps of time.
+- This is known physics. The rule about squares, and with it the energy, is put in.
+
 # Three ends: do the lines meet?
 
 **Close together, three ends are held as if each two pulled separately. Farther apart, from about 0.6 fm on, the energy starts to grow the way three lines that meet would make it grow.** At the largest
