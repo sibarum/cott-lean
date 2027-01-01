@@ -34,8 +34,8 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 | G1 | There is an open loop at all | the reason for `i` | If there is one that is not a mirror, `i` is forced (S10). Why there is one is not known |
 | G2 | How large the turn in a link is | 2 / 3 | Neither the hexagon grid nor its holding together fixes it. With whole numbers only some sizes are possible ([TurnSize.lean](../Distinctions/TurnSize.lean)) |
 | G3 | The numbers in a link are whole | 2 | With whole numbers only, the count of links had not settled at 15 units |
-| G4 | Every graph is equally likely, and links that do not keep opposites are left out | 2 / 3 | The odds change with the links that are allowed ([join-grid](../tools/join-grid/README.md)) |
-| G5 | A finished grid is weighted by the square of its number, as if every join had closed as "same" | 1 / 2 | Changes which ends are left on a grid |
+| G4 | Every graph is equally likely, and links that do not keep opposites or have loops in them are left out | 2 / 3 | The odds change with the links that are allowed. About 60% of the links without loops do not keep opposites, and nothing says why they would not occur ([join-grid](../tools/join-grid/README.md)) |
+| G5 | A finished grid is weighted by the square of its number, as if every join had closed as "same" | 1 / 2 | With it, a graph of links of the four ways that has an open loop weighs 0, whatever its shape (`open_loop`, [HiddenTurns.lean](../Distinctions/HiddenTurns.lean)). Counting the values that fit instead leaves ends in about 46% of the hexagons |
 | G6 | A filter's step can be asked also when its record is in use, and either end can be asked first | 2 / 4 and 4 / 6 | Two assumptions. One `×` alone (Q8) needs neither |
 | G7 | Mixtures of distinctions are distinctions | 3 | It settles S8 |
 
@@ -60,7 +60,7 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 | | Assumption | Settled for | Left open |
 |---|---|---|---|
 | P1 | The opposite of `p/q` is `-q/p` | A graph with the loop of 0 and 1: that loop keeps this opposite and no other ([Probes.lean](../Distinctions/Probes.lean)) | Why all loops would keep one opposite, and why an opposite is a step that gives -1 when done twice |
-| P2 | There is a -1 between two routes. Three results take it as given | Something of the mirror kind on a grid of joins, where closing loops leaves it ([LeftBehind.lean](../Distinctions/LeftBehind.lean), [join-grid](../tools/join-grid/README.md)) | It needs a turn in every link (G2). The atom in [Decay.lean](../Distinctions/Decay.lean) is not placed on such a grid |
+| P2 | There is a -1 between two routes. Three results take it as given | Something of the mirror kind on a grid of joins, where closing loops leaves it ([LeftBehind.lean](../Distinctions/LeftBehind.lean), [join-grid](../tools/join-grid/README.md)) | It needs links with a turn in them (G2), and joins that close in any way, with the ways read. If all joins close as "same" (G5) and links of the four ways reach every node, nothing outside can tell where a turn sits (`hidden`, [HiddenTurns.lean](../Distinctions/HiddenTurns.lean)). The atom in [Decay.lean](../Distinctions/Decay.lean) is not placed on such a grid |
 | P3 | Relations are tables of pairs | Graphs without loops, from Q2 (`tree_table` in [Chains.lean](../Distinctions/Chains.lean)) | Graphs with loops: there is one that no table fits (`loop_no_table`) |
 | P4 | Two routes add | Real numbers in the ports, two meetings with one filter ([TwoRoutes.lean](../Distinctions/TwoRoutes.lean)) | `i` in the ports, and the several ends in Decay.lean |
 | P5 | The squared rule, where a result simply takes it | Two answers at a shared port, from Q1 to Q8 | More than two answers |
@@ -109,6 +109,8 @@ So that nobody tries them again without a new idea.
 
 * `i` from turns about two axes at one port: no value fits both loops ([OneGraph.lean](../Distinctions/OneGraph.lean)).
 * The size of the turn (G2) from the grid, or from its holding together ([TurnSize.lean](../Distinctions/TurnSize.lean)).
+* Odds for the turn from counting one form of link: about 9% eighths for `+ × +`, but under 0.1% over all links without loops ([join-grid](../tools/join-grid/README.md)).
+* A turn hidden in a joined grid that acts from where it sits: its place cannot be seen from outside ([HiddenTurns.lean](../Distinctions/HiddenTurns.lean)).
 * A least cost for a defect from smooth turns: there is none ([Defects.lean](../AlgebraicPhysics/Defects.lean)).
 * A pull that adds, from the steps of many atoms on one link ([two-atoms](../tools/two-atoms/README.md)).
 
