@@ -1274,7 +1274,18 @@ Light meets a port by one `×`, so the port it meets is the record. Ports hold r
 * **Only the mirror, or nothing, passes a `×` node without leaving a record there**, up to size (`passes_iff`).
 * **So a mark travels** (`travels`): along a walk through links of the four ways it is left only at the two ends. Two walks with the same ends agree in sign (`two_walks`), so a `−1` between routes needs a turn in a link.
 
-The whole loop, other marks and extra records are a program ([`tools/join-grid`](../tools/join-grid/README.md)). **Assumed:** the light meets each port on its way once, with the same mark, and nothing else records the route. **Open:** why its mark would be the mirror.
+The whole loop, other marks and extra records are a program ([`tools/join-grid`](../tools/join-grid/README.md)). **Assumed:** the light meets each port on its way once, with the same mark, and nothing else records the route. Why its mark would be the mirror is next.
+
+### Why light's mark would be the mirror (`OnlyMirror.lean`)
+
+Light takes a route: in by one port of a `×` and out by another. Marks keep sizes, and ports hold real numbers.
+
+* **The mirror is the only mark that leaves no record at the node** (`only_mirror`), apart from nothing. The two marks are not assumed to be the same.
+* **Nothing crosses a `+`** (`plus_stops`), and **the crossed mirror needs all three ports of a `×`** (`three_ports`).
+* **A mirror whose axis is turned by `a` keeps `cos² 2a` at each node** (`kept`).
+* **Once the joins have closed, all four ways cancel on both ports of a join, and no other mark does** (`cancels_iff`).
+
+So in a finished graph the crossed mirror leaves no record either. Each loop then gives it a sign that is random from loop to loop ([`tools/join-grid`](../tools/join-grid/README.md), a program). **Open:** what rules it out there, other than that empty space does not do this.
 
 ### Recipes (`Openings.lean`, `Couplings.lean`, `Grids.lean`, `Flip.lean`)
 
@@ -1489,6 +1500,7 @@ is not assumed to absorb, and no law links the two operations.
 | `TurnSize.lean` | what could set the size of a turn: a small one takes three constraints, and whole numbers put it on a ladder |
 | `HiddenTurns.lean` | an open loop makes the number of a graph 0, and where a turn sits in a joined graph cannot be seen from outside |
 | `Passing.lean` | a mark on both ports of a join is no record, and only the mirror passes a `×` node without leaving one |
+| `OnlyMirror.lean` | light that takes a route without leaving a record marks ports with the mirror; what else can cross a finished graph |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

@@ -1,0 +1,24 @@
+PART 1. A loop of three nodes. 1: the routes interfere fully, 0: not at all
+  a (degrees)  before   after, ways not known   after, ways known   cos^6 2a   ((1+|cos 4a|)/2)^3
+          0.0  1.000    1.000                   1.000               1.000     1.000
+          5.0  0.912    0.912                   0.912               0.912     0.912
+         10.0  0.689    0.689                   0.689               0.689     0.689
+         15.0  0.422    0.422                   0.422               0.422     0.422
+         22.5  0.125    0.125                   0.125               0.125     0.125
+         30.0  0.016    0.016                   0.422               0.016     0.422
+         35.0  0.002    0.002                   0.689               0.002     0.689
+         40.0  0.000    0.000                   0.912               0.000     0.912
+         45.0  0.000    0.000                   1.000               0.000     1.000
+
+PART 2. Routes round n nodes, by the formula cos^(2n) 2a. Light with every a alike at the start
+  n =     3: half strength at  13.51 degrees from the mirror, and 0.3125 of the interference is left in all
+  n =    10: half strength at   7.50 degrees from the mirror, and 0.1762 of the interference is left in all
+  n =   100: half strength at   2.38 degrees from the mirror, and 0.0563 of the interference is left in all
+  n =  1000: half strength at   0.75 degrees from the mirror, and 0.0178 of the interference is left in all
+  n = 10000: half strength at   0.24 degrees from the mirror, and 0.0056 of the interference is left in all
+
+PART 3. The crossed mirror, after the joins have closed, no turn in any link
+  a loop gives +1 in 0.500 of cases and -1 in 0.500; the mirror gives +1 in 1.000
+  share of atoms left after 0, 100, 200, 400, 800 ticks, pulls 0.05 and 0.04, by mirror light  1.000  0.443  0.197  0.039  0.001
+                                                                        by crossed-mirror light 1.000  0.717  0.588  0.500  0.462
+  light that meets all three ports of every node: before +1.000, after +1 in 1.000 of cases

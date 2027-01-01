@@ -96,3 +96,4 @@ import Distinctions.LeftBehind
 import Distinctions.TurnSize
 import Distinctions.HiddenTurns
 import Distinctions.Passing
+import Distinctions.OnlyMirror

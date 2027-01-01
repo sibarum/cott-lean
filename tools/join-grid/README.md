@@ -94,7 +94,17 @@ The port that light meets is the record. Interference runs from 0 (a full record
 * **Other marks:** with a crossed mirror or an opposite, each loop gives a sign that its ways fix, turn or no turn. Over all ways that averages to 0. A mark 5, 10 or 22.5 degrees from the mirror keeps 0.912, 0.689 or 0.125.
 * **An extra record at each port** takes interference from 1 to 0. Meeting each of them a second time brings it back.
 
-**Put in by hand:** that the light meets each port on its route once, with the same mark, and that the mark is the mirror.
+**Put in by hand:** that the light meets each port on its route once, with the same mark. For the mirror, see the next part.
+
+## Why the mirror (`OnlyMirror.py`, [results](only-mirror-results.txt))
+
+Marks are mirrors whose axis is turned by an angle `a`: 0 is the mirror, 45 degrees the crossed mirror. What one node and one join do is proved in [`OnlyMirror.lean`](../../Distinctions/OnlyMirror.lean).
+
+* **Round `n` nodes, `cos^(2n) 2a` of the interference is left**, before the joins close, and after if the ways are not known. Run for three nodes. At 100 nodes half is gone at 2.4 degrees.
+* **After the joins, with the ways known, the crossed mirror interferes fully too.** A loop gives it `−1` in half the cases, with no link turned, so about half the atoms would hardly decay.
+* **If it meets all three ports of every node** it always gets `+1`, before and after.
+
+**Put in by hand:** the pulls in the decay, and that the joined ports stay in the way in which they closed.
 
 ## What is known, and what is put in
 
