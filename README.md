@@ -94,6 +94,7 @@ The latest ask whether an inverse-square pull can come out of counting:
 | [join-grid](tools/join-grid/README.md) | on a grid of joins one kind of twist forms closed lines and another is points; with a turn in every link lines can end, and only the ends count |
 | [crystal](tools/crystal/README.md) | electrons that only hop on a hexagon grid: two halves, mass as a difference between them, a hidden half turn, and edges that conduct; and walls on a ring that carry halves or thirds of a charge, and empty ones hold together in threes once one pattern is cheaper; two kinds do not split, but a proton made of them does not last |
 | [neutron](tools/neutron/README.md) | a neutron's decay as + and × in cott-ledger: what is missing, and which counts it needs |
+| [quark-loop](tools/quark-loop/README.md) | every small graph of + and ×: the smallest that force a turn all force a third, and three more nodes join it to a quark's two halves |
 | [grouping](tools/grouping/README.md) | counts of defects survive zooming out if coarse links carry the turns of the fine ones |
 
 ## Documentation

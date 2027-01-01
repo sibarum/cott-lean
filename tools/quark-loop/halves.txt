@@ -1,0 +1,43 @@
+
+1 node added: 24 graphs, 16 with a solution that has no 0
+  graphs that force a turn of 1/q, by q:    none
+  sets of turns forced together:            none
+  graphs where a turn 1/q is only possible: none
+
+2 nodes added: 1868 graphs, 1264 with a solution that has no 0
+  graphs that force a turn of 1/q, by q:    none
+  sets of turns forced together:            none
+  graphs where a turn 1/q is only possible: none
+
+3 nodes added: 188240 graphs, 123653 with a solution that has no 0
+  graphs that force a turn of 1/q, by q:    {3: 85, 4: 18, 6: 85}
+  sets of turns forced together:            {(3, 6): 85, (4,): 18}
+  graphs where a turn 1/q is only possible: {3: 48, 4: 16}
+    1/3: A + n = o,  A x n = p,  o x o = p    turn: n/A   (400 solutions)
+    1/3: A + n = o,  A x p = o,  o x p = n    turn: n/A   (400 solutions)
+    1/3: A + n = o,  n x p = o,  o x p = A    turn: n/A   (397 solutions)
+    1/3: B + n = o,  B x n = p,  o x o = p    turn: n/B   (400 solutions)
+    1/4: S + n = A,  A x n = o,  p x p = o    turn: p/m   (400 solutions)
+    1/4: S + n = A,  A x o = p,  o x p = n    turn: p/m   (400 solutions)
+    1/4: S + n = A,  B x n = o,  p x p = o    turn: p/B, p/n   (400 solutions)
+    1/4: S + n = A,  B x o = n,  p x p = o    turn: p/o   (400 solutions)
+    1/4: S + n = A,  B x o = p,  o x p = n    turn: p/B, p/n   (400 solutions)
+    1/4: S + n = A,  n x o = B,  p x p = o    turn: p/o   (400 solutions)
+    1/4: S + n = A,  n x o = p,  o x p = A    turn: p/m   (399 solutions)
+    1/4: S + n = A,  n x o = p,  o x p = B    turn: p/B, p/n   (400 solutions)
+    1/4: S + n = A,  o x o = B,  p x p = n    turn: p/o   (400 solutions)
+    1/4: S + n = B,  A x n = o,  p x p = o    turn: p/A, p/n   (400 solutions)
+    1/4: S + n = B,  A x o = n,  p x p = o    turn: p/o   (400 solutions)
+    1/4: S + n = B,  A x o = p,  o x p = n    turn: p/A, p/n   (400 solutions)
+    1/4: S + n = B,  B x n = o,  p x p = o    turn: p/m   (400 solutions)
+    1/4: S + n = B,  B x o = p,  o x p = n    turn: p/m   (400 solutions)
+    1/4: S + n = B,  n x o = A,  p x p = o    turn: p/o   (399 solutions)
+    1/4: S + n = B,  n x o = p,  o x p = A    turn: p/A, p/n   (400 solutions)
+    1/4: S + n = B,  n x o = p,  o x p = B    turn: p/m   (400 solutions)
+    1/4: S + n = B,  o x o = A,  p x p = n    turn: p/o   (400 solutions)
+    1/6: A + n = o,  A x n = p,  o x o = p    turn: o/A, o/n   (400 solutions)
+    1/6: A + n = o,  A x p = o,  o x p = n    turn: o/A, o/n   (400 solutions)
+    1/6: A + n = o,  n x p = o,  o x p = A    turn: o/A, o/n   (397 solutions)
+    1/6: B + n = o,  B x n = p,  o x o = p    turn: o/B, o/n   (400 solutions)
+
+45 s, seed 1

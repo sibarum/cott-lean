@@ -1,0 +1,76 @@
+
+1 node: 1 graphs, 1 with a solution that has no 0
+  graphs that force a turn of 1/q, by q:    none
+  sets of turns forced together:            none
+  graphs where a turn 1/q is only possible: none
+
+2 nodes: 26 graphs, 26 with a solution that has no 0
+  graphs that force a turn of 1/q, by q:    none
+  sets of turns forced together:            none
+  graphs where a turn 1/q is only possible: {3: 1}
+
+3 nodes: 815 graphs, 684 with a solution that has no 0
+  graphs that force a turn of 1/q, by q:    {3: 17, 6: 17}
+  sets of turns forced together:            {(3, 6): 17}
+  graphs where a turn 1/q is only possible: {3: 11, 4: 7, 5: 1, 6: 1, 7: 1}
+    1/3: a + b = c,  a x a = a,  c x c = b    turn: b/a   (118 solutions)
+    1/3: a + b = c,  a x a = c,  a x c = b    turn: b/a   (164 solutions)
+    1/3: a + b = c,  a x b = a,  c x c = a    turn: b/a   (112 solutions)
+    1/3: a + b = c,  a x b = b,  c x c = b    turn: b/a   (93 solutions)
+    1/3: a + b = c,  a x b = c,  a x c = a    turn: b/a   (175 solutions)
+    1/3: a + b = c,  a x b = c,  b x c = b    turn: b/a   (168 solutions)
+    1/3: a + b = c,  a x b = c,  c x c = c    turn: b/a   (106 solutions)
+    1/3: a + b = c,  a x b = c,  c x d = d    turn: b/a   (147 solutions)
+    1/3: a + b = c,  a x b = d,  c x c = d    turn: b/a   (371 solutions)
+    1/3: a + b = c,  a x c = c,  c x c = b    turn: b/a   (203 solutions)
+    1/3: a + b = c,  a x d = c,  c x d = b    turn: b/a   (217 solutions)
+    1/3: a + b = c,  a x d = d,  c x c = b    turn: b/a   (150 solutions)
+    1/3: a + b = c,  b x b = b,  c x c = a    turn: b/a   (123 solutions)
+    1/3: a + b = c,  b x b = c,  b x c = a    turn: b/a   (168 solutions)
+    1/3: a + b = c,  b x c = c,  c x c = a    turn: b/a   (185 solutions)
+    1/3: a + b = c,  b x d = c,  c x d = a    turn: b/a   (208 solutions)
+    1/3: a + b = c,  b x d = d,  c x c = a    turn: b/a   (133 solutions)
+    1/6: a + b = c,  a x a = a,  c x c = b    turn: c/a, c/b   (118 solutions)
+    1/6: a + b = c,  a x a = c,  a x c = b    turn: c/a, c/b   (164 solutions)
+    1/6: a + b = c,  a x b = a,  c x c = a    turn: c/a, c/b   (112 solutions)
+    1/6: a + b = c,  a x b = b,  c x c = b    turn: c/a, c/b   (93 solutions)
+    1/6: a + b = c,  a x b = c,  a x c = a    turn: c/a, c/b   (175 solutions)
+    1/6: a + b = c,  a x b = c,  b x c = b    turn: c/a, c/b   (168 solutions)
+    1/6: a + b = c,  a x b = c,  c x c = c    turn: c/a, c/b   (106 solutions)
+    1/6: a + b = c,  a x b = c,  c x d = d    turn: c/a, c/b   (147 solutions)
+    1/6: a + b = c,  a x b = d,  c x c = d    turn: c/a, c/b   (371 solutions)
+    1/6: a + b = c,  a x c = c,  c x c = b    turn: c/a, c/b   (203 solutions)
+    1/6: a + b = c,  a x d = c,  c x d = b    turn: c/a, c/b   (217 solutions)
+    1/6: a + b = c,  a x d = d,  c x c = b    turn: c/a, c/b   (150 solutions)
+    1/6: a + b = c,  b x b = b,  c x c = a    turn: c/a, c/b   (123 solutions)
+    1/6: a + b = c,  b x b = c,  b x c = a    turn: c/a, c/b   (168 solutions)
+    1/6: a + b = c,  b x c = c,  c x c = a    turn: c/a, c/b   (185 solutions)
+    1/6: a + b = c,  b x d = c,  c x d = a    turn: c/a, c/b   (208 solutions)
+    1/6: a + b = c,  b x d = d,  c x c = a    turn: c/a, c/b   (133 solutions)
+
+4 nodes: 39223 graphs, 28354 with a solution that has no 0
+  graphs that force a turn of 1/q, by q:    {3: 738, 4: 406, 6: 682, 9: 2, 12: 38, 18: 2}
+  sets of turns forced together:            {(3, 6): 642, (4,): 370, (3,): 56, (3, 4, 6, 12): 36, (3, 6, 9, 18): 2, (3, 6, 12): 2}
+  graphs where a turn 1/q is only possible: {3: 558, 4: 238, 5: 44, 6: 267, 7: 11, 8: 15, 9: 3, 10: 4, 11: 1, 12: 2, 14: 1, 15: 1}
+    1/3: a + a = b,  a + c = d,  a x b = b,  d x d = c    turn: c/a   (64 solutions)
+    1/3: a + a = b,  a + c = d,  a x b = d,  b x d = c    turn: c/a   (190 solutions)
+    1/3: a + a = b,  a + c = d,  a x c = b,  d x d = b    turn: c/a   (23 solutions)
+    1/3: a + a = b,  a + c = d,  a x c = d,  b x d = b    turn: c/a   (81 solutions)
+    1/4: a + a = b,  a + c = d,  a x b = a,  d x d = c    turn: c/a   (128 solutions)
+    1/4: a + a = b,  a + c = d,  a x b = d,  a x d = c    turn: c/a   (163 solutions)
+    1/4: a + a = b,  a + c = d,  a x c = a,  d x d = b    turn: c/a   (88 solutions)
+    1/4: a + a = b,  a + c = d,  a x c = d,  a x d = b    turn: c/a   (97 solutions)
+    1/6: a + a = b,  a + c = d,  a x b = b,  d x d = c    turn: d/a, d/c   (64 solutions)
+    1/6: a + a = b,  a + c = d,  a x b = d,  b x d = c    turn: d/a, d/c   (190 solutions)
+    1/6: a + a = b,  a + c = d,  a x c = b,  d x d = b    turn: d/a, d/c   (23 solutions)
+    1/6: a + a = b,  a + c = d,  a x c = d,  b x d = b    turn: d/a, d/c   (81 solutions)
+    1/9: a + b = c,  a x b = d,  c x c = d,  d x d = a    turn: d/a, d/b   (193 solutions)
+    1/9: a + b = c,  a x b = d,  c x c = d,  d x d = b    turn: d/a, d/b   (191 solutions)
+    1/12: a + b = c,  a x a = a,  c x c = b,  d x d = c    turn: d/a, d/c   (139 solutions)
+    1/12: a + b = c,  a x a = c,  a x c = b,  d x d = a    turn: d/a, d/b   (177 solutions)
+    1/12: a + b = c,  a x a = c,  a x c = b,  d x d = b    turn: d/a, d/c   (172 solutions)
+    1/12: a + b = c,  a x a = d,  a x d = c,  c x d = b    turn: d/a, d/c   (213 solutions)
+    1/18: a + b = c,  a x b = d,  c x c = d,  d x d = a    turn: d/c   (193 solutions)
+    1/18: a + b = c,  a x b = d,  c x c = d,  d x d = b    turn: d/c   (191 solutions)
+
+32 s, seed 1

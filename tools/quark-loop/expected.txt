@@ -1,0 +1,19 @@
+Written before the search was run.
+
+Question: what is the smallest graph of + and x that holds both a quark's third of a turn and its two halves?
+
+Nothing is typed in: no 1, no 0, no -1. A node is a + b = c or a x b = c. A port is a name, and ports with the same
+name are joined. Solutions with a 0 in them do not count. A "turn" is the ratio of two joined values that can be
+renamed only together, when that ratio is not real and some power of it is 1. "Forced" means that every solution found
+has it. "Possible" means that some do and some do not.
+
+Worked out by hand first, so not predictions:
+  a + b = c, a b = k, c c = k   gives a/b = a third of a turn, with three nodes.
+  The halves give A + B = 2E and A B = m m, which is the same shape.
+
+Expected:
+  1. No forced turn with one or two nodes. Thirds (and sixths, a/c above) with three.
+  2. Other turns are forced at three nodes too, so that three is nothing special.      <- would be the dull answer
+  3. Adding to the halves, while motion, mass and size stay free, takes three more nodes. Fewer would be a surprise.
+  4. No charge is forced. The quark's size u can be changed by any factor, so by any turn.
+What would sink the picture of a quark: no graph with both, when up to three nodes are added.
