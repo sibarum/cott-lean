@@ -1,0 +1,18 @@
+b = 2.3, 5 steps round
+   E from planes z and z + 1 apart (* chosen beforehand):  0.4058 +- 0.0023  0.3924 +- 0.0036  0.3909 +- 0.0050*  0.3913 +- 0.0069  0.3926 +- 0.0087  0.3874 +- 0.0125
+   cold sqrt(K) 0.3740 +- 0.0008, from loops one step longer 0.3741 +- 0.0006
+   T / T0 0.774   k 0.07819 +- 0.00100   counted 0.08858   r = 0.883 +- 0.013
+
+b = 2.4, 7 steps round
+   E from planes z and z + 1 apart (* chosen beforehand):  0.3063 +- 0.0028  0.2915 +- 0.0038  0.2907 +- 0.0051  0.2920 +- 0.0062*  0.2893 +- 0.0080  0.2879 +- 0.0105  0.2893 +- 0.0117
+   cold sqrt(K) 0.2657 +- 0.0008, from loops one step longer 0.2652 +- 0.0012
+   T / T0 0.778   k 0.04171 +- 0.00089   counted 0.04432   r = 0.941 +- 0.023
+
+b = 2.5, 10 steps round
+   E from planes z and z + 1 apart (* chosen beforehand):  0.2238 +- 0.0033  0.2141 +- 0.0037  0.2146 +- 0.0050  0.2178 +- 0.0059  0.2195 +- 0.0069*  0.2208 +- 0.0089  0.2269 +- 0.0101  0.2241 +- 0.0104
+   cold sqrt(K) 0.1865 +- 0.0010, from loops one step longer 0.1854 +- 0.0012
+   T / T0 0.776   k 0.02195 +- 0.00069   counted 0.02195   r = 1.000 +- 0.037
+
+the grid: r = 1 - 0.83 K          chi^2 0.6 for 2
+the line: r = 0.907               chi^2 12.0 for 2     (out above 5.99)
+both free: r = 1.019 - 0.98 K, the first +- 0.035
