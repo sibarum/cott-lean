@@ -1,0 +1,62 @@
+######## pulse
+a pulse along y, one wave about 21 steps long
+  no filter                  through 0.99848  not through 0.00152   direction through 0.00, not through 0.00
+  (1, 0)  cos^2 = 1.00000    through 0.99848  not through 0.00152   direction through 0.00, not through 0.00
+  (3, 1)  cos^2 = 0.90000    through 0.89863  not through 0.10137   direction through 18.43, not through -71.32
+  (2, 1)  cos^2 = 0.80000    through 0.79878  not through 0.20122   direction through 26.57, not through -63.27
+  (1, 1)  cos^2 = 0.50000    through 0.49924  not through 0.50076   direction through 45.00, not through -44.92
+  (1, 2)  cos^2 = 0.20000    through 0.19970  not through 0.80030   direction through 63.43, not through -26.52
+  (0, 1)  cos^2 = 0.00000    through 0.00000  not through 1.00000   direction through -, not through 0.00
+  0 then 90                  through 0.00000  not through 1.00000   direction through -, not through (several pieces)
+  0, 45, 90                  through 0.24962  not through 0.75038   direction through 90.00, not through (several pieces)
+  45, 90, 0                  through 0.00000  not through 1.00000   direction through -, not through (several pieces)
+
+0 s
+
+######## check
+
+b = 10.00: size that gets through, over that with no filter. in -> out. Known: small turns, solved exactly
+  none: 0.01003 +- 0.00018, known 0.10089 / b
+  none           y->y  1.041 +- 0.034 (1.000)  y->z  0.013 +- 0.025 (0.000)  z->y  0.031 +- 0.033 (0.000)  z->z  0.959 +- 0.031 (1.000)
+  0 degrees      y->y  0.971 +- 0.027 (1.000)  y->z  0.045 +- 0.013 (0.000)  z->y -0.005 +- 0.020 (0.000)  z->z -0.022 +- 0.020 (0.000)
+  26.6 degrees   y->y  0.801 +- 0.023 (0.800)  y->z  0.354 +- 0.018 (0.400)  z->y  0.399 +- 0.019 (0.400)  z->z  0.179 +- 0.021 (0.200)
+  45 degrees     y->y  0.460 +- 0.023 (0.500)  y->z  0.462 +- 0.021 (0.500)  z->y  0.460 +- 0.022 (0.500)  z->z  0.470 +- 0.021 (0.500)
+  0 then 90      y->y  0.020 +- 0.014 (0.000)  y->z -0.039 +- 0.016 (0.000)  z->y  0.018 +- 0.014 (0.000)  z->z -0.002 +- 0.015 (0.000)
+  0, 45, 90      y->y  0.006 +- 0.014 (0.000)  y->z  0.207 +- 0.016 (0.218)  z->y -0.010 +- 0.009 (0.000)  z->z  0.002 +- 0.011 (0.000)
+
+111 s
+
+######## run
+
+b = 1.10: size that gets through, over that with no filter. in -> out. Known: small turns, solved exactly
+  none: 0.05737 +- 0.00141, known 0.10089 / b
+  none           y->y  1.012 +- 0.043 (1.000)  y->z  0.037 +- 0.026 (0.000)  z->y -0.024 +- 0.035 (0.000)  z->z  0.988 +- 0.045 (1.000)
+  0 degrees      y->y  1.031 +- 0.042 (1.000)  y->z -0.038 +- 0.030 (0.000)  z->y -0.005 +- 0.023 (0.000)  z->z -0.006 +- 0.028 (0.000)
+  26.6 degrees   y->y  0.814 +- 0.035 (0.800)  y->z  0.421 +- 0.031 (0.400)  z->y  0.479 +- 0.039 (0.400)  z->z  0.188 +- 0.024 (0.200)
+  45 degrees     y->y  0.467 +- 0.029 (0.500)  y->z  0.538 +- 0.036 (0.500)  z->y  0.475 +- 0.023 (0.500)  z->z  0.488 +- 0.028 (0.500)
+  0 then 90      y->y -0.034 +- 0.021 (0.000)  y->z  0.005 +- 0.031 (0.000)  z->y  0.008 +- 0.012 (0.000)  z->z -0.055 +- 0.018 (0.000)
+  0, 45, 90      y->y  0.030 +- 0.023 (0.000)  y->z  0.184 +- 0.034 (0.218)  z->y  0.012 +- 0.015 (0.000)  z->z  0.012 +- 0.025 (0.000)
+
+b = 1.50: size that gets through, over that with no filter. in -> out. Known: small turns, solved exactly
+  none: 0.05347 +- 0.00130, known 0.10089 / b
+  none           y->y  1.014 +- 0.035 (1.000)  y->z -0.008 +- 0.033 (0.000)  z->y -0.007 +- 0.025 (0.000)  z->z  0.986 +- 0.041 (1.000)
+  0 degrees      y->y  0.986 +- 0.031 (1.000)  y->z  0.005 +- 0.017 (0.000)  z->y  0.000 +- 0.020 (0.000)  z->z -0.013 +- 0.022 (0.000)
+  26.6 degrees   y->y  0.798 +- 0.033 (0.800)  y->z  0.424 +- 0.031 (0.400)  z->y  0.390 +- 0.023 (0.400)  z->z  0.216 +- 0.024 (0.200)
+  45 degrees     y->y  0.521 +- 0.022 (0.500)  y->z  0.513 +- 0.033 (0.500)  z->y  0.459 +- 0.023 (0.500)  z->z  0.482 +- 0.025 (0.500)
+  0 then 90      y->y  0.002 +- 0.014 (0.000)  y->z  0.006 +- 0.019 (0.000)  z->y  0.007 +- 0.009 (0.000)  z->z -0.013 +- 0.019 (0.000)
+  0, 45, 90      y->y  0.024 +- 0.013 (0.000)  y->z  0.212 +- 0.019 (0.218)  z->y -0.003 +- 0.015 (0.000)  z->z -0.010 +- 0.018 (0.000)
+
+116 s
+
+######## again
+
+b = 10.00: size that gets through, over that with no filter. in -> out. Known: small turns, solved exactly
+  none: 0.00971 +- 0.00014, known 0.10089 / b
+  none           y->y  0.980 +- 0.025 (1.000)  y->z  0.010 +- 0.022 (0.000)  z->y -0.032 +- 0.022 (0.000)  z->z  1.020 +- 0.025 (1.000)
+  0 degrees      y->y  1.009 +- 0.023 (1.000)  y->z -0.008 +- 0.017 (0.000)  z->y  0.002 +- 0.014 (0.000)  z->z -0.006 +- 0.015 (0.000)
+  26.6 degrees   y->y  0.818 +- 0.020 (0.800)  y->z  0.412 +- 0.015 (0.400)  z->y  0.411 +- 0.016 (0.400)  z->z  0.211 +- 0.015 (0.200)
+  45 degrees     y->y  0.498 +- 0.018 (0.500)  y->z  0.518 +- 0.018 (0.500)  z->y  0.521 +- 0.017 (0.500)  z->z  0.542 +- 0.016 (0.500)
+  0 then 90      y->y -0.011 +- 0.009 (0.000)  y->z -0.009 +- 0.012 (0.000)  z->y  0.009 +- 0.008 (0.000)  z->z -0.003 +- 0.007 (0.000)
+  0, 45, 90      y->y  0.005 +- 0.008 (0.000)  y->z  0.209 +- 0.013 (0.218)  z->y  0.007 +- 0.008 (0.000)  z->z -0.004 +- 0.010 (0.000)
+
+99 s

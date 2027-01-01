@@ -133,7 +133,45 @@ at b = 10 was 4 errors off, and five times the data put it back. Expected were a
 - **Known physics**: compact U(1) lattice gauge theory. It checks the setting and is not a discovery.
 - **Not why the electric force is as weak as it is.** `b` is put in. Nature's 1/137 would need b of about 11.
 - **No electrons.** The charges are held still, and the links do not feel them. So nothing here shows light turning into particles.
-- **Not yet the light of the quantum note.** The ripple has two polarizations, but it was not sent through a filter.
+- **Not by itself the light of the quantum note.** See the next part.
+
+# The ripple at a filter
+
+**At filters made of links, the ripple does what the [quantum note's filter](../../Distinctions/Filter.lean) does, on average.** Program: [FilterRipple.java](FilterRipple.java), up to 2 minutes a part. All numbers: [filter-results.txt](filter-results.txt).
+Expected values were written before the first run, and what was changed later is marked in the program.
+
+**The filter** is a sheet across the way of the ripple, on which one direction of turning is free and the one across it is held. It is a row of wires in which charge moves without cost. That a filter is such a sheet is put in. Its direction has a slope that is a fraction.
+
+**A pulse in ordinary time, where turns are small.** It comes in along 0 degrees:
+
+| Filters | share through | cos^2 | direction through | direction that comes back |
+|---|---|---|---|---|
+| 18.4 degrees | 0.899 | 0.9 | 18.4 | -71.3 |
+| 26.6 | 0.799 | 0.8 | 26.6 | -63.3 |
+| 45 | 0.499 | 0.5 | 45.0 | -44.9 |
+| 63.4 | 0.200 | 0.2 | 63.4 | -26.5 |
+| 0, then 90 | 0.000 | 0 | | |
+| 0, then 45, then 90 | 0.250 | 0.25 | 90.0 | |
+
+The two shares add to 1. About 0.0015 of the pulse runs the wrong way from the start, which is why the numbers are a little low. **The part that comes back is along the opposite direction**, which is what the quantum note's filter writes beside *stopped*.
+
+**The same on the fluctuating grid, where turns are not small.** These are sizes and not shares, over the size with no filter. They hold a part that bounces between the filters, so three filters give 0.218 and not 0.5:
+
+| From y to | b = 1.10 | b = 1.50 | small turns, solved exactly |
+|---|---|---|---|
+| y, at 26.6 degrees | 0.814 +- 0.035 | 0.798 +- 0.033 | 0.800 |
+| z, at 26.6 | 0.421 +- 0.031 | 0.424 +- 0.031 | 0.400 |
+| y, at 45 | 0.467 +- 0.029 | 0.521 +- 0.022 | 0.500 |
+| z, at 45 | 0.538 +- 0.036 | 0.513 +- 0.033 | 0.500 |
+| z, at 0 then 90 | 0.005 +- 0.031 | 0.006 +- 0.019 | 0 |
+| z, at 0, 45, 90 | 0.184 +- 0.034 | 0.212 +- 0.019 | 0.218 |
+
+All 22 readings at each `b`, taken together, scatter by about what their errors allow. At b = 10 the first run scattered by twice that, and a second one from other starts did not.
+
+**What this is not**
+
+- **Known physics**: a wire grid polarizer. Once the sheet holds one direction still, the rule with cos^2 follows from adding waves, and from energy being the square of a size.
+- **Not one light at a time.** Here a pulse splits, and a part goes each way. The quantum note says that exactly one of *passed* and *stopped* occurs (Q4). These runs measure averages and cannot show that.
 
 # Three ends: do the lines meet?
 

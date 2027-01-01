@@ -60,7 +60,7 @@ So the idea was not a dead end, but the picture was wrong. What has presence is 
 | | Guess | Status | What speaks for it | What would sink it | Next |
 |---|---|---|---|---|---|
 | E1 | The electric and the strong force follow one rule. They differ only in what a turn acts on: a single number, or a triple | Leaning for, and **known**. It was run and passed: with single numbers the pull fades when `b` is above about 1.01 ([pair-force](../tools/pair-force/README.md)) | The same rule gives both pulls. But below 1.01 the pull lasts for single numbers too, so `b` has to be on the right side | It could have been sunk by a pull that never fades, for every `b` | Say why `b` is above 1.01 for single numbers |
-| E3 | The light of the quantum note is this ripple | Open | The ripple has exactly two directions, both across its path, as polarization needs | A filter for the ripple that does not act as the filter of the quantum note does | Put a filter in the links, and measure what gets through at each angle |
+| E3 | The light of the quantum note is this ripple | Leaning for, on average. At filters made of links the same share gets through, in the same direction, and the rest comes back along the opposite one ([pair-force](../tools/pair-force/README.md)). Mostly **known** physics | The ripple has exactly two directions, both across its path, as polarization needs | One ripple that goes both ways at a filter. The quantum note says that each light goes one way only, and a wave splits | Take the smallest ripple there can be, and ask whether two detectors ever both find it |
 | E2 | Proton and electron match exactly because nothing else is consistent | Leaning for. **Known** in physics | Each electron carries -3 times the label of a quark, which follows from the list of particles and a known rule of consistency, with no charge put in ([Anomaly.lean](../AlgebraicPhysics/Anomaly.lean)). With one more bit, up or down, taken from nature, hydrogen adds to zero (`hydrogen_neutral`, [Occupancy.lean](../AlgebraicPhysics/Occupancy.lean)) | A reason of our own that gives another number | Say what that consistency is in terms of + and ×. The sketch page calls this match unexplained and should point here |
 
 ### Gravity
@@ -75,7 +75,7 @@ So the idea was not a dead end, but the picture was wrong. What has presence is 
 
 | | Guess | Status | What speaks for it | What would sink it | Next |
 |---|---|---|---|---|---|
-| W1 | A hidden -1 between two routes changes how fast something decays | Open | It follows when the turned link is on a route ([join-grid](../tools/join-grid/README.md)) | Nature shows a smooth decay with one rate, and this would give two | Say how large the share of slow atoms would be, and for which decay |
+| W1 | A hidden -1 between two routes changes how fast something decays | In trouble | It follows when the turned link is on a route ([join-grid](../tools/join-grid/README.md)) | If the defects stay put, a half-life would grow with age. Manganese-56 rules that out for 3 to 46 equal routes (G9 in the [assumptions list](assumptions.md)) | Only with many routes, or with defects that change |
 | W2 | A down turns into an up by a change of its turn | Open | Changing the one bit between them multiplies its phase by -1 ([particles.md](../AlgebraicPhysics/docs/particles.md)) | The third left over would change. It does not: the two charges differ by a whole one | Write the decay of a neutron in the ledger, and check every count on both sides |
 
 The guesses of the quantum note are on its own page, with what they rest on. The ones that matter most are G1, G2 and G8 in the [assumptions list](assumptions.md).
@@ -94,7 +94,7 @@ Two parts of the theory that cannot both be right are worth more than a guess al
 
 Chosen for how much an answer would change, and how soon it can be had.
 
-1. **E3, the ripple at a filter.** It would join two parts of the theory that have never met, and can fail.
+1. **E3, the smallest ripple at a filter.** On average it agrees with the quantum note. Whether one light goes one way is what is left, and it can fail.
 2. **W2, a neutron's decay in the ledger.** Short. It brings in the neutron and the electron, and settles which counts it needs, so it bears on clash 1.
 3. **B2, the shape of a line.** It answers the question about physical presence with a picture.
 4. **F1, how far light bends.** The only one here with a measured number waiting at the end.
