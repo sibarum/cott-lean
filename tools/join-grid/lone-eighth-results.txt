@@ -1,0 +1,25 @@
+PART 1. One turn, all joins close freely, every pattern
+  all four joined  turn 0.785: no mark left 0.5000..0.5000 (cos^2 = 0.5000); else the open loops are those through the turned link and no other link fits: True; without a mark the place makes no difference: True
+  all four joined  turn 0.300: no mark left 0.9127..0.9127 (cos^2 = 0.9127); else the open loops are those through the turned link and no other link fits: True; without a mark the place makes no difference: True
+  three to three   turn 0.785: no mark left 0.5000..0.5000 (cos^2 = 0.5000); else the open loops are those through the turned link and no other link fits: True; without a mark the place makes no difference: True
+  three to three   turn 0.300: no mark left 0.9127..0.9127 (cos^2 = 0.9127); else the open loops are those through the turned link and no other link fits: True; without a mark the place makes no difference: True
+  prism            turn 0.785: no mark left 0.5000..0.5000 (cos^2 = 0.5000); else the open loops are those through the turned link and no other link fits: True; without a mark the place makes no difference: True
+  prism            turn 0.300: no mark left 0.9127..0.9127 (cos^2 = 0.9127); else the open loops are those through the turned link and no other link fits: True; without a mark the place makes no difference: True
+
+PART 2. A mirror goes from node 0 to another node by two routes. Sign between the routes
+  all four joined  turn 0.785: through the links {1.0}; by the ways, average sign if the turned link is on a route +0.0000 (spread 0e+00), if not +1.0000;  cos 2t = +0.0000
+  all four joined  turn 0.300: through the links {1.0}; by the ways, average sign if the turned link is on a route +0.8253 (spread 1e-16), if not +1.0000;  cos 2t = +0.8253
+  three to three   turn 0.785: through the links {1.0}; by the ways, average sign if the turned link is on a route +0.0000 (spread 0e+00), if not +1.0000;  cos 2t = +0.0000
+  three to three   turn 0.300: through the links {1.0}; by the ways, average sign if the turned link is on a route +0.8253 (spread 1e-16), if not +1.0000;  cos 2t = +0.8253
+  prism            turn 0.785: through the links {1.0}; by the ways, average sign if the turned link is on a route +0.0000 (spread 0e+00), if not +1.0000;  cos 2t = +0.0000
+  prism            turn 0.300: through the links {1.0}; by the ways, average sign if the turned link is on a route +0.8253 (spread 2e-16), if not +1.0000;  cos 2t = +0.8253
+
+PART 3. Share of atoms left. Each tick the light leaves by two routes, with pulls a and b, and a fresh record
+  ticks                                        0    100    200    400    800   1600
+  eighth not on a route                     1.000  0.443  0.197  0.039  0.001  0.000
+  on a route, ways read, no mark            1.000  0.443  0.197  0.039  0.001  0.000
+  on a route, ways read, mark               1.000  0.990  0.980  0.961  0.923  0.852
+  on a route, ways left but not read        1.000  0.717  0.588  0.500  0.462  0.426
+  the same, drawn atom by atom              1.000  0.717  0.591  0.502  0.463  0.427
+  on a route, joins closing anew each tick  1.000  0.663  0.440  0.193  0.037  0.001
+  on a route, all joins closed as 'same'    1.000  0.443  0.197  0.039  0.001  0.000

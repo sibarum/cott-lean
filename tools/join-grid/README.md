@@ -17,7 +17,8 @@ Every node is a `×` with three ports, and every port is joined to one of anothe
 * **Lines can end.** Each node of one of the two sorts does nothing or flips one of its three joins, each with odds `p = cos² t sin² t`. A flip puts an end into the two hexagons beside the join, or takes one away. This matches every
   pattern on a small graph.
 * **Ends form in neighbouring pairs**, so their number is even. Beyond the nearest hexagons they are independent.
-* **Only the ends count, not the lines.** For something of the mirror kind two routes differ by `−1` exactly when an odd number of ends lies between them.
+* **Only the ends count, not the lines.** For something of the mirror kind two routes differ by `−1` exactly when an odd number of ends lies between them, if it goes by the ways in which the joins closed and not through the links as well
+  (see `LoneEighth.py` below).
 * **There is a tipping point near `t = 0.25`.** Below it the ends alone tell how the lines go round the whole grid, and better so on a larger grid. Above it they do not. Its exact place depends on the method, which takes the shortest
   lines.
 
@@ -64,7 +65,15 @@ All joins have closed as "same", and some ports stay open.
 * **A line of eighths across the grid shows.** An odd number acts as one eighth, and an even number lets nothing across.
 * **Over many grids, two eighths are more often close together**: 12% above chance on neighbouring links, under 1% at four links apart. This comes from the shares of the links around them.
 
-**Not done:** joins that close freely, with the ways read.
+## One turned link, joins that close freely (`LoneEighth.py`, [results](lone-eighth-results.txt))
+
+All other links hold nothing. Every pattern on three small graphs.
+
+* **With odds `sin² t` the ways show exactly which link holds the turn**: the loops that do not cancel are those through it. Otherwise they show nothing about its place. For an eighth that is half the time.
+* **Two routes for something of the mirror kind never differ if it goes through the links and the ways.** If it goes by the ways alone, they differ by `−1` when the turned link is on a route and has left a mark.
+* **A decay by two such routes** then splits: half the atoms go as usual, half hardly at all. Reading the ways only tells which are which.
+
+**Put in by hand:** that the light goes by the ways, that the ways stay as they are during the decay, the two pulls, and the place of the turn.
 
 ## What is known, and what is put in
 
