@@ -107,7 +107,7 @@ So the walls that slip back have the charges of an up and a down quark. The spin
 | up down down: 0, spin 1 | a neutral lump that slips one whole step. At `lean` 0, `−1/3` and `+1/3` apart are close to it in energy | not three walls |
 
 * **Why the proton fails.** An up and a down together slip two nodes back, which on a pattern of 3 is the same as one forward. So they can become one wall of `+1/3`. Far apart, `+2/3 +2/3 −1/3` costs 0.044 hops more than `+2/3` and `+1/3`.
-* **What is missing** is something that tells two walls back from one wall forward. Quarks have it: the number of quarks less the number of antiquarks never changes. Here three slips count as none, and nothing else is counted.
+* **What is missing** is something that tells two walls back from one wall forward. Quarks have it: the number of quarks less the number of antiquarks never changes. Here three slips count as none, and nothing else is counted. What would keep such a count is in [`Counting.lean`](../../AlgebraicPhysics/Counting.lean).
 * **Expected and found:** which walls stay whole, which split, and that the proton fails for this reason. That one lump would do as well as two walls was not expected.
 
 Walls of `2/3` without spin and `1/3` with spin are the kinds known for a chain a third full [3]. That one particle put into a pattern of `N` breaks into `N` pieces is known for magnetic chains [7]. **Not checked:** longer rings, other values for how soft the

@@ -55,7 +55,7 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 | M9 | Steps include none of the shared turn | 2 / 3 | |
 | M10 | A source restarts its count every tick | 2 / 3 | Without it the field does not last |
 | M11 | Pulls of many atoms add, as a sum or as an average | 3 | The two cannot be told apart while the number of atoms in view stays the same |
-| M12 | The number of quarks less the number of antiquarks never changes | the proton and neutron | The walls in [crystal](../tools/crystal/README.md) lack this. An up and a down there turn into one wall that slips the other way, and the proton does not last |
+| M12 | Turning all quarks of a graph at once, by any angle, is only a new name. This is the same as: the number of quarks less the number of antiquarks never changes | the proton and neutron | The two say the same (`all_iff`, [Counting.lean](../AlgebraicPhysics/Counting.lean)). The sketch allows only names whose own joint is 1. Then only thirds count, and two quarks can become an antiquark. The walls in [crystal](../tools/crystal/README.md) do just that. **Hint:** Q5 already allows any angle, but for a pair at one port |
 
 ## Partly settled
 
@@ -116,6 +116,7 @@ So that nobody tries them again without a new idea.
 * A turn hidden in a joined grid that acts from where it sits: its place cannot be seen from outside ([HiddenTurns.lean](../Distinctions/HiddenTurns.lean)).
 * A least cost for a defect from smooth turns: there is none ([Defects.lean](../AlgebraicPhysics/Defects.lean)).
 * A pull that adds, from the steps of many atoms on one link ([two-atoms](../tools/two-atoms/README.md)).
+* A count of quarks (M12) from the joint alone, or from the thirds of a turn: both forget every third one ([Counting.lean](../AlgebraicPhysics/Counting.lean)).
 
 ## When something new turns up
 

@@ -304,6 +304,8 @@ defect, a loop that does not close, to count as a particle. The mathematics is k
 * **Three links that meet (2026-12-31):** hold each link as a pair, whose hidden turn moves no place. Going round three links that
   pull equally hard and balance gives `−(t₁ t₂ t₃)/8`, with `t` their lengths, so the sign is `−1` whatever the lengths, directions and hidden turns (`Star.lean`: `round_turn`, `round_star`,
   `sign_star`). The mathematics is known (Pancharatnam's phase). The joint is taken to multiply its links. One that adds pairs is not treated, and there the turns do move the place.
+- **What keeps count of ends.** If only turns of determinant `1` are names, two ends at a joint are the same as one opposite end, and the count is kept only up to threes. If every turn of all ends at once is a name, ends less opposite
+  ends never changes, and a joint without an opposite joint has the number `0`. The two statements say the same, so this is no reason for the count (`Counting.lean`: `two_as_opposite`, `thirds_keep`, `all_iff`, `joints_pair`).
 * **Open:** what gives a defect its cost; and what an end is, since nothing here gives it a mass, a spin or a kind.
 
 ### The baseline: known physics on qubits
@@ -433,6 +435,7 @@ whose power pass already gives `0^1 · 0^(−1) = 1`.
 | `ConformalCatalogue.lean` | the operations on tessarines + null pair (plan step M0.2): `grade`, `rev`, `cliff`, `adj`, `det`, `tess`; `grade_mul`, `rev_mul`, `cliff_mul`, `adj_mul`; `tess_mul`, `grade_tess`, `rev_tess`, `cliff_tess`, `adj_tess`; `grade_ofNull`, `rev_ofNull`, `cliff_ofNull`, `adj_ofNull`; `mul_adj`, `adj_mul_self`, `det_mul`, `det_ofNull`, `det_mat`, `mat_adj`; `trace_mat`, `inv_mat`, `null_classes`; `idempotent_iff`, `idempotent_M`, `idempotent_M_not_O`; `toCGA_grade`, `toCGA_rev`, `toCGA_cliff` |
 | `Defects.lean` | when a defect counts as a particle: `Unseen`, `unseen_scalar`, `unseen_root`, `unseen_pair`, `carried_round`; `carry`, `carry_unseen`; `square`, `around`, `around_eq_inside`; `faceXY`, `faceYZ`, `faceZX`, `cube_closed`, `no_end`, `three_lines_meet`, `no_three_on_pairs`; `stands_alone`; `cost`, `spread_cost`, `no_least_cost`, `least_cost` |
 | `Star.lean` | three links that balance: `length`, `height`, `across`, `turn`, `meet`, `round`, `Balanced`; `round_turn`, `core`, `round_star`, `sign_star`; `round_loop` and `balanced_loop` for the pairs `(1, 1)`, `(1, x)`, `(1, y)` with `x + y = −1`, `x y = 1` |
+| `Counting.lean` | what keeps count of ends: `joint`, `joint_turn`, `two_as_opposite`, `told_apart`; `Same`, `part_keeps`, `thirds_keep`, `thirds_lose`, `sixths_keep`, `all_iff`, `all_keep`, `joints_pair`, `joint_alone` |
 | `docs/baseline.md` | the baseline: known physics on qubits as a ladder of quantum cellular automata, the method per rung (Lean, exact run, comparison at the same size, cost ledger), rung 0's results, rung 1's so far and its next steps |
 | `docs/charges.md` | where `3(B − L)` comes from, step by step: `Z12`, anomaly cancellation, mass, the chain and its inputs |
 | `docs/particles.md` | the particle sketch: rules, energy-momentum as two spinor halves with mass their coupling, the field step and the field of a source, the type as a point of the anomaly lattice, spin and size, open questions |
