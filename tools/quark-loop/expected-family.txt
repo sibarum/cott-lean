@@ -1,0 +1,19 @@
+Written before family.py was run. A known pattern (the 16 of SO(10), and counts of filled pairs), put in our words.
+
+Every pair a, b (a a = b b = 0, a b + b a = 1) is filled or empty. Ports of different pairs change sign when swapped.
+Three pairs for the three ports of a quark, and two for the weak force: 1 2 3 and 4 5. That is 32 states.
+
+By hand, so not predictions:
+  Turn the first three pairs by a third each: a state with n of them filled turns by n thirds. So 1 and 2 filled are
+  the two kinds of leftover third, and 0 and 3 have none.
+  If pairs 1-3 carry charge q, pair 4 carries w, pair 5 none, and everything has its opposite, then a neutral neutrino
+  makes w = -3q. With the electron at -1: q = 1/3, and up, down are 2/3 and -1/3, signs included.
+
+To be checked:
+  1. Exactly nature's 16 kinds of half in one family and their opposites, no more and no fewer.
+  2. The mass pair of the rebuilt quark is pair 5: it keeps charge and port, and joins each left half to its right half.
+  3. Turns that mix pairs 4 and 5 act on one half only, without asking for it.
+  4. a1 a2 a3 is the joint J: turning the three by any matrix multiplies it by the matrix's J.
+  5. Of all port charges in thirds from -1 to 1, only one choice gives nature's charges (up to order and sign).
+What would sink it: any state with no particle to match, or a particle with no state, or the weak turns touching a right half.
+Known trouble to report: turns that mix 1-3 with 4-5 turn a quark into an electron. Nature does not seem to.

@@ -204,6 +204,36 @@ Our theory takes space to have four directions, of which three show. So either t
 
 It is known physics: Dirac's equation, and the count is a known one. The one-direction case is proved in [OnePair.lean](../../AlgebraicPhysics/OnePair.lean). The count tries all products of the ports exactly.
 
+# One family from five pairs
+
+The third of a turn still stood apart. Give the quark one more pair for each of its three ports, and two for the weak force. Each pair is filled or empty, and ports of different pairs change sign when swapped. That makes 32 states. [family.py](family.py) builds them all with whole numbers ([family.txt](family.txt)). [expected-family.txt](expected-family.txt) was written before the run, and all of it came out.
+
+| Filled among pairs 1, 2, 3 | Ways | Thirds left over | Pair 4 empty | Pair 4 filled |
+|---|---|---|---|---|
+| 0 | 1 | none | neutrino, 0 | electron, −1 |
+| 2 | 3 | two | up, 2/3 | down, −1/3 |
+| 1 | 3 | one | antidown, 1/3 | antiup, −2/3 |
+| 3 | 1 | none | antielectron, 1 | antineutrino, 0 |
+
+Pair 5, filled or empty, gives each of them its two halves. That is every state, and every particle of one family, with nothing over.
+
+* **The third of a turn and the charge are one count.** Turn the three pairs by a third each, and a state turns by as many thirds as it has pairs filled. The charge is the same number of thirds, up to whole charges. The sketch had to say that "the charge fits the turn".
+* **The electron belongs.** It is the state with none of the three filled, so it has no thirds, and stands alone.
+* **The mass pair is pair 5.** It is the only one that keeps the charge. It joins the two halves of each particle, as in the rebuilt quark.
+* **The weak force acts on one half only.** A weak turn moves a filling between pairs 4 and 5, so it needs exactly one of them filled. Of the two halves of any particle that holds for one. Nobody asked for it.
+* **The joint J comes out.** Multiply the three ports, and turn them by any amounts: the product is multiplied by J of the turn, minus signs and all.
+* **One input fixes the charges.** If the neutrino is neutral and the electron has −1, the quarks have 2/3 and −1/3. Of 226 ways to give the ports charges in thirds, only this one gives nature's, apart from reading a port as filled or empty.
+
+## What could sink it
+
+* **Quarks that turn into electrons.** The same kind of turn that mixes pairs 4 and 5 could mix 1 with 4, and take an electron to an antidown. Then protons would decay, and nobody has seen one do so. Twelve such turns are there, and nothing in the pairs forbids them. Something has to. This is the sharpest problem.
+* **One family, not three.** Nothing here repeats.
+* **Three and two are put in.** Three ports for a quark and two for the weak force make the five pairs.
+* **A right half of the neutrino** is needed, and has not been seen.
+* The masses are still free numbers.
+
+The pattern is a known one, called the sixteen of SO(10), and was found in the 1970s. What is ours is only the way to it: pairs of ports that are kept by × in either order. The key steps are proved in [FivePairs.lean](../../AlgebraicPhysics/FivePairs.lean).
+
 ## Run it
 
 ```
@@ -214,6 +244,7 @@ python open_mass.py        # under a second, mass.txt
 python hold.py             # 5 s, hold.txt
 python cool.py             # 40 s, cool.txt
 python rebuild.py          # 5 s, rebuild.txt
+python family.py           # 1 s, family.txt
 python grid.py 700         # 25 s, grid.txt
 python joined.py           # 30 s, joined.txt; with "all", joined-all.txt
 python grid_any.py 4000    # 20 s, grid-any.txt
@@ -221,4 +252,4 @@ python grid_any.py 3000 free      # grid-free.txt
 python grid_any.py 25000 starts   # 160 s, grid-starts.txt
 ```
 
-All but `open_mass.py` and `rebuild.py` use 9 to 14 processes. Set `SEED` to start from other numbers.
+All but `open_mass.py`, `rebuild.py` and `family.py` use 9 to 14 processes. Set `SEED` to start from other numbers.

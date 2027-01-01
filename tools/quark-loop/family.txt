@@ -1,0 +1,35 @@
+The rules of the pairs hold.
+
+charge  ports  leftover turn  weak turns act   states   which
+   -1     1        0/3           no             1      electron, even side
+   -1     1        0/3           yes            1      electron, odd side
+    0     1        0/3           no             1      neutrino, even side
+    0     1        0/3           yes            1      neutrino, odd side
+ -1/3     3        2/3           no             3      down, even side
+ -1/3     3        2/3           yes            3      down, odd side
+  2/3     3        2/3           no             3      up, even side
+  2/3     3        2/3           yes            3      up, odd side
+ -2/3     3        1/3           no             3      antiup, odd side
+ -2/3     3        1/3           yes            3      antiup, even side
+  1/3     3        1/3           no             3      antidown, odd side
+  1/3     3        1/3           yes            3      antidown, even side
+    0     1        0/3           no             1      antineutrino, odd side
+    0     1        0/3           yes            1      antineutrino, even side
+    1     1        0/3           no             1      antielectron, odd side
+    1     1        0/3           yes            1      antielectron, even side
+
+32 states: 4 kinds, their opposites, each with two halves, quarks in 3 ports: 2 x 2 x (1 + 1 + 3 + 3) = 32
+
+Mass pair = pair 5:
+  keeps the charge: True    keeps the strong turns: True
+  flips the side: True    its square is 1: True
+  always joins a half that weak turns move to one that they do not: True
+  which pairs could do it and keep the charge: [5]
+
+a1 a2 a3 turns by the joint J of the turn, 200 tries: True
+
+Port charges in thirds from -1 to 1: 226 choices, 8 give nature's 16 charges on one side.
+  Their sizes, in thirds: {(0, 1, 1, 1, 3): 8}  (a port can be read filled or empty, which flips its sign)
+
+Turns that mix a quark's pairs with the weak ones: there are 12 of them. Does the mass pair rule any out? 3 of 6 do not commute with it
+  an example: a1 b4 takes an electron [0, 0, 0, 1, 0] to [1, 0, 0, 0, 0] = antidown
