@@ -39,6 +39,7 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 | G6 | A filter's step can be asked also when its record is in use, and either end can be asked first | 2 / 4 and 4 / 6 | Two assumptions. One `×` alone (Q8) needs neither |
 | G7 | Mixtures of distinctions are distinctions | 3 | It settles S8 |
 | G8 | Light takes all its routes with equal strength, in by one port of a × and out by another, and meets each port once. Its mark keeps sizes and leaves no lasting record. Nothing else records the route, and joined ports stay in the way in which they closed | 2 | Five assumptions. That the mark is the mirror follows if it leaves no record at a node (`only_mirror`, [OnlyMirror.lean](../Distinctions/OnlyMirror.lean)). That light "keeps no record" is no longer one: the port is the record, and the marks on the two ports of a join cancel (`both_ports`, [Passing.lean](../Distinctions/Passing.lean)). With them, a turned link on a route is felt by any light that comes after the joins have closed ([join-grid](../tools/join-grid/README.md)). **Gap:** the joins undo the record of a crossed mirror, whenever the light comes (`any_time`, [ManyRoutes.lean](../Distinctions/ManyRoutes.lean)), and it gets a random sign from each loop. It is weaker by the number of routes (`random_signs`), so with only two routes it is not ruled out |
+| G9 | Whether the defects near an atom stay where they are, and how many routes a decay has | 1 | If they stay, a sample's half-life gets longer with age. Manganese-56 rules that out for 3 to 46 equal routes with eighths on 0.06% of links, if a beta decay has routes like light ([join-grid](../tools/join-grid/README.md)). **Limit from light:** it interferes over kilometers, so in empty space links are long or eighths far rarer than counted |
 
 ## Open, about pulls and matter
 
@@ -113,6 +114,7 @@ So that nobody tries them again without a new idea.
 * `i` from turns about two axes at one port: no value fits both loops ([OneGraph.lean](../Distinctions/OneGraph.lean)).
 * The size of the turn (G2) from the grid, or from its holding together ([TurnSize.lean](../Distinctions/TurnSize.lean)).
 * Odds for the turn from counting one form of link: about 9% eighths for `+ × +`, but under 0.1% over all links without loops ([join-grid](../tools/join-grid/README.md)).
+* Few routes for a decay, with defects that stay put and are as common as counted: the half-life of manganese-56 does not get longer with age ([join-grid](../tools/join-grid/README.md)).
 * Ruling out light with the crossed mirror because the graph is still growing: when the light comes makes no difference ([ManyRoutes.lean](../Distinctions/ManyRoutes.lean)).
 * A turn hidden in a joined grid that acts from where it sits: its place cannot be seen from outside ([HiddenTurns.lean](../Distinctions/HiddenTurns.lean)).
 * A least cost for a defect from smooth turns: there is none ([Defects.lean](../AlgebraicPhysics/Defects.lean)).

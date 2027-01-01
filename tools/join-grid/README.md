@@ -116,6 +116,17 @@ Proved in part in [`ManyRoutes.lean`](../../Distinctions/ManyRoutes.lean).
 
 **Put in by hand:** that the light takes every forward route, with equal strength.
 
+## Many atoms, and a measurement (`ManyAtoms.py`, [results](many-atoms-results.txt))
+
+If the marks near an atom stay as they are, atoms of one kind have different rates, and the half-life of a sample gets longer with age. Compared with manganese-56 in four ranges of age up to 45 half-lives (Norman and others, 1988, [preprint](https://escholarship.org/uc/item/5568p03n), Table II).
+
+* **The plain law fits.** A bell-shaped spread of the rates can be at most 1.6%.
+* **Marks that stay, on 0.06% of links, one link on each route:** 3 to 46 equal routes are ruled out. With 10 links on each route it takes 215 routes to fit.
+* **Marks that change** fit with few routes too, if they are drawn anew about once in a half-life.
+* **Light:** half of the interference of two routes is gone after 1,155 links that only one of them takes.
+
+**Put in by hand:** that a beta decay has routes like those of light, that routes are equal and share no links, and the 0.06% itself.
+
 ## What is known, and what is put in
 
 This closely matches error correction with the toric code. **Put in by hand:** the turn, and the hexagon grid. ([`TurnSize.lean`](../../Distinctions/TurnSize.lean) has what does and does not limit the turn.) **Not here:** anything that moves.

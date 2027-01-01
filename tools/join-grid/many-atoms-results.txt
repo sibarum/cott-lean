@@ -1,0 +1,42 @@
+Plain exponential against the four measured half-lives: misfit 1.87 for 3 free numbers. Ruled out here: above 5.71
+
+PART 1. Any cause: rates with a bell-shaped spread s around their mean
+  largest spread that fits: 1.64%
+
+PART 2. Marks that stay. 0.06% of links are eighths, one link on each route. Half-life in the four ranges, as a multiple of the first
+     2 routes:  1.0000   1.0000   1.0000   1.0000   misfit       1.87   fits
+     3 routes:  1.0000   1.8760   8.7103   8.9836   misfit   2.36e+05   ruled out
+     4 routes:  1.0000   1.4534   3.8292   3.9905   misfit    1.4e+05   ruled out
+    10 routes:  1.0000   1.0218   1.1903   2.0658   misfit   1.73e+04   ruled out
+    20 routes:  1.0000   1.0043   1.0175   1.1031   misfit        213   ruled out
+    30 routes:  1.0000   1.0021   1.0065   1.0252   misfit       21.3   ruled out
+    50 routes:  1.0000   1.0010   1.0025   1.0067   misfit       5.12   fits
+   100 routes:  1.0000   1.0004   1.0009   1.0019   misfit       2.66   fits
+  (two routes: an atom with one mark never decays, so the sample only looks smaller)
+
+PART 3. Largest share of links that can be eighths, one link on each route
+     3 routes: 4.6e-12   (counted: 6e-04)
+     4 routes: 8.5e-11   (counted: 6e-04)
+     5 routes: 1.1e-09   (counted: 6e-04)
+    10 routes: 9.4e-07   (counted: 6e-04)
+    20 routes: 5.0e-05   (counted: 6e-04)
+    30 routes: 2.0e-04   (counted: 6e-04)
+    50 routes: 6.8e-04   (counted: 6e-04)
+   100 routes: 2.2e-03   (counted: 6e-04)
+   300 routes: 8.9e-03   (counted: 6e-04)
+
+PART 4. Fewest routes that fit, if each passes L links
+  L =    1: 47
+  L =    3: 88
+  L =   10: 215
+  L =   30: 563
+  L =  100: more than 1000
+
+PART 5. Marks that change: how often in a half-life they must be drawn anew, one link on each route
+     3 routes: 0.68
+     4 routes: 0.58
+    10 routes: 0.28
+    20 routes: 0.12
+
+PART 6. Light that stays one beam: links it can cross before its routes are scrambled (one route against another, average sign (1-d)^L)
+  half is left after 1155 links that only one of two routes takes. For 1 km of such links with half left, a link is 0.87 m or longer. Or for links of 1e-10 m, at most 7e-14 of them are eighths
