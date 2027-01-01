@@ -163,6 +163,7 @@ Of the 27, all but one win by a spare port that is free to be anything, which is
 
 * The guess that a pair is held because held has more room is sunk, as a general reason.
 * The smaller results stand: two nodes fix the size at 1 with no number typed in, and no such graph rules out empty.
+* All of this is in ordinary numbers, where a × b = b × a. In larger number systems `p × p = p` has more solutions, one for every direction. A distinction can also rule out empty without a number typed in: p × p = p, and not p + p = p ([alignment](../../AlgebraicPhysics/docs/alignment.md)).
 * What is missing has to make empty costly, or hold the links' turns alike, and not only give held more room.
 * The links were at two extremes: all turns set alike, or all free. Links with a weight of their own, as in the work on forces, lie between. That was not run.
 
