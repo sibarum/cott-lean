@@ -1,0 +1,25 @@
+152 graphs of two or three nodes that can hold the size of the pair. Which state has most room, cold and joined?
+
+3D     held   empty   no fixed size
+  k = 1.0       1     142       9
+  k = 0.1       4     128      20
+  k = 0.01     31      95      26
+  k = 0.001    71      57      24
+
+4D     held   empty   no fixed size
+  k = 1.0       1     142       9
+  k = 0.1       4     128      20
+  k = 0.01     23     103      26
+  k = 0.001    64      61      27
+
+The two-node graphs, 3D, as (flat directions, log of the room for each place, size):
+   x x y = p,  x x p = x    k = 1.0: empty; k = 0.01: held    {'empty': (0, -3.7418, np.float64(0.0)), 'held': (0, -3.96115, np.float64(1.0))}
+   x x y = p,  p x q = q    k = 1.0: no fixed size; k = 0.01: no fixed size    {'empty': (0, -5.4154, np.float64(0.0)), 'held': (0, -5.47597, np.float64(1.0)), 'no fixed size': (0, -5.4139, np.float64(0.308))}
+   x x y = p,  p x p = p    k = 1.0: empty; k = 0.01: empty    {'empty': (0, -3.699, np.float64(0.0)), 'held': (0, -3.96115, np.float64(1.0))}
+   x x x = p,  y x p = x    k = 1.0: empty; k = 0.01: empty    {'empty': (0, -3.7418, np.float64(0.0)), 'held': (0, -4.32871, np.float64(1.0))}
+   x x p = q,  y x q = p    k = 1.0: empty; k = 0.01: no fixed size    {'empty': (0, -5.4154, np.float64(0.0)), 'no fixed size': (0, -5.41636, np.float64(0.005)), 'held': (0, -5.6204, np.float64(1.0))}
+
+Held wins at k = 1: 1
+   x x y = p,  p x q = q,  q x r = r    {'empty': (0, -7.2863, np.float64(0.0)), 'held': (0, -7.24299, np.float64(1.0)), 'no fixed size': (0, -7.28479, np.float64(0.282))}
+
+27 s

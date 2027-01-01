@@ -134,11 +134,37 @@ The same came out of a separate simulation with random steps, from an empty and 
 ## What it does not show
 
 * **The weight is a rule we chose.** It is the one used for the links, but the result rests on it. Without jiggling, held and empty are equals.
-* **This is one pair, alone.** In space each pair is joined to its neighbours and has to turn with them. That takes away room, and room is the whole reason here. It may not survive.
+* **This is one pair, alone.** In space each pair is joined to its neighbours and has to turn with them. That takes away room, and room is the whole reason here. **It did not survive**: see the next part.
 * **It is not quite the known story.** There, empty is on top of a hill, and a typed number puts it there. Here empty is a small hollow beside a long valley. A test that tells them apart would be the thing to find.
 * The sizes are in units that the graph makes for itself. They say nothing yet about the masses of the three families.
 
 The proofs are in [HeldPair.lean](../../AlgebraicPhysics/HeldPair.lean).
+
+# Many pairs, joined
+
+Put a pair at every place of a grid and join each to its neighbours with one more node: a neighbour's x, turned along the link, should give this x. Its mismatch counts as much as any other, k = 1. [expected-grid.txt](expected-grid.txt) was written in steps, each before its run.
+
+**Empty wins.** For `x y = p, p x = x`, half of the grid started held and half empty. Empty took over everywhere, in 3D and 4D, whether the links' turns were all set alike or free ([grid.txt](grid.txt)). Alone, a pair gains a whole circle of room. On a grid all turns follow each other, and the circle is there once for the whole grid, not once for each place. Joined less than about a fiftieth as strongly (k = 0.02), held wins again, but then 0.02 is a number typed in.
+
+**Every other small graph was tried** ([joined.txt](joined.txt), [joined-all.txt](joined-all.txt)). When cold, the room of a state can be counted from its stiffness. Of the 152 graphs of two or three nodes that can hold a size:
+
+| Joined to the neighbours, k = 1, 3D | Held wins | Empty wins | No fixed size wins |
+|---|---|---|---|
+| only x | 27 | 116 | 9 |
+| every port | 1 | 142 | 9 |
+
+Of the 27, all but one win by a spare port that is free to be anything, which is room without limit and not to be trusted.
+
+**One is left**: `p + p = q, x y = q, p q = p`. Simulated from half and half, it became held everywhere ([grid-any.txt](grid-any.txt)). But only if p and q are not joined to their neighbours, and only if the links' turns are all set alike. With p and q joined, or with links free to turn, empty took over ([grid-free.txt](grid-free.txt)). One could say that only x has to be compared along a link because only x can turn. That reason came after the result.
+
+**Two were undecided** ([grid-starts.txt](grid-starts.txt)): `x y = p, p q = q`, which drifts to a size near 0.3, and `x y = p, p q = q, q r = r`, the one that wins with every port joined. They ended where their start left them, so nothing is shown.
+
+## What this means
+
+* The guess that a pair is held because held has more room is sunk, as a general reason.
+* The smaller results stand: two nodes fix the size at 1 with no number typed in, and no such graph rules out empty.
+* What is missing has to make empty costly, or hold the links' turns alike, and not only give held more room.
+* The links were at two extremes: all turns set alike, or all free. Links with a weight of their own, as in the work on forces, lie between. That was not run.
 
 ## Run it
 
@@ -149,6 +175,11 @@ python where.py            # about 45 s, where.txt
 python open_mass.py        # under a second, mass.txt
 python hold.py             # 5 s, hold.txt
 python cool.py             # 40 s, cool.txt
+python grid.py 700         # 25 s, grid.txt
+python joined.py           # 30 s, joined.txt; with "all", joined-all.txt
+python grid_any.py 4000    # 20 s, grid-any.txt
+python grid_any.py 3000 free      # grid-free.txt
+python grid_any.py 25000 starts   # 160 s, grid-starts.txt
 ```
 
 All but `open_mass.py` use 12 processes. Set `SEED` to start from other numbers.

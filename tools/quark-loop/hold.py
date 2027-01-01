@@ -36,6 +36,9 @@ def sizes(job):
     return out
 
 
+KEPT = {}                                                    # the graphs that hold a size, for joined.py
+
+
 def name(v): return float(f"{v:.5g}")
 
 
@@ -60,6 +63,7 @@ def find(pool, n):
             for i, p in enumerate(search.split([g for g in free if size(g) == V], 12))]
     held = [h for r in pool.imap_unordered(sizes, jobs) for h in r]
     print(f"\n{n} node{'s' * (n > 1)}: {len(graphs)} graphs, {len(free)} let the pair turn freely, {len(held)} also hold its size")
+    KEPT[n] = [h[0] for h in held]
     c = collections.Counter()
     for _, ks in held:
         for v in {name(v.real) for v in ks if abs(v.imag) < 1e-6 and v.real > 0}: c[v] += 1

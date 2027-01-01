@@ -1,0 +1,29 @@
+Written before grid.py and joined.py were run.
+
+One pair alone is nearly always held (README, "What holds the pair"), because held is a circle and empty is a point.
+Now every place on a grid has a pair, and each is joined to its neighbours: turning a neighbour's x along the link should
+give this x. That is one more node, so its mismatch counts as much as any other: k |x - U x'|^2 with k = 1.
+
+By hand, for  x y = p, p x = x, cold, all links set to U = 1, where K is the stiffness of the links (0 to 12 in 3D):
+  empty:  x has two soft ways to move, each 1 + K
+  held:   one of 2 + K, one of K (the turn), and p is twice as stiff, which costs a factor 2 at every place
+  Summed over a grid, empty has more room, at every place. Held has more only if k is below about 0.02.
+The single pair's advantage was 1/sqrt(T) once. On a grid all turns follow each other, and the circle is there only
+once for the whole grid, not once at every place.
+
+So the expectation is that the guess sinks at k = 1: with half the grid held and half empty, empty takes over.
+Expected also: with links whose turns are free, empty wins by more. At small k held wins.
+What would save it: another small graph for which held wins at k = 1. joined.py tries all of them.
+
+Added after joined.py, before grid_any.py and "joined.py all":
+  30 of 152 graphs win at k = 1. 29 of them have a port that is free to be anything when the pair is held, which gives
+  room without limit. That is suspect: such a port should be joined to its neighbours too. With every port joined this
+  unlimited room is gone. Expected: most of the 29 then lose, a few survive.
+  One wins without it:  p + p = q, x y = q, p q = p. By the count its lead is 0.10 for each place, so a grid that starts half
+  and half should become held when cold. If it does not, the count is not to be trusted.
+
+Added before "grid_any.py starts", with every port joined:
+  x y = p, p q = q, q r = r   should end held (size 1) from any start. Its lead is 0.04 for each place.
+  x y = p, p q = q            should end at a size near 0.31 from any start. Its lead over empty is only 0.0015, so a
+                              warm grid may not show it.
+  If the end depends on the start, or falls towards 0 as T falls, it is not shown.

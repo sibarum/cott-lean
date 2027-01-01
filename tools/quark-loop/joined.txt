@@ -1,0 +1,51 @@
+152 graphs of two or three nodes that can hold the size of the pair. Which state has most room, cold and joined?
+
+3D     held   empty   no fixed size
+  k = 1.0      27     116       9
+  k = 0.1      29     114       9
+  k = 0.01     79      64       9
+  k = 0.001    92      51       9
+
+4D     held   empty   no fixed size
+  k = 1.0      27     116       9
+  k = 0.1      28     115       9
+  k = 0.01     72      71       9
+  k = 0.001    92      51       9
+
+The two-node graphs, 3D, as (flat directions, log of the room for each place, size):
+   x x y = p,  x x p = x    k = 1.0: empty; k = 0.01: held    {'empty': (0, -1.8709, np.float64(0.0)), 'held': (0, -2.54265, np.float64(1.0))}
+   x x x = p,  y x p = x    k = 1.0: empty; k = 0.01: held    {'empty': (0, -1.8709, np.float64(0.0)), 'held': (0, -2.54265, np.float64(1.0))}
+   x x y = p,  p x p = p    k = 1.0: empty; k = 0.01: empty    {'empty': (0, -2.36675, np.float64(0.0)), 'held': (0, -2.54265, np.float64(1.0))}
+   x x y = p,  p x q = q    k = 1.0: held; k = 0.01: held    {'empty': (0, -1.6736, np.float64(0.0)), 'held': (2, -1.73062, np.float64(1.0)), 'no fixed size': (0, 8.47985, np.float64(1.006))}
+   x x p = q,  y x q = p    k = 1.0: no fixed size; k = 0.01: no fixed size    {'empty': (0, -1.6736, np.float64(0.0)), 'no fixed size': (2, -3.0599, np.float64(1.0)), 'held': (2, -3.06213, np.float64(1.0))}
+
+Held wins at k = 1: 27
+   x x y = p,  p x q = q    {'empty': (0, -1.6736, np.float64(0.0)), 'held': (2, -1.73062, np.float64(1.0)), 'no fixed size': (0, 8.47985, np.float64(1.006))}
+   x x y = p,  p x p = p,  p x q = q    {'empty': (0, -2.36675, np.float64(0.0)), 'held': (2, -2.54265, np.float64(1.0))}
+   x x y = p,  x x y = p,  p x q = q    {'empty': (0, -2.36675, np.float64(0.0)), 'held': (2, -2.40465, np.float64(1.0)), 'no fixed size': (0, 7.7867, np.float64(1.006))}
+   x x y = p,  x x p = x,  p x q = q    {'empty': (0, -1.8709, np.float64(0.0)), 'held': (2, -2.54265, np.float64(1.0))}
+   x x y = p,  p x q = q,  p x q = q    {'empty': (0, -2.36675, np.float64(0.0)), 'held': (2, -1.78363, np.float64(1.0)), 'no fixed size': (0, 7.7867, np.float64(1.006))}
+   p + p = q,  x x y = q,  p x q = p    {'empty': (0, -3.46536, np.float64(0.0)), 'held': (0, -3.36424, np.float64(1.0))}
+   p + p = x,  x x q = r,  y x r = q    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, 4.13436, np.float64(1.027)), 'held': (2, -4.44636, np.float64(1.0))}
+   p + p = q,  x x y = q,  q x r = r    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, 6.54327, np.float64(1.008)), 'held': (2, -3.07339, np.float64(1.0))}
+   p + p = q,  x x y = r,  q x r = q    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, 4.38007, np.float64(0.976)), 'held': (2, -3.28466, np.float64(1.0))}
+   x x y = p,  p x q = q,  p x r = r    {'empty': (0, -1.6736, np.float64(0.0)), 'held': (4, -1.71013, np.float64(1.0)), 'no fixed size': (0, 12.82237, np.float64(0.973))}
+   p + p = q,  x x y = q,  p x r = r    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, 7.28544, np.float64(1.989)), 'held': (2, -3.08332, np.float64(2.0))}
+   p + p = q,  x x y = r,  q x r = p    {'empty': (0, -1.6736, np.float64(0.0)), 'no fixed size': (0, 6.07727, np.float64(0.51)), 'held': (2, -3.52251, np.float64(0.5))}
+   x + x = p,  y x p = q,  q x r = r    {'empty': (0, -1.6736, np.float64(0.0)), 'no fixed size': (0, 4.01268, np.float64(0.529)), 'held': (2, -1.67569, np.float64(0.5))}
+   x x y = p,  p x q = q,  q x r = r    {'empty': (0, -1.6736, np.float64(0.0)), 'held': (2, 2.89109, np.float64(1.0)), 'no fixed size': (0, 4.39135, np.float64(0.952))}
+   p + p = x,  y x p = q,  q x r = r    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, 2.95631, np.float64(1.901)), 'held': (2, -3.06707, np.float64(2.0))}
+   x x y = p,  p x p = q,  q x r = r    {'empty': (0, -1.6736, np.float64(0.0)), 'no fixed size': (0, 2.76987, np.float64(0.944)), 'held': (2, -1.68217, np.float64(1.0))}
+   x x y = p,  p x q = r,  p x r = q    {'empty': (0, -1.6736, np.float64(0.0)), 'held': (2, -3.09356, np.float64(1.0)), 'no fixed size': (0, 5.46072, np.float64(0.986))}
+   x x p = q,  y x q = p,  p x r = r    {'empty': (0, -1.6736, np.float64(0.0)), 'no fixed size': (0, 8.12749, np.float64(0.993)), 'held': (2, 1.50461, np.float64(1.0))}
+   x x y = p,  p x q = q,  r x r = r    {'empty': (0, -1.6736, np.float64(0.0)), 'held': (2, -1.67631, np.float64(1.0)), 'no fixed size': (0, 3.14754, np.float64(0.91))}
+   x + x = p,  y x q = r,  p x r = q    {'empty': (0, -1.6736, np.float64(0.0)), 'held': (2, -3.18319, np.float64(0.5)), 'no fixed size': (0, 5.9473, np.float64(0.489))}
+   p + p = q,  x x p = r,  y x r = q    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, 4.78621, np.float64(2.04)), 'held': (2, -5.00614, np.float64(2.0))}
+   p + p = q,  x x q = r,  y x r = q    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, -0.54627, np.float64(0.715)), 'held': (2, -4.56403, np.float64(1.0))}
+   p + p = q,  x x y = r,  p x r = q    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, 3.44375, np.float64(2.077)), 'held': (2, -3.99856, np.float64(2.0))}
+   p + p = x,  y x q = r,  p x r = q    {'empty': (0, -3.0599, np.float64(0.0)), 'held': (2, -4.56558, np.float64(2.0)), 'no fixed size': (0, 2.58103, np.float64(1.881))}
+   x x p = q,  y x q = p,  r x r = r    {'empty': (0, -1.6736, np.float64(0.0)), 'no fixed size': (0, 3.88235, np.float64(0.938)), 'held': (2, -3.06028, np.float64(1.0))}
+   p + p = x,  x x y = q,  q x r = r    {'empty': (0, -3.0599, np.float64(0.0)), 'no fixed size': (0, 2.90076, np.float64(0.949)), 'held': (2, -3.07468, np.float64(1.0))}
+   p + p = q,  x x y = p,  q x r = r    {'empty': (0, -1.6736, np.float64(0.0)), 'no fixed size': (0, 5.23538, np.float64(0.484)), 'held': (2, -1.8375, np.float64(0.5))}
+
+27 s
