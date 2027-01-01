@@ -1246,6 +1246,16 @@ The atom is one port. In each tick its pair turns, and a filter with an unused r
 
 Known: they multiply as the particles of the toric code. On a grid of joins one kind forms lines and another is points, and with turns in the links the lines can end ([`tools/join-grid`](../tools/join-grid/README.md), a program and not a proof). **Open:** what they cost, and whether they move.
 
+### When a record can be replaced by a fresh one (`RecordReuse.lean`, `ReuseRule.lean`)
+
+A question from Richard Goodman (Apoth3osis). A signal meets records A, B, A, B, with turns in between. Can the third meeting use a fresh record?
+
+* **Of the four kinds, only the opposite is left alone by every turn** (`turn_opposite`). It is also the one number that a reference adds to what the signal alone can show (`jointly_iff`).
+* **It gets through as a product, one factor for each record** (`opposite_eq`): `0` for a record met once, `p² − q²` for one met twice with the turn `(p, q)` in between. The signal's own turns and the order of the meetings do not matter.
+* **So if the signal alone shows nothing, A can be retired exactly when its own turn or B's is an eighth** (`retire_iff`). When the signal alone shows nothing is five products (`alone_iff`).
+
+**Open:** records that are met three times, where the signal's turns matter.
+
 ### What could set the size of a turn (`TurnSize.lean`)
 
 A turn in the links decides how many lines end on such a grid. Nothing here fixes it.
@@ -1509,6 +1519,8 @@ is not assumed to absorb, and no law links the two operations.
 | `Passing.lean` | a mark on both ports of a join is no record, and only the mirror passes a `×` node without leaving one |
 | `OnlyMirror.lean` | light that takes a route without leaving a record marks ports with the mirror; what else can cross a finished graph |
 | `ManyRoutes.lean` | when light crosses a growing graph makes no difference, and random signs weaken it by the number of routes |
+| `RecordReuse.lean` | of the four kinds a turn leaves only the opposite alone; what gets through a circuit of it is one factor for each record, if none is met more than twice |
+| `ReuseRule.lean` | a signal meets A, B, A, B: when A can be replaced by a fresh record, for tests of the signal alone and with a reference |
 | `Links.lean` | when places can be found that meet every link; places up to what is not told apart; when steps can all have values, and the one reason they cannot |
 | `Turns.lean` | full turns counted by signs, for any steps; the count belongs to the loop; labels that keep it |
 | `Around.lean` | zeros of a polynomial inside a loop, counted by turning; when the count ends, and that it is right; boxes |

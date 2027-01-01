@@ -98,3 +98,5 @@ import Distinctions.HiddenTurns
 import Distinctions.Passing
 import Distinctions.OnlyMirror
 import Distinctions.ManyRoutes
+import Distinctions.RecordReuse
+import Distinctions.ReuseRule
