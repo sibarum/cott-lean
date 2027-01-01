@@ -58,3 +58,4 @@ import AlgebraicPhysics.Alignment
 import AlgebraicPhysics.OnePair
 import AlgebraicPhysics.FivePairs
 import AlgebraicPhysics.KeptApart
+import AlgebraicPhysics.Copies

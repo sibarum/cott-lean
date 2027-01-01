@@ -281,6 +281,28 @@ It need not be those two. Of the 240 ways to pick two states on the same side, o
 
 It is known mathematics: nature's turns are what two larger patterns, SU(5) and the one of Pati and Salam, have in common. The moves are proved in [KeptApart.lean](../../AlgebraicPhysics/KeptApart.lean), and the counts of turns are computed.
 
+# Why three families?
+
+Nature has one family three times. Charges and turns are the same, and only the masses differ. So whatever makes the copies is not seen by any of the 12 turns. [expected-three.txt](expected-three.txt) was written before the run, and says what would count: a rule made for something else that gives three, and neither two nor four. **None was found.** Four ways were tried ([three.txt](three.txt)):
+
+**1. More pairs of the same kind: fails.** They give 1, 2, 4, 8 copies, never three. Worse, each copy brings a mirrored one, in which the weak force takes the other half. Nature has none of those.
+
+**2. A value with a few solutions: room, and no reason.** Small graphs of + and × have one, two, three, four and more solutions. Two is the most common, and nothing singles out three.
+
+**3. The largest number system: a real limit of three, with half of what is needed.** Take several p with p × p = p that share a whole, so that they add to 1 and no two overlap. In ordinary numbers, complex numbers and quaternions there can be any number of them. In the octonions, the largest of these systems, more than three is not consistent. Nobody puts that three in. And it fits better than expected: an octonion has eight parts, which the strong force sees as 1, 1, 3 and 3, just like the eight states of a quark's three pairs. A grid of three has three octonions, so three copies. But it has no room for the two weak pairs: 24 places, where three families need 96 states. This is a known idea, and it is unfinished in known physics too.
+
+**4. The masses: a striking number, and no reason.** Take the roots of the masses of electron, muon and tau as a direction. Its alignment with (1, 1, 1), all equal, is
+
+| | Alignment |
+|---|---|
+| electron, muon, tau | **0.500002** |
+| up, charm, top | 0.393 |
+| down, strange, bottom | 0.456 |
+
+One half is what the [polarizer rule](../../AlgebraicPhysics/docs/alignment.md) gives for two directions at right angles. It is the same as saying that the three roots are three places a third of a turn apart on a circle of a fixed size. Koide found this in 1981, and nobody knows why it holds. Masses drawn at random come this close about once in 150,000 draws. But people have tried many formulas on these masses, and it fails for the quarks, so it may be luck.
+
+It can be tested. An alignment of exactly one half needs a tau of 1776.969 MeV. The [measured value](https://pdglive.lbl.gov/view/S035M) is 1776.93, give or take 0.09. The masses of the quarks are not all given at one scale, so their two rows are rough.
+
 ## Run it
 
 ```
@@ -294,6 +316,7 @@ python rebuild.py          # 5 s, rebuild.txt
 python family.py           # 1 s, family.txt
 python keep.py             # 1 s, keep.txt
 python join.py             # 10 s, join.txt
+python three.py            # 10 s, three.txt
 python grid.py 700         # 25 s, grid.txt
 python joined.py           # 30 s, joined.txt; with "all", joined-all.txt
 python grid_any.py 4000    # 20 s, grid-any.txt

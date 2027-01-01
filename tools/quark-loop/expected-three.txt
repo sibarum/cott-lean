@@ -1,0 +1,18 @@
+Written before three.py was run.
+
+Nature has one family three times: same charges, same turns, other masses. Whatever makes the copies is not seen by any of
+the 12 turns. A REASON for three would be a rule, made for something else, that gives three and neither two nor four.
+Anything with a 3 put in, or that gives three among other numbers, is only room for three.
+
+Four ways to copy, and what I expect:
+  1. More pairs of the same kind. Each doubles the states, so 2, 4, 8 copies. And half of them should be mirrored (the
+     weak force on the other half), which nature does not have. So this should fail outright.
+  2. A free value with a few solutions, in a small graph of + and x. Small graphs should give one, two, three, four...
+     Nothing should single out three.
+  3. p x p = p in larger systems. How many such p can share a whole, each one the opposite of the others? In ordinary,
+     complex and quaternion grids any number. In the largest system, the octonions, known mathematics stops at three.
+     That is the one place where three is a limit that nobody puts in. But it should be too small for three families.
+  4. The masses. A known oddity (Koide, 1981): for electron, muon and tau, the sum of the masses over the square of the sum
+     of the roots is 2/3. In our words: the three roots, as a direction, have alignment one half with (1, 1, 1).
+     It should hold for these three and fail for the quarks.
+What would count: 3 and 4 meeting, a limit of three that also gives the one half. I do not expect that.
