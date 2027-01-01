@@ -48,13 +48,14 @@ These are the eight assumptions of `squared_rule_of_written_times` ([Record.lean
 | M2 | Small turns round a unit square are likelier | with M1 | That only loops can count follows from Q5. That small turns are likelier does not |
 | M3 | Turns act on triples | 4 / 7 | Gives ends that stand alone in threes ([Defects.lean](../AlgebraicPhysics/Defects.lean)). Why three is not known |
 | M4 | What an end is: its mass, its spin and its kind | 1 / 3 | As the mass of the ends goes towards 0 the proton keeps most of its own. Ends with none at all were not run |
-| M5 | The quark charges are 2/3 and -1/3 | 1 | **Hint:** walls on a ring that repeats every 3 get these numbers from whole electrons ([crystal](../tools/crystal/README.md)). The repeat of 3 comes from how full the ring is, which was chosen, and the pull that holds three walls together was put in by hand. With that pull the thirds are no longer exact, and a wall of 2/3 splits into two of 1/3 |
+| M5 | The quark charges are 2/3 and -1/3 | 1 | **Hint:** walls on a ring that repeats every 3 get these numbers from whole electrons ([crystal](../tools/crystal/README.md)). The repeat of 3 comes from how full the ring is, which was chosen, and the pull that holds three walls together was put in by hand. With that pull the thirds are no longer exact, and with one spin a wall of 2/3 splits into two of 1/3. With both spins, 2/3 and -1/3 are two kinds that stay whole, but only the second has the spin of a quark |
 | M6 | A quark's two halves are coupled by a number `m` | 1 | **Hint:** in graphene `m` is a difference between two kinds of node. But there motion couples the halves, and `m` sets them apart |
 | M7 | A joint is the determinant of three ports | 1 | A turn of all three quarks multiplies it by the joint of the turn |
 | M8 | A step takes its total in ticks | 2 / 3 | Kepler's law and the 1/distance² pull depend on it |
 | M9 | Steps include none of the shared turn | 2 / 3 | |
 | M10 | A source restarts its count every tick | 2 / 3 | Without it the field does not last |
 | M11 | Pulls of many atoms add, as a sum or as an average | 3 | The two cannot be told apart while the number of atoms in view stays the same |
+| M12 | The number of quarks less the number of antiquarks never changes | the proton and neutron | The walls in [crystal](../tools/crystal/README.md) lack this. An up and a down there turn into one wall that slips the other way, and the proton does not last |
 
 ## Partly settled
 
